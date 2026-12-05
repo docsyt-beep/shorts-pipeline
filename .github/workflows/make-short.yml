@@ -55,8 +55,15 @@ jobs:
           path: ~/.cache/huggingface
           key: hf-omnivoice-v1
 
+      - name: Cache Python packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-omnivoice-v1
+
       - name: Install Python tools
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
           pip install omnivoice soundfile scipy numpy
 

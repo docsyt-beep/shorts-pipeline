@@ -42,8 +42,8 @@ const Hook: React.FC<SceneProps> = ({ accent }) => {
     <AbsoluteFill>
       <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 1150, background: "linear-gradient(#4FA3FF, rgba(79,163,255,0))", opacity: 0.55 }} />
       <Sun x={820} y={330} color="#FFFFFF" />
-      <Title text="AASMAAN" y={480} size={120} />
-      <Title text="BLUE KYUN HAI?" y={610} size={120} color={HIGHLIGHT} delay={6} />
+      <Title text="AASMAAN" y={470} size={110} />
+      <Title text="BLUE KYUN HAI?" y={590} size={100} color={HIGHLIGHT} delay={6} />
       <Mascot x={300} y={990} size={300} mood="curious" look={[0.6, -1]} color={accent} />
       <div style={{ position: "absolute", left: 420, top: 800, fontFamily: FONT, fontWeight: 900, fontSize: 140, color: HIGHLIGHT, opacity: q, transform: `rotate(12deg) scale(${0.6 + 0.4 * q})` }}>?</div>
     </AbsoluteFill>
