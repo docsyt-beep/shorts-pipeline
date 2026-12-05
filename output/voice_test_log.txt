@@ -1,0 +1,11 @@
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pydub/utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 13 files:   8%|▊         | 1/13 [00:00<00:01,  9.10it/s]Fetching 13 files:  62%|██████▏   | 8/13 [00:00<00:00, 40.75it/s]Fetching 13 files:  92%|█████████▏| 12/13 [00:20<00:00, 40.75it/s]Fetching 13 files: 100%|██████████| 13/13 [00:23<00:00,  2.27s/it]Fetching 13 files: 100%|██████████| 13/13 [00:23<00:00,  1.82s/it]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 22162.49it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 7116.93it/s]
+model loaded in 26s
+auto: 7.4s of audio made in 63s -> output/voice_test/auto.wav
+male_calm: 7.4s of audio made in 64s -> output/voice_test/male_calm.wav
+male_energetic: 7.4s of audio made in 63s -> output/voice_test/male_energetic.wav
+female_friendly: 7.4s of audio made in 63s -> output/voice_test/female_friendly.wav
