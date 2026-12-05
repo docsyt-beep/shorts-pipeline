@@ -1,0 +1,54 @@
+{
+  "id": "001-aasmaan-blue",
+  "title": "Aasmaan BLUE kyun hai? 🤔 #shorts",
+  "category": "space",
+  "description": "Sunlight white hoti hai, phir aasmaan blue kyun? Aur Mars par sunset BLUE kyun hota hai? 45 second mein samjho.\n\n#science #space #hinglish #facts",
+  "tags": ["aasmaan blue kyun hai", "why is sky blue", "science in hindi", "rayleigh scattering", "mars sunset", "space facts", "hinglish facts"],
+  "sources": [
+    "Rayleigh scattering: shorter (blue) wavelengths scatter much more than red in air - NASA Space Place, 'Why is the sky blue?'",
+    "Sunsets look red/orange because light crosses more atmosphere and blue is scattered out on the way - NASA Space Place",
+    "Mars has a butterscotch/reddish daytime sky and blue sunsets due to fine dust - NASA Mars rover images (Curiosity, 2015)"
+  ],
+  "scenes": [
+    {
+      "visual": "hook",
+      "tts": "सनलाइट तो व्हाइट होती है। फिर आसमान ब्लू क्यों दिखता है?",
+      "caption": "Sunlight toh WHITE hoti hai. Phir aasmaan BLUE kyun dikhta hai?"
+    },
+    {
+      "visual": "spectrum",
+      "tts": "असल में व्हाइट लाइट सारे कलर्स का मिक्स है।",
+      "caption": "Asal mein white light saare COLOURS ka mix hai."
+    },
+    {
+      "visual": "atmosphere",
+      "tts": "जब यह लाइट एटमॉस्फियर में आती है, तो हवा के छोटे मॉलिक्यूल्स से टकराती है।",
+      "caption": "Jab yeh light atmosphere mein aati hai, toh hawa ke chhote MOLECULES se takraati hai."
+    },
+    {
+      "visual": "scatter",
+      "tts": "ब्लू लाइट की वेव्स छोटी होती हैं, इसलिए वो सबसे ज़्यादा बिखरती है, हर तरफ़।",
+      "caption": "Blue light ki waves CHHOTI hoti hain, isliye woh sabse zyada bikharti hai, har taraf."
+    },
+    {
+      "visual": "eyes",
+      "tts": "यही बिखरी हुई ब्लू लाइट हर डायरेक्शन से तुम्हारी आँखों तक पहुँचती है।",
+      "caption": "Yahi bikhri hui blue light har direction se tumhari AANKHON tak pahunchti hai."
+    },
+    {
+      "visual": "sunset",
+      "tts": "शाम को लाइट को लंबा रास्ता तय करना पड़ता है। ब्लू रास्ते में ही बिखर जाती है, और बचते हैं ऑरेंज और रेड।",
+      "caption": "Shaam ko light ko LAMBA raasta tay karna padta hai. Blue raaste mein hi bikhar jaati hai, aur bachte hain ORANGE aur RED."
+    },
+    {
+      "visual": "mars",
+      "tts": "और सबसे मज़ेदार बात? मार्स पर यह बिल्कुल उल्टा है। वहाँ दिन में आसमान लाल सा होता है, और सनसेट ब्लू!",
+      "caption": "Aur sabse mazedaar baat? MARS par yeh bilkul ulta hai. Wahan din mein aasmaan reddish hota hai, aur sunset BLUE!"
+    },
+    {
+      "visual": "outro",
+      "tts": "अगला सवाल क्या हो? कमेंट में बताओ!",
+      "caption": "Agla sawaal kya ho? COMMENT mein batao!"
+    }
+  ]
+}
