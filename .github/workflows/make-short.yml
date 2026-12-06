@@ -39,8 +39,8 @@ jobs:
             exit 0
           fi
           changed=$(git diff --name-only HEAD~1 HEAD)
-          voice=$(echo "$changed" | grep -E '^shorts/[^/]+/script.json$' | cut -d/ -f2 | sort -u | tr '\n' ' ')
-          rer=$(echo "$changed" | grep -E '^shorts/[^/]+/(script.json|rerender)$' | cut -d/ -f2 | sort -u | tr '\n' ' ')
+          voice=$( (echo "$changed" | grep -E '^shorts/[^/]+/script.json$' || true) | cut -d/ -f2 | sort -u | tr '\n' ' ')
+          rer=$( (echo "$changed" | grep -E '^shorts/[^/]+/(script.json|rerender)$' || true) | cut -d/ -f2 | sort -u | tr '\n' ' ')
           echo "voice=$voice" >> $GITHUB_OUTPUT
           echo "render=$rer" >> $GITHUB_OUTPUT
           echo "voice: $voice | render: $rer"
