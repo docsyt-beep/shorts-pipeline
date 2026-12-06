@@ -12,7 +12,7 @@ const isLoud = (w: string) => {
 
 // Big Roman-script captions, 2-4 words at a time. Each word pops in as it is spoken;
 // ALL-CAPS words in the script are highlighted and get a bigger pop.
-export const Captions: React.FC<{ captions: Caption[]; y?: number }> = ({ captions, y = 1290 }) => {
+export const Captions: React.FC<{ captions: Caption[]; y?: number }> = ({ captions, y = 1330 }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = f / fps;
