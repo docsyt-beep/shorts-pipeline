@@ -24,5 +24,11 @@ Touch `shorts/<id>/rerender` to re-render a video without regenerating its voice
 - Motion (from `.claude/skills/motion-design`): playful personality, signature curves in `remotion/src/fx.tsx`,
   three motion layers in every scene (main action, supporting motion, background life), no linear spatial moves.
 - Remotion rules: `.claude/skills/remotion-best-practices`. Drive everything from `useCurrentFrame()`, no CSS animations.
-- Script: 110–130 words, hook in the first 3 s, payoff saved for the end, closing question.
+- Script: 110–130 words, payoff saved for the end, closing question.
+- Hook (lessons from Short 001: 64% swiped away, average watch 11 s):
+  - The first line is an open loop that teases the surprising payoff, e.g. "Mars par sunset BLUE hota hai — par Earth par kyun nahi?". Never open with a slow setup line.
+  - Frame 1 already shows motion and the most striking visual of the Short (the payoff image or a bold contrast), not a title card on a plain background. Title words land within 0.5 s.
+  - Keep every line under ~12 words. Something on screen changes every 2–3 s (new element, camera move, Sid pose, label pop), especially around 8–14 s where viewers dropped off.
+  - Around the midpoint, re-hook with a tease of what's coming ("aur end mein ek twist hai…").
+- Comments: the closing line offers two concrete choices ("Next: 1) ocean salty kyun? ya 2) taare timtimaate kyun? Comment mein 1 ya 2!"), and the owner gets the same text to pin.
 - No medical advice, no copyrighted characters or logos, no real people.

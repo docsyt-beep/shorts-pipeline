@@ -19,6 +19,12 @@ with a separate reviewer (a sub-agent that did not build the video), so the work
 - [ ] Nothing important sits in YouTube's covered zones: bottom 320 px, right 140 px.
 - [ ] Each scene looks different from the last Short's version of the same idea (no repeated template).
 
+## 2b. Hook check
+- [ ] Line 1 is an open loop teasing the payoff (not a slow setup).
+- [ ] scene_0 shows a striking moving visual, not a title on a plain background.
+- [ ] No line longer than ~12 words; something visibly changes every 2–3 s.
+- [ ] Closing line gives viewers two numbered choices to comment.
+
 ## 3. Facts and rules — read `shorts/<id>/script.json`
 - [ ] Every factual claim in the captions is backed by an entry in `sources`.
 - [ ] Disputed science says so ("scientists ki do theories hain").
