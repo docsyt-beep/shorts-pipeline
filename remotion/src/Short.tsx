@@ -17,7 +17,7 @@ const Progress: React.FC<{ color: string }> = ({ color }) => {
 
 const Brand: React.FC<{ color: string }> = ({ color }) => (
   <div style={{ position: "absolute", top: 64, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 32, letterSpacing: 8, color, textShadow: "0 2px 8px rgba(0,0,0,0.6)" }}>
-    DIMAAG KHOL
+    SID EXPLAINS
   </div>
 );
 

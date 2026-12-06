@@ -1,6 +1,6 @@
-# Dimaag Khol Shorts pipeline
+# Sid Explains Shorts pipeline (YouTube: @sidexplains)
 
-Hinglish curiosity Shorts ("Understand something fascinating in under 60 seconds"), made daily and
+Hinglish curiosity Shorts ("Duniya ki ek fascinating cheez, 60 second mein"), hosted by Sid, made daily and
 reviewed by the channel owner before upload.
 
 ## How a Short is made

@@ -1,4 +1,4 @@
-// Dimaag Khol style kit: one dark base, one accent colour per category.
+// Sid Explains style kit: one dark base, one accent colour per category.
 export const BG = "#0B1026";
 export const INK = "#FFFFFF";
 export const HIGHLIGHT = "#FFD60A";
