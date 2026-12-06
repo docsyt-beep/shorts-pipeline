@@ -1,15 +1,15 @@
 # Usage log — trial week
 
 Claude plan: Pro (one shared limit for Sid Explains, Cricwizz and all chats).
-The owner reads "weekly limit used %" from Claude Settings → Usage and sends it with each day's OK.
+Each daily run measures its own Claude usage; the owner does nothing for this.
+Effective usage = input + 2 x cache write + 0.1 x cache read + 5 x output (tokens).
+Anthropic does not publish the Pro limit in tokens, so these numbers compare runs; they are not a % of the limit.
 vidIQ: free plan, 150 credits/month, 3 YouTube uploads/day. GitHub: public repo, unlimited Actions minutes.
 
-| Date (IST) | Claude weekly used % | Change since last entry | Sid Explains Shorts made | Cricwizz Shorts made | Review rounds | vidIQ credits left | Notes |
+| Date (IST) | Effective usage | Requests | Review rounds | Reviewer sub-agent | Limit warning | vidIQ credits left | Notes |
 |---|---|---|---|---|---|---|---|
-| 2026-12-06 | (owner to report) | — | 1 (setup day) | (owner to report) | 2 | 150 | Whole pipeline built today: heavy one-off usage |
+| 2026-12-06 | 14.4M | 276 | 2 | yes | no | 150 | Setup day: whole pipeline, mascot, brand and channel built in one session (one-off). Instructions/context 56%, files and commands 16%, web research 13%. |
 
-## Decision rule (applied on 2026-12-13)
-- Average Claude cost of one Sid Explains Short = average daily change on days with 1 Short and no other heavy work.
-- Leave a 20% safety margin of the weekly limit for chats and fixes.
-- Shorts per week that fit = (80% − Cricwizz weekly share) ÷ cost per Short. Recommend per-day numbers for both channels.
-- vidIQ caps: 3 uploads/day; credits only matter if paid tools are used.
+## End-of-week recommendation (2026-12-13)
+- Compare the daily runs (not the setup day) for average effective usage per Short and the costliest steps.
+- Any limit warning during the week → stay at 1 Short a day. None and steady runs → consider 2 a day.
