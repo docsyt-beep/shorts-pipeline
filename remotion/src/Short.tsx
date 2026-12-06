@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, interpolate, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
 import { Caption, Captions } from "./Captions";
+import { clamp, EASE_IN, Finish } from "./fx";
 import { SCENES } from "./scenes";
 import { accentFor, BG, FONT } from "./theme";
 
@@ -8,42 +9,39 @@ export type SceneTiming = { visual: string; start: number; speech: number; end: 
 export type Timeline = { id: string; category: string; duration: number; scenes: SceneTiming[] };
 export type ShortProps = { id: string; timeline: Timeline | null };
 
-const Stars: React.FC = () => {
-  const f = useCurrentFrame();
-  const stars = Array.from({ length: 60 }, (_, i) => ({
-    x: (i * 379) % 1080,
-    y: (i * 613) % 1920,
-    r: 1.5 + ((i * 7) % 3),
-    p: i * 0.7,
-  }));
-  return (
-    <svg width={1080} height={1920} style={{ position: "absolute" }}>
-      {stars.map((s, i) => (
-        <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="#FFFFFF" opacity={0.25 + 0.25 * Math.sin(f / 15 + s.p)} />
-      ))}
-    </svg>
-  );
-};
-
 const Progress: React.FC<{ color: string }> = ({ color }) => {
   const f = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
-  return <div style={{ position: "absolute", top: 0, left: 0, height: 12, width: (1080 * f) / durationInFrames, background: color }} />;
+  return <div style={{ position: "absolute", top: 0, left: 0, height: 12, width: (1080 * f) / durationInFrames, background: color, boxShadow: `0 0 18px ${color}` }} />;
 };
 
 const Brand: React.FC<{ color: string }> = ({ color }) => (
-  <div style={{ position: "absolute", top: 70, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 34, letterSpacing: 6, color, opacity: 0.85 }}>
+  <div style={{ position: "absolute", top: 64, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 32, letterSpacing: 8, color, textShadow: "0 2px 8px rgba(0,0,0,0.6)" }}>
     DIMAAG KHOL
   </div>
 );
+
+// Camera: each scene whips in (slide + blur settle), slowly pushes in, and lifts out at the end.
+const SceneFrame: React.FC<{ dur: number; children: React.ReactNode }> = ({ dur, children }) => {
+  const f = useCurrentFrame();
+  const enter = interpolate(f, [0, 11], [0, 1], { ...clamp, easing: EASE_IN });
+  const exit = interpolate(f, [dur - 7, dur], [0, 1], clamp);
+  const push = interpolate(f, [0, dur], [1, 1.045], clamp);
+  const scale = push * (1.08 - 0.08 * enter) * (1 + exit * 0.06);
+  const blur = (1 - enter) * 16 + exit * 10;
+  return (
+    <AbsoluteFill style={{ transform: `translateY(${(1 - enter) * 140}px) scale(${scale})`, filter: blur > 0.3 ? `blur(${blur}px)` : undefined, opacity: Math.min(1, enter * 1.6) }}>
+      {children}
+    </AbsoluteFill>
+  );
+};
 
 export const Short: React.FC<ShortProps> = ({ timeline }) => {
   const { fps } = useVideoConfig();
   if (!timeline) return <AbsoluteFill style={{ background: BG }} />;
   const accent = accentFor(timeline.category);
   return (
-    <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 30%, #1B2350 0%, ${BG} 70%)`, overflow: "hidden" }}>
-      <Stars />
+    <AbsoluteFill style={{ background: BG, overflow: "hidden" }}>
       {timeline.scenes.map((sc, i) => {
         const from = Math.round(sc.start * fps);
         const next = timeline.scenes[i + 1];
@@ -51,21 +49,14 @@ export const Short: React.FC<ShortProps> = ({ timeline }) => {
         const Scene = SCENES[sc.visual];
         return (
           <Sequence key={i} from={from} durationInFrames={to - from}>
-            <SceneFrame dur={to - from}>{Scene ? <Scene dur={to - from} accent={accent} /> : null}</SceneFrame>
+            <SceneFrame dur={to - from}>{Scene ? <Scene dur={to - from} accent={accent} talking={[[0, sc.speech]]} /> : null}</SceneFrame>
           </Sequence>
         );
       })}
       <Captions captions={timeline.scenes.flatMap((s) => s.captions)} />
+      <Finish />
       <Brand color={accent} />
       <Progress color={accent} />
     </AbsoluteFill>
   );
-};
-
-// Every scene slides up and fades in over its first 8 frames.
-const SceneFrame: React.FC<{ dur: number; children: React.ReactNode }> = ({ children }) => {
-  const f = useCurrentFrame();
-  const o = interpolate(f, [0, 8], [0, 1], { extrapolateRight: "clamp" });
-  const dy = interpolate(f, [0, 8], [60, 0], { extrapolateRight: "clamp" });
-  return <AbsoluteFill style={{ opacity: o, transform: `translateY(${dy}px)` }}>{children}</AbsoluteFill>;
 };

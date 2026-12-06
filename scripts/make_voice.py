@@ -52,12 +52,44 @@ def chunks(caption, max_words=4):
     return out
 
 
+import difflib
+import re
+
+_asr = None
+
+
+def heard_score(audio, text):
+    """Transcribe a take with Whisper and score it against the script line (0-1)."""
+    global _asr
+    try:
+        from faster_whisper import WhisperModel
+        from scipy.signal import resample_poly
+    except ImportError:
+        return 1.0
+    if _asr is None:
+        _asr = WhisperModel("small", device="cpu", compute_type="int8")
+    segs, _ = _asr.transcribe(resample_poly(audio, 16000, SR).astype(np.float32), language="hi", beam_size=1)
+    heard = " ".join(x.text for x in segs)
+    n = lambda x: re.sub(r"[\s\.,!?।'\"\-:;]", "", x.lower())
+    return difflib.SequenceMatcher(None, n(text), n(heard)).ratio()
+
+
+MAX_TAKES = int(os.environ.get("MAX_TAKES", "3"))
 pieces, scenes, t = [], [], 0.0
 for i, sc in enumerate(script["scenes"]):
     t0 = time.time()
-    audio = model.generate(text=sc["tts"], ref_audio="voice_ref/cricwizz_voice.wav",
+    best, best_score = None, -1.0
+    for take in range(MAX_TAKES):
+        a = model.generate(text=sc["tts"], ref_audio="voice_ref/cricwizz_voice.wav",
                            ref_text=ref_text, num_step=NUM_STEP)[0]
-    audio = trim(np.asarray(audio, dtype=np.float32))
+        a = trim(np.asarray(a, dtype=np.float32))
+        score = heard_score(a, sc["tts"])
+        if score > best_score:
+            best, best_score = a, score
+        if score >= 0.6:
+            break
+        print(f"scene {i}: take {take + 1} scored {score:.2f}, retrying", flush=True)
+    audio = best
     dur = len(audio) / SR
     cs = chunks(sc["caption"])
     total_chars = sum(len(c) for c in cs)
@@ -70,7 +102,7 @@ for i, sc in enumerate(script["scenes"]):
                    "end": round(t + dur + GAP, 3), "captions": caps})
     pieces += [audio, np.zeros(int(GAP * SR), dtype=np.float32)]
     t += dur + GAP
-    print(f"scene {i} ({sc['visual']}): {dur:.1f}s in {time.time() - t0:.0f}s", flush=True)
+    print(f"scene {i} ({sc['visual']}): {dur:.1f}s, voice match {best_score:.2f}, {time.time() - t0:.0f}s", flush=True)
 
 tail = 0.8
 pieces.append(np.zeros(int(tail * SR), dtype=np.float32))

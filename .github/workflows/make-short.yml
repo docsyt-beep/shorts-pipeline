@@ -65,7 +65,7 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install omnivoice soundfile scipy numpy
+          pip install omnivoice soundfile scipy numpy faster-whisper
 
       - name: Make voiceovers
         if: steps.ids.outputs.voice != ''
@@ -99,12 +99,11 @@ jobs:
             mkdir -p "output/shorts/$id"
             (cd remotion && npx remotion render src/index.ts Short "../output/shorts/$id/video.mp4" --props="{\"id\":\"$id\"}" --concurrency=4 --log=error)
             ffmpeg -loglevel error -y -i "output/shorts/$id/video.mp4" -i "remotion/public/$id/mix.wav" \
-              -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest "output/shorts/$id/final.tmp.mp4"
+              -map 0:v -map 1:a -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -shortest "output/shorts/$id/final.tmp.mp4"
             mv "output/shorts/$id/final.tmp.mp4" "output/shorts/$id/final.mp4"
             rm "output/shorts/$id/video.mp4" "remotion/public/$id/mix.wav"
-            for s in 2 10 20 30 40; do
-              ffmpeg -loglevel error -y -ss $s -i "output/shorts/$id/final.mp4" -frames:v 1 -vf scale=360:-1 "output/shorts/$id/preview_$s.jpg" || true
-            done
+            rm -f output/shorts/$id/preview_*.jpg
+            python scripts/qc.py "$id" || echo "QC script failed"
           done
 
       - name: Save results to the repo
