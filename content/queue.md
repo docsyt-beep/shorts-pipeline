@@ -6,10 +6,22 @@ Full 60-idea calendar: the owner's "Hinglish Curiosity Shorts – Channel Plan" 
 | # | Date (IST) | Topic | Category | Status |
 |---|---|---|---|---|
 | 001 | 2026-12-06 | Aasmaan blue kyun hai? | space | published (youtu.be/wRb8PR0xwBg) |
-| 002 | 2026-12-07 | Microwave khaana kaise garam karta hai? | how | todo |
-| 003 | 2026-12-08 | Space mein awaaz kyun nahi hoti? | space | todo |
-| 004 | 2026-12-09 | Pyaaz kaatne par aansu kyun aate hain? | body | todo |
-| 005 | 2026-12-10 | Ek gaana dimaag mein atak kyun jaata hai? | psychology | todo |
-| 006 | 2026-12-11 | Dead Sea mein koi doob kyun nahi sakta? | geography | todo |
-| 007 | 2026-12-12 | Chaand hamesha ek hi side kyun dikhata hai? | space | todo |
-| 008 | 2026-12-13 | Hichki kyun aati hai? | body | todo |
+| 002 | 2026-12-07 | Recording mein apni hi aawaz ajeeb kyun lagti hai? | body | todo |
+| 003 | 2026-12-08 | Agar Earth 1 second ke liye ghoomna band kar de toh? | space | todo |
+| 004 | 2026-12-09 | Everest par chai achhi kyun nahi banti? | how | todo |
+| 005 | 2026-12-10 | Black hole mein gir gaye toh kya hoga? | space | todo |
+| 006 | 2026-12-11 | Sote waqt girne jaisa jhatka kyun lagta hai? | psychology | todo |
+| 007 | 2026-12-12 | Bermuda Triangle ka asli sach kya hai? | geography | todo |
+| 008 | 2026-12-13 | Tumhare body mein kitna sona hai? | body | todo |
+
+## Backup topics (use if a topic above can't be sourced well)
+- Space mein awaaz kyun nahi hoti? (space)
+- Microwave khaana kaise garam karta hai? (how)
+- Pyaaz kaatne par aansu kyun aate hain? (body)
+- Chaand hamesha ek hi side kyun dikhata hai? (space)
+
+## Why these were chosen (owner asked for topics that draw more views)
+- Open-loop "what if" / myth / mystery questions people already wonder about (Earth stops, black hole, Bermuda Triangle).
+- Things every viewer has felt themselves (own voice on recording, falling jerk in sleep) — very shareable.
+- Desi twist on science (chai on Everest) and a surprising number (gold in the body).
+- Each has a strong visual payoff for the first frame.
