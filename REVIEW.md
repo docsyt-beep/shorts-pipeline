@@ -25,6 +25,13 @@ with a separate reviewer (a sub-agent that did not build the video), so the work
 - [ ] Title is a question, under 60 characters, ends with #shorts.
 - [ ] Description and 5–8 tags are filled in.
 
+## Rework loop
+- Any failed box → fix it (script, scene code or voice), re-render (touch `shorts/<id>/rerender`
+  if the voice is fine), then run the whole review again, including a fresh visual reviewer.
+- Up to 3 rounds. If something still fails after round 3, stop and send the Short to the owner anyway,
+  marked "needs your call", with the open problem described in one line. Never hide a failed check.
+- Record what was fixed in each round in `output/shorts/<id>/review_notes.md`.
+
 ## 4. Hand-off message to the owner
 Send the MP4 plus three lines:
 1. What the Short explains, in one sentence.
