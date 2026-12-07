@@ -8,3 +8,9 @@
   - Hook and bone scenes: Sid pointed away from the subject (flipped + pointLeft).
   - Mismatch: title "DIMAAG: YEH KAUN?" ran past x 940 into YouTube's right-side buttons.
 - Hook check: line 1 is an open loop, frame 1 shows the moving phone/waveform (first scene no longer fades in from black - Short.tsx fix), titles land by 0.5 s, re-hook badge "TWIST AAGE!" in scene 6, two numbered choices at the end.
+
+## Round 2 (render e7d5fd2)
+- Automatic checks: FAILED - scene 7 (study twist) voice came out garbled (match 0.07) after 3 takes; it was 0.83 in round 1, so the voice model slipped.
+  Closing line now clear (0.84). Length 39.5 s, -14.1 LUFS.
+- Fix: simplified the line (dropped the leading "Twist:" pause; the TWIST! title still shows it) and re-voiced.
+- Visual round-1 fixes to be checked in round 3 frames.
