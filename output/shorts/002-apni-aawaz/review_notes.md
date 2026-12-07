@@ -14,3 +14,10 @@
   Closing line now clear (0.84). Length 39.5 s, -14.1 LUFS.
 - Fix: simplified the line (dropped the leading "Twist:" pause; the TWIST! title still shows it) and re-voiced.
 - Visual round-1 fixes to be checked in round 3 frames.
+
+## Round 3 (render 70a30b1)
+- Automatic checks: passed. Voice match 0.74-0.93 (all >= 0.7), 39.3 s (just under the 40-50 s target, inside 30-60), -13.9 LUFS.
+- Visual check (self; frames scene_0-8 plus frame 1): round-1 fixes confirmed (file name fits, Sid points at phone/head, titles inside x 60-940). Captions clear of Sid, nothing in bottom 320 px / right 140 px.
+- Hook check: passed - frame 1 already shows the moving phone and waveform; titles land by 0.5 s.
+- Facts: every claim backed in sources (Scientific American, Wonderopolis, ScienceDaily/Albright College 2013 study). Title is a question under 60 chars ending #shorts; 7 tags.
+- Result: Claude review passed.

@@ -6,7 +6,7 @@ Full 60-idea calendar: the owner's "Hinglish Curiosity Shorts – Channel Plan" 
 | # | Date (IST) | Topic | Category | Status |
 |---|---|---|---|---|
 | 001 | 2026-12-06 | Aasmaan blue kyun hai? | space | published (youtu.be/wRb8PR0xwBg) |
-| 002 | 2026-12-07 | Recording mein apni hi aawaz ajeeb kyun lagti hai? | body | todo |
+| 002 | 2026-12-07 | Recording mein apni hi aawaz ajeeb kyun lagti hai? | body | made |
 | 003 | 2026-12-08 | Agar Earth 1 second ke liye ghoomna band kar de toh? | space | todo |
 | 004 | 2026-12-09 | Everest par chai achhi kyun nahi banti? | how | todo |
 | 005 | 2026-12-10 | Black hole mein gir gaye toh kya hoga? | space | todo |
