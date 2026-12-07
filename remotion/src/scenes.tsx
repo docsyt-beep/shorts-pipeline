@@ -333,7 +333,7 @@ const VoiceHook: React.FC<SceneProps> = ({ talking }) => {
           <span style={{ width: 28, height: 28, borderRadius: 14, background: "#FF3B30", opacity: 0.4 + 0.6 * rec, boxShadow: "0 0 20px #FF3B30" }} />
           REC 00:0{Math.min(9, Math.floor(t + 3))}
         </div>
-        <div style={{ position: "absolute", top: 150, left: 36, fontFamily: FONT, fontWeight: 800, fontSize: 44, color: HIGHLIGHT }}>meri_aawaz.m4a</div>
+        <div style={{ position: "absolute", top: 150, left: 36, fontFamily: FONT, fontWeight: 800, fontSize: 40, color: HIGHLIGHT }}>meri_aawaz</div>
         <Waveform x={20} y={360} w={350} h={240} color="#FF6B6B" thick={16} bars={14} freq={1.6} start={-0.3} />
         <div style={{ position: "absolute", left: 36, right: 36, top: 540, height: 12, borderRadius: 6, background: "#2B2F4A" }}>
           <div style={{ width: `${Math.min(100, t * 20)}%`, height: 12, borderRadius: 6, background: "#FF6B6B" }} />
@@ -342,7 +342,7 @@ const VoiceHook: React.FC<SceneProps> = ({ talking }) => {
       <Title words={["APNI", "AAWAZ"]} y={150} size={100} start={0} />
       <Title words={["AJEEB?!"]} y={262} size={112} highlight={[0]} start={0.15} />
       <Badge x={760} y={480} text="YUCK?" color="#FF6B6B" at={0.9} r={90} />
-      <Sid x={800} y={1050} size={270} talking={talking} enter="slide" flip keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 2.2, pose: "pointLeft", face: "think" }]} />
+      <Sid x={800} y={1050} size={270} talking={talking} enter="slide" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 2.2, pose: "pointLeft", face: "think" }]} />
       <Dust count={16} seed={21} color="#FFB3C7" />
     </AbsoluteFill>
   );
@@ -401,7 +401,7 @@ const BonePath: React.FC<SceneProps> = ({ talking }) => {
       <Arcs x={m[0]} y={m[1]} dir={196} spread={60} color={BONE} maxR={Math.hypot(m[0] - e[0], m[1] - e[1]) - 20} start={1.0} speed={1.4} />
       <Title words={["2.", "HADDIYAN"]} y={170} size={100} color={BONE} />
       <Pill text="skull vibrate hota hai" x={110} y={320} color={BONE} start={1.1} />
-      <Sid x={850} y={1110} size={230} talking={talking} enter="slide" flip keys={[{ at: 0, pose: "think", face: "think" }, { at: 1.5, pose: "pointLeft", face: "smile" }]} />
+      <Sid x={850} y={1110} size={230} talking={talking} enter="slide" keys={[{ at: 0, pose: "think", face: "think" }, { at: 1.5, pose: "pointLeft", face: "smile" }]} />
       <Dust count={14} seed={24} color="#FFD8A8" />
     </AbsoluteFill>
   );
@@ -463,7 +463,7 @@ const Mismatch: React.FC<SceneProps> = ({ dur, talking }) => {
       <Waveform x={110} y={540} w={540} h={170} color={BONE} thick={30} bars={12} freq={0.5} start={0.3} />
       {card(700, 1.1, "RECORDING", AIR)}
       <Waveform x={110} y={880} w={540} h={90} color={AIR} thick={9} bars={30} freq={2.2} start={1.3} />
-      <Title words={["DIMAAG:", "YEH", "KAUN?"]} y={170} size={84} highlight={[2]} />
+      <Title words={["DIMAAG:", "YEH", "KAUN?"]} y={175} size={72} highlight={[2]} />
       <Pill text="ANJAAN!" x={110} y={1010} color="#EC4899" start={total * 0.62} />
       <Sid x={820} y={1100} size={240} talking={talking} enter="slide" flip keys={[{ at: 0, pose: "think", face: "think" }, { at: total * 0.6, pose: "shock", face: "shock" }]} />
       <Dust count={14} seed={27} />
