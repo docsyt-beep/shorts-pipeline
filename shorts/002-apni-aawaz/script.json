@@ -1,0 +1,68 @@
+{
+  "id": "002-apni-aawaz",
+  "title": "Recording mein apni aawaz ajeeb kyun? 🤔 #shorts",
+  "category": "body",
+  "description": "Recording mein apni hi aawaz ajeeb kyun lagti hai? Tumhari aawaz kaan tak do raaston se aati hai — aur end mein ek study ka twist hai. 45 second mein samjho.\n\n#science #hinglish #facts #sound",
+  "tags": [
+    "apni aawaz ajeeb kyun lagti hai",
+    "why does my voice sound weird on recording",
+    "bone conduction",
+    "science in hindi",
+    "voice recording",
+    "hinglish facts",
+    "sound science"
+  ],
+  "sources": [
+    "When we speak, sound reaches the inner ear two ways: through the air and through vibrations of the skull bones (bone conduction) - Scientific American, 'Why does my voice sound different when I hear it on a recording?' (scientificamerican.com/article/why-does-my-voice-sound-different/)",
+    "Bone conduction boosts the lower frequencies, so we hear our own voice as deeper/fuller; a recording captures only the air-conducted sound, which is what other people hear - Scientific American; Wonderopolis, 'Why does my voice sound different on a recording?'",
+    "The recorded voice is unfamiliar to the brain because we are used to the bone-plus-air version - Scientific American",
+    "Albright College study (Hughes & Harrison, 2013, Journal of Voice: 'I like my voice better'): people who did not recognise their own recorded voice rated it more attractive than other listeners did - ScienceDaily, 12 Sep 2013 (sciencedaily.com/releases/2013/09/130912112733.htm)"
+  ],
+  "scenes": [
+    {
+      "visual": "voiceHook",
+      "tts": "रिकॉर्डिंग में अपनी आवाज़ अजीब लगती है? पर दुनिया तुम्हें वही आवाज़ सुनती है!",
+      "caption": "Recording mein apni aawaz AJEEB lagti hai? Par duniya tumhe WAHI aawaz sunti hai!"
+    },
+    {
+      "visual": "twoPaths",
+      "tts": "जब तुम बोलते हो, आवाज़ तुम्हारे कान तक दो रास्तों से पहुँचती है।",
+      "caption": "Jab tum bolte ho, aawaz tumhare kaan tak DO raaston se pahunchti hai."
+    },
+    {
+      "visual": "airPath",
+      "tts": "पहला रास्ता, हवा। साउंड वेव्स मुँह से निकलकर कान में जाती हैं।",
+      "caption": "Pehla raasta: HAWA. Sound waves munh se nikalkar kaan mein jaati hain."
+    },
+    {
+      "visual": "bonePath",
+      "tts": "दूसरा रास्ता, हड्डियाँ। स्कल वाइब्रेट होकर आवाज़ सीधे अंदर भेजती है।",
+      "caption": "Doosra raasta: HADDIYAN. Skull vibrate hokar aawaz seedhe andar bhejti hai."
+    },
+    {
+      "visual": "bassBoost",
+      "tts": "हड्डियाँ नीची आवाज़ को बूस्ट करती हैं, तो अपनी आवाज़ डीप लगती है।",
+      "caption": "Haddiyan neechi aawaz ko BOOST karti hain, toh apni aawaz DEEP lagti hai."
+    },
+    {
+      "visual": "micOnly",
+      "tts": "माइक सिर्फ़ हवा वाली आवाज़ पकड़ता है। और एंड में एक ट्विस्ट है।",
+      "caption": "Mic sirf HAWA wali aawaz pakadta hai. Aur end mein ek TWIST hai..."
+    },
+    {
+      "visual": "mismatch",
+      "tts": "दिमाग सालों से डीप वर्ज़न सुनता आया है, तो रिकॉर्डिंग अनजान लगती है।",
+      "caption": "Dimaag saalon se DEEP version sunta aaya hai, toh recording ANJAAN lagti hai."
+    },
+    {
+      "visual": "studyTwist",
+      "tts": "ट्विस्ट: एक स्टडी में, बिना पहचाने, लोगों ने अपनी ही आवाज़ को ज़्यादा अच्छा बताया!",
+      "caption": "Twist: ek STUDY mein, bina pehchaane, logon ne apni hi aawaz ko zyada ACHHA bataya!"
+    },
+    {
+      "visual": "outro002",
+      "tts": "नेक्स्ट: एक, अर्थ रुक जाए तो? या दो, एवरेस्ट पर चाय क्यों बिगड़ती है? कमेंट में एक या दो!",
+      "caption": "Next: 1) EARTH ruk jaaye toh? Ya 2) Everest par CHAI kyun bigadti hai? Comment mein 1 ya 2!"
+    }
+  ]
+}

@@ -22,9 +22,10 @@ const Brand: React.FC<{ color: string }> = ({ color }) => (
 );
 
 // Camera: each scene whips in (slide + blur settle), slowly pushes in, and lifts out at the end.
-const SceneFrame: React.FC<{ dur: number; children: React.ReactNode }> = ({ dur, children }) => {
+// The first scene skips the whip-in so frame 1 already shows the hook visual (hook rule).
+const SceneFrame: React.FC<{ dur: number; first?: boolean; children: React.ReactNode }> = ({ dur, first = false, children }) => {
   const f = useCurrentFrame();
-  const enter = interpolate(f, [0, 11], [0, 1], { ...clamp, easing: EASE_IN });
+  const enter = first ? 1 : interpolate(f, [0, 11], [0, 1], { ...clamp, easing: EASE_IN });
   const exit = interpolate(f, [dur - 7, dur], [0, 1], clamp);
   const push = interpolate(f, [0, dur], [1, 1.045], clamp);
   const scale = push * (1.08 - 0.08 * enter) * (1 + exit * 0.06);
@@ -49,7 +50,7 @@ export const Short: React.FC<ShortProps> = ({ timeline }) => {
         const Scene = SCENES[sc.visual];
         return (
           <Sequence key={i} from={from} durationInFrames={to - from}>
-            <SceneFrame dur={to - from}>{Scene ? <Scene dur={to - from} accent={accent} talking={[[0, sc.speech]]} /> : null}</SceneFrame>
+            <SceneFrame dur={to - from} first={i === 0}>{Scene ? <Scene dur={to - from} accent={accent} talking={[[0, sc.speech]]} /> : null}</SceneFrame>
           </Sequence>
         );
       })}

@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, interpolate } from "remotion";
 import { clamp, Dust, EASE_IN, EASE_POP, EASE_SOFT, GlowSun, Pill, prog, STD, Title, useT } from "./fx";
 import { Sid } from "./Sid";
+import { Arcs, Badge, ChoiceCards, CompareBars, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Travel, Waveform } from "./kit";
 import { FONT, HIGHLIGHT } from "./theme";
 
 export type SceneProps = { dur: number; accent: string; talking: [number, number][] };
@@ -316,7 +317,202 @@ const Outro: React.FC<SceneProps> = ({ talking }) => {
   );
 };
 
+// ================= Short 002: own voice on a recording =================
+const AIR = "#7CF3FF", BONE = "#FFB347";
+
+// Hook: a phone plays your recording (live waveform, REC), sound bursts out, Sid cringes.
+const VoiceHook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const rec = 0.5 + 0.5 * Math.sin(t * 7);
+  return (
+    <AbsoluteFill>
+      <Sky top="#3A0E3E" bottom="#140A30" />
+      <Arcs x={600} y={600} dir={-15} spread={70} color={AIR} maxR={270} speed={1.3} start={0} />
+      <Phone x={400} y={760} w={420} h={700} enter={-0.25}>
+        <div style={{ position: "absolute", top: 70, left: 36, display: "flex", alignItems: "center", gap: 14, fontFamily: FONT, fontWeight: 800, fontSize: 38, color: "#FFFFFF" }}>
+          <span style={{ width: 28, height: 28, borderRadius: 14, background: "#FF3B30", opacity: 0.4 + 0.6 * rec, boxShadow: "0 0 20px #FF3B30" }} />
+          REC 00:0{Math.min(9, Math.floor(t + 3))}
+        </div>
+        <div style={{ position: "absolute", top: 150, left: 36, fontFamily: FONT, fontWeight: 800, fontSize: 44, color: HIGHLIGHT }}>meri_aawaz.m4a</div>
+        <Waveform x={20} y={360} w={350} h={240} color="#FF6B6B" thick={16} bars={14} freq={1.6} start={-0.3} />
+        <div style={{ position: "absolute", left: 36, right: 36, top: 540, height: 12, borderRadius: 6, background: "#2B2F4A" }}>
+          <div style={{ width: `${Math.min(100, t * 20)}%`, height: 12, borderRadius: 6, background: "#FF6B6B" }} />
+        </div>
+      </Phone>
+      <Title words={["APNI", "AAWAZ"]} y={150} size={100} start={0} />
+      <Title words={["AJEEB?!"]} y={262} size={112} highlight={[0]} start={0.15} />
+      <Badge x={760} y={480} text="YUCK?" color="#FF6B6B" at={0.9} r={90} />
+      <Sid x={800} y={1050} size={270} talking={talking} enter="slide" flip keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 2.2, pose: "pointLeft", face: "think" }]} />
+      <Dust count={16} seed={21} color="#FFB3C7" />
+    </AbsoluteFill>
+  );
+};
+
+// Two paths: one sound goes out through the air and around to the ear, one goes inside through bone.
+const TwoPaths: React.FC<SceneProps> = ({ talking }) => {
+  const s = 1.2, hx = 600, hy = 720;
+  const m = headPoint(hx, hy, s, HEAD_MOUTH), e = headPoint(hx, hy, s, HEAD_EAR);
+  return (
+    <AbsoluteFill>
+      <Sky top="#101A4A" bottom="#070B22" />
+      <HeadProfile x={hx} y={hy} s={s} talking xray={0.35} />
+      <Travel a={m} c1={[990, 380]} c2={[330, 150]} b={e} color={AIR} start={0.4} drawDur={0.9} />
+      <Travel a={m} c1={[740, 800]} c2={[640, 790]} b={e} color={BONE} start={1.7} drawDur={0.6} width={12} />
+      <Title words={["DO", "RAASTE"]} y={170} size={100} highlight={[1]} />
+      <Pill text="1  HAWA" x={110} y={330} color={AIR} start={0.6} />
+      <Pill text="2  HADDIYAN" x={360} y={1150} color={BONE} start={1.8} from="right" />
+      <Sid x={190} y={1090} size={260} talking={talking} enter="slide" keys={[{ at: 0, pose: "point", face: "smile" }]} />
+      <Dust count={14} seed={22} />
+    </AbsoluteFill>
+  );
+};
+
+// Path 1: sound waves leave the mouth, travel through the air and land in the ear.
+const AirPath: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const s = 1.15, hx = 380, hy = 760;
+  const m = headPoint(hx, hy, s, HEAD_MOUTH), e = headPoint(hx, hy, s, HEAD_EAR);
+  const glow = prog(t, 1.6, 0.4) * (0.6 + 0.4 * Math.sin(t * 8));
+  return (
+    <AbsoluteFill>
+      <Sky top="#0A3A6A" bottom="#071431" />
+      <Clouds y={420} opacity={0.15} speed={18} />
+      <HeadProfile x={hx} y={hy} s={s} talking earGlow={glow} />
+      <Arcs x={m[0]} y={m[1]} dir={0} spread={80} color={AIR} maxR={250} start={0.1} />
+      <Travel a={m} c1={[860, 420]} c2={[160, 300]} b={e} color={AIR} start={0.8} drawDur={0.8} dots={7} />
+      <Title words={["1.", "HAWA"]} y={170} size={100} color={AIR} />
+      <Pill text="munh se kaan tak" x={110} y={320} color={AIR} start={1.3} />
+      <Sid x={820} y={1100} size={250} talking={talking} enter="slide" keys={[{ at: 0, pose: "pointLeft", face: "smile" }]} />
+      <Dust count={18} seed={23} color="#CFFBFF" />
+    </AbsoluteFill>
+  );
+};
+
+// Path 2: X-ray view; the skull vibrates and carries the sound straight to the inner ear.
+const BonePath: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const s = 1.35, hx = 480, hy = 780;
+  const m = headPoint(hx, hy, s, HEAD_MOUTH), e = headPoint(hx, hy, s, HEAD_EAR);
+  const xr = prog(t, 0.2, 0.6);
+  return (
+    <AbsoluteFill>
+      <Sky top="#2A1240" bottom="#0B0A22" />
+      <HeadProfile x={hx} y={hy} s={s} xray={xr} talking shake={t > 1 ? 3 : 0} earGlow={prog(t, 1.4, 0.4) * 0.8} />
+      <Arcs x={m[0]} y={m[1]} dir={196} spread={60} color={BONE} maxR={Math.hypot(m[0] - e[0], m[1] - e[1]) - 20} start={1.0} speed={1.4} />
+      <Title words={["2.", "HADDIYAN"]} y={170} size={100} color={BONE} />
+      <Pill text="skull vibrate hota hai" x={110} y={320} color={BONE} start={1.1} />
+      <Sid x={850} y={1110} size={230} talking={talking} enter="slide" flip keys={[{ at: 0, pose: "think", face: "think" }, { at: 1.5, pose: "pointLeft", face: "smile" }]} />
+      <Dust count={14} seed={24} color="#FFD8A8" />
+    </AbsoluteFill>
+  );
+};
+
+// Bass boost: an equaliser where the low (deep) bars shoot up.
+const BassBoost: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const k = prog(t, 0.6, 0.8, EASE_POP);
+  return (
+    <AbsoluteFill>
+      <Sky top="#3A1A10" bottom="#0B0A22" />
+      <EQBars x={110} y={900} w={780} h={480} n={9} labels={["NEECHI", "UNCHI"]} boost={(i) => (i < 4 ? k * (0.62 - i * 0.12) : 0)} colorLow={BONE} colorHigh={AIR} />
+      <Title words={["DEEP", "AAWAZ"]} y={170} size={100} highlight={[0]} />
+      <Pill text="BASS BOOST!" x={150} y={320} color={BONE} start={1.0} />
+      <Sid x={820} y={1150} size={230} talking={talking} enter="hop" keys={[{ at: 0, pose: "think", face: "think" }, { at: 1.3, pose: "cheer", face: "laugh" }]} />
+      <Dust count={16} seed={25} color="#FFD8A8" />
+    </AbsoluteFill>
+  );
+};
+
+// Mic hears only the air path. Re-hook badge: "twist aage".
+const MicOnly: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const s = 0.85, hx = 300, hy = 760;
+  const m = headPoint(hx, hy, s, HEAD_MOUTH);
+  return (
+    <AbsoluteFill>
+      <Sky top="#0F2A55" bottom="#070B22" />
+      <HeadProfile x={hx} y={hy} s={s} talking />
+      <Arcs x={m[0]} y={m[1]} dir={-8} spread={60} color={AIR} maxR={210} start={0.2} />
+      <Mic x={770} y={760} s={0.9} level={0.5 + 0.5 * Math.abs(Math.sin(t * 6))} />
+      <Title words={["MIC"]} y={170} size={110} color={AIR} />
+      <Pill text="sirf HAWA wali" x={110} y={320} color={AIR} start={0.5} />
+      <Badge x={800} y={400} text="TWIST AAGE!" at={total * 0.5} r={120} />
+      <Sid x={560} y={1150} size={220} talking={talking} enter="slide" keys={[{ at: 0, pose: "point", face: "smile" }, { at: total * 0.5, pose: "shock", face: "shock" }]} />
+      <Dust count={14} seed={26} color="#CFFBFF" />
+    </AbsoluteFill>
+  );
+};
+
+// Your head's version (thick, low) vs the recording (thin) — the brain doesn't recognise it.
+const Mismatch: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const card = (top: number, at: number, label: string, color: string) => {
+    const p = prog(t, at, STD, EASE_POP);
+    return (
+      <div style={{ position: "absolute", left: 80, top, width: 600, height: 270, borderRadius: 36, background: "rgba(10,14,40,0.75)", border: `5px solid ${color}`, transform: `translateX(${(1 - p) * -500}px)`, opacity: Math.min(1, p * 2), overflow: "hidden" }}>
+        <div style={{ position: "absolute", left: 28, top: 16, fontFamily: FONT, fontWeight: 800, fontSize: 42, color }}>{label}</div>
+      </div>
+    );
+  };
+  return (
+    <AbsoluteFill>
+      <Sky top="#2A0F45" bottom="#0B0A22" />
+      {card(360, 0.15, "TUMHARE ANDAR", BONE)}
+      <Waveform x={110} y={540} w={540} h={170} color={BONE} thick={30} bars={12} freq={0.5} start={0.3} />
+      {card(700, 1.1, "RECORDING", AIR)}
+      <Waveform x={110} y={880} w={540} h={90} color={AIR} thick={9} bars={30} freq={2.2} start={1.3} />
+      <Title words={["DIMAAG:", "YEH", "KAUN?"]} y={170} size={84} highlight={[2]} />
+      <Pill text="ANJAAN!" x={110} y={1010} color="#EC4899" start={total * 0.62} />
+      <Sid x={820} y={1100} size={240} talking={talking} enter="slide" flip keys={[{ at: 0, pose: "think", face: "think" }, { at: total * 0.6, pose: "shock", face: "shock" }]} />
+      <Dust count={14} seed={27} />
+    </AbsoluteFill>
+  );
+};
+
+// Payoff: the 2013 study — people rated their own voice higher when they didn't recognise it.
+const StudyTwist: React.FC<SceneProps> = ({ dur, talking }) => {
+  const total = dur / 30;
+  const hit = Math.min(2.2, total * 0.45);
+  return (
+    <AbsoluteFill>
+      <Sky top="#3A2A08" bottom="#0B0A22" />
+      <CompareBars x={120} y={980} h={520} bw={220} gap={100} items={[
+        { label: "DOOSRE", value: 0.55, color: "#7C8CFF", at: 0.7 },
+        { label: "KHUD*", value: 0.92, color: HIGHLIGHT, at: hit },
+      ]} />
+      <Title words={["TWIST!"]} y={160} size={120} highlight={[0]} />
+      <Pill text="STUDY, 2013" x={110} y={320} color={HIGHLIGHT} start={0.3} />
+      <Pill text="*bina pehchaane" x={110} y={1110} color={HIGHLIGHT} start={hit + 0.3} />
+      <Sid x={820} y={1080} size={240} talking={talking} enter="hop" keys={[{ at: 0, pose: "point", face: "think" }, { at: hit, pose: "shock", face: "shock" }]} />
+      <Dust count={26} seed={28} color={HIGHLIGHT} />
+    </AbsoluteFill>
+  );
+};
+
+// Generic two-choice outro; options come from the factory so each Short can reuse it.
+const makeChoiceOutro = (options: [string, string]): React.FC<SceneProps> => ({ talking }) => (
+  <AbsoluteFill>
+    <Sky top="#2A1E7A" bottom="#0B0F33" />
+    <Title words={["AGLA", "SHORT?"]} y={190} size={100} highlight={[1]} />
+    <ChoiceCards x={80} y={400} w={820} options={options} start={0.3} />
+    <Pill text="Comment: 1 ya 2" x={250} y={790} color={HIGHLIGHT} start={1.4} />
+    <Sid x={540} y={1080} size={300} talking={talking} keys={[{ at: 0, pose: "wave", face: "smile" }, { at: 1.6, pose: "point", face: "laugh" }]} />
+    <Dust count={30} seed={29} color="#FFD60A" />
+  </AbsoluteFill>
+);
+
 export const SCENES: Record<string, React.FC<SceneProps>> = {
+  voiceHook: VoiceHook,
+  twoPaths: TwoPaths,
+  airPath: AirPath,
+  bonePath: BonePath,
+  bassBoost: BassBoost,
+  micOnly: MicOnly,
+  mismatch: Mismatch,
+  studyTwist: StudyTwist,
+  outro002: makeChoiceOutro(["Earth ruk jaaye toh?", "Everest par chai?"]),
   hook: Hook,
   spectrum: Spectrum,
   atmosphere: Atmosphere,
