@@ -1,0 +1,289 @@
+{
+ "id": "003-earth-ruk-jaaye",
+ "category": "space",
+ "duration": 37.743,
+ "scenes": [
+  {
+   "visual": "earthHook",
+   "start": 0.0,
+   "speech": 3.712,
+   "end": 4.012,
+   "captions": [
+    {
+     "text": "Earth 1 SECOND ruki,",
+     "start": 0.0,
+     "end": 1.076
+    },
+    {
+     "text": "toh sab UD jaayega!",
+     "start": 1.076,
+     "end": 2.098
+    },
+    {
+     "text": "Par ek jagah shayad",
+     "start": 2.098,
+     "end": 3.121
+    },
+    {
+     "text": "BACH jaaye!",
+     "start": 3.121,
+     "end": 3.712
+    }
+   ]
+  },
+  {
+   "visual": "earthSpin",
+   "start": 4.012,
+   "speech": 2.517,
+   "end": 6.83,
+   "captions": [
+    {
+     "text": "Earth har pal GHOOM",
+     "start": 4.012,
+     "end": 4.969
+    },
+    {
+     "text": "rahi hai,",
+     "start": 4.969,
+     "end": 5.422
+    },
+    {
+     "text": "aur tum bhi uske",
+     "start": 5.422,
+     "end": 6.228
+    },
+    {
+     "text": "saath.",
+     "start": 6.228,
+     "end": 6.53
+    }
+   ]
+  },
+  {
+   "visual": "speedGauge",
+   "start": 6.83,
+   "speech": 5.136,
+   "end": 12.266,
+   "captions": [
+    {
+     "text": "Equator par speed hai",
+     "start": 6.83,
+     "end": 8.439
+    },
+    {
+     "text": "1,670 KM PER HOUR!",
+     "start": 8.439,
+     "end": 9.819
+    },
+    {
+     "text": "INDIA mein bhi lagbhag",
+     "start": 9.819,
+     "end": 11.506
+    },
+    {
+     "text": "1,500!",
+     "start": 11.506,
+     "end": 11.966
+    }
+   ]
+  },
+  {
+   "visual": "noFeel",
+   "start": 12.266,
+   "speech": 2.63,
+   "end": 15.196,
+   "captions": [
+    {
+     "text": "Feel nahi hota,",
+     "start": 12.266,
+     "end": 12.935
+    },
+    {
+     "text": "kyunki tum aur HAWA",
+     "start": 12.935,
+     "end": 13.782
+    },
+    {
+     "text": "bhi saath mein ghoomte",
+     "start": 13.782,
+     "end": 14.763
+    },
+    {
+     "text": "ho.",
+     "start": 14.763,
+     "end": 14.896
+    }
+   ]
+  },
+  {
+   "visual": "earthStop",
+   "start": 15.196,
+   "speech": 3.107,
+   "end": 18.603,
+   "captions": [
+    {
+     "text": "Ab socho,",
+     "start": 15.196,
+     "end": 15.67
+    },
+    {
+     "text": "zameen achanak RUK gayi.",
+     "start": 15.67,
+     "end": 16.934
+    },
+    {
+     "text": "Par tum aur hawa",
+     "start": 16.934,
+     "end": 17.776
+    },
+    {
+     "text": "NAHI ruke!",
+     "start": 17.776,
+     "end": 18.303
+    }
+   ]
+  },
+  {
+   "visual": "flingEast",
+   "start": 18.603,
+   "speech": 3.781,
+   "end": 22.684,
+   "captions": [
+    {
+     "text": "Sab kuch usi speed",
+     "start": 18.603,
+     "end": 19.619
+    },
+    {
+     "text": "se EAST ki taraf",
+     "start": 19.619,
+     "end": 20.522
+    },
+    {
+     "text": "udega.",
+     "start": 20.522,
+     "end": 20.86
+    },
+    {
+     "text": "Aur end mein ek",
+     "start": 20.86,
+     "end": 21.707
+    },
+    {
+     "text": "TWIST hai...",
+     "start": 21.707,
+     "end": 22.384
+    }
+   ]
+  },
+  {
+   "visual": "windWipe",
+   "start": 22.684,
+   "speech": 3.6,
+   "end": 26.584,
+   "captions": [
+    {
+     "text": "Hawa 1,600 se tez",
+     "start": 22.684,
+     "end": 23.584
+    },
+    {
+     "text": "AANDHI ban jaayegi.",
+     "start": 23.584,
+     "end": 24.59
+    },
+    {
+     "text": "Jo zameen se jakda",
+     "start": 24.59,
+     "end": 25.543
+    },
+    {
+     "text": "nahi,",
+     "start": 25.543,
+     "end": 25.808
+    },
+    {
+     "text": "sab SAAF!",
+     "start": 25.808,
+     "end": 26.284
+    }
+   ]
+  },
+  {
+   "visual": "poleTwist",
+   "start": 26.584,
+   "speech": 3.773,
+   "end": 30.658,
+   "captions": [
+    {
+     "text": "Par NORTH POLE par",
+     "start": 26.584,
+     "end": 27.515
+    },
+    {
+     "text": "yeh speed lagbhag ZERO",
+     "start": 27.515,
+     "end": 28.652
+    },
+    {
+     "text": "hai.",
+     "start": 28.652,
+     "end": 28.859
+    },
+    {
+     "text": "Wahan log shayad BACH",
+     "start": 28.859,
+     "end": 29.944
+    },
+    {
+     "text": "jaayein!",
+     "start": 29.944,
+     "end": 30.358
+    }
+   ]
+  },
+  {
+   "visual": "outro003",
+   "start": 30.658,
+   "speech": 5.985,
+   "end": 36.943,
+   "captions": [
+    {
+     "text": "Agla Short: number 1)",
+     "start": 30.658,
+     "end": 31.89
+    },
+    {
+     "text": "Everest par CHAI?",
+     "start": 31.89,
+     "end": 32.887
+    },
+    {
+     "text": "Ya number 2) BLACK",
+     "start": 32.887,
+     "end": 33.944
+    },
+    {
+     "text": "HOLE ke andar kya",
+     "start": 33.944,
+     "end": 34.941
+    },
+    {
+     "text": "hai?",
+     "start": 34.941,
+     "end": 35.176
+    },
+    {
+     "text": "Comment mein 1 ya",
+     "start": 35.176,
+     "end": 36.173
+    },
+    {
+     "text": "2 likho!",
+     "start": 36.173,
+     "end": 36.643
+    }
+   ]
+  }
+ ]
+}
