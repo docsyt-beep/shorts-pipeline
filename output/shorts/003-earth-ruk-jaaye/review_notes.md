@@ -19,3 +19,10 @@
   Lowest: scene 6 "aur end mein ek twist hai" 0.71 - flag to the owner to listen.
 - Visual check (self): round-1 fixes confirmed (India pin in front, gauge readout clear, chai title inside the frame, east title inside x 940).
   New problem: "SAB SAATH MEIN" label in the chai scene ran past x 940 into YouTube's right-side buttons -> moved left/up. Re-render only (voice kept).
+
+## Round 3 (render 4eb35e7 -> output 127f499, voice kept)
+- Automatic checks: passed. Voice match 0.73-0.88 (all >= 0.7), 37.7 s, -14.2 LUFS.
+- Visual check (self, all frames): chai label moved; its right end sits at about x 970, slightly inside the right 140 px band but high up (y 600-690), far from YouTube's like/comment buttons. Accepted, noted for the owner.
+- Captions clear of Sid in every scene; Sid's feet above y 1300; nothing important in the bottom 320 px.
+- Hook check passed; facts backed (Britannica, Smithsonian NASM); title is a question, 39 chars, ends #shorts; 7 tags.
+- Result: Claude review passed (3 rounds).
