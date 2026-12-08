@@ -1,0 +1,69 @@
+{
+  "id": "003-earth-ruk-jaaye",
+  "title": "Earth 1 second ruk jaaye toh? 🌍 #shorts",
+  "category": "space",
+  "description": "Agar Earth sirf 1 second ke liye ghoomna band kar de toh kya hoga? Equator par zameen 1,670 km/h se ghoomti hai — aur end mein ek jagah ka twist hai. 45 second mein samjho.\n\n#science #hinglish #facts #space",
+  "tags": [
+    "earth ruk jaaye toh kya hoga",
+    "what if earth stopped spinning",
+    "earth rotation speed",
+    "science in hindi",
+    "space facts hindi",
+    "hinglish facts",
+    "north pole"
+  ],
+  "sources": [
+    "Earth's rotation speed at the Equator is about 465 m/s, or 1,674 km/h; at other latitudes multiply by the cosine of the latitude, so it falls to zero at the poles (India at ~20 deg N: about 1,570 km/h, i.e. 'lagbhag 1,500') - Britannica, 'What Is Earth's Velocity?' (britannica.com/story/what-is-earths-velocity)",
+    "If Earth suddenly stopped rotating, the atmosphere would keep moving at about 1,100 mph (~1,770 km/h) at the equator, and land masses would be wiped clean of anything not attached to bedrock - Smithsonian National Air and Space Museum, 'How Things Fly: Ask an Explainer - If Earth stopped rotating on its axis, what would happen?' (howthingsfly.si.edu/ask-an-explainer/if-earth-stopped-rotating-its-axis-what-would-happen)",
+    "We don't feel the spin because we, the ground and the air all move together at the same steady speed - Britannica (same article); Smithsonian (air moves with the Earth)",
+    "Earth spins west to east, so anything that kept moving after a sudden stop would carry on eastward - Britannica (same article)",
+    "Near the poles the rotation speed is close to zero (cosine rule above), so a sudden stop would jolt people there far less - Britannica (same article); worded as 'shayad' because other effects (winds from lower latitudes) are not ruled out"
+  ],
+  "scenes": [
+    {
+      "visual": "earthHook",
+      "tts": "अर्थ एक सेकंड रुकी, तो सब उड़ जाएगा! पर एक जगह शायद बच जाए!",
+      "caption": "Earth 1 SECOND ruki, toh sab UD jaayega! Par ek jagah shayad BACH jaaye!"
+    },
+    {
+      "visual": "earthSpin",
+      "tts": "अर्थ हर पल घूम रही है, और तुम भी उसके साथ।",
+      "caption": "Earth har pal GHOOM rahi hai, aur tum bhi uske saath."
+    },
+    {
+      "visual": "speedGauge",
+      "tts": "इक्वेटर पर स्पीड है सोलह सौ सत्तर किलोमीटर पर आवर! इंडिया में भी लगभग पंद्रह सौ!",
+      "caption": "Equator par speed hai 1,670 KM PER HOUR! INDIA mein bhi lagbhag 1,500!"
+    },
+    {
+      "visual": "noFeel",
+      "tts": "फ़ील नहीं होता, क्योंकि तुम और हवा भी साथ में घूमते हो।",
+      "caption": "Feel nahi hota, kyunki tum aur HAWA bhi saath mein ghoomte ho."
+    },
+    {
+      "visual": "earthStop",
+      "tts": "अब सोचो, ज़मीन अचानक रुक गई। पर तुम और हवा नहीं रुके!",
+      "caption": "Ab socho, zameen achanak RUK gayi. Par tum aur hawa NAHI ruke!"
+    },
+    {
+      "visual": "flingEast",
+      "tts": "सब कुछ उसी स्पीड से ईस्ट की तरफ़ उड़ेगा। और एंड में एक ट्विस्ट है।",
+      "caption": "Sab kuch usi speed se EAST ki taraf udega. Aur end mein ek TWIST hai..."
+    },
+    {
+      "visual": "windWipe",
+      "tts": "हवा सोलह सौ से तेज़ आँधी बन जाएगी। जो ज़मीन से जकड़ा नहीं, सब साफ़!",
+      "caption": "Hawa 1,600 se tez AANDHI ban jaayegi. Jo zameen se jakda nahi, sab SAAF!"
+    },
+    {
+      "visual": "poleTwist",
+      "tts": "पर नॉर्थ पोल पर यह स्पीड लगभग ज़ीरो है। वहाँ लोग शायद बच जाएँ!",
+      "caption": "Par NORTH POLE par yeh speed lagbhag ZERO hai. Wahan log shayad BACH jaayein!"
+    },
+    {
+      "visual": "outro003",
+      "tts": "अगला शॉर्ट: नंबर वन, एवरेस्ट पर चाय? या नंबर टू, ब्लैक होल के अंदर क्या है? कमेंट में वन या टू लिखो!",
+      "caption": "Agla Short: number 1) Everest par CHAI? Ya number 2) BLACK HOLE ke andar kya hai? Comment mein 1 ya 2 likho!"
+    }
+  ]
+}

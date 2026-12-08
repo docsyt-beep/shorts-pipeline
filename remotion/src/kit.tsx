@@ -254,3 +254,195 @@ export const XMark: React.FC<{ x: number; y: number; size?: number; at: number; 
     </svg>
   );
 };
+
+// ================= Added for Short 003 (reusable: planets, speed, wind, debris, chai) =================
+
+// ---------- Stars: twinkling starfield background ----------
+export const Stars: React.FC<{ count?: number; seed?: number; drift?: number }> = ({ count = 90, seed = 3, drift = 6 }) => {
+  const t = useT();
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      {Array.from({ length: count }, (_, i) => {
+        const k = i * 131 + seed * 17;
+        const x = (((k * 37) % 1080) - t * drift * ((i % 3) + 1) + 2160) % 1080;
+        const y = (k * 71) % 1920;
+        const tw = 0.35 + 0.65 * Math.abs(Math.sin(t * (1 + (i % 4) * 0.6) + i));
+        return <circle key={i} cx={x} cy={y} r={1.5 + (i % 3)} fill="#FFFFFF" opacity={tw * 0.8} />;
+      })}
+    </svg>
+  );
+};
+
+// ---------- Planet: a pseudo-3D globe. `rot` (degrees) is the spin angle, so a scene can spin, stop or jolt it. ----------
+// lands: [longitude, latitude, rx, ry] with rx/ry as a fraction of the radius.
+export type Land = [number, number, number, number];
+export const EARTH_LANDS: Land[] = [
+  [-100, 45, 0.34, 0.2], [-85, 20, 0.12, 0.12], [-60, -15, 0.18, 0.28], [15, 50, 0.2, 0.1],
+  [20, 5, 0.22, 0.32], [80, 22, 0.13, 0.15], [95, 48, 0.36, 0.14], [135, -25, 0.2, 0.12], [0, -82, 0.6, 0.1],
+];
+export const Planet: React.FC<{
+  x: number; y: number; r: number; rot: number; id: string;
+  ocean?: string; land?: string; lands?: Land[]; tilt?: number;
+  marker?: { lon: number; lat: number; color: string };
+  poleGlow?: number; // 0..1: glow at the north pole
+  halo?: string;
+}> = ({ x, y, r, rot, id, ocean = "#1E6FD9", land = "#3DBE6A", lands = EARTH_LANDS, tilt = 0, marker, poleGlow = 0, halo = "#6FB8FF" }) => {
+  const t = useT();
+  const proj = (lon: number, lat: number) => {
+    const a = ((lon + rot) * Math.PI) / 180, la = (lat * Math.PI) / 180;
+    return { px: r * Math.sin(a) * Math.cos(la), py: -r * Math.sin(la), c: Math.cos(a) };
+  };
+  const m = marker ? proj(marker.lon, marker.lat) : null;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <defs>
+        <radialGradient id={`${id}h`} cx="50%" cy="50%" r="50%"><stop offset="0.6" stopColor={halo} stopOpacity="0.45" /><stop offset="1" stopColor={halo} stopOpacity="0" /></radialGradient>
+        <radialGradient id={`${id}s`} cx="35%" cy="30%" r="80%"><stop offset="0" stopColor="#FFFFFF" stopOpacity="0.25" /><stop offset="0.55" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.6" /></radialGradient>
+        <clipPath id={`${id}c`}><circle r={r} /></clipPath>
+        <filter id={`${id}b`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14" /></filter>
+      </defs>
+      <g transform={`translate(${x} ${y}) rotate(${tilt})`}>
+        <circle r={r * 1.22} fill={`url(#${id}h)`} />
+        <circle r={r} fill={ocean} />
+        <g clipPath={`url(#${id}c)`}>
+          {lands.map(([lon, lat, rx, ry], i) => {
+            const p = proj(lon, lat);
+            if (p.c <= 0.02) return null;
+            return <ellipse key={i} cx={p.px} cy={p.py} rx={rx * r * p.c} ry={ry * r} fill={land} opacity={Math.min(1, p.c * 3)} />;
+          })}
+          {m && m.c > 0 ? (
+            <g opacity={Math.min(1, m.c * 3)}>
+              <circle cx={m.px} cy={m.py} r={18 + 26 * ((t * 1.2) % 1)} fill="none" stroke={marker!.color} strokeWidth={6} opacity={1 - ((t * 1.2) % 1)} />
+              <circle cx={m.px} cy={m.py} r={16} fill={marker!.color} stroke="#FFFFFF" strokeWidth={5} />
+            </g>
+          ) : null}
+          <circle r={r} fill={`url(#${id}s)`} />
+        </g>
+        {poleGlow > 0 ? (
+          <g opacity={poleGlow}>
+            <circle cx={0} cy={-r} r={70 + 10 * Math.sin(t * 4)} fill="#FFD60A" opacity={0.6} filter={`url(#${id}b)`} />
+            <circle cx={0} cy={-r} r={20} fill="#FFD60A" stroke="#FFFFFF" strokeWidth={5} />
+          </g>
+        ) : null}
+      </g>
+    </svg>
+  );
+};
+
+// ---------- SpinArrow: a curved arrow around a point that shows spin direction ----------
+export const SpinArrow: React.FC<{ x: number; y: number; r: number; color?: string; start?: number; ccw?: boolean }> = ({ x, y, r, color = "#FFD60A", start = 0, ccw = false }) => {
+  const t = useT();
+  const p = prog(t, start, STD, EASE_IN);
+  if (p <= 0) return null;
+  const a0 = 160, a1 = 160 - 120 * p; // front arc under the centre, moving right (west to east)
+  const pt = (a: number) => [x + r * Math.cos((a * Math.PI) / 180), y + r * 0.32 * Math.sin((a * Math.PI) / 180)];
+  const [sx, sy] = pt(a0), [ex, ey] = pt(a1), [bx, by] = pt(a1 + 6);
+  const ang = (Math.atan2(ey - by, ex - bx) * 180) / Math.PI;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <g transform={ccw ? `translate(${2 * x} 0) scale(-1 1)` : undefined}>
+        <path d={`M ${sx} ${sy} A ${r} ${r * 0.32} 0 0 0 ${ex} ${ey}`} stroke={color} strokeWidth={12} fill="none" strokeLinecap="round" strokeDasharray="26 16" strokeDashoffset={-t * 60} />
+        <polygon points="-6,-22 28,0 -6,22" fill={color} transform={`translate(${ex} ${ey}) rotate(${ang})`} />
+      </g>
+    </svg>
+  );
+};
+
+// ---------- Speedometer: a gauge whose needle follows `value` (0..1); `text` is the big readout ----------
+export const Speedometer: React.FC<{ x: number; y: number; r: number; value: number; text: string; unit?: string; color?: string }> = ({ x, y, r, value, text, unit = "km/h", color = "#FF6B6B" }) => {
+  const t = useT();
+  const A0 = 150, SW = 240;
+  const at = (k: number, rr: number) => {
+    const a = ((A0 + SW * k) * Math.PI) / 180;
+    return [x + rr * Math.cos(a), y + rr * Math.sin(a)];
+  };
+  const arc = (k: number) => {
+    const [sx, sy] = at(0, r), [ex, ey] = at(k, r);
+    return `M ${sx} ${sy} A ${r} ${r} 0 ${SW * k > 180 ? 1 : 0} 1 ${ex} ${ey}`;
+  };
+  const jitter = value > 0.95 ? Math.sin(t * 40) * 0.006 : 0;
+  const [nx, ny] = at(Math.min(1, value + jitter), r * 0.82);
+  return (
+    <>
+      <svg width={1080} height={1920} style={svgFull}>
+        <circle cx={x} cy={y} r={r + 34} fill="rgba(10,14,40,0.85)" stroke="#2B2F4A" strokeWidth={10} />
+        <path d={arc(1)} stroke="rgba(255,255,255,0.12)" strokeWidth={34} fill="none" strokeLinecap="round" />
+        {value > 0.005 ? <path d={arc(Math.min(1, value))} stroke={color} strokeWidth={34} fill="none" strokeLinecap="round" style={{ filter: `drop-shadow(0 0 16px ${color})` }} /> : null}
+        {Array.from({ length: 9 }, (_, i) => {
+          const [ax, ay] = at(i / 8, r - 40), [bx, by] = at(i / 8, r - 66);
+          return <line key={i} x1={ax} y1={ay} x2={bx} y2={by} stroke="#FFFFFF" strokeWidth={6} opacity={0.6} strokeLinecap="round" />;
+        })}
+        <line x1={x} y1={y} x2={nx} y2={ny} stroke="#FFFFFF" strokeWidth={14} strokeLinecap="round" />
+        <circle cx={x} cy={y} r={26} fill="#FFFFFF" />
+      </svg>
+      <div style={{ position: "absolute", left: x - r, width: r * 2, top: y + r * 0.28, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: r * 0.36, color: INK, lineHeight: 1 }}>
+        {text}
+        <div style={{ fontSize: r * 0.16, fontWeight: 800, opacity: 0.8, marginTop: 8 }}>{unit}</div>
+      </div>
+    </>
+  );
+};
+
+// ---------- SpeedLines: wind / motion streaks across the frame (dir 1 = to the right) ----------
+export const SpeedLines: React.FC<{ y0?: number; y1?: number; count?: number; speed?: number; color?: string; dir?: 1 | -1; seed?: number; opacity?: number }> = ({ y0 = 150, y1 = 1300, count = 22, speed = 1800, color = "#FFFFFF", dir = 1, seed = 1, opacity = 0.5 }) => {
+  const t = useT();
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      {Array.from({ length: count }, (_, i) => {
+        const k = i * 173 + seed * 29;
+        const len = 120 + (k % 260);
+        const y = y0 + ((k * 7) % Math.max(1, y1 - y0));
+        const span = 1080 + len * 2;
+        const xx = ((k * 13 + t * speed * (0.7 + (i % 4) * 0.2)) % span) - len;
+        const x = dir === 1 ? xx : 1080 - xx;
+        return <line key={i} x1={x} y1={y} x2={x - dir * len} y2={y} stroke={color} strokeWidth={4 + (i % 3) * 3} strokeLinecap="round" opacity={opacity * (0.4 + (i % 5) * 0.15)} />;
+      })}
+    </svg>
+  );
+};
+
+// ---------- Debris: houses, trees, cars and boxes tumbling across the frame ----------
+type Kind = "house" | "tree" | "car" | "box";
+const Thing: React.FC<{ kind: Kind; s: number }> = ({ kind, s }) => {
+  if (kind === "house") return (<g transform={`scale(${s})`}><rect x={-40} y={-20} width={80} height={60} fill="#F4D6A0" stroke="#3A2410" strokeWidth={5} /><polygon points="-52,-18 0,-62 52,-18" fill="#D9534F" stroke="#3A2410" strokeWidth={5} /><rect x={-10} y={10} width={20} height={30} fill="#6B3E1E" /></g>);
+  if (kind === "tree") return (<g transform={`scale(${s})`}><rect x={-8} y={0} width={16} height={50} fill="#7A4A22" /><circle cx={0} cy={-18} r={36} fill="#2FA35A" stroke="#1C5E34" strokeWidth={5} /></g>);
+  if (kind === "car") return (<g transform={`scale(${s})`}><rect x={-50} y={-18} width={100} height={36} rx={12} fill="#3B82F6" stroke="#10204A" strokeWidth={5} /><rect x={-28} y={-40} width={52} height={26} rx={8} fill="#9CC7FF" stroke="#10204A" strokeWidth={5} /><circle cx={-28} cy={20} r={13} fill="#111" /><circle cx={28} cy={20} r={13} fill="#111" /></g>);
+  return (<g transform={`scale(${s})`}><rect x={-30} y={-30} width={60} height={60} rx={6} fill="#C08A4E" stroke="#5A3A16" strokeWidth={5} /><line x1={-30} y1={0} x2={30} y2={0} stroke="#5A3A16" strokeWidth={4} /></g>);
+};
+export const Debris: React.FC<{ y0?: number; y1?: number; count?: number; speed?: number; start?: number; dir?: 1 | -1; seed?: number; kinds?: Kind[]; size?: number }> = ({ y0 = 300, y1 = 1100, count = 9, speed = 900, start = 0, dir = 1, seed = 1, kinds = ["house", "tree", "car", "box"], size = 1 }) => {
+  const t = useT();
+  if (t < start) return null;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      {Array.from({ length: count }, (_, i) => {
+        const k = i * 211 + seed * 41;
+        const span = 1400;
+        const xx = ((k * 11 + (t - start) * speed * (0.75 + (i % 3) * 0.25)) % span) - 160;
+        const x = dir === 1 ? xx : 1080 - xx;
+        const y = y0 + ((k * 17) % Math.max(1, y1 - y0)) + Math.sin(t * 3 + i) * 24;
+        const rot = (t - start) * (160 + (i % 4) * 90) * (i % 2 ? 1 : -1);
+        return <g key={i} transform={`translate(${x} ${y}) rotate(${rot})`}><Thing kind={kinds[i % kinds.length]} s={size * (0.8 + (i % 3) * 0.25)} /></g>;
+      })}
+    </svg>
+  );
+};
+
+// ---------- ChaiCup: a glass of cutting chai with rising steam (desi prop, reusable) ----------
+export const ChaiCup: React.FC<{ x: number; y: number; s?: number; slosh?: number; steam?: number }> = ({ x, y, s = 1, slosh = 0, steam = 1 }) => {
+  const t = useT();
+  const w = Math.sin(t * 9) * slosh;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <g transform={`translate(${x} ${y}) scale(${s})`}>
+        {[0, 1, 2].map((i) => {
+          const k = (t * 0.6 + i / 3) % 1;
+          return <path key={i} d={`M ${-30 + i * 30} ${-120 - k * 120} q 18 -30 0 -60 q -18 -30 0 -60`} stroke="#FFFFFF" strokeWidth={9} fill="none" strokeLinecap="round" opacity={(1 - k) * 0.55 * steam} transform={`translate(0 ${k * 40})`} />;
+        })}
+        <path d="M -80 -110 L 80 -110 L 62 110 L -62 110 Z" fill="rgba(255,255,255,0.18)" stroke="#E8F1FF" strokeWidth={7} />
+        <path d={`M -74 ${-60 + w} Q 0 ${-70 - w} 74 ${-60 - w} L 62 104 L -62 104 Z`} fill="#B5651D" />
+        <ellipse cx={0} cy={-62} rx={74} ry={10} fill="#D9893E" opacity={0.8} />
+        {[-50, -15, 20, 55].map((xx, i) => <line key={i} x1={xx} y1={-100} x2={xx * 0.82} y2={100} stroke="#FFFFFF" strokeWidth={4} opacity={0.18} />)}
+      </g>
+    </svg>
+  );
+};

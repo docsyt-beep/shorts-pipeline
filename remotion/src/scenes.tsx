@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, interpolate } from "remotion";
 import { clamp, Dust, EASE_IN, EASE_POP, EASE_SOFT, GlowSun, Pill, prog, STD, Title, useT } from "./fx";
 import { Sid } from "./Sid";
-import { Arcs, Badge, ChoiceCards, CompareBars, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Travel, Waveform } from "./kit";
+import { Arcs, Badge, ChaiCup, ChoiceCards, CompareBars, Debris, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform } from "./kit";
 import { FONT, HIGHLIGHT } from "./theme";
 
 export type SceneProps = { dur: number; accent: string; talking: [number, number][] };
@@ -491,6 +491,174 @@ const StudyTwist: React.FC<SceneProps> = ({ dur, talking }) => {
   );
 };
 
+
+// ================= Short 003: if Earth stopped spinning for 1 second =================
+const SPACE_TOP = "#0A0F2E", SPACE_BOT = "#050716";
+
+// Hook: Earth spins fast, then jolts to a stop; houses, trees and cars fly off to the east.
+const EarthHook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const stopAt = 0.7;
+  const rot = t < stopAt ? t * 140 : stopAt * 140 + 6 * Math.sin((t - stopAt) * 30) * Math.exp(-(t - stopAt) * 6);
+  const shake = t > stopAt && t < stopAt + 0.45 ? Math.sin(t * 90) * 14 * (1 - (t - stopAt) / 0.45) : 0;
+  return (
+    <AbsoluteFill style={{ transform: `translate(${shake}px, ${shake * 0.4}px)` }}>
+      <Sky top={SPACE_TOP} bottom={SPACE_BOT} />
+      <Stars seed={3} />
+      <Planet id="eh" x={420} y={780} r={300} rot={rot} />
+      <SpeedLines y0={500} y1={1080} count={16} speed={2200} color="#9CC7FF" opacity={0.45} />
+      <Debris y0={480} y1={1060} count={8} speed={1100} start={-0.6} seed={2} size={0.9} />
+      <Title words={["EARTH", "RUKI?!"]} y={150} size={112} highlight={[1]} start={0} />
+      <Pill text="SIRF 1 SECOND" x={300} y={300} color="#FF6B6B" start={0.35} />
+      <Badge x={860} y={470} text="SAB UDEGA!" color="#FF6B6B" at={1.4} r={110} />
+      <Sid x={800} y={1140} size={250} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 2.4, pose: "pointLeft", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Earth turns steadily with a pin on India; a spin arrow shows west-to-east.
+const EarthSpin: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const grow = prog(t, 0, 0.6, EASE_POP);
+  return (
+    <AbsoluteFill>
+      <Sky top={SPACE_TOP} bottom={SPACE_BOT} />
+      <Stars seed={5} drift={3} />
+      <Planet id="es" x={540} y={700} r={300 * (0.8 + 0.2 * grow)} rot={-60 + t * 35} marker={{ lon: 78, lat: 21, color: "#FF9F1C" }} />
+      <SpinArrow x={540} y={720} r={380} start={0.5} />
+      <Title words={["HAR", "PAL", "GHOOM", "RAHI"]} y={150} size={92} highlight={[2]} />
+      <Pill text="TUM YAHAN" x={120} y={1060} color="#FF9F1C" start={1.2} />
+      <Sid x={810} y={1170} size={240} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: 2.0, pose: "cheer", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Speedometer sweeps to 1,670 km/h at the equator; India's speed pops in after.
+const SpeedGauge: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const v = interpolate(t, [0.2, 1.6], [0, 1], { ...clamp, easing: EASE_POP });
+  const indiaAt = Math.max(2.0, total * 0.55);
+  const shown = t < indiaAt ? Math.round(v * 1670) : 1500;
+  const vv = t < indiaAt ? v : interpolate(t, [indiaAt, indiaAt + 0.5], [1, 0.9], { ...clamp, easing: EASE_SOFT });
+  return (
+    <AbsoluteFill>
+      <Sky top="#2A0A2E" bottom="#0B0A22" />
+      <SpeedLines y0={160} y1={1250} count={18} speed={1400} opacity={0.25} />
+      <Speedometer x={540} y={700} r={300} value={vv} text={t < indiaAt ? shown.toLocaleString("en-IN") : "~1,500"} color={t < indiaAt ? "#FF6B6B" : "#FF9F1C"} />
+      <Title words={t < indiaAt ? ["EQUATOR", "PAR"] : ["INDIA", "MEIN"]} y={150} size={96} highlight={[0]} start={t < indiaAt ? 0 : indiaAt} />
+      <Pill text="EQUATOR = SABSE TEZ" x={90} y={1080} color={HIGHLIGHT} start={1.7} />
+      <Sid x={820} y={1190} size={220} talking={talking} enter="slide" keys={[{ at: 0, pose: "point", face: "think" }, { at: 1.6, pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Why we don't feel it: chai stays calm in a plane window while clouds rush past.
+const NoFeel: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  return (
+    <AbsoluteFill>
+      <Sky top="#4FA3FF" bottom="#1A3FA8" />
+      <Clouds y={300} speed={420} opacity={0.6} />
+      <Clouds y={650} speed={620} opacity={0.45} />
+      <SpeedLines y0={250} y1={900} count={10} speed={1600} opacity={0.35} />
+      <div style={{ position: "absolute", inset: 0, boxShadow: "inset 0 0 0 110px #E6E9F2, inset 0 0 0 130px #B8BED0", borderRadius: 0 }} />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        <rect x={0} y={960} width={1080} height={400} fill="#8A6A4A" />
+        <rect x={0} y={950} width={1080} height={24} fill="#B08A62" />
+      </svg>
+      <ChaiCup x={360} y={850} s={1.1} steam={1} />
+      <Title words={["FEEL", "KYUN", "NAHI?"]} y={150} size={96} highlight={[2]} />
+      <Pill text="SAB SAATH MEIN" x={560} y={720} color="#7CF3FF" start={1.6} from="right" />
+      <Sid x={800} y={1180} size={230} talking={talking} keys={[{ at: 0, pose: "think", face: "think" }, { at: 1.8, pose: "pointLeft", face: "smile" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Earth spins, then STOPS dead with a jolt; "hawa + paani nahi ruke" label.
+const EarthStop: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const stopAt = Math.min(1.2, total * 0.3);
+  const rot = t < stopAt ? t * 90 : stopAt * 90 + 8 * Math.sin((t - stopAt) * 28) * Math.exp(-(t - stopAt) * 5);
+  const shake = t > stopAt && t < stopAt + 0.5 ? Math.sin(t * 95) * 18 * (1 - (t - stopAt) / 0.5) : 0;
+  const flash = t > stopAt ? Math.max(0, 1 - (t - stopAt) * 4) : 0;
+  return (
+    <AbsoluteFill style={{ transform: `translate(${shake}px, 0)` }}>
+      <Sky top={SPACE_TOP} bottom={SPACE_BOT} />
+      <Stars seed={9} drift={t < stopAt ? 10 : 2} />
+      <Planet id="est" x={540} y={720} r={320} rot={rot} halo={t > stopAt ? "#FF6B6B" : "#6FB8FF"} />
+      <div style={{ position: "absolute", inset: 0, background: "#FFFFFF", opacity: flash * 0.5 }} />
+      <Badge x={540} y={720} text="STOP!" color="#FF3B30" at={stopAt} r={140} />
+      <Title words={["ACHANAK", "BRAKE!"]} y={150} size={96} highlight={[1]} />
+      <Pill text="HAWA + TUM: NAHI RUKE" x={90} y={1090} color="#7CF3FF" start={stopAt + 1.1} />
+      <Sid x={820} y={1200} size={210} talking={talking} enter="slide" keys={[{ at: 0, pose: "think", face: "think" }, { at: stopAt, pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Ground stops, everything keeps going east at full speed; re-hook badge.
+const FlingEast: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  return (
+    <AbsoluteFill>
+      <Sky top="#FF8A3D" bottom="#3A1A4A" />
+      <SpeedLines y0={200} y1={1000} count={24} speed={2400} opacity={0.5} />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        <path d={`M0 1040 Q 300 1010 600 1030 T 1080 1020 V1920 H0z`} fill="#4A2A1A" />
+        <path d="M0 1100 Q 400 1070 1080 1090 V1920 H0z" fill="#2E1A10" />
+      </svg>
+      <Debris y0={420} y1={980} count={10} speed={1300} seed={4} />
+      <Title words={["EAST", "KI", "TARAF", "→"]} y={150} size={100} highlight={[0, 3]} />
+      <Badge x={800} y={1180} text="TWIST AAGE!" color={HIGHLIGHT} at={Math.max(1.8, total * 0.55)} r={110} />
+      <Sid x={230} y={1180} size={230} talking={talking} enter="hop" keys={[{ at: 0, pose: "point", face: "shock" }, { at: Math.max(1.8, total * 0.55), pose: "think", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// A storm wind of 1,600+ km/h wipes the land clean of anything not fixed down.
+const WindWipe: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const wipeAt = Math.max(1.8, total * 0.5);
+  return (
+    <AbsoluteFill>
+      <Sky top="#3B4A66" bottom="#151A2A" />
+      <SpeedLines y0={150} y1={1250} count={34} speed={2600} opacity={0.6} color="#DDE6FF" />
+      <Debris y0={350} y1={1050} count={12} speed={1500} seed={7} kinds={["tree", "house", "box", "car"]} size={1.1} />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        <path d="M0 1080 Q 300 1050 620 1075 T 1080 1060 V1920 H0z" fill="#3A3F4A" />
+      </svg>
+      <Title words={["1,600+", "KM/H"]} y={150} size={104} highlight={[0]} />
+      <Title words={["AANDHI!"]} y={265} size={96} start={0.25} color="#7CF3FF" />
+      <Pill text="SAB SAAF!" x={140} y={940} color="#FF6B6B" start={wipeAt} />
+      <Sid x={820} y={1200} size={220} talking={talking} enter="slide" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: wipeAt, pose: "think", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Payoff: at the North Pole the spin speed is almost zero, so people there might be fine.
+const PoleTwist: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const hit = Math.min(2.0, total * 0.4);
+  const zoom = interpolate(t, [0, hit], [0.85, 1], { ...clamp, easing: EASE_SOFT });
+  const v = interpolate(t, [0.3, hit], [1, 0], { ...clamp, easing: EASE_IN });
+  return (
+    <AbsoluteFill>
+      <Sky top="#0E1A4A" bottom="#050716" />
+      <Stars seed={11} drift={2} />
+      <Planet id="pt" x={390} y={870} r={280 * zoom} rot={t * 20} tilt={-12} poleGlow={prog(t, 0.2, 0.6)} />
+      <Speedometer x={760} y={450} r={140} value={v} text={`${Math.round(v * 1670)}`} color="#7CF3FF" />
+      <Title words={["TWIST!"]} y={150} size={116} highlight={[0]} />
+      <Pill text="NORTH POLE: ~0 km/h" x={70} y={1160} color={HIGHLIGHT} start={hit} />
+      <Sid x={820} y={1220} size={200} talking={talking} enter="hop" keys={[{ at: 0, pose: "point", face: "think" }, { at: hit, pose: "cheer", face: "laugh" }]} />
+      <Dust count={20} seed={31} color="#BFE6FF" />
+    </AbsoluteFill>
+  );
+};
+
 // Generic two-choice outro; options come from the factory so each Short can reuse it.
 const makeChoiceOutro = (options: [string, string]): React.FC<SceneProps> => ({ talking }) => (
   <AbsoluteFill>
@@ -504,6 +672,15 @@ const makeChoiceOutro = (options: [string, string]): React.FC<SceneProps> => ({ 
 );
 
 export const SCENES: Record<string, React.FC<SceneProps>> = {
+  earthHook: EarthHook,
+  earthSpin: EarthSpin,
+  speedGauge: SpeedGauge,
+  noFeel: NoFeel,
+  earthStop: EarthStop,
+  flingEast: FlingEast,
+  windWipe: WindWipe,
+  poleTwist: PoleTwist,
+  outro003: makeChoiceOutro(["Everest par chai?", "Black hole ke andar?"]),
   voiceHook: VoiceHook,
   twoPaths: TwoPaths,
   airPath: AirPath,
