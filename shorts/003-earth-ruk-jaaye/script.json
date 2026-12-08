@@ -42,8 +42,8 @@
     },
     {
       "visual": "earthStop",
-      "tts": "अब सोचो, ज़मीन अचानक रुक गई। पर तुम और हवा नहीं रुके!",
-      "caption": "Ab socho, zameen achanak RUK gayi. Par tum aur hawa NAHI ruke!"
+      "tts": "अब सोचो, ज़मीन एकदम रुक जाए, पर तुम और हवा नहीं रुकते!",
+      "caption": "Ab socho, zameen EKDUM ruk jaaye, par tum aur hawa NAHI rukte!"
     },
     {
       "visual": "flingEast",
@@ -52,8 +52,8 @@
     },
     {
       "visual": "windWipe",
-      "tts": "हवा सोलह सौ से तेज़ आँधी बन जाएगी। जो ज़मीन से जकड़ा नहीं, सब साफ़!",
-      "caption": "Hawa 1,600 se tez AANDHI ban jaayegi. Jo zameen se jakda nahi, sab SAAF!"
+      "tts": "हवा एक भयंकर आँधी बन जाएगी। जो ज़मीन से जुड़ा नहीं, सब साफ़!",
+      "caption": "Hawa ek BHAYANKAR aandhi ban jaayegi. Jo zameen se juda nahi, sab SAAF!"
     },
     {
       "visual": "poleTwist",

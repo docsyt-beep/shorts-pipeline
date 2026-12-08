@@ -524,7 +524,7 @@ const EarthSpin: React.FC<SceneProps> = ({ talking }) => {
     <AbsoluteFill>
       <Sky top={SPACE_TOP} bottom={SPACE_BOT} />
       <Stars seed={5} drift={3} />
-      <Planet id="es" x={540} y={700} r={300 * (0.8 + 0.2 * grow)} rot={-60 + t * 35} marker={{ lon: 78, lat: 21, color: "#FF9F1C" }} />
+      <Planet id="es" x={540} y={700} r={300 * (0.8 + 0.2 * grow)} rot={-110 + t * 25} marker={{ lon: 78, lat: 21, color: "#FF9F1C" }} />
       <SpinArrow x={540} y={720} r={380} start={0.5} />
       <Title words={["HAR", "PAL", "GHOOM", "RAHI"]} y={150} size={92} highlight={[2]} />
       <Pill text="TUM YAHAN" x={120} y={1060} color="#FF9F1C" start={1.2} />
@@ -564,11 +564,11 @@ const NoFeel: React.FC<SceneProps> = ({ talking }) => {
       <SpeedLines y0={250} y1={900} count={10} speed={1600} opacity={0.35} />
       <div style={{ position: "absolute", inset: 0, boxShadow: "inset 0 0 0 110px #E6E9F2, inset 0 0 0 130px #B8BED0", borderRadius: 0 }} />
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
-        <rect x={0} y={960} width={1080} height={400} fill="#8A6A4A" />
+        <rect x={0} y={960} width={1080} height={960} fill="#8A6A4A" />
         <rect x={0} y={950} width={1080} height={24} fill="#B08A62" />
       </svg>
       <ChaiCup x={360} y={850} s={1.1} steam={1} />
-      <Title words={["FEEL", "KYUN", "NAHI?"]} y={150} size={96} highlight={[2]} />
+      <Title words={["FEEL", "KYUN", "NAHI?"]} y={160} size={80} highlight={[2]} />
       <Pill text="SAB SAATH MEIN" x={560} y={720} color="#7CF3FF" start={1.6} from="right" />
       <Sid x={800} y={1180} size={230} talking={talking} keys={[{ at: 0, pose: "think", face: "think" }, { at: 1.8, pose: "pointLeft", face: "smile" }]} />
     </AbsoluteFill>
@@ -610,7 +610,7 @@ const FlingEast: React.FC<SceneProps> = ({ dur, talking }) => {
         <path d="M0 1100 Q 400 1070 1080 1090 V1920 H0z" fill="#2E1A10" />
       </svg>
       <Debris y0={420} y1={980} count={10} speed={1300} seed={4} />
-      <Title words={["EAST", "KI", "TARAF", "→"]} y={150} size={100} highlight={[0, 3]} />
+      <Title words={["EAST", "KI", "TARAF", "→"]} y={150} size={86} highlight={[0, 3]} />
       <Badge x={800} y={1180} text="TWIST AAGE!" color={HIGHLIGHT} at={Math.max(1.8, total * 0.55)} r={110} />
       <Sid x={230} y={1180} size={230} talking={talking} enter="hop" keys={[{ at: 0, pose: "point", face: "shock" }, { at: Math.max(1.8, total * 0.55), pose: "think", face: "think" }]} />
     </AbsoluteFill>

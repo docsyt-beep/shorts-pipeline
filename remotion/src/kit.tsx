@@ -361,7 +361,7 @@ export const Speedometer: React.FC<{ x: number; y: number; r: number; value: num
     return `M ${sx} ${sy} A ${r} ${r} 0 ${SW * k > 180 ? 1 : 0} 1 ${ex} ${ey}`;
   };
   const jitter = value > 0.95 ? Math.sin(t * 40) * 0.006 : 0;
-  const [nx, ny] = at(Math.min(1, value + jitter), r * 0.82);
+  const [nx, ny] = at(Math.min(1, value + jitter), r * 0.6);
   return (
     <>
       <svg width={1080} height={1920} style={svgFull}>
@@ -375,7 +375,7 @@ export const Speedometer: React.FC<{ x: number; y: number; r: number; value: num
         <line x1={x} y1={y} x2={nx} y2={ny} stroke="#FFFFFF" strokeWidth={14} strokeLinecap="round" />
         <circle cx={x} cy={y} r={26} fill="#FFFFFF" />
       </svg>
-      <div style={{ position: "absolute", left: x - r, width: r * 2, top: y + r * 0.28, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: r * 0.36, color: INK, lineHeight: 1 }}>
+      <div style={{ position: "absolute", left: x - r, width: r * 2, top: y + r * 0.4, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: r * 0.36, color: INK, lineHeight: 1 }}>
         {text}
         <div style={{ fontSize: r * 0.16, fontWeight: 800, opacity: 0.8, marginTop: 8 }}>{unit}</div>
       </div>

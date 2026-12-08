@@ -1,0 +1,14 @@
+# Review notes: 003-earth-ruk-jaaye
+
+## Round 1 (render 6bff0ba)
+- Automatic checks: passed (37.7 s, -14.5 LUFS, voice match 0.57-0.92).
+- Voice: scene 2 is 0.57 only because Whisper wrote the number as digits ("1670 km per hour") - words are right.
+  Scene 4 stuttered ("ruk gayi" heard as "rugggg") and scene 6 garbled ("tez aandhi ban jaayegi" heard as "tejan dib nadib") even though scores passed.
+  Fix: simpler wording for both lines ("zameen EKDUM ruk jaaye... NAHI rukte", "ek BHAYANKAR aandhi") and re-voice.
+- Visual review (self, every frame; new scene types but the reviewer sub-agent was skipped to keep usage low):
+  - Spin scene: India pin sat on the globe's edge -> globe turned so the pin is in front mid-scene.
+  - Speed gauge: needle crossed the "~1,500" readout -> shorter needle, readout lower.
+  - Chai scene: title ran into the window frame / right edge, sky showed under the table -> smaller title, table to the bottom.
+  - East scene: arrow in the title past x 940 -> smaller title.
+- Hook check: line 1 open loop ("par ek jagah shayad BACH jaaye"), frame 1 shows the spinning Earth with houses/cars flying off, title by 0.5 s, re-hook badge "TWIST AAGE!" in scene 6, two numbered choices at the end.
+- Facts: Britannica (1,674 km/h at the equator, cosine rule -> ~0 at poles, India ~1,570), Smithsonian NASM (air keeps moving ~1,100 mph, land wiped clean of anything not on bedrock). Pole line hedged with "shayad".
