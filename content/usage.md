@@ -10,6 +10,7 @@ vidIQ: free plan, 150 credits/month, 3 YouTube uploads/day. GitHub: public repo,
 |---|---|---|---|---|---|---|---|
 | 2026-12-06 | 14.4M | 276 | 2 | yes | no | 150 | Setup day: whole pipeline, mascot, brand and channel built in one session (one-off). Instructions/context 56%, files and commands 16%, web research 13%. |
 | 2026-12-07 | not measured | n/a | 3 | no | no | 150 | Short 002. Run took 1 h 39 min (3 render rounds; voice slipped once in round 2). Approved in the main chat, so the run's usage step was skipped. Phone notifications had been blocked on the owner's phone; fixed. |
+| 2026-12-08 | not measured (explain-usage skill not available) | ~75 tool calls | 3 | no | no | 145 | Short 003 (Earth ruk jaaye). 3 full renders (~25-30 min each, round 2 re-voiced 2 lines). 5 new reusable scene parts (Planet, Speedometer, SpeedLines, Debris, ChaiCup). Owner OK'd in chat ~9:30; YouTube uploaded (scheduled 6 pm), Instagram scheduled 6 pm. |
 
 ## End-of-week recommendation (2026-12-13)
 - Compare the daily runs (not the setup day) for average effective usage per Short and the costliest steps.
