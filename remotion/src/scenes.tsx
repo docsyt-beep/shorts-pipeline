@@ -569,7 +569,7 @@ const NoFeel: React.FC<SceneProps> = ({ talking }) => {
       </svg>
       <ChaiCup x={360} y={850} s={1.1} steam={1} />
       <Title words={["FEEL", "KYUN", "NAHI?"]} y={160} size={80} highlight={[2]} />
-      <Pill text="SAB SAATH MEIN" x={560} y={720} color="#7CF3FF" start={1.6} from="right" />
+      <Pill text="SAB SAATH MEIN" x={440} y={600} color="#7CF3FF" start={1.6} from="right" />
       <Sid x={800} y={1180} size={230} talking={talking} keys={[{ at: 0, pose: "think", face: "think" }, { at: 1.8, pose: "pointLeft", face: "smile" }]} />
     </AbsoluteFill>
   );

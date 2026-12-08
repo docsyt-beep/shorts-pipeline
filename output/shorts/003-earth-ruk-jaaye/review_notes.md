@@ -12,3 +12,10 @@
   - East scene: arrow in the title past x 940 -> smaller title.
 - Hook check: line 1 open loop ("par ek jagah shayad BACH jaaye"), frame 1 shows the spinning Earth with houses/cars flying off, title by 0.5 s, re-hook badge "TWIST AAGE!" in scene 6, two numbered choices at the end.
 - Facts: Britannica (1,674 km/h at the equator, cosine rule -> ~0 at poles, India ~1,570), Smithsonian NASM (air keeps moving ~1,100 mph, land wiped clean of anything not on bedrock). Pole line hedged with "shayad".
+
+## Round 2 (render e2341f5 -> output 8196e78)
+- Automatic checks: passed. Voice match 0.71-0.88 (all >= 0.7; scene 2 now 0.83). 37.7 s (under the 40-50 s target, inside 30-60), -14.2 LUFS.
+- Voice: the two re-voiced lines are clean now ("ekdam ruk jaaye", "bhayankar aandhi").
+  Lowest: scene 6 "aur end mein ek twist hai" 0.71 - flag to the owner to listen.
+- Visual check (self): round-1 fixes confirmed (India pin in front, gauge readout clear, chai title inside the frame, east title inside x 940).
+  New problem: "SAB SAATH MEIN" label in the chai scene ran past x 940 into YouTube's right-side buttons -> moved left/up. Re-render only (voice kept).
