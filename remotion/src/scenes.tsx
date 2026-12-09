@@ -690,9 +690,9 @@ const EverestHook: React.FC<SceneProps> = ({ talking }) => {
         <ChaiCup x={640} y={1010} s={0.9} tint={PALE} steam={0.6} />
       </div>
       <Snow count={46} speed={620} seed={2} />
-      <Title words={["EVEREST", "PAR", "CHAI?"]} y={150} size={100} highlight={[2]} start={0} />
-      <Pill text="UBAL RAHA HAI..." x={90} y={330} color="#7CF3FF" start={0.4} />
-      <Pill text="PAR PHEEKI!" x={430} y={450} color="#FF6B6B" start={1.6} from="right" />
+      <Title words={["EVEREST", "PAR", "CHAI?"]} y={150} size={80} highlight={[2]} start={0} />
+      <Pill text="UBAL RAHA HAI..." x={90} y={300} color="#7CF3FF" start={0.4} />
+      <Pill text="PAR PHEEKI!" x={500} y={410} color="#FF6B6B" start={1.6} from="right" />
       <Sid x={830} y={1200} size={220} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 2.2, pose: "think", face: "think" }]} />
     </AbsoluteFill>
   );
@@ -726,7 +726,7 @@ const AirPush: React.FC<SceneProps> = ({ dur, talking }) => {
       <Sky top="#1E5AA8" bottom="#0B1E4A" />
       <AirPress x0={150} x1={720} y={800} density={1} />
       <BoilPot x={430} y={860} s={1.1} boil={t < push ? 0.6 : 0.25} steam={0.4} />
-      <Title words={["HAWA", "DABAATI", "HAI"]} y={150} size={92} highlight={[1]} />
+      <Title words={["HAWA", "DABAATI", "HAI"]} y={150} size={80} highlight={[1]} />
       <Pill text="BUBBLES: MUSHKIL" x={110} y={1080} color="#FF6B6B" start={push} />
       <Sid x={850} y={1200} size={200} talking={talking} enter="slide" keys={[{ at: 0, pose: "lookUp", face: "think" }, { at: push, pose: "pointLeft", face: "smile" }]} />
     </AbsoluteFill>
@@ -744,9 +744,9 @@ const EverestHeight: React.FC<SceneProps> = ({ dur, talking }) => {
       <Sky top="#0E1A4A" bottom="#5D86C8" />
       <Stars seed={13} drift={2} />
       <Mountain x={420} base={1300} w={900} h={900} grow={g} />
-      <AirPress x0={160} x1={680} y={420} density={t < thinAt ? 0.6 : 0.05} len={220} color="#BFE6FF" />
+      <AirPress x0={160} x1={680} y={560} density={t < thinAt ? 0.6 : 0.05} len={200} color="#BFE6FF" />
       <Title words={[`${Math.round(g * 8849).toLocaleString("en-IN")}`, "METER"]} y={150} size={104} highlight={[0]} start={0} />
-      <Pill text="HAWA PATLI!" x={560} y={560} color="#7CF3FF" start={thinAt} from="right" />
+      <Pill text="HAWA PATLI!" x={500} y={600} color="#7CF3FF" start={thinAt} from="right" />
       <Snow count={24} speed={420} seed={5} />
       <Sid x={840} y={1210} size={200} talking={talking} enter="hop" keys={[{ at: 0, pose: "lookUp", face: "shock" }, { at: thinAt, pose: "pointLeft", face: "think" }]} />
     </AbsoluteFill>
@@ -791,7 +791,7 @@ const Leaf100: React.FC<SceneProps> = ({ dur, talking }) => {
       </svg>
       <ChaiCup x={430} y={860} s={1.2} slosh={3} />
       <Thermometer x={160} y={1060} h={520} value={0.9} text="~100°C" color="#FF5A4E" />
-      <Title words={["PATTI", "KO", "CHAHIYE"]} y={150} size={92} highlight={[0]} />
+      <Title words={["PATTI", "KO", "CHAHIYE"]} y={150} size={84} highlight={[0]} />
       <Badge x={780} y={560} text="JUGAAD AAGE!" color={HIGHLIGHT} at={re} r={115} />
       <Sid x={840} y={1210} size={200} talking={talking} enter="slide" keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: re, pose: "think", face: "laugh" }]} />
     </AbsoluteFill>
@@ -808,7 +808,7 @@ const WeakChai: React.FC<SceneProps> = ({ dur, talking }) => {
       <Sky top="#5A2A1A" bottom="#1E0E0A" />
       <ChaiCup x={290} y={560} s={0.85} />
       <ChaiCup x={700} y={560} s={0.85} tint={PALE} steam={0.3} />
-      <CompareBars x={170} y={1150} h={380} bw={220} gap={190} items={[{ label: "100°C", value: 1, color: "#B5651D", at: 0.3 }, { label: "68°C", value: 0.4, color: PALE, at: 0.8 }]} />
+      <CompareBars x={120} y={1130} h={360} bw={220} gap={170} items={[{ label: "100°C", value: 1, color: "#B5651D", at: 0.3 }, { label: "68°C", value: 0.4, color: PALE, at: 0.8 }]} />
       <Title words={["FLAVOUR", "KAM!"]} y={150} size={100} highlight={[1]} />
       <XMark x={700} y={560} size={150} at={x} />
       <Sid x={880} y={1220} size={180} talking={talking} enter="hop" keys={[{ at: 0, pose: "think", face: "think" }, { at: x, pose: "shock", face: "shock" }]} />
@@ -826,10 +826,11 @@ const CookerTwist: React.FC<SceneProps> = ({ dur, talking }) => {
     <AbsoluteFill>
       <Sky top="#3A1E7A" bottom="#120A33" />
       <Mountain x={540} base={1500} w={1400} h={600} flag={false} color="#2C3560" />
-      <PressureCooker x={470} y={860} s={1.15} whistleAt={w} />
-      <Thermometer x={150} y={1080} h={480} value={v} text={t > w + 0.6 ? "ZYADA GARAM" : ""} color="#FF5A4E" />
-      <Title words={["PRESSURE", "COOKER!"]} y={150} size={100} highlight={[1]} start={0} />
-      <Pill text="ANDAR DABAAV ↑" x={420} y={1040} color="#7CF3FF" start={w + 0.3} from="right" />
+      <PressureCooker x={590} y={920} s={1.0} whistleAt={w} />
+      <Thermometer x={150} y={1000} h={480} value={v} color="#FF5A4E" />
+      <Title words={["PRESSURE", "COOKER!"]} y={150} size={92} highlight={[1]} start={0} />
+      <Pill text="ANDAR DABAAV ↑" x={290} y={1060} color="#7CF3FF" start={w + 0.3} />
+      <Pill text="ZYADA GARAM!" x={290} y={1170} color="#FF6B6B" start={w + 0.9} />
       <Sid x={860} y={1220} size={190} talking={talking} enter="hop" keys={[{ at: 0, pose: "point", face: "laugh" }, { at: w + 0.8, pose: "cheer", face: "laugh" }]} />
       <Dust count={24} seed={44} color="#FFD60A" />
     </AbsoluteFill>

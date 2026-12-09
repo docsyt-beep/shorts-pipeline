@@ -515,7 +515,7 @@ export const Thermometer: React.FC<{ x: number; y: number; h?: number; value: nu
         {mark !== undefined && <line x1={x - 50} y1={y - 20 - (h - 40) * mark} x2={x + 50} y2={y - 20 - (h - 40) * mark} stroke="#FFD60A" strokeWidth={8} strokeDasharray="14 10" />}
       </svg>
       {text && <div style={{ position: "absolute", left: x + 66, top: y - 20 - fillH - 40, fontFamily: FONT, fontWeight: 900, fontSize: 72, color: INK, textShadow: "0 6px 0 rgba(0,0,0,0.35)", whiteSpace: "nowrap" }}>{text}</div>}
-      {markText && mark !== undefined && <div style={{ position: "absolute", left: x - 240, top: y - 20 - (h - 40) * mark - 30, fontFamily: FONT, fontWeight: 800, fontSize: 40, color: "#FFD60A", whiteSpace: "nowrap" }}>{markText}</div>}
+      {markText && mark !== undefined && <div style={{ position: "absolute", left: x + 66, top: y - 20 - (h - 40) * mark - 30, fontFamily: FONT, fontWeight: 800, fontSize: 40, color: "#FFD60A", whiteSpace: "nowrap" }}>{markText}</div>}
     </div>
   );
 };

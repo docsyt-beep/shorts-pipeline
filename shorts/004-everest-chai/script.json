@@ -13,7 +13,7 @@
     "mount everest facts"
   ],
   "sources": [
-    "Mount Everest's summit is 8,849 m high, and water there boils at about 154 F (68 C) - Live Science, 'What's the highest temperature water can freeze, and the lowest it can boil on Earth?' (livescience.com), citing the Lunar and Planetary Institute",
+    "Mount Everest's summit is 8,849 m high ('lagbhag 9,000 meter'), and water there boils at about 154 F (68 C) - Live Science, 'What's the highest temperature water can freeze, and the lowest it can boil on Earth?' (livescience.com), citing the Lunar and Planetary Institute",
     "Water boils at 100 C (212 F) at sea level; air pressure falls with altitude, so the boiling point falls too: less air pushing down on the water means less heat is needed to boil it - Live Science (same article); USDA FSIS, 'High Altitude Cooking and Food Safety' (fsis.usda.gov)",
     "Black tea is best brewed with hot or boiling water (98-100 C) to extract the tea compounds that give maximum flavour; higher temperatures release more tannins - University of Melbourne, 'There's a science to brewing the perfect cuppa' (arts.unimelb.edu.au)",
     "A pressure cooker increases the pressure inside, which raises the boiling temperature of water, so the water gets hotter than it can in an open pot - USDA FSIS, 'High Altitude Cooking and Food Safety'"
@@ -36,23 +36,23 @@
     },
     {
       "visual": "everestHeight",
-      "tts": "पर एवरेस्ट आठ हज़ार आठ सौ उनचास मीटर ऊँचा है। वहाँ हवा बहुत पतली है।",
-      "caption": "Par Everest 8,849 METER ooncha hai. Wahan hawa bahut PATLI hai."
+      "tts": "एवरेस्ट तो लगभग नौ हज़ार मीटर ऊँचा है। वहाँ हवा बहुत पतली है।",
+      "caption": "Everest toh lagbhag 9,000 METER ooncha hai. Wahan hawa bahut PATLI hai."
     },
     {
       "visual": "boil68",
-      "tts": "कम दबाव, तो पानी सिर्फ़ अड़सठ डिग्री पर ही उबल जाता है!",
+      "tts": "कम दबाव, तो पानी सिर्फ़ सिक्सटी एट डिग्री पर ही उबल जाता है!",
       "caption": "Kam dabaav, toh paani sirf 68 DEGREE par hi ubal jaata hai!"
     },
     {
       "visual": "leaf100",
-      "tts": "चाय पत्ती को चाहिए लगभग सौ डिग्री। और एंड में एक जुगाड़ है।",
-      "caption": "Chai patti ko chahiye lagbhag 100 DEGREE. Aur end mein ek JUGAAD hai..."
+      "tts": "चाय पत्ती को चाहिए लगभग सौ डिग्री। पर आख़िर में एक जुगाड़ है!",
+      "caption": "Chai patti ko chahiye lagbhag 100 DEGREE. Par aakhir mein ek JUGAAD hai!"
     },
     {
       "visual": "weakChai",
-      "tts": "अड़सठ डिग्री पर पत्ती का फ़्लेवर पूरा नहीं निकलता। चाय फीकी!",
-      "caption": "68 degree par patti ka FLAVOUR poora nahi nikalta. Chai PHEEKI!"
+      "tts": "इतनी कम गर्मी में पत्ती का फ़्लेवर पूरा नहीं निकलता। चाय फीकी!",
+      "caption": "Itni kam GARMI mein patti ka FLAVOUR poora nahi nikalta. Chai PHEEKI!"
     },
     {
       "visual": "cookerTwist",
