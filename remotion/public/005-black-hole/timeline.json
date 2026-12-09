@@ -1,0 +1,284 @@
+{
+ "id": "005-black-hole",
+ "category": "space",
+ "duration": 41.566,
+ "scenes": [
+  {
+   "visual": "bhHook",
+   "start": 0.0,
+   "speech": 3.797,
+   "end": 4.097,
+   "captions": [
+    {
+     "text": "Black hole mein gire",
+     "start": 0.0,
+     "end": 0.999
+    },
+    {
+     "text": "toh NOODLE ban jaaoge!",
+     "start": 0.999,
+     "end": 2.098
+    },
+    {
+     "text": "Par BADE black hole",
+     "start": 2.098,
+     "end": 3.047
+    },
+    {
+     "text": "mein twist hai!",
+     "start": 3.047,
+     "end": 3.797
+    }
+   ]
+  },
+  {
+   "visual": "bhPull",
+   "start": 4.097,
+   "speech": 4.187,
+   "end": 8.584,
+   "captions": [
+    {
+     "text": "Black hole ke paas",
+     "start": 4.097,
+     "end": 5.051
+    },
+    {
+     "text": "GRAVITY itni zabardast hai,",
+     "start": 5.051,
+     "end": 6.482
+    },
+    {
+     "text": "ki sab kuch andar",
+     "start": 6.482,
+     "end": 7.383
+    },
+    {
+     "text": "khinch jaata hai.",
+     "start": 7.383,
+     "end": 8.284
+    }
+   ]
+  },
+  {
+   "visual": "bhHorizon",
+   "start": 8.584,
+   "speech": 3.581,
+   "end": 12.466,
+   "captions": [
+    {
+     "text": "Iski boundary ko kehte",
+     "start": 8.584,
+     "end": 9.778
+    },
+    {
+     "text": "hain EVENT HORIZON.",
+     "start": 9.778,
+     "end": 10.809
+    },
+    {
+     "text": "Yahan se WAAPSI nahi",
+     "start": 10.809,
+     "end": 11.894
+    },
+    {
+     "text": "hoti.",
+     "start": 11.894,
+     "end": 12.165
+    }
+   ]
+  },
+  {
+   "visual": "bhStretch",
+   "start": 12.466,
+   "speech": 3.697,
+   "end": 16.462,
+   "captions": [
+    {
+     "text": "Agar pair pehle gire,",
+     "start": 12.466,
+     "end": 13.607
+    },
+    {
+     "text": "toh PAIRON par gravity",
+     "start": 13.607,
+     "end": 14.803
+    },
+    {
+     "text": "sar se kaafi ZYADA",
+     "start": 14.803,
+     "end": 15.782
+    },
+    {
+     "text": "lagegi.",
+     "start": 15.782,
+     "end": 16.162
+    }
+   ]
+  },
+  {
+   "visual": "bhNoodle",
+   "start": 16.462,
+   "speech": 4.223,
+   "end": 20.985,
+   "captions": [
+    {
+     "text": "Body NOODLE jaisi lambi",
+     "start": 16.462,
+     "end": 17.661
+    },
+    {
+     "text": "khinch jaayegi.",
+     "start": 17.661,
+     "end": 18.443
+    },
+    {
+     "text": "Scientists ise SPAGHETTIFICATION kehte",
+     "start": 18.443,
+     "end": 20.425
+    },
+    {
+     "text": "hain.",
+     "start": 20.425,
+     "end": 20.685
+    }
+   ]
+  },
+  {
+   "visual": "bhFreeze",
+   "start": 20.985,
+   "speech": 4.211,
+   "end": 25.496,
+   "captions": [
+    {
+     "text": "Door khade dost ko",
+     "start": 20.985,
+     "end": 21.97
+    },
+    {
+     "text": "tum horizon par RUKE",
+     "start": 21.97,
+     "end": 23.063
+    },
+    {
+     "text": "hue dikhoge.",
+     "start": 23.063,
+     "end": 23.719
+    },
+    {
+     "text": "Aur end mein ek",
+     "start": 23.719,
+     "end": 24.54
+    },
+    {
+     "text": "TWIST hai...",
+     "start": 24.54,
+     "end": 25.196
+    }
+   ]
+  },
+  {
+   "visual": "bhSmall",
+   "start": 25.496,
+   "speech": 2.787,
+   "end": 28.583,
+   "captions": [
+    {
+     "text": "CHHOTE black hole tumhe",
+     "start": 25.496,
+     "end": 26.64
+    },
+    {
+     "text": "horizon se pehle hi",
+     "start": 26.64,
+     "end": 27.586
+    },
+    {
+     "text": "TOD dete hain.",
+     "start": 27.586,
+     "end": 28.283
+    }
+   ]
+  },
+  {
+   "visual": "bhBigTwist",
+   "start": 28.583,
+   "speech": 5.503,
+   "end": 34.386,
+   "captions": [
+    {
+     "text": "Par Milky Way ke",
+     "start": 28.583,
+     "end": 29.481
+    },
+    {
+     "text": "beech wale BADE black",
+     "start": 29.481,
+     "end": 30.66
+    },
+    {
+     "text": "hole mein,",
+     "start": 30.66,
+     "end": 31.222
+    },
+    {
+     "text": "tum horizon PAAR kar",
+     "start": 31.222,
+     "end": 32.345
+    },
+    {
+     "text": "loge!",
+     "start": 32.345,
+     "end": 32.626
+    },
+    {
+     "text": "Phir bas lagbhag 13",
+     "start": 32.626,
+     "end": 33.693
+    },
+    {
+     "text": "SECOND.",
+     "start": 33.693,
+     "end": 34.086
+    }
+   ]
+  },
+  {
+   "visual": "outro005",
+   "start": 34.386,
+   "speech": 6.081,
+   "end": 40.766,
+   "captions": [
+    {
+     "text": "Agla Short: number 1)",
+     "start": 34.386,
+     "end": 35.602
+    },
+    {
+     "text": "Sote waqt JHATKA kyun?",
+     "start": 35.602,
+     "end": 36.876
+    },
+    {
+     "text": "Ya number 2) BERMUDA",
+     "start": 36.876,
+     "end": 38.034
+    },
+    {
+     "text": "Triangle ka sach?",
+     "start": 38.034,
+     "end": 39.019
+    },
+    {
+     "text": "Comment mein 1 ya",
+     "start": 39.019,
+     "end": 40.003
+    },
+    {
+     "text": "2 likho!",
+     "start": 40.003,
+     "end": 40.466
+    }
+   ]
+  }
+ ]
+}
