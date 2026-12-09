@@ -1,0 +1,68 @@
+{
+  "id": "004-everest-chai",
+  "title": "Everest par chai achhi kyun nahi banti? ☕ #shorts",
+  "category": "how",
+  "description": "Everest par paani ubalta hai, phir bhi chai pheeki kyun banti hai? Paani sirf 68°C par ubal jaata hai — aur end mein ek desi jugaad hai. 45 second mein samjho.\n\n#science #hinglish #facts #everest #chai",
+  "tags": [
+    "everest par chai",
+    "boiling point altitude",
+    "paani kitne degree par ubalta hai",
+    "pressure cooker science",
+    "science in hindi",
+    "hinglish facts",
+    "mount everest facts"
+  ],
+  "sources": [
+    "Mount Everest's summit is 8,849 m high, and water there boils at about 154 F (68 C) - Live Science, 'What's the highest temperature water can freeze, and the lowest it can boil on Earth?' (livescience.com), citing the Lunar and Planetary Institute",
+    "Water boils at 100 C (212 F) at sea level; air pressure falls with altitude, so the boiling point falls too: less air pushing down on the water means less heat is needed to boil it - Live Science (same article); USDA FSIS, 'High Altitude Cooking and Food Safety' (fsis.usda.gov)",
+    "Black tea is best brewed with hot or boiling water (98-100 C) to extract the tea compounds that give maximum flavour; higher temperatures release more tannins - University of Melbourne, 'There's a science to brewing the perfect cuppa' (arts.unimelb.edu.au)",
+    "A pressure cooker increases the pressure inside, which raises the boiling temperature of water, so the water gets hotter than it can in an open pot - USDA FSIS, 'High Altitude Cooking and Food Safety'"
+  ],
+  "scenes": [
+    {
+      "visual": "everestHook",
+      "tts": "एवरेस्ट पर पानी उबल रहा है, फिर भी चाय फीकी बनी! क्यों?",
+      "caption": "Everest par paani UBAL raha hai, phir bhi chai PHEEKI bani! Kyun?"
+    },
+    {
+      "visual": "homeBoil",
+      "tts": "नीचे घर पर पानी सौ डिग्री पर उबलता है, चाय एकदम कड़क।",
+      "caption": "Neeche ghar par paani 100 DEGREE par ubalta hai, chai ekdum KADAK."
+    },
+    {
+      "visual": "airPush",
+      "tts": "क्योंकि ऊपर की हवा पानी को दबाती है, बबल्स बनना मुश्किल।",
+      "caption": "Kyunki upar ki HAWA paani ko DABAATI hai, bubbles banna mushkil."
+    },
+    {
+      "visual": "everestHeight",
+      "tts": "पर एवरेस्ट आठ हज़ार आठ सौ उनचास मीटर ऊँचा है। वहाँ हवा बहुत पतली है।",
+      "caption": "Par Everest 8,849 METER ooncha hai. Wahan hawa bahut PATLI hai."
+    },
+    {
+      "visual": "boil68",
+      "tts": "कम दबाव, तो पानी सिर्फ़ अड़सठ डिग्री पर ही उबल जाता है!",
+      "caption": "Kam dabaav, toh paani sirf 68 DEGREE par hi ubal jaata hai!"
+    },
+    {
+      "visual": "leaf100",
+      "tts": "चाय पत्ती को चाहिए लगभग सौ डिग्री। और एंड में एक जुगाड़ है।",
+      "caption": "Chai patti ko chahiye lagbhag 100 DEGREE. Aur end mein ek JUGAAD hai..."
+    },
+    {
+      "visual": "weakChai",
+      "tts": "अड़सठ डिग्री पर पत्ती का फ़्लेवर पूरा नहीं निकलता। चाय फीकी!",
+      "caption": "68 degree par patti ka FLAVOUR poora nahi nikalta. Chai PHEEKI!"
+    },
+    {
+      "visual": "cookerTwist",
+      "tts": "इसका जुगाड़: प्रेशर कुकर! अंदर दबाव बढ़ता है, तो पानी ज़्यादा गरम होता है!",
+      "caption": "Iska jugaad: PRESSURE COOKER! Andar dabaav badhta hai, toh paani zyada GARAM hota hai!"
+    },
+    {
+      "visual": "outro004",
+      "tts": "अगला शॉर्ट: नंबर वन, ब्लैक होल में गिरे तो? या नंबर टू, सोते वक़्त झटका क्यों? कमेंट में वन या टू लिखो!",
+      "caption": "Agla Short: number 1) BLACK HOLE mein gire toh? Ya number 2) Sote waqt JHATKA kyun? Comment mein 1 ya 2 likho!"
+    }
+  ]
+}

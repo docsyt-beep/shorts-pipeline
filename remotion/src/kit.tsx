@@ -428,7 +428,7 @@ export const Debris: React.FC<{ y0?: number; y1?: number; count?: number; speed?
 };
 
 // ---------- ChaiCup: a glass of cutting chai with rising steam (desi prop, reusable) ----------
-export const ChaiCup: React.FC<{ x: number; y: number; s?: number; slosh?: number; steam?: number }> = ({ x, y, s = 1, slosh = 0, steam = 1 }) => {
+export const ChaiCup: React.FC<{ x: number; y: number; s?: number; slosh?: number; steam?: number; tint?: string }> = ({ x, y, s = 1, slosh = 0, steam = 1, tint = "#B5651D" }) => {
   const t = useT();
   const w = Math.sin(t * 9) * slosh;
   return (
@@ -439,9 +439,126 @@ export const ChaiCup: React.FC<{ x: number; y: number; s?: number; slosh?: numbe
           return <path key={i} d={`M ${-30 + i * 30} ${-120 - k * 120} q 18 -30 0 -60 q -18 -30 0 -60`} stroke="#FFFFFF" strokeWidth={9} fill="none" strokeLinecap="round" opacity={(1 - k) * 0.55 * steam} transform={`translate(0 ${k * 40})`} />;
         })}
         <path d="M -80 -110 L 80 -110 L 62 110 L -62 110 Z" fill="rgba(255,255,255,0.18)" stroke="#E8F1FF" strokeWidth={7} />
-        <path d={`M -74 ${-60 + w} Q 0 ${-70 - w} 74 ${-60 - w} L 62 104 L -62 104 Z`} fill="#B5651D" />
+        <path d={`M -74 ${-60 + w} Q 0 ${-70 - w} 74 ${-60 - w} L 62 104 L -62 104 Z`} fill={tint} />
         <ellipse cx={0} cy={-62} rx={74} ry={10} fill="#D9893E" opacity={0.8} />
         {[-50, -15, 20, 55].map((xx, i) => <line key={i} x1={xx} y1={-100} x2={xx * 0.82} y2={100} stroke="#FFFFFF" strokeWidth={4} opacity={0.18} />)}
+      </g>
+    </svg>
+  );
+};
+
+// ================= Added for Short 004 (reusable: mountains, boiling, heat, air pressure, cooker) =================
+
+// ---------- Mountain: snowy peak; `grow` 0..1 raises it from the ground, optional flag on top ----------
+export const Mountain: React.FC<{ x: number; base: number; w: number; h: number; grow?: number; flag?: boolean; color?: string }> = ({ x, base, w, h, grow = 1, flag = true, color = "#5B6B8C" }) => {
+  const t = useT();
+  const hh = h * grow;
+  const top = base - hh;
+  const sx = (f: number) => x - w / 2 + w * f;
+  const wave = Math.sin(t * 8) * 10;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <polygon points={`${sx(-0.15)},${base} ${sx(0.18)},${base - hh * 0.55} ${sx(0.3)},${base - hh * 0.45} ${x},${top} ${sx(0.72)},${base - hh * 0.5} ${sx(0.85)},${base - hh * 0.42} ${sx(1.15)},${base}`} fill={color} />
+      <polygon points={`${x},${top} ${sx(0.72)},${base - hh * 0.5} ${sx(1.15)},${base} ${x + w * 0.05},${base}`} fill="#000" opacity={0.18} />
+      <polygon points={`${x},${top} ${x - w * 0.11},${top + hh * 0.2} ${x - w * 0.04},${top + hh * 0.16} ${x + w * 0.02},${top + hh * 0.24} ${x + w * 0.08},${top + hh * 0.17} ${x + w * 0.13},${top + hh * 0.22}`} fill="#F4F8FF" />
+      {flag && grow > 0.95 && (
+        <g transform={`translate(${x} ${top})`}>
+          <line x1={0} y1={0} x2={0} y2={-90} stroke="#E8EEF8" strokeWidth={6} />
+          <path d={`M0 -90 Q 30 ${-100 + wave} 60 -84 Q 34 ${-72 - wave} 0 -64 Z`} fill="#FF6B6B" />
+        </g>
+      )}
+    </svg>
+  );
+};
+
+// ---------- BoilPot: a pot of water on a flame; `boil` 0..1 = how hard it bubbles, `steam` 0..1 ----------
+export const BoilPot: React.FC<{ x: number; y: number; s?: number; boil?: number; steam?: number; flame?: boolean; water?: string }> = ({ x, y, s = 1, boil = 1, steam = 1, flame = true, water = "#7CC8FF" }) => {
+  const t = useT();
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <g transform={`translate(${x} ${y}) scale(${s})`}>
+        {[0, 1, 2, 3].map((i) => {
+          const k = (t * 0.5 + i / 4) % 1;
+          return <path key={i} d={`M ${-90 + i * 60} ${-40 - k * 200} q 22 -35 0 -70 q -22 -35 0 -70`} stroke="#FFFFFF" strokeWidth={10} fill="none" strokeLinecap="round" opacity={(1 - k) * 0.5 * steam} />;
+        })}
+        {flame && [-70, -25, 20, 65].map((fx, i) => {
+          const fh = 50 + 18 * Math.sin(t * 14 + i * 2);
+          return <path key={i} d={`M ${fx - 18} 150 Q ${fx} ${150 - fh * 2} ${fx + 18} 150 Z`} fill={i % 2 ? "#FFB020" : "#FF6B2C"} opacity={0.9} />;
+        })}
+        <rect x={-150} y={128} width={300} height={16} rx={8} fill="#2A2F3A" />
+        <path d="M -140 -40 L 140 -40 L 120 120 L -120 120 Z" fill="#9AA3B5" stroke="#3A4150" strokeWidth={8} />
+        <rect x={-190} y={-28} width={52} height={20} rx={10} fill="#3A4150" />
+        <rect x={138} y={-28} width={52} height={20} rx={10} fill="#3A4150" />
+        <ellipse cx={0} cy={-40} rx={140} ry={26} fill={water} stroke="#3A4150" strokeWidth={8} />
+        {Array.from({ length: 9 }, (_, i) => {
+          const k = (t * (1.2 + boil * 2.5) + i * 0.37) % 1;
+          const bx = -110 + ((i * 53) % 220);
+          const r = (4 + (i % 3) * 5) * boil * Math.sin(k * Math.PI);
+          return r > 0.5 ? <circle key={i} cx={bx} cy={-40 + ((i * 7) % 14) - 7} r={r * 1.4} fill="#FFFFFF" opacity={0.85} /> : null;
+        })}
+      </g>
+    </svg>
+  );
+};
+
+// ---------- Thermometer: vertical tube; `value` 0..1 fill level, readout text beside the bulb ----------
+export const Thermometer: React.FC<{ x: number; y: number; h?: number; value: number; text?: string; color?: string; mark?: number; markText?: string }> = ({ x, y, h = 420, value, text, color = "#FF5A4E", mark, markText }) => {
+  const top = y - h;
+  const fillH = (h - 40) * Math.max(0, Math.min(1, value));
+  return (
+    <div style={{ position: "absolute", inset: 0 }}>
+      <svg width={1080} height={1920} style={svgFull}>
+        <rect x={x - 30} y={top} width={60} height={h} rx={30} fill="rgba(255,255,255,0.9)" stroke="#2A2F3A" strokeWidth={6} />
+        <rect x={x - 14} y={y - 20 - fillH} width={28} height={fillH + 20} rx={14} fill={color} />
+        <circle cx={x} cy={y + 30} r={52} fill={color} stroke="#2A2F3A" strokeWidth={6} />
+        {[0.25, 0.5, 0.75].map((f) => <line key={f} x1={x + 30} y1={y - 20 - (h - 40) * f} x2={x + 46} y2={y - 20 - (h - 40) * f} stroke="#FFFFFF" strokeWidth={5} />)}
+        {mark !== undefined && <line x1={x - 50} y1={y - 20 - (h - 40) * mark} x2={x + 50} y2={y - 20 - (h - 40) * mark} stroke="#FFD60A" strokeWidth={8} strokeDasharray="14 10" />}
+      </svg>
+      {text && <div style={{ position: "absolute", left: x + 66, top: y - 20 - fillH - 40, fontFamily: FONT, fontWeight: 900, fontSize: 72, color: INK, textShadow: "0 6px 0 rgba(0,0,0,0.35)", whiteSpace: "nowrap" }}>{text}</div>}
+      {markText && mark !== undefined && <div style={{ position: "absolute", left: x - 240, top: y - 20 - (h - 40) * mark - 30, fontFamily: FONT, fontWeight: 800, fontSize: 40, color: "#FFD60A", whiteSpace: "nowrap" }}>{markText}</div>}
+    </div>
+  );
+};
+
+// ---------- AirPress: arrows pushing down onto a surface; `density` 0..1 (thick air vs thin air) ----------
+export const AirPress: React.FC<{ x0: number; x1: number; y: number; density?: number; color?: string; len?: number }> = ({ x0, x1, y, density = 1, color = "#7CF3FF", len = 380 }) => {
+  const t = useT();
+  const n = Math.max(1, Math.round(2 + density * 6));
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      {Array.from({ length: n }, (_, i) => {
+        const ax = x0 + ((x1 - x0) * (i + 0.5)) / n;
+        const k = (t * 0.9 + (i % 3) * 0.33) % 1;
+        const ay = y - len + k * (len - 30);
+        return (
+          <g key={i} opacity={(0.35 + 0.65 * density) * Math.min(1, (1 - k) * 4)}>
+            <line x1={ax} y1={ay - 90} x2={ax} y2={ay} stroke={color} strokeWidth={10 + density * 6} strokeLinecap="round" />
+            <polygon points={`${ax - 22},${ay - 8} ${ax + 22},${ay - 8} ${ax},${ay + 26}`} fill={color} />
+          </g>
+        );
+      })}
+    </svg>
+  );
+};
+
+// ---------- PressureCooker: desi cooker with a whistle; steam jet + jiggle after `whistleAt` ----------
+export const PressureCooker: React.FC<{ x: number; y: number; s?: number; whistleAt?: number }> = ({ x, y, s = 1, whistleAt = 1 }) => {
+  const t = useT();
+  const on = t > whistleAt;
+  const jig = on ? Math.sin(t * 40) * 3 : 0;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <g transform={`translate(${x + jig} ${y}) scale(${s})`}>
+        {on && [0, 1, 2, 3, 4].map((i) => {
+          const k = (t * 1.6 + i / 5) % 1;
+          return <circle key={i} cx={Math.sin(i * 2 + t) * 20 * k} cy={-230 - k * 260} r={20 + k * 50} fill="#FFFFFF" opacity={(1 - k) * 0.6} />;
+        })}
+        <rect x={-170} y={-60} width={340} height={210} rx={40} fill="#C9CFDA" stroke="#3A4150" strokeWidth={8} />
+        <rect x={-160} y={-60} width={40} height={200} rx={20} fill="#FFFFFF" opacity={0.35} />
+        <ellipse cx={0} cy={-62} rx={178} ry={34} fill="#AEB6C5" stroke="#3A4150" strokeWidth={8} />
+        <rect x={-260} y={-90} width={200} height={34} rx={17} fill="#1E1E24" />
+        <rect x={-14} y={-150 + (on ? Math.abs(Math.sin(t * 22)) * -14 : 0)} width={28} height={70} rx={8} fill="#1E1E24" />
+        <circle cx={0} cy={-158 + (on ? Math.abs(Math.sin(t * 22)) * -14 : 0)} r={22} fill="#1E1E24" />
       </g>
     </svg>
   );

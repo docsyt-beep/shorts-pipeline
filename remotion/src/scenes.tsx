@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, interpolate } from "remotion";
 import { clamp, Dust, EASE_IN, EASE_POP, EASE_SOFT, GlowSun, Pill, prog, STD, Title, useT } from "./fx";
 import { Sid } from "./Sid";
-import { Arcs, Badge, ChaiCup, ChoiceCards, CompareBars, Debris, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform } from "./kit";
+import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Debris, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform } from "./kit";
 import { FONT, HIGHLIGHT } from "./theme";
 
 export type SceneProps = { dur: number; accent: string; talking: [number, number][] };
@@ -659,6 +659,183 @@ const PoleTwist: React.FC<SceneProps> = ({ dur, talking }) => {
   );
 };
 
+// ================= Short 004: Everest par chai =================
+const SNOW = "#EAF4FF", PALE = "#D9B98A";
+
+// Snow blowing sideways (wind on the peak), reuses SpeedLines-like motion with dots.
+const Snow: React.FC<{ count?: number; speed?: number; seed?: number }> = ({ count = 40, speed = 520, seed = 1 }) => {
+  const t = useT();
+  return (
+    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+      {Array.from({ length: count }, (_, i) => {
+        const k = i * 89 + seed * 13;
+        const x = (((k * 29) % 1300) + t * speed * (0.6 + (i % 4) * 0.2)) % 1300 - 110;
+        const y = ((k * 61) % 1300) + 120 + Math.sin(t * 2 + i) * 30 + t * 40 * (i % 3);
+        return <circle key={i} cx={x} cy={y % 1400} r={3 + (i % 4) * 2} fill={SNOW} opacity={0.75} />;
+      })}
+    </svg>
+  );
+};
+
+// Hook: a pot boils hard on the windy Everest summit, yet the chai next to it is pale.
+const EverestHook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const cam = interpolate(t, [0, 3], [1.12, 1], { ...clamp, easing: EASE_SOFT });
+  return (
+    <AbsoluteFill>
+      <div style={{ position: "absolute", inset: 0, transform: `scale(${cam})` }}>
+        <Sky top="#1B2B6B" bottom="#7FA8E0" />
+        <Mountain x={540} base={1300} w={1100} h={900} color="#4E5D80" />
+        <BoilPot x={330} y={980} s={0.95} boil={1} />
+        <ChaiCup x={640} y={1010} s={0.9} tint={PALE} steam={0.6} />
+      </div>
+      <Snow count={46} speed={620} seed={2} />
+      <Title words={["EVEREST", "PAR", "CHAI?"]} y={150} size={100} highlight={[2]} start={0} />
+      <Pill text="UBAL RAHA HAI..." x={90} y={330} color="#7CF3FF" start={0.4} />
+      <Pill text="PAR PHEEKI!" x={430} y={450} color="#FF6B6B" start={1.6} from="right" />
+      <Sid x={830} y={1200} size={220} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 2.2, pose: "think", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Home: pot boils at 100 C, thermometer climbs, chai is kadak.
+const HomeBoil: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const v = interpolate(t, [0.2, 1.6], [0.2, 1], { ...clamp, easing: EASE_POP });
+  return (
+    <AbsoluteFill>
+      <Sky top="#FF9F5A" bottom="#7A2E3A" />
+      <BoilPot x={360} y={860} s={1.05} boil={v} />
+      <Thermometer x={160} y={1050} h={520} value={v * 0.9} text={`${Math.round(v * 100)}°C`} />
+      <ChaiCup x={700} y={720} s={0.8} slosh={2} />
+      <Title words={["GHAR", "PAR"]} y={150} size={104} highlight={[0]} />
+      <Pill text="CHAI: KADAK ✓" x={430} y={960} color="#34C759" start={1.9} from="right" />
+      <Sid x={830} y={1200} size={210} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: 2.0, pose: "cheer", face: "laugh" }]} />
+      <Dust count={16} seed={41} color="#FFE2B8" />
+    </AbsoluteFill>
+  );
+};
+
+// Air pressure: thick arrows press down on the water surface.
+const AirPush: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const push = Math.max(1.6, total * 0.45);
+  return (
+    <AbsoluteFill>
+      <Sky top="#1E5AA8" bottom="#0B1E4A" />
+      <AirPress x0={150} x1={720} y={800} density={1} />
+      <BoilPot x={430} y={860} s={1.1} boil={t < push ? 0.6 : 0.25} steam={0.4} />
+      <Title words={["HAWA", "DABAATI", "HAI"]} y={150} size={92} highlight={[1]} />
+      <Pill text="BUBBLES: MUSHKIL" x={110} y={1080} color="#FF6B6B" start={push} />
+      <Sid x={850} y={1200} size={200} talking={talking} enter="slide" keys={[{ at: 0, pose: "lookUp", face: "think" }, { at: push, pose: "pointLeft", face: "smile" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Everest rises with a height counter; air arrows thin out on top.
+const EverestHeight: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const g = interpolate(t, [0, 1.8], [0.15, 1], { ...clamp, easing: EASE_IN });
+  const thinAt = Math.max(2.0, total * 0.55);
+  return (
+    <AbsoluteFill>
+      <Sky top="#0E1A4A" bottom="#5D86C8" />
+      <Stars seed={13} drift={2} />
+      <Mountain x={420} base={1300} w={900} h={900} grow={g} />
+      <AirPress x0={160} x1={680} y={420} density={t < thinAt ? 0.6 : 0.05} len={220} color="#BFE6FF" />
+      <Title words={[`${Math.round(g * 8849).toLocaleString("en-IN")}`, "METER"]} y={150} size={104} highlight={[0]} start={0} />
+      <Pill text="HAWA PATLI!" x={560} y={560} color="#7CF3FF" start={thinAt} from="right" />
+      <Snow count={24} speed={420} seed={5} />
+      <Sid x={840} y={1210} size={200} talking={talking} enter="hop" keys={[{ at: 0, pose: "lookUp", face: "shock" }, { at: thinAt, pose: "pointLeft", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Thin air: water boils already at 68 C.
+const Boil68: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const v = interpolate(t, [0.2, 1.4], [0.2, 0.68], { ...clamp, easing: EASE_SOFT });
+  const hit = Math.max(1.5, total * 0.4);
+  return (
+    <AbsoluteFill>
+      <Sky top="#2B3F7A" bottom="#9DB8E8" />
+      <Mountain x={540} base={1500} w={1300} h={700} flag={false} color="#6A7A9C" />
+      <AirPress x0={260} x1={760} y={640} density={0.1} len={200} color="#BFE6FF" />
+      <BoilPot x={520} y={900} s={1} boil={t > hit ? 1 : 0.2} />
+      <Thermometer x={160} y={1060} h={520} value={v * 0.9} text={`${Math.round(v * 100)}°C`} mark={0.9} markText="100" />
+      <Title words={["SIRF", "68°C!"]} y={150} size={110} highlight={[1]} start={hit - 0.4} />
+      <Badge x={820} y={700} text="UBAL GAYA!" color="#FF6B6B" at={hit} r={105} />
+      <Snow count={20} speed={380} seed={8} />
+      <Sid x={850} y={1210} size={200} talking={talking} keys={[{ at: 0, pose: "think", face: "think" }, { at: hit, pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Tea leaves need ~100 C; re-hook badge teases the jugaad.
+const Leaf100: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const re = Math.max(1.8, total * 0.5);
+  return (
+    <AbsoluteFill>
+      <Sky top="#2F6B3A" bottom="#0E2A16" />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        {Array.from({ length: 10 }, (_, i) => {
+          const y = ((i * 157 + t * 160) % 1100) + 250;
+          const x = 120 + ((i * 263) % 760) + Math.sin(t * 2 + i) * 40;
+          return <ellipse key={i} cx={x} cy={y} rx={34} ry={16} fill="#5FBF5A" transform={`rotate(${t * 90 + i * 40} ${x} ${y})`} opacity={0.75} />;
+        })}
+      </svg>
+      <ChaiCup x={430} y={860} s={1.2} slosh={3} />
+      <Thermometer x={160} y={1060} h={520} value={0.9} text="~100°C" color="#FF5A4E" />
+      <Title words={["PATTI", "KO", "CHAHIYE"]} y={150} size={92} highlight={[0]} />
+      <Badge x={780} y={560} text="JUGAAD AAGE!" color={HIGHLIGHT} at={re} r={115} />
+      <Sid x={840} y={1210} size={200} talking={talking} enter="slide" keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: re, pose: "think", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// 68 C vs 100 C: flavour bars and two cups, the 68 one pale.
+const WeakChai: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const x = Math.max(1.8, total * 0.55);
+  return (
+    <AbsoluteFill>
+      <Sky top="#5A2A1A" bottom="#1E0E0A" />
+      <ChaiCup x={290} y={560} s={0.85} />
+      <ChaiCup x={700} y={560} s={0.85} tint={PALE} steam={0.3} />
+      <CompareBars x={170} y={1150} h={380} bw={220} gap={190} items={[{ label: "100°C", value: 1, color: "#B5651D", at: 0.3 }, { label: "68°C", value: 0.4, color: PALE, at: 0.8 }]} />
+      <Title words={["FLAVOUR", "KAM!"]} y={150} size={100} highlight={[1]} />
+      <XMark x={700} y={560} size={150} at={x} />
+      <Sid x={880} y={1220} size={180} talking={talking} enter="hop" keys={[{ at: 0, pose: "think", face: "think" }, { at: x, pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Payoff: the pressure cooker raises the pressure, so the water gets hotter; whistle!
+const CookerTwist: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const w = Math.min(1.6, total * 0.35);
+  const v = interpolate(t, [w, w + 1.2], [0.6, 0.98], { ...clamp, easing: EASE_POP });
+  return (
+    <AbsoluteFill>
+      <Sky top="#3A1E7A" bottom="#120A33" />
+      <Mountain x={540} base={1500} w={1400} h={600} flag={false} color="#2C3560" />
+      <PressureCooker x={470} y={860} s={1.15} whistleAt={w} />
+      <Thermometer x={150} y={1080} h={480} value={v} text={t > w + 0.6 ? "ZYADA GARAM" : ""} color="#FF5A4E" />
+      <Title words={["PRESSURE", "COOKER!"]} y={150} size={100} highlight={[1]} start={0} />
+      <Pill text="ANDAR DABAAV ↑" x={420} y={1040} color="#7CF3FF" start={w + 0.3} from="right" />
+      <Sid x={860} y={1220} size={190} talking={talking} enter="hop" keys={[{ at: 0, pose: "point", face: "laugh" }, { at: w + 0.8, pose: "cheer", face: "laugh" }]} />
+      <Dust count={24} seed={44} color="#FFD60A" />
+    </AbsoluteFill>
+  );
+};
+
 // Generic two-choice outro; options come from the factory so each Short can reuse it.
 const makeChoiceOutro = (options: [string, string]): React.FC<SceneProps> => ({ talking }) => (
   <AbsoluteFill>
@@ -672,6 +849,15 @@ const makeChoiceOutro = (options: [string, string]): React.FC<SceneProps> => ({ 
 );
 
 export const SCENES: Record<string, React.FC<SceneProps>> = {
+  everestHook: EverestHook,
+  homeBoil: HomeBoil,
+  airPush: AirPush,
+  everestHeight: EverestHeight,
+  boil68: Boil68,
+  leaf100: Leaf100,
+  weakChai: WeakChai,
+  cookerTwist: CookerTwist,
+  outro004: makeChoiceOutro(["Black hole mein gire toh?", "Sote waqt jhatka kyun?"]),
   earthHook: EarthHook,
   earthSpin: EarthSpin,
   speedGauge: SpeedGauge,
