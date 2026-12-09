@@ -690,7 +690,7 @@ const EverestHook: React.FC<SceneProps> = ({ talking }) => {
         <ChaiCup x={640} y={1010} s={0.9} tint={PALE} steam={0.6} />
       </div>
       <Snow count={46} speed={620} seed={2} />
-      <Title words={["EVEREST", "PAR", "CHAI?"]} y={150} size={80} highlight={[2]} start={0} />
+      <Title words={["EVEREST", "PAR", "CHAI?"]} y={150} size={76} highlight={[2]} start={0} />
       <Pill text="UBAL RAHA HAI..." x={90} y={300} color="#7CF3FF" start={0.4} />
       <Pill text="PAR PHEEKI!" x={500} y={410} color="#FF6B6B" start={1.6} from="right" />
       <Sid x={830} y={1200} size={220} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 2.2, pose: "think", face: "think" }]} />
@@ -825,12 +825,12 @@ const CookerTwist: React.FC<SceneProps> = ({ dur, talking }) => {
   return (
     <AbsoluteFill>
       <Sky top="#3A1E7A" bottom="#120A33" />
-      <Mountain x={540} base={1500} w={1400} h={600} flag={false} color="#2C3560" />
+      <Mountain x={540} base={1500} w={1400} h={520} flag={false} color="#2C3560" />
       <PressureCooker x={590} y={920} s={1.0} whistleAt={w} />
       <Thermometer x={150} y={1000} h={480} value={v} color="#FF5A4E" />
-      <Title words={["PRESSURE", "COOKER!"]} y={150} size={92} highlight={[1]} start={0} />
-      <Pill text="ANDAR DABAAV ↑" x={290} y={1060} color="#7CF3FF" start={w + 0.3} />
-      <Pill text="ZYADA GARAM!" x={290} y={1170} color="#FF6B6B" start={w + 0.9} />
+      <Title words={["PRESSURE", "COOKER!"]} y={150} size={78} highlight={[1]} start={0} />
+      <Pill text="ANDAR DABAAV ↑" x={230} y={1060} color="#7CF3FF" start={w + 0.3} />
+      <Pill text="ZYADA GARAM!" x={230} y={1170} color="#FF6B6B" start={w + 0.9} />
       <Sid x={860} y={1220} size={190} talking={talking} enter="hop" keys={[{ at: 0, pose: "point", face: "laugh" }, { at: w + 0.8, pose: "cheer", face: "laugh" }]} />
       <Dust count={24} seed={44} color="#FFD60A" />
     </AbsoluteFill>

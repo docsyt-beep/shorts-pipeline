@@ -16,3 +16,10 @@
 - Hook check: line 1 open loop ("ubal raha hai, phir bhi chai PHEEKI! Kyun?"), frame 1 = boiling pot on a snowy, windy Everest with pale chai and camera push-in,
   title by 0.5 s, re-hook "JUGAAD AAGE!" badge + line in scene 5 (of 9), two numbered choices at the end.
 - Facts: Live Science/LPI (8,849 m, ~68 C), USDA FSIS (lower pressure -> lower boiling point; pressure cooker raises it), Univ. of Melbourne (black tea 98-100 C).
+
+## Round 2 (render 32a5614 -> output 56e315f)
+- Automatic checks: passed (36.9 s, -14.0 LUFS). Voice match 0.73-0.95 (all >= 0.7). Numbers now heard right ("9,000", "sixty-eight"), re-hook clear.
+- Voice: scene 6 stuttered ("poora nahi poora nahi poora nahi") even though it scored 0.77 -> simpler line "Itni kam GARMI mein FLAVOUR kam nikalta hai. Chai PHEEKI!". Full re-voice.
+- Visual check (self, all frames): round-1 fixes confirmed (hook title on one line, labels apart, air title inside the frame, arrows below the 8,849 title,
+  "100" mark visible, bars clear of Sid, cooker scene uncluttered).
+  New: "PRESSURE COOKER!" now on one line ran to about x 1000 -> smaller; hook title right edge ~x 950 -> slightly smaller; cooker labels nudged left away from Sid.
