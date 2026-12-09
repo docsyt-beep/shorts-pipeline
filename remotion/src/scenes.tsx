@@ -913,11 +913,11 @@ const BhNoodle: React.FC<SceneProps> = ({ talking }) => {
     <AbsoluteFill>
       <Sky top={VOID_TOP} bottom={VOID_BOT} />
       <Stars seed={29} drift={3} />
-      <BlackHole id="bh5" x={460} y={1180} r={90} infall={14} spin={1.2} />
-      <Astronaut x={460} y={720} s={1.15} stretch={st} />
+      <BlackHole id="bh5" x={700} y={1180} r={90} infall={14} spin={1.2} />
+      <Astronaut x={700} y={720} s={1.15} stretch={st} />
       <Title words={["NOODLE", "BAN", "GAYE!"]} y={150} size={92} highlight={[0]} />
-      <Pill text="SPAGHETTIFICATION" x={560} y={420} color={HIGHLIGHT} start={1.4} from="right" />
-      <Sid x={810} y={1200} size={200} talking={talking} keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 2.0, pose: "pointLeft", face: "laugh" }]} />
+      <Pill text="SPAGHETTIFICATION" x={70} y={330} color={HIGHLIGHT} start={1.4} />
+      <Sid x={200} y={1200} size={200} talking={talking} keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 2.0, pose: "point", face: "laugh" }]} />
     </AbsoluteFill>
   );
 };
@@ -975,7 +975,7 @@ const BhBigTwist: React.FC<SceneProps> = ({ dur, talking }) => {
       <Title words={["TWIST!"]} y={150} size={116} highlight={[0]} />
       <Pill text="MILKY WAY KA DIL" x={250} y={300} color="#BF5AF2" start={0.4} />
       <Pill text="SAHI SALAMAT ANDAR!" x={90} y={1080} color="#7CF3FF" start={hit} />
-      {t > hit + 0.4 ? <div style={{ position: "absolute", left: 340, width: 400, top: 680, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 92, color: HIGHLIGHT, textShadow: "0 0 30px #000" }}>{left.toFixed(1)}s</div> : null}
+      {t > hit + 0.4 ? <div style={{ position: "absolute", left: 340, width: 400, top: 890, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 92, color: HIGHLIGHT, textShadow: "0 0 30px #000" }}>{left.toFixed(1)}s</div> : null}
       <Sid x={810} y={1200} size={200} talking={talking} enter="hop" keys={[{ at: 0, pose: "pointLeft", face: "think" }, { at: hit, pose: "shock", face: "shock" }]} />
     </AbsoluteFill>
   );
