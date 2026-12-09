@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, interpolate } from "remotion";
 import { clamp, Dust, EASE_IN, EASE_POP, EASE_SOFT, GlowSun, Pill, prog, STD, Title, useT } from "./fx";
 import { Sid } from "./Sid";
-import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Debris, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform } from "./kit";
+import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Arrow, Astronaut, BlackHole, Debris, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform } from "./kit";
 import { FONT, HIGHLIGHT } from "./theme";
 
 export type SceneProps = { dur: number; accent: string; talking: [number, number][] };
@@ -837,6 +837,150 @@ const CookerTwist: React.FC<SceneProps> = ({ dur, talking }) => {
   );
 };
 
+
+// ================= Short 005: falling into a black hole =================
+const VOID_TOP = "#0B0620", VOID_BOT = "#020108";
+
+// Hook: a glowing black hole spins; an astronaut falls in and starts to stretch like a noodle.
+const BhHook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const k = Math.min(1, t / 4);
+  return (
+    <AbsoluteFill>
+      <Sky top={VOID_TOP} bottom={VOID_BOT} />
+      <Stars seed={13} drift={4} />
+      <BlackHole id="bh1" x={500} y={760} r={150} infall={22} spin={1.3} />
+      <Astronaut x={860 - 230 * k} y={430 + 230 * k} s={0.9} stretch={1 + 2.2 * k} rot={-35} />
+      <Title words={["BLACK", "HOLE", "="]} y={150} size={96} start={0} />
+      <Title words={["NOODLE?!"]} y={262} size={108} highlight={[0]} start={0.15} />
+      <Badge x={210} y={1080} text="TWIST!" color={HIGHLIGHT} at={1.6} r={100} />
+      <Sid x={810} y={1190} size={220} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 2.4, pose: "pointLeft", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Gravity: sparks spiral in, arrows point inward from all sides.
+const BhPull: React.FC<SceneProps> = ({ talking }) => (
+  <AbsoluteFill>
+    <Sky top={VOID_TOP} bottom={VOID_BOT} />
+    <Stars seed={17} drift={2} />
+    <BlackHole id="bh2" x={540} y={720} r={120} infall={40} spin={1} />
+    <Arrow x1={130} y1={420} x2={330} y2={560} color="#FF8A3D" start={0.4} />
+    <Arrow x1={950} y1={420} x2={750} y2={560} color="#FF8A3D" start={0.7} />
+    <Arrow x1={130} y1={1040} x2={330} y2={880} color="#FF8A3D" start={1.0} />
+    <Title words={["GRAVITY:"]} y={150} size={92} start={0} />
+    <Title words={["ZABARDAST!"]} y={255} size={96} highlight={[0]} start={0.2} />
+    <Sid x={810} y={1190} size={220} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "think" }, { at: 2.0, pose: "shock", face: "shock" }]} />
+  </AbsoluteFill>
+);
+
+// Event horizon: a dashed ring appears; the astronaut drifts in and vanishes.
+const BhHorizon: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const k = interpolate(t, [0.6, 3.0], [0, 1], { ...clamp, easing: EASE_SOFT });
+  return (
+    <AbsoluteFill>
+      <Sky top={VOID_TOP} bottom={VOID_BOT} />
+      <Stars seed={19} drift={2} />
+      <BlackHole id="bh3" x={540} y={720} r={170} horizon={prog(t, 0.3, 0.6)} spin={0.8} />
+      <Astronaut x={900 - 330 * k} y={460 + 230 * k} s={0.7} opacity={1 - interpolate(k, [0.7, 1], [0, 1], clamp)} rot={-30} />
+      <Title words={["POINT", "OF", "NO", "RETURN"]} y={150} size={80} highlight={[2, 3]} />
+      <Pill text="EVENT HORIZON" x={90} y={1040} color="#7CF3FF" start={0.5} />
+      <Sid x={810} y={1200} size={210} talking={talking} enter="slide" keys={[{ at: 0, pose: "pointLeft", face: "think" }, { at: 2.2, pose: "think", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Feet vs head: a big pull arrow at the feet, a small one at the head.
+const BhStretch: React.FC<SceneProps> = ({ talking }) => (
+  <AbsoluteFill>
+    <Sky top={VOID_TOP} bottom={VOID_BOT} />
+    <Stars seed={23} drift={2} />
+    <BlackHole id="bh4" x={540} y={1150} r={110} spin={1} />
+    <Astronaut x={540} y={600} s={1.4} />
+    <Arrow x1={720} y1={420} x2={720} y2={500} color="#7CF3FF" width={12} start={0.5} label="KAM" />
+    <Arrow x1={620} y1={760} x2={620} y2={980} color="#FF6B6B" width={22} start={1.0} label="ZYADA" />
+    <Title words={["PAIR", "vs", "SAR"]} y={150} size={100} highlight={[0]} />
+    <Sid x={150} y={1190} size={190} talking={talking} keys={[{ at: 0, pose: "point", face: "think" }, { at: 1.8, pose: "shock", face: "shock" }]} />
+  </AbsoluteFill>
+);
+
+// Spaghettification: the astronaut stretches into a noodle.
+const BhNoodle: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const st = interpolate(t, [0.2, 2.6], [1, 3.4], { ...clamp, easing: EASE_IN });
+  return (
+    <AbsoluteFill>
+      <Sky top={VOID_TOP} bottom={VOID_BOT} />
+      <Stars seed={29} drift={3} />
+      <BlackHole id="bh5" x={460} y={1180} r={90} infall={14} spin={1.2} />
+      <Astronaut x={460} y={720} s={1.15} stretch={st} />
+      <Title words={["NOODLE", "BAN", "GAYE!"]} y={150} size={92} highlight={[0]} />
+      <Pill text="SPAGHETTIFICATION" x={560} y={420} color={HIGHLIGHT} start={1.4} from="right" />
+      <Sid x={810} y={1200} size={200} talking={talking} keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 2.0, pose: "pointLeft", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Seen from far away: the faller slows, reddens and freezes at the horizon. Re-hook badge.
+const BhFreeze: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const k = 1 - Math.exp(-t * 1.3);
+  const re = Math.max(1.8, total * 0.55);
+  return (
+    <AbsoluteFill>
+      <Sky top={VOID_TOP} bottom={VOID_BOT} />
+      <Stars seed={31} drift={1} />
+      <BlackHole id="bh6" x={620} y={700} r={130} horizon={1} spin={0.6} />
+      <Astronaut x={930 - 145 * k} y={420 + 145 * k} s={0.65} rot={-30} tint={mix("#FFFFFF", "#FF7A6B", k)} opacity={1 - 0.45 * k} />
+      <Title words={["FREEZE!"]} y={150} size={110} highlight={[0]} />
+      <Pill text="slow... slow... ruk gaya!" x={90} y={1000} color="#7CF3FF" start={0.9} />
+      <Badge x={260} y={470} text="TWIST AAGE!" color={HIGHLIGHT} at={re} r={105} />
+      <Sid x={180} y={1200} size={190} talking={talking} keys={[{ at: 0, pose: "lookUp", face: "think" }, { at: re, pose: "think", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Small black hole: the astronaut is torn apart before it even reaches the horizon.
+const BhSmall: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const k = interpolate(t, [0.2, 2.2], [0, 1], { ...clamp, easing: EASE_IN });
+  return (
+    <AbsoluteFill>
+      <Sky top="#1A0612" bottom={VOID_BOT} />
+      <Stars seed={37} drift={2} />
+      <BlackHole id="bh7" x={540} y={860} r={60} horizon={1} spin={1.6} infall={10} />
+      <Astronaut x={540} y={360 + 300 * k} s={0.9} stretch={1 + 5 * k * k} opacity={1 - interpolate(k, [0.75, 1], [0, 1], clamp)} />
+      <Title words={["CHHOTA", "BLACK", "HOLE"]} y={150} size={84} highlight={[0]} />
+      <Pill text="HORIZON SE PEHLE HI!" x={90} y={1060} color="#FF6B6B" start={1.6} />
+      <Sid x={810} y={1200} size={200} talking={talking} keys={[{ at: 0, pose: "think", face: "think" }, { at: 1.8, pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Payoff: in a giant black hole you cross the horizon in one piece... then 12.8 seconds.
+const BhBigTwist: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const hit = Math.min(2.2, total * 0.45);
+  const k = interpolate(t, [0.2, hit], [0, 1], { ...clamp, easing: EASE_SOFT });
+  const left = Math.max(0, 12.8 - Math.max(0, t - hit));
+  return (
+    <AbsoluteFill>
+      <Sky top="#120A2E" bottom={VOID_BOT} />
+      <Stars seed={41} drift={1} />
+      <BlackHole id="bh8" x={540} y={780} r={250} horizon={1} spin={0.5} />
+      <Astronaut x={880 - 340 * k} y={360 + 400 * k} s={0.85} rot={-25 + 25 * k} />
+      <Title words={["TWIST!"]} y={150} size={116} highlight={[0]} />
+      <Pill text="MILKY WAY KA DIL" x={250} y={300} color="#BF5AF2" start={0.4} />
+      <Pill text="SAHI SALAMAT ANDAR!" x={90} y={1080} color="#7CF3FF" start={hit} />
+      {t > hit + 0.4 ? <div style={{ position: "absolute", left: 340, width: 400, top: 680, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 92, color: HIGHLIGHT, textShadow: "0 0 30px #000" }}>{left.toFixed(1)}s</div> : null}
+      <Sid x={810} y={1200} size={200} talking={talking} enter="hop" keys={[{ at: 0, pose: "pointLeft", face: "think" }, { at: hit, pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
 // Generic two-choice outro; options come from the factory so each Short can reuse it.
 const makeChoiceOutro = (options: [string, string]): React.FC<SceneProps> => ({ talking }) => (
   <AbsoluteFill>
@@ -850,6 +994,15 @@ const makeChoiceOutro = (options: [string, string]): React.FC<SceneProps> => ({ 
 );
 
 export const SCENES: Record<string, React.FC<SceneProps>> = {
+  bhHook: BhHook,
+  bhPull: BhPull,
+  bhHorizon: BhHorizon,
+  bhStretch: BhStretch,
+  bhNoodle: BhNoodle,
+  bhFreeze: BhFreeze,
+  bhSmall: BhSmall,
+  bhBigTwist: BhBigTwist,
+  outro005: makeChoiceOutro(["Sote waqt jhatka?", "Bermuda ka sach?"]),
   everestHook: EverestHook,
   homeBoil: HomeBoil,
   airPush: AirPush,

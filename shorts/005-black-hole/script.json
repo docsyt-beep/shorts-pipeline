@@ -1,0 +1,69 @@
+{
+  "id": "005-black-hole",
+  "title": "Black hole mein gire toh kya hoga? 🕳️ #shorts",
+  "category": "space",
+  "description": "Black hole mein gir gaye toh kya hoga? Noodle ban jaaoge — par bade black hole mein ek twist hai. NASA ke simulation se 45 second mein samjho.\n\n#science #hinglish #facts #space",
+  "tags": [
+    "black hole mein gire toh kya hoga",
+    "what happens if you fall into a black hole",
+    "spaghettification",
+    "event horizon",
+    "science in hindi",
+    "space facts hindi",
+    "hinglish facts"
+  ],
+  "sources": [
+    "Infalling objects stretch out like noodles, a process astrophysicists call spaghettification; it is caused by the difference in gravity across the object (stronger on the near end) - NASA Science, 'New NASA Black Hole Visualization Takes Viewers Beyond the Brink' (science.nasa.gov/universe/black-holes/supermassive-black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/)",
+    "The event horizon is a black hole's point of no return - NASA Science (same article)",
+    "To anyone observing from afar, an infalling camera would never quite reach the horizon: its image would slow and then seem to freeze just shy of it - NASA Science (same article)",
+    "Stellar-mass black holes (up to about 30 suns) tear apart approaching objects before they reach the horizon; 'if you have the choice, you want to fall into a supermassive black hole' - NASA Science (same article)",
+    "In NASA's simulation of a supermassive black hole of 4.3 million suns, like the one at the centre of the Milky Way, once the camera crosses the horizon its destruction by spaghettification is just 12.8 seconds away - NASA Science (same article)"
+  ],
+  "scenes": [
+    {
+      "visual": "bhHook",
+      "tts": "ब्लैक होल में गिरे तो नूडल बन जाओगे! पर बड़े ब्लैक होल में ट्विस्ट है!",
+      "caption": "Black hole mein gire toh NOODLE ban jaaoge! Par BADE black hole mein twist hai!"
+    },
+    {
+      "visual": "bhPull",
+      "tts": "ब्लैक होल के पास ग्रैविटी इतनी ज़बरदस्त है, कि सब कुछ अंदर खिंच जाता है।",
+      "caption": "Black hole ke paas GRAVITY itni zabardast hai, ki sab kuch andar khinch jaata hai."
+    },
+    {
+      "visual": "bhHorizon",
+      "tts": "इसकी बाउंड्री को कहते हैं इवेंट होराइज़न। यहाँ से वापसी नहीं होती।",
+      "caption": "Iski boundary ko kehte hain EVENT HORIZON. Yahan se WAAPSI nahi hoti."
+    },
+    {
+      "visual": "bhStretch",
+      "tts": "अगर पैर पहले गिरे, तो पैरों पर ग्रैविटी सिर से काफ़ी ज़्यादा लगेगी।",
+      "caption": "Agar pair pehle gire, toh PAIRON par gravity sar se kaafi ZYADA lagegi."
+    },
+    {
+      "visual": "bhNoodle",
+      "tts": "बॉडी नूडल जैसी लंबी खिंच जाएगी। साइंटिस्ट्स इसे स्पेगेटिफ़िकेशन कहते हैं।",
+      "caption": "Body NOODLE jaisi lambi khinch jaayegi. Scientists ise SPAGHETTIFICATION kehte hain."
+    },
+    {
+      "visual": "bhFreeze",
+      "tts": "दूर खड़े दोस्त को तुम होराइज़न पर रुके हुए दिखोगे। और एंड में एक ट्विस्ट है।",
+      "caption": "Door khade dost ko tum horizon par RUKE hue dikhoge. Aur end mein ek TWIST hai..."
+    },
+    {
+      "visual": "bhSmall",
+      "tts": "छोटे ब्लैक होल तुम्हें होराइज़न से पहले ही तोड़ देते हैं।",
+      "caption": "CHHOTE black hole tumhe horizon se pehle hi TOD dete hain."
+    },
+    {
+      "visual": "bhBigTwist",
+      "tts": "पर मिल्की वे के बीच वाले बड़े ब्लैक होल में, तुम होराइज़न पार कर लोगे! फिर बस लगभग तेरह सेकंड।",
+      "caption": "Par Milky Way ke beech wale BADE black hole mein, tum horizon PAAR kar loge! Phir bas lagbhag 13 SECOND."
+    },
+    {
+      "visual": "outro005",
+      "tts": "अगला शॉर्ट: नंबर वन, सोते वक़्त झटका क्यों? या नंबर टू, बरमूडा ट्रायंगल का सच? कमेंट में वन या टू लिखो!",
+      "caption": "Agla Short: number 1) Sote waqt JHATKA kyun? Ya number 2) BERMUDA Triangle ka sach? Comment mein 1 ya 2 likho!"
+    }
+  ]
+}

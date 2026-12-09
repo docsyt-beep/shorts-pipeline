@@ -563,3 +563,86 @@ export const PressureCooker: React.FC<{ x: number; y: number; s?: number; whistl
     </svg>
   );
 };
+
+// ================= Added for Short 005 (reusable: black hole, astronaut, gravity arrow) =================
+
+// ---------- BlackHole: shadow + photon ring + spinning, lensed accretion disk; optional infalling sparks and horizon ring ----------
+export const BlackHole: React.FC<{ x: number; y: number; r: number; id: string; spin?: number; infall?: number; horizon?: number; disk?: [string, string, string] }> = ({ x, y, r, id, spin = 1, infall = 0, horizon = 0, disk = ["#FF5E3A", "#FFE29A", "#FF8A3D"] }) => {
+  const t = useT();
+  const off = -t * 260 * spin;
+  const big = r * 8;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <defs>
+        <radialGradient id={`${id}g`} cx="50%" cy="50%" r="50%"><stop offset="0.25" stopColor={disk[2]} stopOpacity="0.35" /><stop offset="1" stopColor={disk[2]} stopOpacity="0" /></radialGradient>
+        <linearGradient id={`${id}d`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor={disk[0]} /><stop offset="0.5" stopColor={disk[1]} /><stop offset="1" stopColor={disk[2]} /></linearGradient>
+        <clipPath id={`${id}top`}><rect x={-big} y={-big} width={big * 2} height={big} /></clipPath>
+        <clipPath id={`${id}bot`}><rect x={-big} y={0} width={big * 2} height={big} /></clipPath>
+        <filter id={`${id}b`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={r * 0.08} /></filter>
+      </defs>
+      <g transform={`translate(${x} ${y})`}>
+        <circle r={r * 3.4} fill={`url(#${id}g)`} />
+        {/* back half of the disk and the lensed arc over the top */}
+        <g clipPath={`url(#${id}top)`}>
+          <ellipse rx={r * 2.7} ry={r * 0.55} fill="none" stroke={`url(#${id}d)`} strokeWidth={r * 0.36} opacity={0.85} />
+          <ellipse rx={r * 2.7} ry={r * 0.55} fill="none" stroke="#FFFFFF" strokeWidth={r * 0.05} strokeDasharray={`${r * 0.5} ${r * 0.35}`} strokeDashoffset={off} opacity={0.4} />
+        </g>
+        <ellipse rx={r * 1.42} ry={r * 1.3} fill="none" stroke={`url(#${id}d)`} strokeWidth={r * 0.2} opacity={0.75} filter={`url(#${id}b)`} />
+        <circle r={r} fill="#000000" />
+        <circle r={r * 1.04} fill="none" stroke="#FFF1CC" strokeWidth={Math.max(3, r * 0.03)} opacity={0.9 + 0.1 * Math.sin(t * 6)} />
+        {horizon > 0 ? <circle r={r * 1.18} fill="none" stroke="#7CF3FF" strokeWidth={8} strokeDasharray="24 16" strokeDashoffset={-t * 40} opacity={horizon} /> : null}
+        {/* front half of the disk */}
+        <g clipPath={`url(#${id}bot)`}>
+          <ellipse rx={r * 2.7} ry={r * 0.55} fill="none" stroke={`url(#${id}d)`} strokeWidth={r * 0.36} />
+          <ellipse rx={r * 2.7} ry={r * 0.55} fill="none" stroke="#FFFFFF" strokeWidth={r * 0.05} strokeDasharray={`${r * 0.5} ${r * 0.35}`} strokeDashoffset={off} opacity={0.5} />
+        </g>
+        {Array.from({ length: infall }, (_, i) => {
+          const k = (t * 0.35 + i / infall) % 1;
+          const rad = r * (4.6 - 3.5 * k);
+          const a = i * 2.4 + k * 7;
+          return <circle key={i} cx={Math.cos(a) * rad} cy={Math.sin(a) * rad * 0.5} r={4 + (i % 3) * 2} fill={i % 2 ? "#FFE29A" : "#FFFFFF"} opacity={Math.min(1, (1 - k) * 2)} />;
+        })}
+      </g>
+    </svg>
+  );
+};
+
+// ---------- Astronaut: a small spacesuit figure; `stretch` > 1 makes it long and thin (spaghettification) ----------
+export const Astronaut: React.FC<{ x: number; y: number; s?: number; stretch?: number; rot?: number; opacity?: number; tint?: string }> = ({ x, y, s = 1, stretch = 1, rot = 0, opacity = 1, tint = "#FFFFFF" }) => {
+  const t = useT();
+  const bob = Math.sin(t * 2.2) * 6;
+  return (
+    <svg width={1080} height={1920} style={{ ...svgFull, opacity }}>
+      <g transform={`translate(${x} ${y + bob}) rotate(${rot}) scale(${s / Math.sqrt(stretch)} ${s * stretch})`}>
+        <rect x={-34} y={-30} width={68} height={86} rx={26} fill={tint} stroke="#2B2F4A" strokeWidth={5} />
+        <rect x={-48} y={-18} width={18} height={56} rx={9} fill="#C9D2E8" stroke="#2B2F4A" strokeWidth={4} />
+        <rect x={-30} y={52} width={24} height={44} rx={10} fill={tint} stroke="#2B2F4A" strokeWidth={5} />
+        <rect x={6} y={52} width={24} height={44} rx={10} fill={tint} stroke="#2B2F4A" strokeWidth={5} />
+        <rect x={-58} y={-10} width={20} height={50} rx={10} fill={tint} stroke="#2B2F4A" strokeWidth={5} transform="rotate(20 -48 -10)" />
+        <rect x={38} y={-10} width={20} height={50} rx={10} fill={tint} stroke="#2B2F4A" strokeWidth={5} transform="rotate(-20 48 -10)" />
+        <circle cx={0} cy={-62} r={38} fill={tint} stroke="#2B2F4A" strokeWidth={5} />
+        <ellipse cx={4} cy={-62} rx={26} ry={20} fill="#1B2A5E" />
+        <ellipse cx={-4} cy={-70} rx={9} ry={5} fill="#FFFFFF" opacity={0.7} />
+        <rect x={-14} y={0} width={28} height={18} rx={4} fill="#FF6B6B" />
+      </g>
+    </svg>
+  );
+};
+
+// ---------- Arrow: a straight arrow that grows in (forces, directions) ----------
+export const Arrow: React.FC<{ x1: number; y1: number; x2: number; y2: number; color?: string; width?: number; start?: number; label?: string }> = ({ x1, y1, x2, y2, color = "#FFD60A", width = 18, start = 0, label }) => {
+  const t = useT();
+  const p = prog(t, start, STD, EASE_POP);
+  if (p <= 0) return null;
+  const ex = x1 + (x2 - x1) * p, ey = y1 + (y2 - y1) * p;
+  const ang = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
+  return (
+    <>
+      <svg width={1080} height={1920} style={svgFull}>
+        <line x1={x1} y1={y1} x2={ex} y2={ey} stroke={color} strokeWidth={width} strokeLinecap="round" />
+        <polygon points={`0,${-width * 1.6} ${width * 2.4},0 0,${width * 1.6}`} fill={color} transform={`translate(${ex} ${ey}) rotate(${ang})`} />
+      </svg>
+      {label ? <div style={{ position: "absolute", left: (x1 + x2) / 2 + 40, top: (y1 + y2) / 2 - 30, fontFamily: FONT, fontWeight: 900, fontSize: 44, color, opacity: p, whiteSpace: "nowrap" }}>{label}</div> : null}
+    </>
+  );
+};
