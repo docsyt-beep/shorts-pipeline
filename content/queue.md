@@ -9,7 +9,7 @@ Full 60-idea calendar: the owner's "Hinglish Curiosity Shorts – Channel Plan" 
 | 002 | 2026-12-07 | Recording mein apni hi aawaz ajeeb kyun lagti hai? | body | published |
 | 003 | 2026-12-08 | Agar Earth 1 second ke liye ghoomna band kar de toh? | space | published (youtu.be/ZNmfTuPifXI, 6 pm + Instagram) |
 | 004 | 2026-12-10 | Everest par chai achhi kyun nahi banti? | how | made (moved to 10 Dec by owner) |
-| 005 | 2026-12-09 | Black hole mein gir gaye toh kya hoga? | space | made (owner asked, to reply to a "2" comment) |
+| 005 | 2026-12-09 | Black hole mein gir gaye toh kya hoga? | space | published (youtu.be/6Zqj7p5Osh4, 6 pm + Instagram; made on owner request to reply to a "2" comment) |
 | 006 | 2026-12-11 | Sote waqt girne jaisa jhatka kyun lagta hai? | psychology | todo |
 | 007 | 2026-12-12 | Bermuda Triangle ka asli sach kya hai? | geography | todo |
 | 008 | 2026-12-13 | Tumhare body mein kitna sona hai? | body | todo |
