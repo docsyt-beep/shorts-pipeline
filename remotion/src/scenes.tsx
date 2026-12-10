@@ -1138,9 +1138,10 @@ const SjFlash: React.FC<SceneProps> = ({ dur, talking }) => {
       <div style={{ position: "absolute", inset: 0, transform: `translateX(${shake(t, a) + shake(t, b, 28)}px)` }}>
         <Sleeper x={480} y={860} s={1.05} jerk={j} />
       </div>
-      <Flash at={[a, a + 0.25]} strength={0.9} />
+      <Flash at={[a, a + 0.25, b]} strength={0.9} />
       <Title words={["FLASH!"]} y={150} size={120} highlight={[0]} start={a} />
-      {bang > 0 ? <Badge x={760} y={500} text="DHAMAAKA!" color="#FF6B6B" at={b} r={130} /> : null}
+      <Pill text="ROSHNI!" x={90} y={330} color="#FFF3B0" start={a + 0.2} />
+      {bang > 0 ? <Badge x={640} y={560} text="DHAMAAKA!" color="#FF6B6B" at={b} r={150} /> : null}
       <Sid x={850} y={1210} size={190} talking={talking} keys={[{ at: 0, pose: "shock", face: "shock" }, { at: b + 0.3, pose: "pointLeft", face: "shock" }]} />
     </AbsoluteFill>
   );

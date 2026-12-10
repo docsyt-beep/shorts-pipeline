@@ -1,0 +1,12 @@
+# Review notes: 006-sote-jhatka
+
+## Round 1 (render 94c805b -> output ee634f5)
+- Automatic checks: passed. 36.9 s (under the 40-50 s target, inside 30-60), -13.8 LUFS. Voice match 0.66-0.92.
+  Lowest: scene 3 "Scientists ki DO theories hain. Pehli: brain ise GIRNA samajh leta hai" 0.66 (>= 0.6; Whisper misspells, words mostly heard right) - owner to listen.
+- Visual review (self, every frame + a 1 fps contact sheet of 18-34 s; reviewer sub-agent skipped to keep usage low):
+  - Payoff scene: "DHAMAAKA!" badge ran off the right edge (inside the covered right 140 px) -> moved to x 640, bigger, fully inside.
+  - Payoff scene looked too calm between flashes -> extra flash on the bang + "ROSHNI!" label.
+  - Everything else clean: titles inside x 60-940, captions clear of Sid, Sid's feet above y 1300, nothing in the bottom 320 px.
+- Hook check: line 1 open loop ("GIRNE jaisa jhatka? ... BRAIN confuse ho jaata hai"), frame 1 = bed falling through stars with a jolt + "NEEND MEIN JHATKA?!" by 0.2 s,
+  re-hook "AJEEB BAAT AAGE!" in scene 5, two numbered choices at the end (Bermuda / sona).
+- Facts: Sleep Foundation + Cleveland Clinic (definition, ~70%, two theories, caffeine/stress/less sleep, flashes and bangs). Disputed cause said as "Scientists ki DO theories hain".
