@@ -16,3 +16,9 @@
 - Visual check (self, 2 fps contact sheets of the hook and payoff): hook shows the falling bed + two jolts with flashes in the first 3 s - good.
   Payoff: "ROSHNI!" label and extra flash work, but the badge word "DHAMAAKA!" is wider than the starburst, so its outer letters vanish on the dark sky ->
   shorter word "DHAM!" (caption still says DHAMAAKA).
+
+## Round 3 check (render 693c967 -> output bdac552, voice kept)
+- Automatic checks: passed. 36.9 s, -13.8 LUFS, voice match 0.76-0.92 (all >= 0.7). Lowest: scene 5 "BRAINSTEM ki nason mein MISFIRE" 0.76.
+- Visual check (self): "DHAM!" badge now fully readable inside the frame, clear of the title, "ROSHNI!" label and Sid. Other scenes unchanged since round 1 and clean.
+- Facts and rules: every claim backed in sources; title is a question, 44 chars, ends #shorts; description + 7 tags.
+- Result: Claude review passed (2 fix rounds).
