@@ -10,3 +10,9 @@
 - Hook check: line 1 open loop ("GIRNE jaisa jhatka? ... BRAIN confuse ho jaata hai"), frame 1 = bed falling through stars with a jolt + "NEEND MEIN JHATKA?!" by 0.2 s,
   re-hook "AJEEB BAAT AAGE!" in scene 5, two numbered choices at the end (Bermuda / sona).
 - Facts: Sleep Foundation + Cleveland Clinic (definition, ~70%, two theories, caffeine/stress/less sleep, flashes and bangs). Disputed cause said as "Scientists ki DO theories hain".
+
+## Round 2 (render f642eec -> output 2ae9cf6, voice kept)
+- Automatic checks: passed. 36.9 s, -13.8 LUFS. Voice match now 0.76-0.92 (all >= 0.7; scene 3 re-scored 0.84).
+- Visual check (self, 2 fps contact sheets of the hook and payoff): hook shows the falling bed + two jolts with flashes in the first 3 s - good.
+  Payoff: "ROSHNI!" label and extra flash work, but the badge word "DHAMAAKA!" is wider than the starburst, so its outer letters vanish on the dark sky ->
+  shorter word "DHAM!" (caption still says DHAMAAKA).

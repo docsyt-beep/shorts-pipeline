@@ -1141,7 +1141,7 @@ const SjFlash: React.FC<SceneProps> = ({ dur, talking }) => {
       <Flash at={[a, a + 0.25, b]} strength={0.9} />
       <Title words={["FLASH!"]} y={150} size={120} highlight={[0]} start={a} />
       <Pill text="ROSHNI!" x={90} y={330} color="#FFF3B0" start={a + 0.2} />
-      {bang > 0 ? <Badge x={640} y={560} text="DHAMAAKA!" color="#FF6B6B" at={b} r={150} /> : null}
+      {bang > 0 ? <Badge x={640} y={560} text="DHAM!" color="#FF6B6B" at={b} r={150} /> : null}
       <Sid x={850} y={1210} size={190} talking={talking} keys={[{ at: 0, pose: "shock", face: "shock" }, { at: b + 0.3, pose: "pointLeft", face: "shock" }]} />
     </AbsoluteFill>
   );
