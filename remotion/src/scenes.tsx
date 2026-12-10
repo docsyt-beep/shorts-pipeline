@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, interpolate } from "remotion";
 import { clamp, Dust, EASE_IN, EASE_POP, EASE_SOFT, GlowSun, Pill, prog, STD, Title, useT } from "./fx";
 import { Sid } from "./Sid";
-import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Arrow, Astronaut, BlackHole, Debris, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform } from "./kit";
+import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Arrow, Astronaut, BlackHole, Brain, Flash, PeopleRow, Sleeper, Debris, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform } from "./kit";
 import { FONT, HIGHLIGHT } from "./theme";
 
 export type SceneProps = { dur: number; accent: string; talking: [number, number][] };
@@ -981,6 +981,171 @@ const BhBigTwist: React.FC<SceneProps> = ({ dur, talking }) => {
   );
 };
 
+
+// ================= Short 006: sote waqt girne jaisa jhatka (hypnic jerk) =================
+const NIGHT_TOP = "#141A4A", NIGHT_BOT = "#05061A";
+const Moon: React.FC<{ x?: number; y?: number }> = ({ x = 880, y = 250 }) => <GlowSun x={x} y={y} r={70} core="#FFF8E1" halo="#9DB4FF" rays={false} />;
+const jolt = (t: number, at: number) => (t >= at ? Math.max(0, Math.sin(Math.min(1, (t - at) / 0.45) * Math.PI)) : 0);
+const shake = (t: number, at: number, amp = 18) => (t >= at && t < at + 0.4 ? Math.sin((t - at) * 70) * amp * (1 - (t - at) / 0.4) : 0);
+
+// Hook: a sleeper's bed drops through a starry void, then the body jolts awake (twice).
+const SjHook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const fall = (t * 260) % 260;
+  const j = Math.max(jolt(t, 1.1), jolt(t, 2.6));
+  const sx = shake(t, 1.1) + shake(t, 2.6);
+  return (
+    <AbsoluteFill>
+      <Sky top={NIGHT_TOP} bottom={NIGHT_BOT} />
+      <div style={{ position: "absolute", inset: 0, transform: `translateY(${-fall}px)` }}><Stars seed={51} drift={0} count={110} /></div>
+      <div style={{ position: "absolute", inset: 0, transform: `translateX(${sx}px)` }}>
+        <Sleeper x={520} y={760 + Math.sin(t * 3) * 20} s={1.15} jerk={j} tilt={-6 + Math.sin(t * 2) * 4} />
+      </div>
+      <SpeedLines y0={350} y1={1150} count={16} speed={1400} dir={-1} opacity={0.35} />
+      <Flash at={[1.1, 2.6]} color="#FFD60A" strength={0.25} />
+      <Title words={["NEEND", "MEIN"]} y={150} size={96} start={0} />
+      <Title words={["JHATKA?!"]} y={262} size={118} highlight={[0]} start={0.12} />
+      <Sid x={830} y={1190} size={220} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 2.0, pose: "think", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Name + 70%: people icons light up 7 of 10.
+const SjName: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const n = Math.round(interpolate(t, [0.8, 2.2], [0, 70], { ...clamp, easing: EASE_SOFT }));
+  return (
+    <AbsoluteFill>
+      <Sky top="#2A1450" bottom={NIGHT_BOT} />
+      <Stars seed={53} drift={3} count={60} />
+      <Title words={["HYPNIC", "JERK"]} y={150} size={104} highlight={[0, 1]} />
+      <div style={{ position: "absolute", left: 60, width: 960, top: 380, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 200, color: HIGHLIGHT, opacity: prog(t, 0.6, STD), textShadow: "0 0 40px #000" }}>{n}%</div>
+      <PeopleRow x={150} y={790} n={10} lit={7} start={0.5} gap={86} />
+      <Pill text="LOG FEEL KARTE HAIN" x={150} y={860} color="#EC4899" start={1.6} />
+      <Sid x={830} y={1200} size={200} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: 2.2, pose: "cheer", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Falling asleep: a muscle meter drains while Zzz float up; the camera eases in.
+const SjRelax: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const v = interpolate(t, [0.4, Math.max(1.5, total * 0.8)], [0.95, 0.08], { ...clamp, easing: EASE_SOFT });
+  const cam = interpolate(t, [0, total], [1, 1.08], clamp);
+  return (
+    <AbsoluteFill>
+      <div style={{ position: "absolute", inset: 0, transform: `scale(${cam})` }}>
+        <Sky top={NIGHT_TOP} bottom={NIGHT_BOT} />
+        <Stars seed={55} drift={2} count={60} />
+        <Moon x={880} y={400} />
+        <Sleeper x={560} y={840} s={1} />
+      </div>
+      <Thermometer x={130} y={900} h={420} value={v} color="#7CF3FF" />
+      <Title words={["MUSCLES", "DHEELI"]} y={150} size={92} highlight={[1]} />
+      <Pill text="JAAGNA -> NEEND" x={220} y={1010} color="#7CF3FF" start={0.5} />
+      <Sid x={850} y={1210} size={180} talking={talking} enter="slide" keys={[{ at: 0, pose: "point", face: "smile" }, { at: 2.0, pose: "idle", face: "smile" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Theory 1: the brain wobbles, confused; a thought bubble says "GIR RAHA HOON?!", down arrows.
+const SjTheory1: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  return (
+    <AbsoluteFill>
+      <Sky top="#2A1450" bottom={NIGHT_BOT} />
+      <Stars seed={57} drift={2} count={50} />
+      <Brain x={540} y={720} s={1.05} wobble={1} glow={0.4 + 0.3 * Math.sin(t * 4)} />
+      <Arrow x1={180} y1={520} x2={180} y2={880} color="#FF6B6B" start={1.0} />
+      <Arrow x1={900} y1={520} x2={900} y2={880} color="#FF6B6B" start={1.2} />
+      <Title words={["THEORY", "1"]} y={150} size={96} highlight={[1]} />
+      <Pill text="GIR RAHA HOON?!" x={250} y={300} color="#FF6B6B" start={0.6} />
+      <Sid x={830} y={1200} size={190} talking={talking} keys={[{ at: 0, pose: "think", face: "think" }, { at: 1.8, pose: "pointLeft", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// The jolt: the brain fires a signal down to the body, the bed shakes, JHATKA badge.
+const SjJolt: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const hit = Math.min(1.3, (dur / 30) * 0.4);
+  const j = jolt(t, hit);
+  return (
+    <AbsoluteFill>
+      <Sky top={NIGHT_TOP} bottom={NIGHT_BOT} />
+      <Stars seed={59} drift={2} count={50} />
+      <Brain x={300} y={430} s={0.55} glow={1} sparks={prog(t, 0.2, 0.4)} />
+      <Arrow x1={400} y1={540} x2={560} y2={720} color="#FFD60A" width={16} start={0.4} />
+      <div style={{ position: "absolute", inset: 0, transform: `translate(${shake(t, hit, 26)}px, 0)` }}>
+        <Sleeper x={560} y={930} s={1} jerk={j} />
+      </div>
+      <Flash at={[hit]} color="#FFD60A" strength={0.3} />
+      <Badge x={820} y={520} text="JHATKA!" color={HIGHLIGHT} at={hit} r={115} />
+      <Title words={["SIGNAL", "BHEJA!"]} y={150} size={96} highlight={[1]} />
+      <Sid x={180} y={1210} size={180} talking={talking} keys={[{ at: 0, pose: "point", face: "think" }, { at: hit, pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Theory 2: brainstem crackles (misfire) + mid-point re-hook badge.
+const SjMisfire: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const re = Math.max(1.8, (dur / 30) * 0.55);
+  return (
+    <AbsoluteFill>
+      <Sky top="#1A0F3A" bottom={NIGHT_BOT} />
+      <Stars seed={61} drift={2} count={50} />
+      <Brain x={460} y={640} s={0.95} stem={0.5 + 0.5 * Math.abs(Math.sin(t * 10))} sparks={prog(t, 0.5, 0.3)} />
+      <Title words={["THEORY", "2"]} y={150} size={96} highlight={[1]} />
+      <Pill text="BRAINSTEM MISFIRE" x={90} y={1000} color="#FFD60A" start={0.6} />
+      <Badge x={820} y={420} text="AJEEB BAAT AAGE!" color="#FF6B6B" at={re} r={115} />
+      <Sid x={830} y={1200} size={190} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "think" }, { at: re, pose: "think", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Triggers: caffeine cup, stress, late night pop in one by one.
+const SjTriggers: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const gap = Math.max(0.6, (dur / 30) / 4);
+  return (
+    <AbsoluteFill>
+      <Sky top="#20143F" bottom={NIGHT_BOT} />
+      <Stars seed={63} drift={2} count={40} />
+      <Moon x={880} y={430} />
+      <ChaiCup x={300} y={720} s={1.1} steam={1} slosh={Math.sin(t * 3) * 0.3} />
+      <Title words={["ZYADA", "KAB?"]} y={150} size={100} highlight={[1]} />
+      <Pill text="CAFFEINE" x={90} y={900} color="#FF8A3D" start={0.3} />
+      <Pill text="STRESS" x={420} y={760} color="#FF6B6B" start={0.3 + gap} from="right" />
+      <Pill text="KAM NEEND" x={460} y={1010} color="#7CF3FF" start={0.3 + gap * 2} from="right" />
+      <Sid x={850} y={1220} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "think" }, { at: gap * 2, pose: "think", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Payoff: flashes of light and a BANG in the head while the sleeper jolts.
+const SjFlash: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const a = 0.5, b = Math.max(1.6, total * 0.55);
+  const j = Math.max(jolt(t, a), jolt(t, b));
+  const bang = prog(t, b, 0.35, EASE_POP);
+  return (
+    <AbsoluteFill>
+      <Sky top="#0A0C24" bottom={NIGHT_BOT} />
+      <Stars seed={65} drift={1} count={60} />
+      <div style={{ position: "absolute", inset: 0, transform: `translateX(${shake(t, a) + shake(t, b, 28)}px)` }}>
+        <Sleeper x={480} y={860} s={1.05} jerk={j} />
+      </div>
+      <Flash at={[a, a + 0.25]} strength={0.9} />
+      <Title words={["FLASH!"]} y={150} size={120} highlight={[0]} start={a} />
+      {bang > 0 ? <Badge x={760} y={500} text="DHAMAAKA!" color="#FF6B6B" at={b} r={130} /> : null}
+      <Sid x={850} y={1210} size={190} talking={talking} keys={[{ at: 0, pose: "shock", face: "shock" }, { at: b + 0.3, pose: "pointLeft", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
 // Generic two-choice outro; options come from the factory so each Short can reuse it.
 const makeChoiceOutro = (options: [string, string]): React.FC<SceneProps> => ({ talking }) => (
   <AbsoluteFill>
@@ -994,6 +1159,15 @@ const makeChoiceOutro = (options: [string, string]): React.FC<SceneProps> => ({ 
 );
 
 export const SCENES: Record<string, React.FC<SceneProps>> = {
+  sjHook: SjHook,
+  sjName: SjName,
+  sjRelax: SjRelax,
+  sjTheory1: SjTheory1,
+  sjJolt: SjJolt,
+  sjMisfire: SjMisfire,
+  sjTriggers: SjTriggers,
+  sjFlash: SjFlash,
+  outro006: makeChoiceOutro(["Bermuda ka sach?", "Body mein kitna sona?"]),
   bhHook: BhHook,
   bhPull: BhPull,
   bhHorizon: BhHorizon,

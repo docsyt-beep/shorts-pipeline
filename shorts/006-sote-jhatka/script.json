@@ -1,0 +1,69 @@
+{
+  "id": "006-sote-jhatka",
+  "title": "Sote waqt girne jaisa jhatka kyun? 😱 #shorts",
+  "category": "psychology",
+  "description": "Neend aate hi achanak girne jaisa jhatka kyun lagta hai? Iska naam hai HYPNIC JERK — scientists ki do theories hain, aur end mein ek ajeeb baat. 45 second mein samjho.\n\n#science #hinglish #facts #sleep",
+  "tags": [
+    "sote waqt jhatka kyun lagta hai",
+    "hypnic jerk",
+    "neend mein girne jaisa feel",
+    "why do we jerk when falling asleep",
+    "sleep facts hindi",
+    "brain facts hindi",
+    "hinglish facts"
+  ],
+  "sources": [
+    "A hypnic jerk (sleep start) is a sudden, involuntary muscle twitch during the transition from wakefulness to sleep, often felt as a jolt or a falling sensation - Sleep Foundation, 'Hypnic Jerks' (sleepfoundation.org/sleep-topics/hypnic-jerks)",
+    "Up to 70% of people experience them at some point - Sleep Foundation; 'it's been estimated that 70% of the population may experience it' - Cleveland Clinic Health Essentials (health.clevelandclinic.org/why-do-i-feel-like-im-falling-when-im-falling-asleep-video)",
+    "Exact cause unknown; theories include the brain mistaking the complete muscle relaxation at sleep onset for falling, which triggers a twitch, and a misfire between nerves in the reticular brainstem - Sleep Foundation",
+    "Caffeine/stimulants, stress and lack of sleep are linked to more hypnic jerks - Sleep Foundation; Cleveland Clinic",
+    "Many people also report flashes of light and banging or snapping sounds with them - Sleep Foundation"
+  ],
+  "scenes": [
+    {
+      "visual": "sjHook",
+      "tts": "सोते ही अचानक गिरने जैसा झटका? असल में तुम्हारा ब्रेन कन्फ़्यूज़ हो जाता है!",
+      "caption": "Sote hi achanak GIRNE jaisa jhatka? Asal mein tumhara BRAIN confuse ho jaata hai!"
+    },
+    {
+      "visual": "sjName",
+      "tts": "इसे कहते हैं हिप्निक जर्क। लगभग सत्तर परसेंट लोग इसे फ़ील करते हैं।",
+      "caption": "Ise kehte hain HYPNIC JERK. Lagbhag 70 PERCENT log ise feel karte hain."
+    },
+    {
+      "visual": "sjRelax",
+      "tts": "जागने से नींद में जाते वक़्त, तुम्हारी मसल्स एकदम ढीली पड़ जाती हैं।",
+      "caption": "Jaagne se NEEND mein jaate waqt, tumhari MUSCLES ekdum DHEELI pad jaati hain."
+    },
+    {
+      "visual": "sjTheory1",
+      "tts": "साइंटिस्ट्स की दो थ्योरीज़ हैं। पहली: ब्रेन इसे गिरना समझ लेता है।",
+      "caption": "Scientists ki DO theories hain. Pehli: brain ise GIRNA samajh leta hai."
+    },
+    {
+      "visual": "sjJolt",
+      "tts": "और तुरंत पूरी बॉडी को एक झटका भेज देता है!",
+      "caption": "Aur turant poori body ko ek JHATKA bhej deta hai!"
+    },
+    {
+      "visual": "sjMisfire",
+      "tts": "दूसरी: ब्रेनस्टेम की नसों में मिसफ़ायर। और एंड में एक अजीब बात है।",
+      "caption": "Doosri: BRAINSTEM ki nason mein MISFIRE. Aur end mein ek AJEEB baat hai..."
+    },
+    {
+      "visual": "sjTriggers",
+      "tts": "और हाँ, कैफ़ीन, स्ट्रेस और कम नींद से ये ज़्यादा होता है।",
+      "caption": "Aur haan, CAFFEINE, STRESS aur kam NEEND se yeh zyada hota hai."
+    },
+    {
+      "visual": "sjFlash",
+      "tts": "कुछ लोगों को रोशनी की फ़्लैश दिखती है, या धमाका सुनाई देता है!",
+      "caption": "Kuch logon ko ROSHNI ki FLASH dikhti hai, ya DHAMAAKA sunai deta hai!"
+    },
+    {
+      "visual": "outro006",
+      "tts": "अगला शॉर्ट: नंबर वन, बरमूडा ट्रायंगल का सच? या नंबर टू, बॉडी में कितना सोना? कमेंट में वन या टू लिखो!",
+      "caption": "Agla Short: number 1) BERMUDA Triangle ka sach? Ya number 2) Body mein kitna SONA? Comment mein 1 ya 2 likho!"
+    }
+  ]
+}

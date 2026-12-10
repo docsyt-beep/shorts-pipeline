@@ -646,3 +646,99 @@ export const Arrow: React.FC<{ x1: number; y1: number; x2: number; y2: number; c
     </>
   );
 };
+
+// ================= Added for Short 006 (reusable: sleeper in bed, brain, people row, flash) =================
+
+// ---------- Sleeper: a person asleep in bed, side view. `jerk` 0..1 lifts the body and kicks the legs (a jolt). ----------
+export const Sleeper: React.FC<{ x: number; y: number; s?: number; jerk?: number; tilt?: number; blanket?: string; zzz?: boolean }> = ({ x, y, s = 1, jerk = 0, tilt = 0, blanket = "#5E5CE6", zzz = true }) => {
+  const t = useT();
+  const breathe = Math.sin(t * 2) * 4 * (1 - jerk);
+  const lift = jerk * 46;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <g transform={`translate(${x} ${y}) rotate(${tilt}) scale(${s})`}>
+        <rect x={-260} y={20} width={520} height={70} rx={18} fill="#8B5E3C" />
+        <rect x={-280} y={-90} width={34} height={200} rx={12} fill="#6B4428" />
+        <rect x={246} y={-30} width={34} height={140} rx={12} fill="#6B4428" />
+        <rect x={-250} y={-12} width={500} height={44} rx={20} fill="#E8ECF7" />
+        <ellipse cx={-185} cy={-30} rx={62} ry={30} fill="#FFFFFF" />
+        <g transform={`translate(0 ${-lift}) rotate(${-jerk * 8} -170 -40)`}>
+          <circle cx={-170} cy={-58 + breathe * 0.3} r={44} fill="#F2C29B" stroke="#3B2A1E" strokeWidth={5} />
+          <path d={`M-212 -70 Q-180 -118 -130 -82`} fill="#2B1D14" stroke="#2B1D14" strokeWidth={10} />
+          {jerk > 0.35
+            ? <circle cx={-150} cy={-62} r={8} fill="#1B1B2F" />
+            : <path d="M-160 -60 q10 6 20 0" stroke="#1B1B2F" strokeWidth={5} fill="none" strokeLinecap="round" />}
+          <path d={`M-130 ${-40 + breathe} Q20 ${-90 + breathe} ${200 + jerk * 20} ${-30 - jerk * 40} L230 20 L-140 20 Z`} fill={blanket} stroke="#2B2F4A" strokeWidth={5} />
+        </g>
+      </g>
+      {zzz && jerk < 0.2
+        ? [0, 1, 2].map((i) => {
+            const k = (t * 0.5 + i / 3) % 1;
+            return <text key={i} x={x - 120 * s + k * 80} y={y - 140 * s - k * 160} fontFamily={FONT} fontWeight={900} fontSize={40 + i * 10} fill="#C7D2FE" opacity={Math.sin(k * Math.PI)}>z</text>;
+          })
+        : null}
+      {jerk > 0.15
+        ? [0, 1, 2, 3].map((i) => (
+            <line key={i} x1={x + (-200 + i * 130) * s} y1={y - (120 + (i % 2) * 30) * s - lift} x2={x + (-215 + i * 130) * s} y2={y - (170 + (i % 2) * 30) * s - lift} stroke="#FFD60A" strokeWidth={8} strokeLinecap="round" opacity={jerk} />
+          ))
+        : null}
+    </svg>
+  );
+};
+
+// ---------- Brain: a cartoon brain. `glow` lights it up, `stem` highlights the brainstem, `sparks` adds crackles. ----------
+export const Brain: React.FC<{ x: number; y: number; s?: number; glow?: number; stem?: number; sparks?: number; color?: string; wobble?: number }> = ({ x, y, s = 1, glow = 0, stem = 0, sparks = 0, color = "#FF9EC7", wobble = 0 }) => {
+  const t = useT();
+  const w = Math.sin(t * 9) * 4 * wobble;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <defs>
+        <radialGradient id={`brg${x}${y}`}><stop offset="0%" stopColor="#FFFFFF" stopOpacity={0.6 * glow} /><stop offset="100%" stopColor={color} stopOpacity={0} /></radialGradient>
+      </defs>
+      <g transform={`translate(${x} ${y}) rotate(${w}) scale(${s})`}>
+        <circle cx={0} cy={0} r={230} fill={`url(#brg${x}${y})`} />
+        <path d="M-20 110 Q-10 190 -40 240 L20 240 Q30 180 40 110 Z" fill={stem > 0 ? `rgba(255,214,10,${0.4 + 0.6 * stem})` : "#E98AB3"} stroke="#7A2E55" strokeWidth={6} />
+        <path d="M-170 30 C-200 -60 -130 -150 -40 -140 C0 -175 90 -170 120 -120 C190 -110 210 -20 180 40 C200 100 130 150 60 130 C20 160 -60 160 -90 120 C-150 130 -200 90 -170 30 Z" fill={color} stroke="#7A2E55" strokeWidth={8} />
+        <path d="M-10 -150 Q10 -40 -10 120" stroke="#7A2E55" strokeWidth={6} fill="none" />
+        <path d="M-130 -60 q40 -30 70 10 M-150 40 q50 -20 80 20 M40 -100 q40 10 50 50 M60 20 q50 -20 90 10 M30 80 q30 -20 60 10" stroke="#7A2E55" strokeWidth={6} fill="none" strokeLinecap="round" />
+      </g>
+      {sparks > 0
+        ? Array.from({ length: 6 }, (_, i) => {
+            const a = i * 1.05 + Math.floor(t * 8) * 0.7;
+            const r0 = 200 * s, r1 = (250 + 40 * Math.abs(Math.sin(t * 12 + i))) * s;
+            const cx = x, cy = y;
+            return <polyline key={i} points={`${cx + Math.cos(a) * r0},${cy + Math.sin(a) * r0} ${cx + Math.cos(a + 0.12) * (r0 + r1) / 2},${cy + Math.sin(a + 0.12) * (r0 + r1) / 2} ${cx + Math.cos(a) * r1},${cy + Math.sin(a) * r1}`} stroke="#FFD60A" strokeWidth={7} fill="none" strokeLinecap="round" opacity={sparks * (0.5 + 0.5 * Math.abs(Math.sin(t * 15 + i * 2)))} />;
+          })
+        : null}
+    </svg>
+  );
+};
+
+// ---------- PeopleRow: n simple person icons; the first `lit` light up one by one (for "70% of people"). ----------
+export const PeopleRow: React.FC<{ x: number; y: number; n?: number; lit: number; start?: number; gap?: number; s?: number; color?: string }> = ({ x, y, n = 10, lit, start = 0, gap = 86, s = 1, color = "#FFD60A" }) => {
+  const t = useT();
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      {Array.from({ length: n }, (_, i) => {
+        const pin = prog(t, start + i * 0.06, STD, EASE_POP);
+        const on = i < lit && t > start + 0.6 + i * 0.12;
+        const px = x + i * gap, py = y + (1 - pin) * 60;
+        const c = on ? color : "#4B5578";
+        const hop = on ? -Math.abs(Math.sin(t * 6 + i)) * 8 : 0;
+        return (
+          <g key={i} transform={`translate(${px} ${py + hop}) scale(${s})`} opacity={pin}>
+            <circle cx={0} cy={-58} r={20} fill={c} />
+            <rect x={-24} y={-32} width={48} height={62} rx={20} fill={c} />
+          </g>
+        );
+      })}
+    </svg>
+  );
+};
+
+// ---------- Flash: full-frame white flashes at the given times (camera flash, lightning, "bang"). ----------
+export const Flash: React.FC<{ at: number[]; color?: string; strength?: number }> = ({ at, color = "#FFFFFF", strength = 0.85 }) => {
+  const t = useT();
+  const o = Math.max(0, ...at.map((a) => (t >= a ? Math.max(0, 1 - (t - a) / 0.35) : 0)));
+  return <div style={{ position: "absolute", inset: 0, background: color, opacity: o * strength, pointerEvents: "none" }} />;
+};
