@@ -24,3 +24,9 @@
   - Storm scene: second hurricane reached the right edge and hid the Puerto Rico corner -> moved inside the triangle.
   - Outro: about 7 s of a still card -> each choice card now pops and glows while its option is read (generic, reusable for later outros).
   - Not changed: caption-to-Sid gap is tight (40-60 px) in scenes 1, 2, 6 but nothing touches; same layout as earlier approved Shorts.
+
+## Round 3 check (render 973a149 -> output cf22867, voice kept)
+- Automatic checks: passed. 37.2 s, -14.0 LUFS, voice match 0.66-0.88. Lowest: scene 1 "PAANCH plane" 0.66, scene 3 0.72 - owner to listen.
+- Visual check (self, frames of every changed scene): both titles now inside x 60-940; second hurricane sits inside the triangle; outro cards pop and glow one after the other with the narration. Unchanged scenes were passed by the reviewer in round 2.
+- Facts and rules: every claim backed in sources (NOAA, National Geographic); title is a question, 48 chars, ends #shorts; description + 7 tags.
+- Result: Claude review passed (2 fix rounds, after one failed run fixed).

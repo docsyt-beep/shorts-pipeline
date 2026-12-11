@@ -11,7 +11,7 @@ Full 60-idea calendar: the owner's "Hinglish Curiosity Shorts – Channel Plan" 
 | 004 | 2026-12-10 | Everest par chai achhi kyun nahi banti? | how | made, not posted yet (005 and 006 went out instead; vidIQ draft waits for owner OK) |
 | 005 | 2026-12-09 | Black hole mein gir gaye toh kya hoga? | space | published (youtu.be/6Zqj7p5Osh4, 6 pm + Instagram; made on owner request to reply to a "2" comment) |
 | 006 | 2026-12-10 | Sote waqt girne jaisa jhatka kyun lagta hai? | psychology | published (youtu.be/Fz2i2zktn-w, 6 pm 10 Dec + Instagram) |
-| 007 | 2026-12-12 | Bermuda Triangle ka asli sach kya hai? | geography | todo |
+| 007 | 2026-12-11 | Bermuda Triangle ka asli sach kya hai? | geography | made (sent to owner 11 Dec, waiting for OK) |
 | 008 | 2026-12-13 | Tumhare body mein kitna sona hai? | body | todo |
 
 ## Backup topics (use if a topic above can't be sourced well)
