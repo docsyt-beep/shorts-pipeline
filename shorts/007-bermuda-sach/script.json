@@ -1,0 +1,72 @@
+{
+  "id": "007-bermuda-sach",
+  "title": "Bermuda Triangle ka asli sach kya hai? 🌊 #shorts",
+  "category": "geography",
+  "description": "Kya Bermuda Triangle mein sach mein jahaaz aur plane gaayab hote hain? Flight 19 ki kahaani, asli wajah (toofan, Gulf Stream, uthla paani) aur end mein ek bada twist. 45 second mein samjho.\n\n#science #hinglish #facts #bermudatriangle",
+  "tags": [
+    "bermuda triangle ka sach",
+    "bermuda triangle mystery hindi",
+    "bermuda triangle explained",
+    "flight 19",
+    "gulf stream",
+    "ocean facts hindi",
+    "hinglish facts"
+  ],
+  "sources": [
+    "The Bermuda Triangle is a loosely defined region roughly bounded by Miami, Bermuda and Puerto Rico - National Geographic, 'The mystery behind the Bermuda Triangle' (nationalgeographic.com/history/article/bermuda-triangle-mystery-disappearance)",
+    "Flight 19: five U.S. Navy TBM Avenger torpedo bombers (14 men) disappeared on 5 Dec 1945 on a training flight from Fort Lauderdale; a PBM Mariner sent to search for them also vanished with 13 crew - National Geographic (same article)",
+    "Vincent Gaddis coined the name 'Bermuda Triangle' in a 1964 Argosy magazine story about Flight 19 - National Geographic (same article)",
+    "The majority of Atlantic tropical storms and hurricanes pass through the Bermuda Triangle - NOAA Ocean Service, 'Is the Bermuda Triangle real?' (oceanservice.noaa.gov/facts/bermudatri.html)",
+    "The Gulf Stream can cause rapid, sometimes violent changes in weather; the many Caribbean islands create many areas of shallow water - NOAA Ocean Service (same page)",
+    "The region is highly traveled and has been a busy crossroads since early European exploration - historian John Reilly in National Geographic",
+    "'There is no evidence that mysterious disappearances occur with any greater frequency in the Bermuda Triangle than in any other large, well-traveled area of the ocean' - NOAA Ocean Service",
+    "The U.S. Board on Geographic Names does not recognize the Bermuda Triangle as an official name; the Navy and Coast Guard know of no official maps marking its boundaries - NOAA Ocean Service"
+  ],
+  "scenes": [
+    {
+      "visual": "btHook",
+      "tts": "बरमूडा ट्रायंगल में जहाज़ ग़ायब होते हैं? असली सच बिल्कुल उल्टा है!",
+      "caption": "Bermuda Triangle mein jahaaz GAAYAB hote hain? Asli SACH bilkul ulta hai!"
+    },
+    {
+      "visual": "btFlight19",
+      "tts": "उन्नीस सौ पैंतालीस में नेवी के पाँच प्लेन यहाँ से ग़ायब हो गए थे।",
+      "caption": "1945 mein Navy ke PAANCH plane yahaan se GAAYAB ho gaye the."
+    },
+    {
+      "visual": "btSearch",
+      "tts": "ढूँढने गया प्लेन भी लौटा नहीं। बाद में नाम पड़ा: बरमूडा ट्रायंगल!",
+      "caption": "Dhoondhne gaya plane bhi LAUTA nahi. Baad mein naam pada: BERMUDA TRIANGLE!"
+    },
+    {
+      "visual": "btRehook",
+      "tts": "पर साइंटिस्ट्स ने सच चेक किया... और एंड में एक बड़ा ट्विस्ट है!",
+      "caption": "Par scientists ne sach CHECK kiya... aur end mein ek bada TWIST hai!"
+    },
+    {
+      "visual": "btStorms",
+      "tts": "अटलांटिक के ज़्यादातर तूफ़ान और हरिकेन्स यहीं से गुज़रते हैं।",
+      "caption": "Atlantic ke zyaadatar TOOFAN aur HURRICANES yahin se guzarte hain."
+    },
+    {
+      "visual": "btGulf",
+      "tts": "गल्फ़ स्ट्रीम मौसम अचानक बिगाड़ देती है। और कई जगह पानी उथला है।",
+      "caption": "GULF STREAM mausam achanak BIGAAD deti hai. Aur kai jagah paani UTHLA hai."
+    },
+    {
+      "visual": "btBusy",
+      "tts": "नोआ कहता है: दूसरे बिज़ी समुंदरों से ज़्यादा हादसे यहाँ नहीं होते!",
+      "caption": "NOAA kehta hai: doosre BUSY samundaron se ZYAADA haadse yahaan NAHI hote!"
+    },
+    {
+      "visual": "btNoMap",
+      "tts": "और सबसे बड़ा ट्विस्ट? ऑफ़िशियल मैप्स पर ये नाम है ही नहीं!",
+      "caption": "Aur sabse bada TWIST? Official MAPS par yeh naam hai hi NAHI!"
+    },
+    {
+      "visual": "outro007",
+      "tts": "अगला शॉर्ट: नंबर वन, बॉडी में कितना सोना? या नंबर टू, चाँद एक ही साइड क्यों दिखाता है? कमेंट में वन या टू लिखो!",
+      "caption": "Agla Short: number 1) Body mein kitna SONA? Ya number 2) Chaand ek hi SIDE kyun dikhata hai? Comment mein 1 ya 2 likho!"
+    }
+  ]
+}

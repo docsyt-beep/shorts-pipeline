@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, interpolate } from "remotion";
 import { clamp, Dust, EASE_IN, EASE_POP, EASE_SOFT, GlowSun, Pill, prog, STD, Title, useT } from "./fx";
 import { Sid } from "./Sid";
-import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Arrow, Astronaut, BlackHole, Brain, Flash, PeopleRow, Sleeper, Debris, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform } from "./kit";
+import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Arrow, Astronaut, BlackHole, Brain, Flash, PeopleRow, Sleeper, Debris, Ocean, Ship, Plane, Hurricane, MapShape, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform } from "./kit";
 import { FONT, HIGHLIGHT } from "./theme";
 
 export type SceneProps = { dur: number; accent: string; talking: [number, number][] };
@@ -1147,6 +1147,191 @@ const SjFlash: React.FC<SceneProps> = ({ dur, talking }) => {
   );
 };
 
+// ================= Short 007: Bermuda Triangle ka sach =================
+const STORM_TOP = "#1B2440", STORM_BOT = "#0A1226";
+// Triangle corners on screen (Miami, Bermuda, Puerto Rico), used by several scenes.
+const BT: { x: number; y: number; label?: string }[] = [{ x: 190, y: 760, label: "MIAMI" }, { x: 800, y: 560, label: "BERMUDA" }, { x: 720, y: 1080, label: "PUERTO RICO" }];
+const BT_PLAIN = BT.map(({ x, y }) => ({ x, y }));
+
+// Hook: stormy sea, a glowing red triangle pulses on the water and a ship sinks into it, lightning.
+const BtHook: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const cam = interpolate(t, [0, total], [1.14, 1], { ...clamp, easing: EASE_SOFT });
+  const sink = interpolate(t, [0.6, 2.8], [0, 1], { ...clamp, easing: EASE_SOFT });
+  return (
+    <AbsoluteFill>
+      <div style={{ position: "absolute", inset: 0, transform: `scale(${cam})` }}>
+        <Sky top={STORM_TOP} bottom={STORM_BOT} />
+        <Clouds y={300} speed={40} opacity={0.35} tint="#5A6B8C" />
+        <Ocean top={760} storm={0.8} />
+        <MapShape pts={[{ x: 170, y: 900 }, { x: 900, y: 840 }, { x: 560, y: 1180 }]} start={0} draw={0.5} />
+        <Ship x={540} y={960} s={0.9} rock={Math.sin(t * 3) * 8} sink={sink} fade={Math.max(0, sink - 0.6) * 2.5} />
+      </div>
+      <Flash at={[0.9, 2.4]} color="#C9D8FF" strength={0.45} />
+      <Title words={["BERMUDA", "TRIANGLE"]} y={150} size={92} start={0} />
+      <Title words={["GAAYAB?!"]} y={262} size={124} highlight={[0]} start={0.12} />
+      <Sid x={840} y={1200} size={210} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 2.4, pose: "think", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Flight 19: five Navy planes fly across the sky and vanish one by one.
+const BtFlight19: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const gone = (i: number) => prog(t, Math.max(1.6, total * 0.45) + i * 0.25, 0.35);
+  return (
+    <AbsoluteFill>
+      <Sky top="#2B4C8C" bottom="#0E1B3D" />
+      <Clouds y={520} speed={-60} opacity={0.3} />
+      <Ocean top={1150} storm={0.3} />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <Plane key={i} x={-120 + t * 260 + (i % 2) * 90 + i * 70} y={520 + i * 95 + Math.sin(t * 2 + i) * 10} s={0.85} fade={gone(i)} />
+      ))}
+      <Title words={["1945"]} y={150} size={130} highlight={[0]} />
+      <Pill text="5 NAVY PLANE" x={90} y={330} color="#7CF3FF" start={0.4} />
+      <Badge x={780} y={400} text="GAAYAB!" color="#FF6B6B" at={Math.max(1.6, total * 0.45) + 1.1} r={115} />
+      <Sid x={850} y={1200} size={190} talking={talking} enter="slide" keys={[{ at: 0, pose: "lookUp", face: "think" }, { at: Math.max(1.6, total * 0.45) + 1, pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// The search plane also never comes back, then the name is stamped on a map.
+const BtSearch: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const nameAt = Math.max(1.8, total * 0.5);
+  const fly = prog(t, 0, nameAt, EASE_SOFT);
+  return (
+    <AbsoluteFill>
+      <Sky top="#132552" bottom="#071030" />
+      <Stars seed={71} drift={2} count={40} />
+      <div style={{ opacity: 1 - prog(t, nameAt - 0.3, 0.4) }}>
+        <Plane x={150 + fly * 600} y={700 - fly * 120} s={1.3} rot={-6} fade={prog(t, nameAt - 0.6, 0.4)} color="#C8D3E0" />
+        <XMark x={760} y={560} size={110} at={nameAt - 0.5} />
+      </div>
+      {t > nameAt - 0.3 ? <MapShape pts={BT} start={nameAt - 0.2} draw={0.8} /> : null}
+      <Title words={["KOI", "NAHI", "LAUTA"]} y={150} size={92} highlight={[1]} />
+      <Pill text="NAAM PADA..." x={90} y={1130} color={HIGHLIGHT} start={nameAt + 0.4} />
+      <Sid x={860} y={1210} size={180} talking={talking} keys={[{ at: 0, pose: "point", face: "think" }, { at: nameAt, pose: "pointLeft", face: "smile" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Mid-point re-hook: a scanner sweeps the triangle on a map, "TWIST AAGE!" badge.
+const BtRehook: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const re = Math.max(1.6, (dur / 30) * 0.5);
+  const sweep = (t * 0.6) % 1;
+  return (
+    <AbsoluteFill>
+      <Sky top="#0F2A3F" bottom="#04121F" />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        {Array.from({ length: 12 }, (_, i) => <line key={i} x1={0} y1={420 + i * 70} x2={1080} y2={420 + i * 70} stroke="#1F4D6B" strokeWidth={2} />)}
+        {Array.from({ length: 16 }, (_, i) => <line key={`v${i}`} x1={i * 70} y1={420} x2={i * 70} y2={1240} stroke="#1F4D6B" strokeWidth={2} />)}
+        <rect x={0} y={420 + sweep * 820} width={1080} height={10} fill="#34F5C5" opacity={0.6} />
+      </svg>
+      <MapShape pts={BT} start={0} draw={0.6} color="#FF6B6B" />
+      <Title words={["ASLI", "SACH?"]} y={150} size={110} highlight={[1]} />
+      <Badge x={300} y={460} text="TWIST AAGE!" color="#FFD60A" at={re} r={120} />
+      <Sid x={860} y={1210} size={180} talking={talking} keys={[{ at: 0, pose: "think", face: "think" }, { at: re, pose: "point", face: "smile" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Real reason 1: hurricanes spin in over the triangle.
+const BtStorms: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const g = prog(t, 0.1, 1.0, EASE_POP);
+  const second = Math.max(1.5, (dur / 30) * 0.45);
+  return (
+    <AbsoluteFill>
+      <Sky top="#0A2A4F" bottom="#03122A" />
+      <MapShape pts={BT_PLAIN} start={0} draw={0.4} fill={0.1} pulse={false} />
+      <Hurricane x={460 + t * 20} y={800} r={260} grow={g} spin={1.2} />
+      <Hurricane x={820} y={1080} r={130} grow={prog(t, second, 0.6, EASE_POP)} spin={1.6} />
+      <Title words={["TOOFAN", "ZONE"]} y={150} size={104} highlight={[0]} />
+      <Pill text="HURRICANES" x={90} y={330} color="#7CF3FF" start={0.6} />
+      <Sid x={180} y={1210} size={180} talking={talking} keys={[{ at: 0, pose: "point", face: "think" }, { at: second, pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Real reason 2: the Gulf Stream current races past, the sea turns rough, shallow rocks show.
+const BtGulf: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const rough = interpolate(t, [0.3, 1.6], [0.2, 1], { ...clamp, easing: EASE_SOFT });
+  const shallow = Math.max(1.8, total * 0.55);
+  const rocks = prog(t, shallow, 0.6, EASE_POP);
+  return (
+    <AbsoluteFill>
+      <Sky top={rough > 0.6 ? "#232C44" : "#3A6EA8"} bottom={STORM_BOT} />
+      <Clouds y={260} speed={70} opacity={0.2 + rough * 0.3} tint="#6B7A99" />
+      <Flash at={[1.6]} color="#C9D8FF" strength={0.35} />
+      <Ocean top={820} storm={rough} speed={1.6} />
+      <Travel a={[60, 1000]} c1={[360, 900]} c2={[700, 1100]} b={[1000, 980]} color="#7CF3FF" start={0.1} speed={1.2} />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        {[[200, 1140, 90], [470, 1170, 70], [640, 1150, 110]].map(([x, y, w], i) => (
+          <path key={i} d={`M ${x - w} ${y + 60} Q ${x} ${y - 70 * rocks} ${x + w} ${y + 60} Z`} fill="#6B5A48" stroke="#2A1E14" strokeWidth={5} />
+        ))}
+      </svg>
+      <Ship x={420} y={900} s={0.7} rock={Math.sin(t * 4) * 6 * (0.5 + rough)} />
+      <Title words={["GULF", "STREAM"]} y={150} size={104} highlight={[0, 1]} />
+      <Pill text="MAUSAM ACHANAK BADLE" x={70} y={320} color="#FF6B6B" start={0.6} />
+      <Pill text="UTHLA PAANI" x={90} y={440} color={HIGHLIGHT} start={shallow} />
+      <Sid x={860} y={1210} size={180} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "think" }, { at: shallow, pose: "pointLeft", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// NOAA check: heavy ship traffic, yet accidents are no more than other busy seas.
+const BtBusy: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const no = Math.max(1.6, (dur / 30) * 0.5);
+  return (
+    <AbsoluteFill>
+      <Sky top="#2E6FB8" bottom="#0B2A55" />
+      <Ocean top={560} storm={0.1} />
+      {[0, 1, 2, 3, 4, 5].map((i) => {
+        const dir = i % 2 ? -1 : 1;
+        const x = dir > 0 ? ((t * 140 + i * 260) % 1400) - 160 : 1240 - ((t * 120 + i * 230) % 1400);
+        return <Ship key={i} x={x} y={640 + i * 95} s={0.42 + i * 0.05} flip={dir < 0} rock={Math.sin(t * 3 + i) * 3} />;
+      })}
+      <Title words={["HAADSE", "ZYAADA?"]} y={150} size={100} highlight={[1]} />
+      <XMark x={700} y={210} size={120} at={no - 0.2} />
+      <Badge x={780} y={430} text="NAHI!" color="#34C759" at={no} r={110} />
+      <Pill text="NOAA RESEARCH" x={90} y={400} color="#7CF3FF" start={0.4} />
+      <Sid x={180} y={1210} size={180} talking={talking} keys={[{ at: 0, pose: "think", face: "think" }, { at: no, pose: "cheer", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Payoff: an old paper map; the scary triangle is drawn, then wiped off — no official name.
+const BtNoMap: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const wipe = Math.max(1.5, total * 0.45);
+  const cam = interpolate(t, [0, total], [1, 1.07], clamp);
+  return (
+    <AbsoluteFill>
+      <Sky top="#0B1026" bottom="#04060F" />
+      <div style={{ position: "absolute", left: 90, top: 400, width: 900, height: 820, borderRadius: 24, background: "linear-gradient(135deg,#F3E2B8,#D9BE86)", boxShadow: "0 30px 60px rgba(0,0,0,0.5)", transform: `scale(${cam}) rotate(${-2 + Math.sin(t * 1.5)}deg)` }}>
+        <svg width={900} height={820} style={{ position: "absolute", inset: 0 }}>
+          <path d="M 0 120 C 120 160 140 320 90 470 C 60 560 120 700 60 820 L 0 820 Z" fill="#B8A06A" />
+          {Array.from({ length: 6 }, (_, i) => <path key={i} d={`M 160 ${130 + i * 120} q 60 -20 120 0 t 120 0`} stroke="#7FA3B8" strokeWidth={5} fill="none" />)}
+        </svg>
+      </div>
+      <MapShape pts={[{ x: 240, y: 680 }, { x: 830, y: 540 }, { x: 760, y: 1080 }]} start={0.1} draw={0.7} erase={prog(t, wipe, 0.5)} />
+      <Flash at={[wipe]} color="#FFFFFF" strength={0.3} />
+      <Title words={["OFFICIAL", "MAP"]} y={150} size={104} highlight={[1]} />
+      <Badge x={560} y={820} text="NAAM HI NAHI!" color="#FF6B6B" at={wipe + 0.2} r={150} />
+      <Sid x={860} y={1210} size={180} talking={talking} keys={[{ at: 0, pose: "point", face: "think" }, { at: wipe, pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
 // Generic two-choice outro; options come from the factory so each Short can reuse it.
 const makeChoiceOutro = (options: [string, string]): React.FC<SceneProps> => ({ talking }) => (
   <AbsoluteFill>
@@ -1160,6 +1345,15 @@ const makeChoiceOutro = (options: [string, string]): React.FC<SceneProps> => ({ 
 );
 
 export const SCENES: Record<string, React.FC<SceneProps>> = {
+  btHook: BtHook,
+  btFlight19: BtFlight19,
+  btSearch: BtSearch,
+  btRehook: BtRehook,
+  btStorms: BtStorms,
+  btGulf: BtGulf,
+  btBusy: BtBusy,
+  btNoMap: BtNoMap,
+  outro007: makeChoiceOutro(["Body mein kitna sona?", "Chaand ek hi side kyun?"]),
   sjHook: SjHook,
   sjName: SjName,
   sjRelax: SjRelax,

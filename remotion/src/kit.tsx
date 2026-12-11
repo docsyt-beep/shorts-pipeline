@@ -742,3 +742,117 @@ export const Flash: React.FC<{ at: number[]; color?: string; strength?: number }
   const o = Math.max(0, ...at.map((a) => (t >= a ? Math.max(0, 1 - (t - a) / 0.35) : 0)));
   return <div style={{ position: "absolute", inset: 0, background: color, opacity: o * strength, pointerEvents: "none" }} />;
 };
+
+// ================= Added for Short 007 (reusable: ocean, ship, plane, hurricane, map shape) =================
+
+// ---------- Ocean: layered moving waves from `top` to the bottom of the frame. `storm` 0..1 raises waves and darkens. ----------
+export const Ocean: React.FC<{ top?: number; storm?: number; color?: string; deep?: string; speed?: number }> = ({ top = 900, storm = 0, color = "#1E6FB8", deep = "#06223F", speed = 1 }) => {
+  const t = useT();
+  const layers = 4;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      {Array.from({ length: layers }, (_, l) => {
+        const y0 = top + l * 70;
+        const amp = (10 + storm * 34) * (1 + l * 0.25);
+        const k = 0.008 + l * 0.002;
+        const ph = t * (1.6 + l * 0.5) * speed * (l % 2 ? -1 : 1);
+        let d = `M 0 1920 L 0 ${y0}`;
+        for (let x = 0; x <= 1080; x += 30) d += ` L ${x} ${y0 + Math.sin(x * k + ph) * amp + Math.sin(x * k * 2.3 - ph * 1.3) * amp * 0.35}`;
+        d += " L 1080 1920 Z";
+        const c = l === 0 ? (storm > 0.5 ? "#2A4A66" : color) : l === layers - 1 ? deep : l === 1 ? "#165A99" : "#0E3E70";
+        return <path key={l} d={d} fill={c} opacity={l === 0 ? 0.9 : 1} />;
+      })}
+      {/* foam caps on the front layer */}
+      {Array.from({ length: 9 }, (_, i) => {
+        const x = ((i * 137 + t * 60 * speed) % 1180) - 50;
+        const y = top + 70 + Math.sin(x * 0.01 + t * 2) * (10 + storm * 30);
+        return <ellipse key={i} cx={x} cy={y} rx={30 + storm * 20} ry={6} fill="#FFFFFF" opacity={0.25 + storm * 0.3} />;
+      })}
+    </svg>
+  );
+};
+
+// ---------- Ship: side view cargo ship. rock = degrees of tilt, sink 0..1 lowers it under the waterline, fade 0..1 hides it. ----------
+export const Ship: React.FC<{ x: number; y: number; s?: number; rock?: number; sink?: number; fade?: number; flip?: boolean; color?: string }> = ({ x, y, s = 1, rock = 0, sink = 0, fade = 0, flip = false, color = "#E8EEF8" }) => (
+  <svg width={1080} height={1920} style={svgFull}>
+    <g transform={`translate(${x} ${y + sink * 160 * s}) rotate(${rock + sink * 18}) scale(${flip ? -s : s} ${s})`} opacity={1 - fade}>
+      <path d="M -170 0 L 170 0 L 130 60 L -140 60 Z" fill="#C0392B" stroke="#1B0E0A" strokeWidth={6} strokeLinejoin="round" />
+      <rect x={-170} y={-12} width={340} height={16} fill="#1F2A44" />
+      <rect x={-120} y={-70} width={60} height={58} fill="#F59E0B" stroke="#1B0E0A" strokeWidth={5} />
+      <rect x={-50} y={-70} width={60} height={58} fill="#3B82F6" stroke="#1B0E0A" strokeWidth={5} />
+      <rect x={40} y={-110} width={90} height={98} rx={6} fill={color} stroke="#1B0E0A" strokeWidth={5} />
+      {[0, 1, 2].map((i) => <rect key={i} x={52 + i * 26} y={-96} width={16} height={14} rx={3} fill="#7CC8FF" />)}
+      <rect x={70} y={-150} width={26} height={42} fill="#1F2A44" />
+    </g>
+  </svg>
+);
+
+// ---------- Plane: side view propeller plane facing right (flip for left). fade 0..1 hides it, rot = pitch in degrees. ----------
+export const Plane: React.FC<{ x: number; y: number; s?: number; rot?: number; fade?: number; flip?: boolean; color?: string }> = ({ x, y, s = 1, rot = 0, fade = 0, flip = false, color = "#9FB3C8" }) => {
+  const t = useT();
+  const prop = Math.abs(Math.sin(t * 40)) * 34;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${flip ? -s : s} ${s})`} opacity={1 - fade}>
+        <path d="M -110 -6 C -60 -26 60 -26 100 -10 C 112 -4 112 8 100 12 C 60 22 -60 22 -110 8 Z" fill={color} stroke="#1B2433" strokeWidth={5} />
+        <path d="M -100 -4 L -130 -46 L -108 -46 L -78 -8 Z" fill={color} stroke="#1B2433" strokeWidth={5} strokeLinejoin="round" />
+        <path d="M -20 4 L -60 50 L -30 50 L 20 6 Z" fill="#7D93AB" stroke="#1B2433" strokeWidth={5} strokeLinejoin="round" />
+        <ellipse cx={30} cy={-14} rx={26} ry={10} fill="#7CC8FF" stroke="#1B2433" strokeWidth={4} />
+        <rect x={104} y={-prop / 2} width={8} height={prop} rx={4} fill="#1B2433" />
+        <text x={-40} y={10} fontFamily="sans-serif" fontWeight={900} fontSize={18} fill="#FFFFFF">★</text>
+      </g>
+    </svg>
+  );
+};
+
+// ---------- Hurricane: rotating cloud spiral seen from above, with an eye. grow 0..1 scales it in. ----------
+export const Hurricane: React.FC<{ x: number; y: number; r: number; grow?: number; spin?: number; color?: string }> = ({ x, y, r, grow = 1, spin = 1, color = "#E6EEF8" }) => {
+  const t = useT();
+  const arms = 4;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <defs><filter id="hurblur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" /></filter></defs>
+      <g transform={`translate(${x} ${y}) rotate(${-t * 40 * spin}) scale(${grow})`} filter="url(#hurblur)">
+        <circle r={r * 0.62} fill={color} opacity={0.55} />
+        {Array.from({ length: arms }, (_, a) => {
+          let d = "";
+          for (let i = 0; i <= 40; i++) {
+            const k = i / 40, ang = (a * Math.PI * 2) / arms + k * 4.2, rr = r * (0.15 + k * 0.85);
+            d += `${i ? "L" : "M"} ${Math.cos(ang) * rr} ${Math.sin(ang) * rr} `;
+          }
+          return <path key={a} d={d} stroke={color} strokeWidth={r * 0.2} fill="none" strokeLinecap="round" opacity={0.85} />;
+        })}
+        <circle r={r * 0.1} fill="#0B1E4A" />
+      </g>
+    </svg>
+  );
+};
+
+// ---------- MapShape: a glowing outline between map points (triangle, route, region) that draws in, with labelled pins. ----------
+export const MapShape: React.FC<{ pts: { x: number; y: number; label?: string }[]; start?: number; draw?: number; color?: string; fill?: number; closed?: boolean; pulse?: boolean; erase?: number }> = ({ pts, start = 0, draw = 0.9, color = "#FF3B30", fill = 0.18, closed = true, pulse = true, erase = 0 }) => {
+  const t = useT();
+  const p = prog(t, start, draw, EASE_SOFT);
+  const ring = closed ? [...pts, pts[0]] : pts;
+  const lens = ring.slice(1).map((q, i) => Math.hypot(q.x - ring[i].x, q.y - ring[i].y));
+  const total = lens.reduce((a, b) => a + b, 0);
+  const d = ring.map((q, i) => `${i ? "L" : "M"} ${q.x} ${q.y}`).join(" ");
+  const glow = pulse ? 0.6 + 0.4 * Math.sin(t * 5) : 1;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <g opacity={1 - erase}>
+        {closed ? <path d={d} fill={color} opacity={fill * p * glow} /> : null}
+        <path d={d} stroke={color} strokeWidth={26} fill="none" opacity={0.25 * glow} strokeLinejoin="round" strokeDasharray={total} strokeDashoffset={total * (1 - p)} />
+        <path d={d} stroke={color} strokeWidth={9} fill="none" strokeLinejoin="round" strokeLinecap="round" strokeDasharray={total} strokeDashoffset={total * (1 - p)} />
+      </g>
+      {pts.map((q, i) => {
+        const pin = prog(t, start + i * 0.15, STD, EASE_POP);
+        return (
+          <g key={i} opacity={pin} transform={`translate(${q.x} ${q.y}) scale(${pin})`}>
+            <circle r={18} fill="#FFFFFF" stroke="#111827" strokeWidth={5} />
+            {q.label ? <text x={0} y={-34} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={40} fill="#FFFFFF" stroke="#0B1026" strokeWidth={8} paintOrder="stroke">{q.label}</text> : null}
+          </g>
+        );
+      })}
+    </svg>
+  );
+};
