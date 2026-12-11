@@ -1,5 +1,5 @@
 import React from "react";
-import { clamp, EASE_IN, EASE_POP, prog, STD, useT } from "./fx";
+import { clamp, EASE_IN, EASE_POP, EASE_SOFT, prog, STD, useT } from "./fx";
 import { FONT, INK } from "./theme";
 import { interpolate } from "remotion";
 
