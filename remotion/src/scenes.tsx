@@ -1191,8 +1191,8 @@ const BtFlight19: React.FC<SceneProps> = ({ dur, talking }) => {
       ))}
       <Title words={["1945"]} y={150} size={130} highlight={[0]} />
       <Pill text="5 NAVY PLANE" x={90} y={330} color="#7CF3FF" start={0.4} />
-      <Badge x={780} y={400} text="GAAYAB!" color="#FF6B6B" at={Math.max(1.6, total * 0.45) + 1.1} r={115} />
-      <Sid x={850} y={1200} size={190} talking={talking} enter="slide" keys={[{ at: 0, pose: "lookUp", face: "think" }, { at: Math.max(1.6, total * 0.45) + 1, pose: "shock", face: "shock" }]} />
+      <Badge x={780} y={400} text="GAAYAB!" color="#FF6B6B" at={Math.max(1.6, total * 0.45) + 0.5} r={115} />
+      <Sid x={850} y={1200} size={190} talking={talking} enter="slide" keys={[{ at: 0, pose: "lookUp", face: "think" }, { at: Math.max(1.6, total * 0.45) + 0.5, pose: "shock", face: "shock" }]} />
     </AbsoluteFill>
   );
 };
@@ -1270,14 +1270,14 @@ const BtGulf: React.FC<SceneProps> = ({ dur, talking }) => {
       <Sky top={rough > 0.6 ? "#232C44" : "#3A6EA8"} bottom={STORM_BOT} />
       <Clouds y={260} speed={70} opacity={0.2 + rough * 0.3} tint="#6B7A99" />
       <Flash at={[1.6]} color="#C9D8FF" strength={0.35} />
-      <Ocean top={820} storm={rough} speed={1.6} />
-      <Travel a={[60, 1000]} c1={[360, 900]} c2={[700, 1100]} b={[1000, 980]} color="#7CF3FF" start={0.1} speed={1.2} />
+      <Ocean top={660} storm={rough} speed={1.6} />
+      <Travel a={[60, 860]} c1={[360, 760]} c2={[700, 960]} b={[1000, 840]} color="#7CF3FF" start={0.1} speed={1.2} />
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
-        {[[200, 1140, 90], [470, 1170, 70], [640, 1150, 110]].map(([x, y, w], i) => (
+        {[[200, 1080, 90], [470, 1110, 70], [640, 1090, 110]].map(([x, y, w], i) => (
           <path key={i} d={`M ${x - w} ${y + 60} Q ${x} ${y - 70 * rocks} ${x + w} ${y + 60} Z`} fill="#6B5A48" stroke="#2A1E14" strokeWidth={5} />
         ))}
       </svg>
-      <Ship x={420} y={900} s={0.7} rock={Math.sin(t * 4) * 6 * (0.5 + rough)} />
+      <Ship x={420} y={740} s={0.8} rock={Math.sin(t * 4) * 6 * (0.5 + rough)} />
       <Title words={["GULF", "STREAM"]} y={150} size={104} highlight={[0, 1]} />
       <Pill text="MAUSAM ACHANAK BADLE" x={70} y={320} color="#FF6B6B" start={0.6} />
       <Pill text="UTHLA PAANI" x={90} y={440} color={HIGHLIGHT} start={shallow} />
@@ -1289,7 +1289,7 @@ const BtGulf: React.FC<SceneProps> = ({ dur, talking }) => {
 // NOAA check: heavy ship traffic, yet accidents are no more than other busy seas.
 const BtBusy: React.FC<SceneProps> = ({ dur, talking }) => {
   const t = useT();
-  const no = Math.max(1.6, (dur / 30) * 0.5);
+  const no = Math.max(1.4, (dur / 30) * 0.42);
   return (
     <AbsoluteFill>
       <Sky top="#2E6FB8" bottom="#0B2A55" />
