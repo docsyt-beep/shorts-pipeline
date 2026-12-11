@@ -1,252 +1,252 @@
 {
  "id": "007-bermuda-sach",
  "category": "geography",
- "duration": 37.67,
+ "duration": 37.236,
  "scenes": [
   {
    "visual": "btHook",
    "start": 0.0,
-   "speech": 3.786,
-   "end": 4.086,
+   "speech": 3.675,
+   "end": 3.975,
    "captions": [
     {
      "text": "Bermuda Triangle mein jahaaz",
      "start": 0.0,
-     "end": 1.514
+     "end": 1.47
     },
     {
      "text": "GAAYAB hote hain?",
-     "start": 1.514,
-     "end": 2.434
+     "start": 1.47,
+     "end": 2.362
     },
     {
      "text": "Asli SACH bilkul ulta",
-     "start": 2.434,
-     "end": 3.57
+     "start": 2.362,
+     "end": 3.465
     },
     {
      "text": "hai!",
-     "start": 3.57,
-     "end": 3.786
+     "start": 3.465,
+     "end": 3.675
     }
    ]
   },
   {
    "visual": "btFlight19",
-   "start": 4.086,
-   "speech": 3.236,
-   "end": 7.622,
+   "start": 3.975,
+   "speech": 3.262,
+   "end": 7.537,
    "captions": [
     {
      "text": "1945 mein Navy ke",
-     "start": 4.086,
-     "end": 5.035
+     "start": 3.975,
+     "end": 4.931
     },
     {
      "text": "PAANCH plane yahaan se",
-     "start": 5.035,
-     "end": 6.262
+     "start": 4.931,
+     "end": 6.168
     },
     {
      "text": "GAAYAB ho gaye the.",
-     "start": 6.262,
-     "end": 7.322
+     "start": 6.168,
+     "end": 7.237
     }
    ]
   },
   {
    "visual": "btSearch",
-   "start": 7.622,
-   "speech": 3.497,
-   "end": 11.419,
+   "start": 7.537,
+   "speech": 3.452,
+   "end": 11.289,
    "captions": [
     {
      "text": "Dhoondhne gaya plane bhi",
-     "start": 7.622,
-     "end": 8.788
+     "start": 7.537,
+     "end": 8.687
     },
     {
      "text": "LAUTA nahi.",
-     "start": 8.788,
-     "end": 9.322
+     "start": 8.687,
+     "end": 9.215
     },
     {
      "text": "Baad mein naam pada:",
-     "start": 9.322,
-     "end": 10.294
+     "start": 9.215,
+     "end": 10.174
     },
     {
      "text": "BERMUDA TRIANGLE!",
-     "start": 10.294,
-     "end": 11.119
+     "start": 10.174,
+     "end": 10.989
     }
    ]
   },
   {
    "visual": "btRehook",
-   "start": 11.419,
-   "speech": 3.511,
-   "end": 15.23,
+   "start": 11.289,
+   "speech": 3.389,
+   "end": 14.978,
    "captions": [
     {
      "text": "Par scientists ne sach",
-     "start": 11.419,
-     "end": 12.608
+     "start": 11.289,
+     "end": 12.436
     },
     {
      "text": "CHECK kiya...",
-     "start": 12.608,
-     "end": 13.31
+     "start": 12.436,
+     "end": 13.114
     },
     {
      "text": "aur end mein ek",
-     "start": 13.31,
-     "end": 14.12
+     "start": 13.114,
+     "end": 13.896
     },
     {
      "text": "bada TWIST hai!",
-     "start": 14.12,
-     "end": 14.93
+     "start": 13.896,
+     "end": 14.678
     }
    ]
   },
   {
    "visual": "btStorms",
-   "start": 15.23,
-   "speech": 3.265,
-   "end": 18.795,
+   "start": 14.978,
+   "speech": 3.409,
+   "end": 18.687,
    "captions": [
     {
      "text": "Atlantic ke zyaadatar TOOFAN",
-     "start": 15.23,
-     "end": 16.658
+     "start": 14.978,
+     "end": 16.47
     },
     {
      "text": "aur HURRICANES yahin se",
-     "start": 16.658,
-     "end": 17.832
+     "start": 16.47,
+     "end": 17.695
     },
     {
      "text": "guzarte hain.",
-     "start": 17.832,
-     "end": 18.495
+     "start": 17.695,
+     "end": 18.387
     }
    ]
   },
   {
    "visual": "btGulf",
-   "start": 18.795,
-   "speech": 3.89,
-   "end": 22.985,
+   "start": 18.687,
+   "speech": 3.841,
+   "end": 22.828,
    "captions": [
     {
      "text": "GULF STREAM mausam achanak",
-     "start": 18.795,
-     "end": 20.219
+     "start": 18.687,
+     "end": 20.093
     },
     {
      "text": "BIGAAD deti hai.",
-     "start": 20.219,
-     "end": 21.096
+     "start": 20.093,
+     "end": 20.959
     },
     {
      "text": "Aur kai jagah paani",
-     "start": 21.096,
-     "end": 22.137
+     "start": 20.959,
+     "end": 21.987
     },
     {
      "text": "UTHLA hai.",
-     "start": 22.137,
-     "end": 22.685
+     "start": 21.987,
+     "end": 22.528
     }
    ]
   },
   {
    "visual": "btBusy",
-   "start": 22.985,
-   "speech": 3.332,
-   "end": 26.617,
+   "start": 22.828,
+   "speech": 3.249,
+   "end": 26.376,
    "captions": [
     {
      "text": "NOAA kehta hai: doosre",
-     "start": 22.985,
-     "end": 24.017
+     "start": 22.828,
+     "end": 23.834
     },
     {
      "text": "BUSY samundaron se ZYAADA",
-     "start": 24.017,
-     "end": 25.191
+     "start": 23.834,
+     "end": 24.978
     },
     {
      "text": "haadse yahaan NAHI hote!",
-     "start": 25.191,
-     "end": 26.317
+     "start": 24.978,
+     "end": 26.076
     }
    ]
   },
   {
    "visual": "btNoMap",
-   "start": 26.617,
-   "speech": 3.417,
-   "end": 30.334,
+   "start": 26.376,
+   "speech": 3.328,
+   "end": 30.005,
    "captions": [
     {
      "text": "Aur sabse bada TWIST?",
-     "start": 26.617,
-     "end": 27.833
+     "start": 26.376,
+     "end": 27.561
     },
     {
      "text": "Official MAPS par yeh",
-     "start": 27.833,
-     "end": 29.05
+     "start": 27.561,
+     "end": 28.746
     },
     {
      "text": "naam hai hi NAHI!",
-     "start": 29.05,
-     "end": 30.034
+     "start": 28.746,
+     "end": 29.705
     }
    ]
   },
   {
    "visual": "outro007",
-   "start": 30.334,
-   "speech": 6.236,
-   "end": 36.87,
+   "start": 30.005,
+   "speech": 6.131,
+   "end": 36.436,
    "captions": [
     {
      "text": "Agla Short: number 1)",
-     "start": 30.334,
-     "end": 31.493
+     "start": 30.005,
+     "end": 31.144
     },
     {
      "text": "Body mein kitna SONA?",
-     "start": 31.493,
-     "end": 32.652
+     "start": 31.144,
+     "end": 32.284
     },
     {
      "text": "Ya number 2) Chaand",
-     "start": 32.652,
-     "end": 33.701
+     "start": 32.284,
+     "end": 33.314
     },
     {
      "text": "ek hi SIDE kyun",
-     "start": 33.701,
-     "end": 34.528
+     "start": 33.314,
+     "end": 34.128
     },
     {
      "text": "dikhata hai?",
-     "start": 34.528,
-     "end": 35.191
+     "start": 34.128,
+     "end": 34.78
     },
     {
      "text": "Comment mein 1 ya",
-     "start": 35.191,
-     "end": 36.129
+     "start": 34.78,
+     "end": 35.702
     },
     {
      "text": "2 likho!",
-     "start": 36.129,
-     "end": 36.57
+     "start": 35.702,
+     "end": 36.136
     }
    ]
   }
