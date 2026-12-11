@@ -203,15 +203,16 @@ export const CompareBars: React.FC<{ x: number; y: number; h: number; items: { l
 };
 
 // ---------- ChoiceCards: numbered next-topic choices that pop in and pulse ----------
-export const ChoiceCards: React.FC<{ x: number; y: number; w: number; options: string[]; colors?: string[]; start?: number }> = ({ x, y, w, options, colors = ["#FF6B6B", "#3B82F6"], start = 0.3 }) => {
+export const ChoiceCards: React.FC<{ x: number; y: number; w: number; options: string[]; colors?: string[]; start?: number; focus?: number[] }> = ({ x, y, w, options, colors = ["#FF6B6B", "#3B82F6"], start = 0.3, focus }) => {
   const t = useT();
   return (
     <>
       {options.map((o, i) => {
         const p = prog(t, start + i * 0.35, STD, EASE_POP);
-        const pulse = 1 + 0.025 * Math.sin(t * 5 + i * 2);
+        const f = focus && focus[i] !== undefined ? Math.max(0, Math.sin(Math.min(1, Math.max(0, (t - focus[i]) / 1.6)) * Math.PI)) : 0; // pop the card while its option is read
+        const pulse = 1 + 0.025 * Math.sin(t * 5 + i * 2) + 0.09 * f;
         return (
-          <div key={i} style={{ position: "absolute", left: x, top: y + i * 190, width: w, height: 160, borderRadius: 40, background: "rgba(10,14,40,0.82)", border: `6px solid ${colors[i % colors.length]}`, boxShadow: `0 0 50px ${colors[i % colors.length]}55`, display: "flex", alignItems: "center", gap: 26, padding: "0 30px", boxSizing: "border-box", transform: `translateX(${(1 - p) * (i % 2 ? 400 : -400)}px) scale(${pulse})`, opacity: Math.min(1, p * 2), fontFamily: FONT, fontWeight: 800, fontSize: 50, color: INK }}>
+          <div key={i} style={{ position: "absolute", left: x, top: y + i * 190, width: w, height: 160, borderRadius: 40, background: "rgba(10,14,40,0.82)", border: `6px solid ${colors[i % colors.length]}`, boxShadow: `0 0 ${50 + 70 * f}px ${colors[i % colors.length]}${f > 0.3 ? "CC" : "55"}`, display: "flex", alignItems: "center", gap: 26, padding: "0 30px", boxSizing: "border-box", transform: `translateX(${(1 - p) * (i % 2 ? 400 : -400)}px) scale(${pulse})`, opacity: Math.min(1, p * 2), fontFamily: FONT, fontWeight: 800, fontSize: 50, color: INK }}>
             <span style={{ flex: "0 0 96px", height: 96, borderRadius: 48, background: colors[i % colors.length], display: "flex", alignItems: "center", justifyContent: "center", fontSize: 60, fontWeight: 900 }}>{i + 1}</span>
             <span style={{ whiteSpace: "nowrap" }}>{o}</span>
           </div>

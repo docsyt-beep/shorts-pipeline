@@ -1169,7 +1169,7 @@ const BtHook: React.FC<SceneProps> = ({ dur, talking }) => {
         <Ship x={540} y={960} s={0.9} rock={Math.sin(t * 3) * 8} sink={sink} fade={Math.max(0, sink - 0.6) * 2.5} />
       </div>
       <Flash at={[0.9, 2.4]} color="#C9D8FF" strength={0.45} />
-      <Title words={["BERMUDA", "TRIANGLE"]} y={150} size={92} start={0} />
+      <Title words={["BERMUDA", "TRIANGLE"]} y={150} size={84} start={0} />
       <Title words={["GAAYAB?!"]} y={262} size={124} highlight={[0]} start={0.12} />
       <Sid x={840} y={1200} size={210} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 2.4, pose: "think", face: "think" }]} />
     </AbsoluteFill>
@@ -1250,7 +1250,7 @@ const BtStorms: React.FC<SceneProps> = ({ dur, talking }) => {
       <Sky top="#0A2A4F" bottom="#03122A" />
       <MapShape pts={BT_PLAIN} start={0} draw={0.4} fill={0.1} pulse={false} />
       <Hurricane x={460 + t * 20} y={800} r={260} grow={g} spin={1.2} />
-      <Hurricane x={820} y={1080} r={130} grow={prog(t, second, 0.6, EASE_POP)} spin={1.6} />
+      <Hurricane x={640} y={950} r={110} grow={prog(t, second, 0.6, EASE_POP)} spin={1.6} />
       <Title words={["TOOFAN", "ZONE"]} y={150} size={104} highlight={[0]} />
       <Pill text="HURRICANES" x={90} y={330} color="#7CF3FF" start={0.6} />
       <Sid x={180} y={1210} size={180} talking={talking} keys={[{ at: 0, pose: "point", face: "think" }, { at: second, pose: "shock", face: "shock" }]} />
@@ -1299,8 +1299,8 @@ const BtBusy: React.FC<SceneProps> = ({ dur, talking }) => {
         const x = dir > 0 ? ((t * 140 + i * 260) % 1400) - 160 : 1240 - ((t * 120 + i * 230) % 1400);
         return <Ship key={i} x={x} y={640 + i * 95} s={0.42 + i * 0.05} flip={dir < 0} rock={Math.sin(t * 3 + i) * 3} />;
       })}
-      <Title words={["HAADSE", "ZYAADA?"]} y={150} size={100} highlight={[1]} />
-      <XMark x={700} y={210} size={120} at={no - 0.2} />
+      <Title words={["HAADSE", "ZYAADA?"]} y={150} size={86} highlight={[1]} />
+      <XMark x={680} y={200} size={110} at={no - 0.2} />
       <Badge x={780} y={430} text="NAHI!" color="#34C759" at={no} r={110} />
       <Pill text="NOAA RESEARCH" x={90} y={400} color="#7CF3FF" start={0.4} />
       <Sid x={180} y={1210} size={180} talking={talking} keys={[{ at: 0, pose: "think", face: "think" }, { at: no, pose: "cheer", face: "laugh" }]} />
@@ -1333,11 +1333,11 @@ const BtNoMap: React.FC<SceneProps> = ({ dur, talking }) => {
 };
 
 // Generic two-choice outro; options come from the factory so each Short can reuse it.
-const makeChoiceOutro = (options: [string, string]): React.FC<SceneProps> => ({ talking }) => (
+const makeChoiceOutro = (options: [string, string], focus?: number[]): React.FC<SceneProps> => ({ talking }) => (
   <AbsoluteFill>
     <Sky top="#2A1E7A" bottom="#0B0F33" />
     <Title words={["AGLA", "SHORT?"]} y={190} size={100} highlight={[1]} />
-    <ChoiceCards x={80} y={400} w={820} options={options} start={0.3} />
+    <ChoiceCards x={80} y={400} w={820} options={options} start={0.3} focus={focus} />
     <Pill text="Comment: 1 ya 2" x={250} y={790} color={HIGHLIGHT} start={1.4} />
     <Sid x={540} y={1080} size={300} talking={talking} keys={[{ at: 0, pose: "wave", face: "smile" }, { at: 1.6, pose: "point", face: "laugh" }]} />
     <Dust count={30} seed={29} color="#FFD60A" />
@@ -1353,7 +1353,7 @@ export const SCENES: Record<string, React.FC<SceneProps>> = {
   btGulf: BtGulf,
   btBusy: BtBusy,
   btNoMap: BtNoMap,
-  outro007: makeChoiceOutro(["Body mein kitna sona?", "Chaand ek hi side kyun?"]),
+  outro007: makeChoiceOutro(["Body mein kitna sona?", "Chaand ek hi side kyun?"], [1.0, 3.4]),
   sjHook: SjHook,
   sjName: SjName,
   sjRelax: SjRelax,
