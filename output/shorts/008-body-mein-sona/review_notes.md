@@ -22,3 +22,8 @@
   Found and fixed:
   - Payoff coin: "₹2-3" broke onto two lines and spilled off the coin -> text size now fits the coin and never wraps (generic Coin fix).
   - 0.2 mg scene: the scale still read "0.0" while Sid said "0.2 milligram" -> reading now appears at 1 s.
+
+## Round 2 result check (output 6d4f8cc)
+- Automatic checks: passed. 36.1 s, -14.0 LUFS, voice match 0.63-0.94. Lowest: scene 6 "13 HAZAAR rupaye" 0.63 - owner to listen (Whisper writes the number as digits; the words sound right).
+- Visual check (self): coin now shows "₹2-3" on one line inside the coin; scale shows "0.2 mg" as Sid says it. Unchanged scenes were passed by the reviewer in round 1.
+- Result: Claude review passed (2 fix rounds).

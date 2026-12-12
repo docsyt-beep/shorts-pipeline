@@ -12,7 +12,7 @@ Full 60-idea calendar: the owner's "Hinglish Curiosity Shorts – Channel Plan" 
 | 005 | 2026-12-09 | Black hole mein gir gaye toh kya hoga? | space | published (youtu.be/6Zqj7p5Osh4, 6 pm + Instagram; made on owner request to reply to a "2" comment) |
 | 006 | 2026-12-10 | Sote waqt girne jaisa jhatka kyun lagta hai? | psychology | published (youtu.be/Fz2i2zktn-w, 6 pm 10 Dec + Instagram) |
 | 007 | 2026-12-11 | Bermuda Triangle ka asli sach kya hai? | geography | published (youtu.be/SGObpz2m5b0, 6 pm 11 Dec + Instagram scheduled) |
-| 008 | 2026-12-13 | Tumhare body mein kitna sona hai? | body | todo |
+| 008 | 2026-12-12 | Tumhare body mein kitna sona hai? | body | made (sent to owner 12 Dec for OK) |
 
 ## Backup topics (use if a topic above can't be sourced well)
 - Space mein awaaz kyun nahi hoti? (space)
