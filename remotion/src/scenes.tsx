@@ -1383,8 +1383,8 @@ const SgWhere: React.FC<SceneProps> = ({ dur, talking }) => {
       <Stars seed={83} count={40} drift={3} />
       <BodyOutline x={400} y={420} s={0.88} scan={(t * 0.45) % 1} specks={Math.min(26, Math.floor(t * 14))} color="#7CF3FF" id="w" />
       <Travel a={[330, 650]} c1={[300, 820]} c2={[460, 900]} b={[440, 1150]} color="#FF5A6E" start={0.2} speed={0.8} width={8} />
-      <Pill text="KHOON" x={600} y={560} color="#FF5A6E" start={0.5} from="right" />
-      <Pill text="HADDIYAN" x={560} y={720} color="#E8EEF8" start={bones} from="right" />
+      <Pill text="KHOON" x={640} y={560} color="#FF5A6E" start={0.5} from="right" />
+      <Pill text="HADDIYAN" x={600} y={720} color="#E8EEF8" start={bones} from="right" />
       <Title words={["SACH", "MEIN!"]} y={150} size={104} highlight={[1]} />
       <Sid x={860} y={1210} size={180} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: bones, pose: "pointLeft", face: "think" }]} />
     </AbsoluteFill>
@@ -1421,7 +1421,7 @@ const SgTiny: React.FC<SceneProps> = ({ dur, talking }) => {
   return (
     <AbsoluteFill>
       <Sky top="#2A1A08" bottom="#0B0702" />
-      <DigitalScale x={540} y={430} w={640} text="0.2 mg" at={read} color={GOLD} />
+      <DigitalScale x={540} y={430} w={640} text="0.2 mg" at={read} color={GOLD} flicker={false} />
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
         <g transform={`translate(400 900) scale(${lens})`} opacity={lens}>
           <circle r={170} fill="#1B1408" stroke="#C9D3E6" strokeWidth={18} />
@@ -1431,7 +1431,7 @@ const SgTiny: React.FC<SceneProps> = ({ dur, talking }) => {
         </g>
       </svg>
       <Title words={["SIRF", "ITNA?!"]} y={150} size={110} highlight={[1]} />
-      <Pill text="1 GRAM ÷ 5000" x={90} y={1130} color={GOLD} start={read + 0.9} />
+      <Pill text="1 GRAM ÷ 5000" x={90} y={1130} color={GOLD} start={read + 0.9} from="right" />
       <Sid x={860} y={1210} size={180} talking={talking} keys={[{ at: 0, pose: "think", face: "think" }, { at: read, pose: "shock", face: "shock" }]} />
     </AbsoluteFill>
   );
@@ -1463,7 +1463,7 @@ const SgPeople: React.FC<SceneProps> = ({ dur, talking }) => {
   return (
     <AbsoluteFill>
       <Sky top="#14204A" bottom="#060B1E" />
-      {[0, 1, 2, 3].map((r) => <PeopleRow key={r} x={110 + (r % 2) * 40} y={800 + r * 120} n={9} lit={9} start={r * 0.25} gap={90} s={0.8} color={GOLD} />)}
+      {[0, 1, 2, 3].map((r) => <PeopleRow key={r} x={110 + (r % 2) * 40} y={800 + r * 120} n={8} lit={8} start={r * 0.25} gap={90} s={0.8} color={GOLD} />)}
       <div style={{ position: "absolute", left: 60, right: 60, top: 330, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 150, color: GOLD, textShadow: "0 0 40px #FFC93C88" }}>{n.toLocaleString("en-IN")}</div>
       <div style={{ position: "absolute", left: 60, right: 60, top: 510, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 56, color: "#FFFFFF" }}>LOGON KA SONA</div>
       <GoldBar x={540} y={665} s={0.9} label="1 GRAM" pop={bar} />
@@ -1502,11 +1502,11 @@ const SgPayoff: React.FC<SceneProps> = ({ dur, talking }) => {
       <Sky top="#1A1030" bottom="#06040F" />
       <Rays x={700} y={820} opacity={prog(t, hit, 0.4) * 0.2} />
       <BodyOutline x={270} y={480} s={0.7} specks={5} glow={0.3} color={GOLD} id="p" />
-      <Arrow x1={420} y1={820} x2={560} y2={820} start={0.6} />
-      <Coin x={720} y={820} r={130} text="₹2-3" at={hit - 0.4} spin={0.4} />
+      <Arrow x1={420} y1={820} x2={520} y2={820} start={0.6} />
+      <Coin x={680} y={820} r={130} text="₹2-3" at={hit - 0.4} spin={0.5} spinFor={1} />
       <Flash at={[hit]} color="#FFE9A8" strength={0.3} />
-      <Title words={["TUMHARA", "SONA"]} y={150} size={100} highlight={[1]} />
-      <Badge x={760} y={480} text="BAS ITNA!" color="#FF6B6B" at={hit + 0.2} r={125} />
+      <Title words={["TUMHARA", "SONA"]} y={150} size={88} highlight={[1]} />
+      <Badge x={540} y={540} text="BAS ITNA!" color="#FF6B6B" at={hit + 0.2} r={115} />
       <Sid x={860} y={1210} size={180} talking={talking} keys={[{ at: 0, pose: "point", face: "think" }, { at: hit, pose: "cheer", face: "laugh" }]} />
     </AbsoluteFill>
   );

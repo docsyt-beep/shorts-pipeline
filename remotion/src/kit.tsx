@@ -210,7 +210,7 @@ export const ChoiceCards: React.FC<{ x: number; y: number; w: number; options: s
       {options.map((o, i) => {
         const p = prog(t, start + i * 0.35, STD, EASE_POP);
         const f = focus && focus[i] !== undefined ? Math.max(0, Math.sin(Math.min(1, Math.max(0, (t - focus[i]) / 1.6)) * Math.PI)) : 0; // pop the card while its option is read
-        const pulse = 1 + 0.025 * Math.sin(t * 5 + i * 2) + 0.09 * f;
+        const pulse = 1 + 0.02 * Math.sin(t * 5 + i * 2) + 0.04 * f;
         return (
           <div key={i} style={{ position: "absolute", left: x, top: y + i * 190, width: w, height: 160, borderRadius: 40, background: "rgba(10,14,40,0.82)", border: `6px solid ${colors[i % colors.length]}`, boxShadow: `0 0 ${50 + 70 * f}px ${colors[i % colors.length]}${f > 0.3 ? "CC" : "55"}`, display: "flex", alignItems: "center", gap: 26, padding: "0 30px", boxSizing: "border-box", transform: `translateX(${(1 - p) * (i % 2 ? 400 : -400)}px) scale(${pulse})`, opacity: Math.min(1, p * 2), fontFamily: FONT, fontWeight: 800, fontSize: 50, color: INK }}>
             <span style={{ flex: "0 0 96px", height: 96, borderRadius: 48, background: colors[i % colors.length], display: "flex", alignItems: "center", justifyContent: "center", fontSize: 60, fontWeight: 900 }}>{i + 1}</span>
@@ -918,11 +918,11 @@ export const GoldBar: React.FC<{ x: number; y: number; s?: number; label?: strin
 };
 
 // ---------- Coin: a coin that flips (spin = turns per second) with a symbol/text on its face; drops in from above at `at`. ----------
-export const Coin: React.FC<{ x: number; y: number; r?: number; text?: string; at?: number; spin?: number; color?: string; edge?: string }> = ({ x, y, r = 90, text = "₹", at = 0, spin = 0.6, color = "#FFC93C", edge = "#B7791F" }) => {
+export const Coin: React.FC<{ x: number; y: number; r?: number; text?: string; at?: number; spin?: number; spinFor?: number; color?: string; edge?: string }> = ({ x, y, r = 90, text = "₹", at = 0, spin = 0.6, spinFor = 1e9, color = "#FFC93C", edge = "#B7791F" }) => {
   const t = useT();
   const p = prog(t, at, 0.6, EASE_POP);
   if (p <= 0) return null;
-  const sx = Math.max(0.12, Math.abs(Math.cos((t - at) * spin * Math.PI * 2)));
+  const sx = Math.max(0.12, Math.abs(Math.cos(Math.min(t - at, spinFor) * spin * Math.PI * 2)));
   return (
     <div style={{ position: "absolute", left: x - r, top: y - r - (1 - p) * 500, width: r * 2, height: r * 2, transform: `scaleX(${sx})`, opacity: Math.min(1, p * 2) }}>
       <div style={{ position: "absolute", inset: 0, borderRadius: "50%", background: `radial-gradient(circle at 35% 30%, #FFF6C8, ${color} 55%, ${edge})`, border: `${Math.max(6, r * 0.08)}px solid ${edge}`, boxSizing: "border-box", boxShadow: `0 0 40px ${color}88`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT, fontWeight: 900, fontSize: r * 0.9, color: "#7A4B00" }}>{text}</div>
