@@ -1,0 +1,264 @@
+{
+ "id": "008-body-mein-sona",
+ "category": "body",
+ "duration": 36.06,
+ "scenes": [
+  {
+   "visual": "sgHook",
+   "start": 0.0,
+   "speech": 2.76,
+   "end": 3.06,
+   "captions": [
+    {
+     "text": "Tumhari body mein SONA",
+     "start": 0.0,
+     "end": 1.104
+    },
+    {
+     "text": "hai!",
+     "start": 1.104,
+     "end": 1.305
+    },
+    {
+     "text": "Par kitna?",
+     "start": 1.305,
+     "end": 1.806
+    },
+    {
+     "text": "Jawab sunke HASOGE!",
+     "start": 1.806,
+     "end": 2.76
+    }
+   ]
+  },
+  {
+   "visual": "sgWhere",
+   "start": 3.06,
+   "speech": 2.809,
+   "end": 6.169,
+   "captions": [
+    {
+     "text": "Sach mein!",
+     "start": 3.06,
+     "end": 3.499
+    },
+    {
+     "text": "Tumhare KHOON aur HADDIYON",
+     "start": 3.499,
+     "end": 4.64
+    },
+    {
+     "text": "mein gold ke chhote",
+     "start": 4.64,
+     "end": 5.474
+    },
+    {
+     "text": "KAN hain.",
+     "start": 5.474,
+     "end": 5.869
+    }
+   ]
+  },
+  {
+   "visual": "sgMeasure",
+   "start": 6.169,
+   "speech": 3.697,
+   "end": 10.166,
+   "captions": [
+    {
+     "text": "Scientists ne hisaab lagaya:",
+     "start": 6.169,
+     "end": 7.786
+    },
+    {
+     "text": "ek 70 KILO ke",
+     "start": 7.786,
+     "end": 8.537
+    },
+    {
+     "text": "insaan mein kitna SONA?",
+     "start": 8.537,
+     "end": 9.866
+    }
+   ]
+  },
+  {
+   "visual": "sgTiny",
+   "start": 10.166,
+   "speech": 4.244,
+   "end": 14.71,
+   "captions": [
+    {
+     "text": "Jawab: sirf 0.2 MILLIGRAM!",
+     "start": 10.166,
+     "end": 11.837
+    },
+    {
+     "text": "Yaani ek gram ka",
+     "start": 11.837,
+     "end": 12.866
+    },
+    {
+     "text": "PAANCH HAZAARVAAN hissa.",
+     "start": 12.866,
+     "end": 14.41
+    }
+   ]
+  },
+  {
+   "visual": "sgRehook",
+   "start": 14.71,
+   "speech": 3.202,
+   "end": 18.212,
+   "captions": [
+    {
+     "text": "Itna kam?",
+     "start": 14.71,
+     "end": 15.224
+    },
+    {
+     "text": "Ruko,",
+     "start": 15.224,
+     "end": 15.51
+    },
+    {
+     "text": "iski KEEMAT aur end",
+     "start": 15.51,
+     "end": 16.596
+    },
+    {
+     "text": "ka TWIST abhi baaki",
+     "start": 16.596,
+     "end": 17.683
+    },
+    {
+     "text": "hai!",
+     "start": 17.683,
+     "end": 17.912
+    }
+   ]
+  },
+  {
+   "visual": "sgPeople",
+   "start": 18.212,
+   "speech": 2.982,
+   "end": 21.494,
+   "captions": [
+    {
+     "text": "Ek GRAM sona jodne",
+     "start": 18.212,
+     "end": 19.244
+    },
+    {
+     "text": "ke liye,",
+     "start": 19.244,
+     "end": 19.703
+    },
+    {
+     "text": "5000 LOGON ka sona",
+     "start": 19.703,
+     "end": 20.735
+    },
+    {
+     "text": "chahiye!",
+     "start": 20.735,
+     "end": 21.194
+    }
+   ]
+  },
+  {
+   "visual": "sgPrice",
+   "start": 21.494,
+   "speech": 2.881,
+   "end": 24.675,
+   "captions": [
+    {
+     "text": "Aur aaj ek gram",
+     "start": 21.494,
+     "end": 22.341
+    },
+    {
+     "text": "sona lagbhag 13 HAZAAR",
+     "start": 22.341,
+     "end": 23.584
+    },
+    {
+     "text": "rupaye ka hai.",
+     "start": 23.584,
+     "end": 24.375
+    }
+   ]
+  },
+  {
+   "visual": "sgPayoff",
+   "start": 24.675,
+   "speech": 2.968,
+   "end": 27.943,
+   "captions": [
+    {
+     "text": "Matlab tumhari body ka",
+     "start": 24.675,
+     "end": 25.931
+    },
+    {
+     "text": "saara sona?",
+     "start": 25.931,
+     "end": 26.559
+    },
+    {
+     "text": "Sirf 2-3 RUPAYE ka!",
+     "start": 26.559,
+     "end": 27.643
+    }
+   ]
+  },
+  {
+   "visual": "outro008",
+   "start": 27.943,
+   "speech": 7.017,
+   "end": 35.26,
+   "captions": [
+    {
+     "text": "Agla Short: number 1)",
+     "start": 27.943,
+     "end": 29.085
+    },
+    {
+     "text": "Chaand ek hi SIDE",
+     "start": 29.085,
+     "end": 30.01
+    },
+    {
+     "text": "kyun dikhata hai?",
+     "start": 30.01,
+     "end": 30.935
+    },
+    {
+     "text": "Ya number 2) Pyaaz",
+     "start": 30.935,
+     "end": 31.914
+    },
+    {
+     "text": "kaatne par AANSU kyun",
+     "start": 31.914,
+     "end": 33.056
+    },
+    {
+     "text": "aate hain?",
+     "start": 33.056,
+     "end": 33.6
+    },
+    {
+     "text": "Comment mein 1 ya",
+     "start": 33.6,
+     "end": 34.525
+    },
+    {
+     "text": "2 likho!",
+     "start": 34.525,
+     "end": 34.96
+    }
+   ]
+  }
+ ]
+}
