@@ -1416,7 +1416,7 @@ const SgMeasure: React.FC<SceneProps> = ({ dur, talking }) => {
 const SgTiny: React.FC<SceneProps> = ({ dur, talking }) => {
   const t = useT();
   const total = dur / 30;
-  const read = Math.max(1.0, total * 0.3);
+  const read = Math.min(1.0, total * 0.3);
   const lens = prog(t, read + 0.2, 0.7, EASE_POP);
   return (
     <AbsoluteFill>

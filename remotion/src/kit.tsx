@@ -925,7 +925,7 @@ export const Coin: React.FC<{ x: number; y: number; r?: number; text?: string; a
   const sx = Math.max(0.12, Math.abs(Math.cos(Math.min(t - at, spinFor) * spin * Math.PI * 2)));
   return (
     <div style={{ position: "absolute", left: x - r, top: y - r - (1 - p) * 500, width: r * 2, height: r * 2, transform: `scaleX(${sx})`, opacity: Math.min(1, p * 2) }}>
-      <div style={{ position: "absolute", inset: 0, borderRadius: "50%", background: `radial-gradient(circle at 35% 30%, #FFF6C8, ${color} 55%, ${edge})`, border: `${Math.max(6, r * 0.08)}px solid ${edge}`, boxSizing: "border-box", boxShadow: `0 0 40px ${color}88`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT, fontWeight: 900, fontSize: r * 0.9, color: "#7A4B00" }}>{text}</div>
+      <div style={{ position: "absolute", inset: 0, borderRadius: "50%", background: `radial-gradient(circle at 35% 30%, #FFF6C8, ${color} 55%, ${edge})`, border: `${Math.max(6, r * 0.08)}px solid ${edge}`, boxSizing: "border-box", boxShadow: `0 0 40px ${color}88`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT, fontWeight: 900, fontSize: r * Math.min(0.9, 1.7 / Math.max(1, [...text].length)), whiteSpace: "nowrap", color: "#7A4B00" }}>{text}</div>
     </div>
   );
 };

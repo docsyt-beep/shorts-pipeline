@@ -15,3 +15,10 @@
 - Hook check: line 1 open loop ("Tumhari body mein SONA hai! Par kitna? Jawab sunke HASOGE!"); frame 1 = body silhouette filling with glowing gold, coins dropping, rays; title in by 0.5 s; gold drains away to a "KITNA?" stamp at ~2 s.
   Re-hook "TWIST AAGE!" in scene 4; payoff (all your gold = ₹2-3) in scene 7; two numbered choices at the end (chaand / pyaaz).
 - Facts: Cambridge University chemistry data (0.2 mg in a 70 kg person; in blood and bone) + 8 Dec 2026 gold rate (StartupTalky); 5000 people and ₹2-3 are arithmetic. Title is a question, 43 chars, ends #shorts; description + 7 tags.
+
+## Round 2 (render 87a3df5 -> output 0ea0669, voice kept)
+- Automatic checks: passed. 36.1 s, -14.0 LUFS, voice match 0.63-0.91 (scene 0 now scored 0.83). Lowest: scene 6 "13 HAZAAR rupaye" 0.63 - owner to listen.
+- Visual check (self, frames of every changed scene): round 1 fixes confirmed (title inside, labels clear of the body, 8 people per row clear of Sid, outro card pop smaller, coin lands face-on).
+  Found and fixed:
+  - Payoff coin: "₹2-3" broke onto two lines and spilled off the coin -> text size now fits the coin and never wraps (generic Coin fix).
+  - 0.2 mg scene: the scale still read "0.0" while Sid said "0.2 milligram" -> reading now appears at 1 s.
