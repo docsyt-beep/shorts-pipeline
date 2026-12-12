@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, interpolate } from "remotion";
 import { clamp, Dust, EASE_IN, EASE_POP, EASE_SOFT, GlowSun, Pill, prog, STD, Title, useT } from "./fx";
 import { Sid } from "./Sid";
-import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Arrow, Astronaut, BlackHole, Brain, Flash, PeopleRow, Sleeper, Debris, Ocean, Ship, Plane, Hurricane, MapShape, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform } from "./kit";
+import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Arrow, Astronaut, BlackHole, Brain, Flash, PeopleRow, Sleeper, Debris, Ocean, Ship, Plane, Hurricane, MapShape, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform, BodyOutline, GoldBar, Coin, DigitalScale } from "./kit";
 import { FONT, HIGHLIGHT } from "./theme";
 
 export type SceneProps = { dur: number; accent: string; talking: [number, number][] };
@@ -1332,6 +1332,186 @@ const BtNoMap: React.FC<SceneProps> = ({ dur, talking }) => {
   );
 };
 
+// ================= Short 008: Body mein kitna sona? =================
+const GOLD = "#FFC93C";
+const VAULT_TOP = "#2A1A08", VAULT_BOT = "#0B0702";
+// Soft rotating light rays behind a subject (background life).
+const Rays: React.FC<{ x: number; y: number; color?: string; n?: number; opacity?: number }> = ({ x, y, color = GOLD, n = 14, opacity = 0.16 }) => {
+  const t = useT();
+  return (
+    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+      <g transform={`translate(${x} ${y}) rotate(${t * 12})`} opacity={opacity}>
+        {Array.from({ length: n }, (_, i) => <polygon key={i} points={`0,0 ${-60},-1400 60,-1400`} fill={color} transform={`rotate(${(i * 360) / n})`} />)}
+      </g>
+    </svg>
+  );
+};
+
+// Hook: a body silhouette fills up with glowing gold, coins rain — then the gold drains away to a "?".
+const SgHook: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const drain = Math.max(1.9, total * 0.6);
+  const fill = t < drain ? interpolate(t, [0, 1.2], [0.15, 1], { ...clamp, easing: EASE_SOFT }) : interpolate(t, [drain, drain + 0.6], [1, 0.03], { ...clamp, easing: EASE_IN });
+  const cam = interpolate(t, [0, total], [1.12, 1], { ...clamp, easing: EASE_SOFT });
+  return (
+    <AbsoluteFill>
+      <div style={{ position: "absolute", inset: 0, transform: `scale(${cam})` }}>
+        <Sky top={VAULT_TOP} bottom={VAULT_BOT} />
+        <Rays x={420} y={800} />
+        <BodyOutline x={420} y={420} s={0.88} fill={fill} glow={fill} color={GOLD} id="h" />
+        {[0, 1, 2, 3, 4].map((i) => <Coin key={i} x={150 + i * 170} y={1150 - (i % 2) * 60} r={50} at={0.1 + i * 0.18} spin={0.9} />)}
+      </div>
+      <Dust count={30} seed={81} color={GOLD} />
+      <Flash at={[drain]} color="#FFE9A8" strength={0.35} />
+      <Title words={["BODY", "MEIN"]} y={150} size={92} start={0} />
+      <Title words={["SONA?!"]} y={258} size={130} highlight={[0]} start={0.1} />
+      <Badge x={420} y={760} text="KITNA?" color="#FF6B6B" at={drain + 0.3} r={120} />
+      <Sid x={860} y={1210} size={190} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: drain + 0.3, pose: "think", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Where: a scan line runs down the body, gold specks twinkle; blood flow, then bones are labelled.
+const SgWhere: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const bones = Math.max(1.4, total * 0.45);
+  return (
+    <AbsoluteFill>
+      <Sky top="#10204A" bottom="#050A1E" />
+      <Stars seed={83} count={40} drift={3} />
+      <BodyOutline x={400} y={420} s={0.88} scan={(t * 0.45) % 1} specks={Math.min(26, Math.floor(t * 14))} color="#7CF3FF" id="w" />
+      <Travel a={[330, 650]} c1={[300, 820]} c2={[460, 900]} b={[440, 1150]} color="#FF5A6E" start={0.2} speed={0.8} width={8} />
+      <Pill text="KHOON" x={600} y={560} color="#FF5A6E" start={0.5} from="right" />
+      <Pill text="HADDIYAN" x={560} y={720} color="#E8EEF8" start={bones} from="right" />
+      <Title words={["SACH", "MEIN!"]} y={150} size={104} highlight={[1]} />
+      <Sid x={860} y={1210} size={180} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: bones, pose: "pointLeft", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Measure: the body steps on a scale, "70 KG" pops, then "SONA = ?".
+const SgMeasure: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const drop = prog(t, 0, 0.6, EASE_POP);
+  const q = Math.max(1.4, total * 0.5);
+  return (
+    <AbsoluteFill>
+      <Sky top="#1E1450" bottom="#08061C" />
+      <Rays x={400} y={700} color="#8B5CF6" opacity={0.12} />
+      <div style={{ position: "absolute", inset: 0, transform: `translateY(${(1 - drop) * -260}px)` }}>
+        <BodyOutline x={400} y={400} s={0.78} fill={0.08} color="#C4B5FD" id="m" />
+      </div>
+      <DigitalScale x={400} y={1110} w={480} text="70 KG" at={0.7} />
+      <Title words={["70", "KILO"]} y={150} size={110} highlight={[0]} />
+      <Pill text="SONA = ?" x={620} y={520} color={GOLD} start={q} from="right" />
+      <Sid x={860} y={1210} size={180} talking={talking} keys={[{ at: 0, pose: "point", face: "think" }, { at: q, pose: "think", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Tiny: the scale reads 0.2 mg, a magnifier zooms onto a tiny gold speck.
+const SgTiny: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const read = Math.max(1.0, total * 0.3);
+  const lens = prog(t, read + 0.2, 0.7, EASE_POP);
+  return (
+    <AbsoluteFill>
+      <Sky top="#2A1A08" bottom="#0B0702" />
+      <DigitalScale x={540} y={430} w={640} text="0.2 mg" at={read} color={GOLD} />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        <g transform={`translate(400 900) scale(${lens})`} opacity={lens}>
+          <circle r={170} fill="#1B1408" stroke="#C9D3E6" strokeWidth={18} />
+          <line x1={120} y1={120} x2={230} y2={230} stroke="#C9D3E6" strokeWidth={34} strokeLinecap="round" />
+          <circle r={10 + 4 * Math.sin(t * 6)} fill={GOLD} />
+          <circle r={30} fill={GOLD} opacity={0.25 + 0.15 * Math.sin(t * 6)} />
+        </g>
+      </svg>
+      <Title words={["SIRF", "ITNA?!"]} y={150} size={110} highlight={[1]} />
+      <Pill text="1 GRAM ÷ 5000" x={90} y={1130} color={GOLD} start={read + 0.9} />
+      <Sid x={860} y={1210} size={180} talking={talking} keys={[{ at: 0, pose: "think", face: "think" }, { at: read, pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Re-hook: a big spinning rupee coin with a "?", "TWIST AAGE!" badge.
+const SgRehook: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const re = Math.max(1.4, (dur / 30) * 0.5);
+  return (
+    <AbsoluteFill>
+      <Sky top="#3A2006" bottom="#0B0702" />
+      <Rays x={460} y={780} />
+      <Coin x={460} y={780} r={210} text="?" at={0} spin={0.5} />
+      <Title words={["KEEMAT", "KITNI?"]} y={150} size={104} highlight={[0]} />
+      <Badge x={760} y={480} text="TWIST AAGE!" color="#FF6B6B" at={re} r={120} />
+      <Sid x={860} y={1210} size={180} talking={talking} keys={[{ at: 0, pose: "think", face: "think" }, { at: re, pose: "point", face: "smile" }]} />
+      <Dust count={24} seed={85} color={GOLD} />
+    </AbsoluteFill>
+  );
+};
+
+// 5000 people: rows of people light up gold, the counter climbs to 5000 and pours into one 1-gram bar.
+const SgPeople: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const n = Math.round(interpolate(t, [0.3, Math.max(1.6, total * 0.6)], [0, 5000], { ...clamp, easing: EASE_SOFT }));
+  const bar = prog(t, Math.max(1.6, total * 0.6), 0.5, EASE_POP);
+  return (
+    <AbsoluteFill>
+      <Sky top="#14204A" bottom="#060B1E" />
+      {[0, 1, 2, 3].map((r) => <PeopleRow key={r} x={110 + (r % 2) * 40} y={800 + r * 120} n={9} lit={9} start={r * 0.25} gap={90} s={0.8} color={GOLD} />)}
+      <div style={{ position: "absolute", left: 60, right: 60, top: 330, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 150, color: GOLD, textShadow: "0 0 40px #FFC93C88" }}>{n.toLocaleString("en-IN")}</div>
+      <div style={{ position: "absolute", left: 60, right: 60, top: 510, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 56, color: "#FFFFFF" }}>LOGON KA SONA</div>
+      <GoldBar x={540} y={665} s={0.9} label="1 GRAM" pop={bar} />
+      <Title words={["1", "GRAM", "="]} y={150} size={104} highlight={[0, 1]} />
+      <Sid x={860} y={1210} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "think" }, { at: Math.max(1.6, total * 0.6), pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Price: a gold bar spins in, price tag counts up to ~₹13,000 per gram, coins drop.
+const SgPrice: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const v = Math.round(interpolate(t, [0.3, Math.max(1.4, total * 0.5)], [0, 13000], { ...clamp, easing: EASE_SOFT }) / 100) * 100;
+  return (
+    <AbsoluteFill>
+      <Sky top="#3A2006" bottom="#0B0702" />
+      <Rays x={420} y={760} />
+      <GoldBar x={420} y={760} s={1.5} rot={-6 + Math.sin(t * 2) * 3} pop={prog(t, 0, 0.6, EASE_POP)} label="1 g" />
+      <div style={{ position: "absolute", left: 60, right: 60, top: 380, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 130, color: GOLD, textShadow: "0 0 40px #FFC93C88" }}>₹{v.toLocaleString("en-IN")}</div>
+      {[0, 1, 2].map((i) => <Coin key={i} x={200 + i * 200} y={1040} r={56} at={Math.max(1.4, total * 0.5) + i * 0.2} spin={1} />)}
+      <Title words={["AAJ", "KA", "RATE"]} y={150} size={100} highlight={[2]} />
+      <Pill text="LAGBHAG / GRAM" x={250} y={560} color="#FFFFFF" start={0.8} />
+      <Sid x={860} y={1210} size={180} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: Math.max(1.4, total * 0.5), pose: "cheer", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Payoff: all the gold in your body becomes one small ₹2-3 coin; Sid laughs.
+const SgPayoff: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const hit = Math.max(1.5, total * 0.5);
+  return (
+    <AbsoluteFill>
+      <Sky top="#1A1030" bottom="#06040F" />
+      <Rays x={700} y={820} opacity={prog(t, hit, 0.4) * 0.2} />
+      <BodyOutline x={270} y={480} s={0.7} specks={5} glow={0.3} color={GOLD} id="p" />
+      <Arrow x1={420} y1={820} x2={560} y2={820} start={0.6} />
+      <Coin x={720} y={820} r={130} text="₹2-3" at={hit - 0.4} spin={0.4} />
+      <Flash at={[hit]} color="#FFE9A8" strength={0.3} />
+      <Title words={["TUMHARA", "SONA"]} y={150} size={100} highlight={[1]} />
+      <Badge x={760} y={480} text="BAS ITNA!" color="#FF6B6B" at={hit + 0.2} r={125} />
+      <Sid x={860} y={1210} size={180} talking={talking} keys={[{ at: 0, pose: "point", face: "think" }, { at: hit, pose: "cheer", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
 // Generic two-choice outro; options come from the factory so each Short can reuse it.
 const makeChoiceOutro = (options: [string, string], focus?: number[]): React.FC<SceneProps> => ({ talking }) => (
   <AbsoluteFill>
@@ -1345,6 +1525,15 @@ const makeChoiceOutro = (options: [string, string], focus?: number[]): React.FC<
 );
 
 export const SCENES: Record<string, React.FC<SceneProps>> = {
+  sgHook: SgHook,
+  sgWhere: SgWhere,
+  sgMeasure: SgMeasure,
+  sgTiny: SgTiny,
+  sgRehook: SgRehook,
+  sgPeople: SgPeople,
+  sgPrice: SgPrice,
+  sgPayoff: SgPayoff,
+  outro008: makeChoiceOutro(["Chaand ek hi side kyun?", "Pyaaz se aansu kyun?"], [1.0, 3.6]),
   btHook: BtHook,
   btFlight19: BtFlight19,
   btSearch: BtSearch,

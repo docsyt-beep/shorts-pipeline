@@ -857,3 +857,91 @@ export const MapShape: React.FC<{ pts: { x: number; y: number; label?: string }[
     </svg>
   );
 };
+
+// ================= Added for Short 008 (reusable: body outline, gold bar, coin, digital scale) =================
+
+// ---------- BodyOutline: front-view human silhouette centred on x, top of head at y (height ~900*s).
+// `fill` 0..1 fills it from the feet up with `fillColor`; `scan` 0..1 moves a scan line down; `glow` adds a halo;
+// `specks` draws twinkling dots inside (gold in blood, iron, calcium...). ----------
+export const BodyOutline: React.FC<{ x: number; y: number; s?: number; fill?: number; fillColor?: string; color?: string; glow?: number; scan?: number; specks?: number; speckColor?: string; id?: string }> = ({ x, y, s = 1, fill = 0, fillColor = "#FFC93C", color = "#7CF3FF", glow = 0, scan = -1, specks = 0, speckColor = "#FFE27A", id = "b" }) => {
+  const t = useT();
+  const d = "M 0 0 C 46 0 70 32 70 78 C 70 122 46 150 22 158 L 22 178 C 70 184 118 196 134 236 L 176 470 C 182 500 152 510 144 482 L 104 300 L 96 300 L 92 520 L 112 880 C 114 904 64 906 62 880 L 22 560 L 0 560 L -22 560 L -62 880 C -64 906 -114 904 -112 880 L -92 520 L -96 300 L -104 300 L -144 482 C -152 510 -182 500 -176 470 L -134 236 C -118 196 -70 184 -22 178 L -22 158 C -46 150 -70 122 -70 78 C -70 32 -46 0 0 0 Z";
+  const H = 906;
+  const pts = Array.from({ length: specks }, (_, i) => {
+    const k = (i * 37 + 11) % 97;
+    const py = 200 + ((i * 131) % 640);
+    const half = py < 540 ? 80 : py < 600 ? 60 : 70;
+    const px = py < 540 ? ((k / 97) * 2 - 1) * half : (i % 2 ? 1 : -1) * (30 + (k % 40));
+    return [px, py] as [number, number];
+  });
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <defs>
+        <clipPath id={`bo${id}`}><path d={d} transform={`translate(${x} ${y}) scale(${s})`} /></clipPath>
+        <filter id={`bg${id}`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={22} /></filter>
+      </defs>
+      {glow > 0 ? <path d={d} transform={`translate(${x} ${y}) scale(${s})`} fill={fillColor} opacity={glow * (0.45 + 0.15 * Math.sin(t * 4))} filter={`url(#bg${id})`} /> : null}
+      <path d={d} transform={`translate(${x} ${y}) scale(${s})`} fill="rgba(20,30,70,0.55)" />
+      <g clipPath={`url(#bo${id})`}>
+        <rect x={x - 200 * s} y={y + H * s * (1 - fill) + Math.sin(t * 5) * 6} width={400 * s} height={H * s} fill={fillColor} />
+        {fill > 0 && fill < 1 ? <path d={`M ${x - 200 * s} ${y + H * s * (1 - fill)} q ${50 * s} ${-16 * s * Math.sin(t * 6)} ${100 * s} 0 t ${100 * s} 0 t ${100 * s} 0 t ${100 * s} 0`} stroke="#FFF3C4" strokeWidth={6} fill="none" /> : null}
+        {scan >= 0 && scan <= 1 ? <rect x={x - 200 * s} y={y + H * s * scan - 8} width={400 * s} height={16} fill="#34F5C5" opacity={0.85} /> : null}
+        {pts.map(([px, py], i) => {
+          const tw = 0.5 + 0.5 * Math.sin(t * 5 + i * 1.7);
+          return <circle key={i} cx={x + px * s} cy={y + py * s} r={(5 + 4 * tw) * s} fill={speckColor} opacity={0.5 + 0.5 * tw} />;
+        })}
+      </g>
+      <path d={d} transform={`translate(${x} ${y}) scale(${s})`} fill="none" stroke={color} strokeWidth={8 / s} strokeLinejoin="round" />
+    </svg>
+  );
+};
+
+// ---------- GoldBar: an ingot (centre x,y, width ~300*s) with a shine sweeping across; optional stamped label. ----------
+export const GoldBar: React.FC<{ x: number; y: number; s?: number; label?: string; rot?: number; pop?: number }> = ({ x, y, s = 1, label, rot = 0, pop = 1 }) => {
+  const t = useT();
+  const sh = ((t * 0.7) % 1.6) - 0.3;
+  return (
+    <div style={{ position: "absolute", left: x - 150 * s, top: y - 70 * s, width: 300 * s, height: 140 * s, transform: `rotate(${rot}deg) scale(${pop})`, opacity: Math.min(1, pop * 2) }}>
+      <svg width={300 * s} height={140 * s} viewBox="0 0 300 140" style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+        <defs>
+          <linearGradient id="gbTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFF1A8" /><stop offset="1" stopColor="#F5B820" /></linearGradient>
+          <linearGradient id="gbShine" x1="0" y1="0" x2="1" y2="0"><stop offset={Math.max(0, sh - 0.1)} stopColor="#FFFFFF" stopOpacity={0} /><stop offset={Math.min(1, Math.max(0, sh))} stopColor="#FFFFFF" stopOpacity={0.8} /><stop offset={Math.min(1, sh + 0.1)} stopColor="#FFFFFF" stopOpacity={0} /></linearGradient>
+        </defs>
+        <polygon points="0,140 300,140 260,40 40,40" fill="#C98A0B" />
+        <polygon points="40,40 260,40 235,0 65,0" fill="url(#gbTop)" />
+        <polygon points="0,140 300,140 260,40 40,40" fill="url(#gbShine)" />
+        <polygon points="0,140 300,140 260,40 40,40" fill="none" stroke="#8A5A00" strokeWidth={5} />
+      </svg>
+      {label ? <div style={{ position: "absolute", left: 0, right: 0, top: 58 * s, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 40 * s, color: "#6B4300" }}>{label}</div> : null}
+    </div>
+  );
+};
+
+// ---------- Coin: a coin that flips (spin = turns per second) with a symbol/text on its face; drops in from above at `at`. ----------
+export const Coin: React.FC<{ x: number; y: number; r?: number; text?: string; at?: number; spin?: number; color?: string; edge?: string }> = ({ x, y, r = 90, text = "₹", at = 0, spin = 0.6, color = "#FFC93C", edge = "#B7791F" }) => {
+  const t = useT();
+  const p = prog(t, at, 0.6, EASE_POP);
+  if (p <= 0) return null;
+  const sx = Math.max(0.12, Math.abs(Math.cos((t - at) * spin * Math.PI * 2)));
+  return (
+    <div style={{ position: "absolute", left: x - r, top: y - r - (1 - p) * 500, width: r * 2, height: r * 2, transform: `scaleX(${sx})`, opacity: Math.min(1, p * 2) }}>
+      <div style={{ position: "absolute", inset: 0, borderRadius: "50%", background: `radial-gradient(circle at 35% 30%, #FFF6C8, ${color} 55%, ${edge})`, border: `${Math.max(6, r * 0.08)}px solid ${edge}`, boxSizing: "border-box", boxShadow: `0 0 40px ${color}88`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT, fontWeight: 900, fontSize: r * 0.9, color: "#7A4B00" }}>{text}</div>
+    </div>
+  );
+};
+
+// ---------- DigitalScale: a weighing scale whose display counts toward `value` (shown with `text`). ----------
+export const DigitalScale: React.FC<{ x: number; y: number; w?: number; text: string; at?: number; color?: string; flicker?: boolean }> = ({ x, y, w = 520, text, at = 0, color = "#34F5C5", flicker = true }) => {
+  const t = useT();
+  const on = t >= at;
+  const rnd = (Math.floor(t * 14) * 7919) % 1000;
+  const shown = on ? text : flicker ? `${(rnd / 10).toFixed(1)}` : "0.0";
+  return (
+    <div style={{ position: "absolute", left: x - w / 2, top: y, width: w, height: w * 0.42 }}>
+      <div style={{ position: "absolute", left: w * 0.06, right: w * 0.06, top: 0, height: w * 0.07, borderRadius: 14, background: "#C9D3E6" }} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: w * 0.07, bottom: 0, borderRadius: 28, background: "linear-gradient(#3A4566,#1B2238)", border: "5px solid #5B6B8C" }}>
+        <div style={{ position: "absolute", left: w * 0.1, right: w * 0.1, top: w * 0.06, height: w * 0.2, borderRadius: 14, background: "#04130F", border: `3px solid ${color}66`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'DejaVu Sans Mono', monospace", fontWeight: 700, fontSize: w * 0.12, color, textShadow: `0 0 18px ${color}`, transform: `scale(${on ? 1 + 0.12 * Math.max(0, 1 - (t - at) / 0.3) : 1})` }}>{shown}</div>
+      </div>
+    </div>
+  );
+};
