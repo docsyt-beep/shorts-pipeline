@@ -13,12 +13,21 @@ Full 60-idea calendar: the owner's "Hinglish Curiosity Shorts – Channel Plan" 
 | 006 | 2026-12-10 | Sote waqt girne jaisa jhatka kyun lagta hai? | psychology | published (youtu.be/Fz2i2zktn-w, 6 pm 10 Dec + Instagram) |
 | 007 | 2026-12-11 | Bermuda Triangle ka asli sach kya hai? | geography | published (youtu.be/SGObpz2m5b0, 6 pm 11 Dec + Instagram scheduled) |
 | 008 | 2026-12-12 | Tumhare body mein kitna sona hai? | body | published (youtu.be/ORaZvYE42-U, 6 pm 12 Dec + Instagram reel) |
+| 009 | 2026-12-14 | Chaand hamesha ek hi side kyun dikhata hai? | space | todo |
+| 010 | 2026-12-15 | Agar chaand gaayab ho jaaye toh kya hoga? | space | todo |
+| 011 | 2026-12-16 | Space mein awaaz kyun nahi hoti? | space | todo |
+| 012 | 2026-12-17 | Earth ke aar-paar surang khod ke kood jaao toh kya hoga? | how | todo |
+| 013 | 2026-12-18 | Ek planet jahaan din saal se bhi lamba hai! | space | todo |
+| 014 | 2026-12-19 | Samundar ki sabse gehri jagah mein kya hai? | geography | todo |
+| 015 | 2026-12-20 | Bijli sooraj se 5 guna garam kaise? | how | todo |
+
+## Week 2 rule (owner OK 13 Dec)
+- Week 1 winners were what-if / space / mystery / surprising-number topics (~1,300 views each on YouTube and Instagram); everyday-feeling topics got ~150.
+- Each Short's closing two choices = the next two todo topics, so the comment vote is real.
 
 ## Backup topics (use if a topic above can't be sourced well)
-- Space mein awaaz kyun nahi hoti? (space)
 - Microwave khaana kaise garam karta hai? (how)
 - Pyaaz kaatne par aansu kyun aate hain? (body)
-- Chaand hamesha ek hi side kyun dikhata hai? (space)
 
 ## Why these were chosen (owner asked for topics that draw more views)
 - Open-loop "what if" / myth / mystery questions people already wonder about (Earth stops, black hole, Bermuda Triangle).
