@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, interpolate } from "remotion";
 import { clamp, Dust, EASE_IN, EASE_POP, EASE_SOFT, GlowSun, Pill, prog, STD, Title, useT } from "./fx";
 import { Sid } from "./Sid";
-import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Arrow, Astronaut, BlackHole, Brain, Flash, PeopleRow, Sleeper, Debris, Ocean, Ship, Plane, Hurricane, MapShape, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform, BodyOutline, GoldBar, Coin, DigitalScale } from "./kit";
+import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Arrow, Astronaut, BlackHole, Brain, Flash, PeopleRow, Sleeper, Debris, Ocean, Ship, Plane, Hurricane, MapShape, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform, BodyOutline, GoldBar, Coin, DigitalScale, MoonGlobe, OrbitView, TideBulge, Birds } from "./kit";
 import { FONT, HIGHLIGHT } from "./theme";
 
 export type SceneProps = { dur: number; accent: string; talking: [number, number][] };
@@ -1524,7 +1524,360 @@ const makeChoiceOutro = (options: [string, string], focus?: number[]): React.FC<
   </AbsoluteFill>
 );
 
+// ================= Short 009: chaand ek hi side kyun =================
+const MOON_TOP = "#0E1640", MOON_BOT = "#03050F";
+const Counter: React.FC<{ x: number; y: number; to: number; from?: number; start: number; dur?: number; suffix?: string; size?: number; color?: string }> = ({ x, y, to, from = 0, start, dur = 1.2, suffix = "", size = 96, color = HIGHLIGHT }) => {
+  const t = useT();
+  const p = prog(t, start, dur, EASE_SOFT);
+  if (t < start) return null;
+  return <div style={{ position: "absolute", left: x - 260, width: 520, top: y, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: size, color, textShadow: "0 0 30px #000, 0 8px 0 rgba(0,0,0,0.4)" }}>{Math.round(from + (to - from) * p)}{suffix}</div>;
+};
+
+// Hook: the moon whips around Earth, its orange face always pointing in; title lands at once.
+const CmHook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const cam = interpolate(t, [0, 3], [1.15, 1], { ...clamp, easing: EASE_SOFT });
+  return (
+    <AbsoluteFill>
+      <Sky top={MOON_TOP} bottom={MOON_BOT} />
+      <Stars seed={91} drift={4} />
+      <div style={{ position: "absolute", inset: 0, transform: `scale(${cam})` }}>
+        <Planet id="ch" x={440} y={760} r={130} rot={t * 60} />
+        <OrbitView cx={440} cy={760} R={330} angle={-60 + t * 95} moonR={70} />
+      </div>
+      <Title words={["EK", "HI"]} y={130} size={100} start={0} />
+      <Title words={["CHEHRA?!"]} y={240} size={128} highlight={[0]} start={0.08} />
+      <Badge x={820} y={1080} text="KYUN?" color="#FF6B6B" at={1.6} r={105} />
+      <Sid x={860} y={1230} size={180} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 2.2, pose: "pointLeft", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Spin: a big moon turns on its axis; spin arrow; day counter to 27.
+const CmSpin: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  return (
+    <AbsoluteFill>
+      <Sky top={MOON_TOP} bottom={MOON_BOT} />
+      <Stars seed={92} drift={3} />
+      <MoonGlobe id="cs" x={430} y={720} r={260 * (0.85 + 0.15 * prog(t, 0, 0.6, EASE_POP))} rot={-80 + t * 45} face />
+      <SpinArrow x={430} y={740} r={330} start={0.3} />
+      <Title words={["APNI", "AXIS", "PAR"]} y={150} size={92} highlight={[1]} />
+      <Pill text="1 CHAKKAR" x={90} y={1060} color={HIGHLIGHT} start={Math.min(1.6, total * 0.4)} />
+      <Counter x={560} y={1040} to={27} start={Math.min(1.8, total * 0.45)} suffix=" DIN" size={84} />
+      <Sid x={850} y={1220} size={190} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: 2.0, pose: "think", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Orbit: top view, moon makes a lap around Earth; counter 0 -> 27.
+const CmOrbit: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const lap = interpolate(t, [0.2, Math.max(1.5, total - 0.3)], [0, 360], { ...clamp, easing: EASE_SOFT });
+  return (
+    <AbsoluteFill>
+      <Sky top="#101A4E" bottom={MOON_BOT} />
+      <Stars seed={93} drift={3} />
+      <Planet id="co" x={480} y={720} r={140} rot={t * 50} />
+      <OrbitView cx={480} cy={720} R={340} angle={-90 + lap} moonR={56} />
+      <Title words={["EARTH", "KA", "CHAKKAR"]} y={150} size={88} highlight={[2]} />
+      <Counter x={480} y={660} to={27} start={0.2} dur={Math.max(1.3, total - 0.5)} suffix="" size={110} />
+      <Pill text="~27 DIN BHI!" x={110} y={1120} color="#7CF3FF" start={Math.max(1.4, total - 1.2)} />
+      <Sid x={860} y={1230} size={180} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: Math.max(1.4, total - 1.2), pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Sync: SPIN = ORBIT cards, orbit keeps running with the face locked on Earth; an Earth-side eye sees the same face.
+const CmSync: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const eq = Math.min(1.2, total * 0.3);
+  return (
+    <AbsoluteFill>
+      <Sky top={MOON_TOP} bottom={MOON_BOT} />
+      <Stars seed={94} drift={2} />
+      <Planet id="cy" x={480} y={820} r={110} rot={t * 50} />
+      <OrbitView cx={480} cy={820} R={290} angle={t * 70} moonR={54} />
+      <Pill text="SPIN 27" x={70} y={300} color="#FF9F1C" start={0.1} />
+      <Pill text="ORBIT 27" x={560} y={300} color="#7CF3FF" start={0.25} from="right" />
+      <Badge x={470} y={340} text="=" color={HIGHLIGHT} at={eq} r={70} />
+      <Title words={["BARABAR!"]} y={150} size={104} highlight={[0]} start={eq} />
+      <Pill text="WAHI SIDE HAR BAAR" x={90} y={1160} color="#FF9F1C" start={eq + 1.0} />
+      <Sid x={870} y={1240} size={170} talking={talking} keys={[{ at: 0, pose: "think", face: "think" }, { at: eq, pose: "cheer", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Re-hook: moon zooms in with a big "?" and a TWIST teaser.
+const CmRehook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const z = interpolate(t, [0, 1.2], [0.6, 1], { ...clamp, easing: EASE_POP });
+  return (
+    <AbsoluteFill>
+      <Sky top="#2A1250" bottom={MOON_BOT} />
+      <Stars seed={95} drift={6} />
+      <MoonGlobe id="cr" x={430} y={760} r={250 * z} rot={t * 30} tilt={Math.sin(t * 3) * 6} />
+      <div style={{ position: "absolute", left: 330, top: 620, width: 200, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 220, color: "#FF6B6B", transform: `scale(${prog(t, 0.3, STD, EASE_POP)}) rotate(${Math.sin(t * 4) * 8}deg)`, textShadow: "0 0 30px #000" }}>?</div>
+      <Title words={["KAISE?"]} y={150} size={124} highlight={[0]} />
+      <Badge x={780} y={420} text="TWIST!" color={HIGHLIGHT} at={1.3} r={115} />
+      <Sid x={860} y={1230} size={190} talking={talking} enter="hop" keys={[{ at: 0, pose: "think", face: "think" }, { at: 1.3, pose: "point", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Lock: long ago the face spun fast; Earth's gravity brakes it until it locks facing Earth.
+const CmLock: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const lockAt = Math.max(2.5, total * 0.62);
+  const angle = t * 40;
+  const extra = 1080 * (1 - Math.exp(-t * (4.5 / lockAt)));
+  const extraLocked = t < lockAt ? extra : 1080;
+  const blend = interpolate(t, [lockAt - 0.5, lockAt], [0, 1], { ...clamp, easing: EASE_SOFT });
+  const faceDir = angle + 180 + extraLocked * (1 - blend) + 1080 * blend;
+  return (
+    <AbsoluteFill>
+      <Sky top="#1A0E3E" bottom={MOON_BOT} />
+      <Stars seed={96} drift={2} />
+      <Planet id="cl" x={480} y={800} r={120} rot={t * 50} />
+      <OrbitView cx={480} cy={800} R={300} angle={angle} moonR={58} faceDir={faceDir} />
+      <Arcs x={480} y={800} dir={angle} spread={30} color="#7CF3FF" count={3} maxR={240} start={0.4} />
+      <Title words={t < lockAt ? ["PEHLE", "TEZ!"] : ["AB", "LOCK!"]} y={150} size={104} highlight={[1]} start={t < lockAt ? 0 : lockAt} />
+      <Pill text="EARTH KI GRAVITY" x={90} y={330} color="#7CF3FF" start={Math.min(1.4, lockAt * 0.4)} />
+      <Pill text="TIDAL LOCKING" x={110} y={1170} color={HIGHLIGHT} start={lockAt} />
+      <Flash at={[lockAt]} color="#FFE9A8" strength={0.3} />
+      <Sid x={870} y={1240} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "think" }, { at: lockAt, pose: "cheer", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Dark side myth: the Sun circles around the moon, lighting the far side too; "DARK SIDE" gets crossed out.
+const CmDark: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const xAt = Math.min(1.4, total * 0.35);
+  const sa = (-150 + t * 70) * (Math.PI / 180);
+  return (
+    <AbsoluteFill>
+      <Sky top="#0B1236" bottom={MOON_BOT} />
+      <Stars seed={97} drift={2} />
+      <GlowSun x={480 + 360 * Math.cos(sa)} y={760 + 360 * Math.sin(sa)} r={70} />
+      <MoonGlobe id="cd" x={480} y={760} r={210} rot={180 + t * 10} />
+      <div style={{ position: "absolute", left: 480 - 260, top: 760 - 260, width: 520, height: 520, borderRadius: "50%", background: `radial-gradient(circle at ${50 + 45 * Math.cos(sa)}% ${50 + 45 * Math.sin(sa)}%, rgba(255,240,190,0.35) 0%, rgba(0,0,0,0) 55%)` }} />
+      <Pill text="DARK SIDE?" x={300} y={320} color="#FF6B6B" start={0.1} />
+      <XMark x={480} y={360} size={260} at={xAt} />
+      <Title words={["PEECHE", "WALI", "SIDE"]} y={150} size={84} highlight={[0]} />
+      <Pill text="DHOOP MILTI HAI ☀" x={90} y={1140} color={HIGHLIGHT} start={xAt + 0.8} />
+      <Sid x={870} y={1240} size={170} talking={talking} keys={[{ at: 0, pose: "think", face: "think" }, { at: xAt, pose: "point", face: "smile" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Payoff: the moon nods and wobbles (libration); a meter jumps from 50% to 59%.
+const CmWobble: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const hit = Math.max(2.0, total * 0.5);
+  const shown = t < hit ? 50 : Math.round(interpolate(t, [hit, hit + 0.7], [50, 59], { ...clamp, easing: EASE_POP }));
+  return (
+    <AbsoluteFill>
+      <Sky top="#2A0E4A" bottom={MOON_BOT} />
+      <Stars seed={98} drift={5} />
+      <MoonGlobe id="cw" x={460} y={700} r={250} rot={9 * Math.sin(t * 2.6)} tilt={7 * Math.sin(t * 1.9)} face />
+      <Title words={["HILTA-DULTA!"]} y={150} size={104} highlight={[0]} />
+      <div style={{ position: "absolute", left: 160, top: 1010, width: 600, height: 54, borderRadius: 27, background: "rgba(255,255,255,0.15)", border: "4px solid #FFFFFF" }}>
+        <div style={{ width: `${shown}%`, height: "100%", borderRadius: 24, background: t < hit ? "#9DB4FF" : HIGHLIGHT }} />
+      </div>
+      <div style={{ position: "absolute", left: 160, width: 600, top: 1070, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 92, color: t < hit ? "#C9D3F0" : HIGHLIGHT, textShadow: "0 0 24px #000" }}>{shown}%</div>
+      <Badge x={790} y={440} text="59%!" color="#FF6B6B" at={hit + 0.3} r={110} />
+      <Flash at={[hit]} color="#FFE9A8" strength={0.35} />
+      <Sid x={870} y={1240} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: hit, pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// ================= Short 010: agar chaand gaayab ho jaaye =================
+// Hook: full moon over the sea pops out of existence with a flash.
+const CgHook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const gone = 0.9;
+  const s = t < gone ? 1 + 0.04 * Math.sin(t * 12) : Math.max(0, 1 - (t - gone) / 0.25);
+  return (
+    <AbsoluteFill>
+      <Sky top="#141A4A" bottom="#05061A" />
+      <Stars seed={101} drift={4} />
+      {s > 0 ? <div style={{ position: "absolute", inset: 0, transform: `scale(${s})`, transformOrigin: "480px 620px" }}><MoonGlobe id="gh" x={480} y={620} r={200} rot={t * 20} /></div> : null}
+      {t > gone ? <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}><circle cx={480} cy={620} r={200} fill="none" stroke="#FFFFFF" strokeWidth={6} strokeDasharray="20 18" opacity={0.6} /></svg> : null}
+      <Ocean top={1000} storm={0.3} />
+      <Flash at={[gone]} color="#FFFFFF" strength={0.7} />
+      <Title words={["CHAAND"]} y={130} size={120} start={0} />
+      <Title words={["GAAYAB?!"]} y={260} size={120} highlight={[0]} start={0.1} />
+      <Badge x={800} y={880} text="KHATRA!" color="#FF6B6B" at={1.6} r={110} />
+      <Sid x={860} y={1230} size={180} talking={talking} enter="none" keys={[{ at: 0, pose: "lookUp", face: "smile" }, { at: gone, pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Night: the sky dims, only twinkling stars stay; an empty dashed ring where the moon was.
+const CgNight: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const dim = interpolate(t, [0, total * 0.6], [0, 0.75], { ...clamp, easing: EASE_SOFT });
+  return (
+    <AbsoluteFill>
+      <Sky top="#1C2560" bottom="#070A24" />
+      <Moon x={760} y={420} />
+      <AbsoluteFill style={{ background: "#000", opacity: dim }} />
+      <Stars seed={102} count={140} drift={2} />
+      <Ocean top={1060} color="#0E2D52" deep="#020812" speed={0.5} />
+      <Title words={["ANDHERI", "RAAT"]} y={150} size={104} highlight={[0]} />
+      <Pill text="BAS TAARE ✦" x={110} y={900} color="#9DB4FF" start={Math.min(1.6, total * 0.5)} />
+      <Sid x={860} y={1230} size={180} talking={talking} keys={[{ at: 0, pose: "lookUp", face: "think" }, { at: Math.min(1.6, total * 0.5), pose: "point", face: "smile" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Tides: Earth with a water bulge that follows the orbiting moon.
+const CgTide: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const angle = -40 + t * 45;
+  return (
+    <AbsoluteFill>
+      <Sky top="#0C1E4A" bottom="#03081A" />
+      <Stars seed={103} drift={2} />
+      <TideBulge x={460} y={760} r={170} angle={angle} stretch={1} />
+      <Planet id="gt" x={460} y={760} r={170} rot={t * 40} />
+      <OrbitView cx={460} cy={760} R={350} angle={angle} moonR={56} showFace={false} />
+      <Arcs x={460} y={760} dir={angle} spread={20} color="#7CF3FF" count={3} maxR={260} start={0.3} />
+      <Title words={["JWAAR-BHAATA"]} y={150} size={96} highlight={[0]} />
+      <Pill text="CHAAND KI GRAVITY" x={90} y={1170} color="#7CF3FF" start={Math.min(1.6, dur / 30 * 0.45)} />
+      <Sid x={870} y={1240} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: 2.2, pose: "think", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Small tides: moon vs sun tide bars; the moon bar drops out, the sea calms down.
+const CgSmall: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const out = Math.min(1.6, total * 0.3);
+  return (
+    <AbsoluteFill>
+      <Sky top="#13204F" bottom="#04081A" />
+      <GlowSun x={820} y={300} r={70} />
+      <CompareBars x={170} y={980} h={480} items={[{ label: "CHAAND", value: 1, color: "#C9CED6", at: 0.1 }, { label: "SOORAJ", value: 0.5, color: "#FFC93C", at: 0.4 }]} bw={180} gap={120} />
+      <XMark x={260} y={760} size={180} at={out} />
+      <Ocean top={1120} storm={interpolate(t, [out, out + 1.2], [0.7, 0.05], clamp)} />
+      <Title words={["SIRF", "AADHE!"]} y={150} size={104} highlight={[1]} start={0} />
+      <Pill text="TIDES CHHOTE" x={480} y={430} color="#7CF3FF" start={out + 0.9} from="right" />
+      <Sid x={870} y={1240} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "think" }, { at: out + 0.9, pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Re-hook: red alarm pulse, Earth shivers, DANGER badge.
+const CgRehook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const pulse = 0.25 + 0.2 * Math.max(0, Math.sin(t * 7));
+  return (
+    <AbsoluteFill>
+      <Sky top="#3A0A1E" bottom="#0A0208" />
+      <AbsoluteFill style={{ background: "#FF2D55", opacity: pulse * 0.4 }} />
+      <Stars seed={104} drift={6} />
+      <Planet id="gr" x={460} y={760} r={230} rot={t * 30} tilt={23 + Math.sin(t * 9) * 5} />
+      <Title words={["ASLI", "DANGER?"]} y={150} size={108} highlight={[1]} />
+      <Badge x={800} y={480} text="RUKO!" color={HIGHLIGHT} at={0.4} r={105} />
+      <Sid x={860} y={1230} size={190} talking={talking} enter="hop" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.2, pose: "point", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Animals: birds cross the moonlit sky, corals below release a pink spawning cloud.
+const CgAnimals: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const coral = Math.max(1.6, total * 0.5);
+  return (
+    <AbsoluteFill>
+      <Sky top="#1A2A66" bottom="#081030" />
+      <Moon x={780} y={320} />
+      <Birds y={520} n={7} speed={220} start={0} />
+      <Ocean top={820} color="#155A8A" deep="#031424" speed={0.6} />
+      {Array.from({ length: 7 }, (_, i) => <div key={i} style={{ position: "absolute", left: 90 + i * 120, top: 1160 - (i % 2) * 30, width: 80, height: 90, borderRadius: "40px 40px 10px 10px", background: ["#FF6B9A", "#FF9F1C", "#BF5AF2"][i % 3], opacity: 0.9, transform: `scaleY(${1 + 0.05 * Math.sin(t * 3 + i)})` }} />)}
+      {t > coral ? <Dust count={40} seed={105} color="#FFB3D1" /> : null}
+      <Pill text="PANCHHI" x={90} y={330} color="#9DB4FF" start={0.3} />
+      <Pill text="CORALS" x={90} y={1010} color="#FF6B9A" start={coral} />
+      <Title words={["CHAAND", "SE", "TIME"]} y={150} size={92} highlight={[0]} />
+      <Sid x={870} y={1240} size={170} talking={talking} keys={[{ at: 0, pose: "lookUp", face: "smile" }, { at: coral, pose: "pointLeft", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Tilt: Earth leans 23.4 deg on a dashed axis; the moon circles calmly, holding it steady.
+const CgTilt: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const tilt = 23.4 * prog(t, 0.2, 0.9, EASE_POP);
+  return (
+    <AbsoluteFill>
+      <Sky top="#0E1A4A" bottom="#050716" />
+      <Stars seed={106} drift={2} />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        <line x1={460 - 330 * Math.sin((tilt * Math.PI) / 180)} y1={760 - 330 * Math.cos((tilt * Math.PI) / 180)} x2={460 + 330 * Math.sin((tilt * Math.PI) / 180)} y2={760 + 330 * Math.cos((tilt * Math.PI) / 180)} stroke={HIGHLIGHT} strokeWidth={8} strokeDasharray="22 14" />
+      </svg>
+      <Planet id="gl" x={460} y={760} r={220} rot={t * 35} tilt={tilt} />
+      <OrbitView cx={460} cy={760} R={360} angle={t * 50} moonR={44} showFace={false} />
+      <Title words={["23.4°", "JHUKI"]} y={150} size={104} highlight={[0]} />
+      <Pill text="CHAAND = STEADY" x={110} y={1170} color="#7CF3FF" start={Math.min(1.8, total * 0.5)} />
+      <Sid x={870} y={1240} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: Math.min(1.8, total * 0.5), pose: "cheer", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Payoff: no moon (crossed out) and Earth's tilt swings wildly; seasons icons flip.
+const CgWobble: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const hit = Math.max(1.8, total * 0.45);
+  const amp = interpolate(t, [0.3, hit], [3, 40], { ...clamp, easing: EASE_IN });
+  const tilt = 23.4 + amp * Math.sin(t * 3.2);
+  return (
+    <AbsoluteFill style={{ transform: `translateX(${t > hit && t < hit + 0.4 ? Math.sin(t * 80) * 12 : 0}px)` }}>
+      <Sky top="#2A0E3E" bottom="#07030F" />
+      <Stars seed={107} drift={5} />
+      <Planet id="gw" x={460} y={760} r={230} rot={t * 40} tilt={tilt} poleGlow={t > hit ? 0.8 : 0} />
+      <MoonGlobe id="gwm" x={840} y={420} r={70} />
+      <XMark x={840} y={420} size={160} at={0.2} />
+      <Title words={["DAGMAG!"]} y={150} size={120} highlight={[0]} />
+      <Pill text="☀ ❄ MAUSAM ULTA-PULTA" x={70} y={1160} color="#FF6B6B" start={hit} />
+      <Flash at={[hit]} color="#FFB3B3" strength={0.35} />
+      <Sid x={870} y={1240} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "think", face: "think" }, { at: hit, pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
 export const SCENES: Record<string, React.FC<SceneProps>> = {
+  cmHook: CmHook,
+  cmSpin: CmSpin,
+  cmOrbit: CmOrbit,
+  cmSync: CmSync,
+  cmRehook: CmRehook,
+  cmLock: CmLock,
+  cmDark: CmDark,
+  cmWobble: CmWobble,
+  outro009: makeChoiceOutro(["Chaand gaayab ho toh?", "Space mein awaaz?"], [1.0, 3.4]),
+  cgHook: CgHook,
+  cgNight: CgNight,
+  cgTide: CgTide,
+  cgSmall: CgSmall,
+  cgRehook: CgRehook,
+  cgAnimals: CgAnimals,
+  cgTilt: CgTilt,
+  cgWobble: CgWobble,
+  outro010: makeChoiceOutro(["Space mein awaaz?", "Earth ke aar-paar?"], [1.0, 3.4]),
   sgHook: SgHook,
   sgWhere: SgWhere,
   sgMeasure: SgMeasure,

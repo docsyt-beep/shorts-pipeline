@@ -945,3 +945,73 @@ export const DigitalScale: React.FC<{ x: number; y: number; w?: number; text: st
     </div>
   );
 };
+
+// ================= Added for Shorts 009/010 (reusable: moon, orbits, tides, birds) =================
+
+// ---------- MOON_CRATERS: crater patches for <Planet lands={MOON_CRATERS} ocean="#C9CED6" land="#8E95A3"> ----------
+export const MOON_CRATERS: Land[] = [
+  [-20, 25, 0.22, 0.16], [25, 10, 0.16, 0.2], [-45, -20, 0.14, 0.12], [10, -35, 0.2, 0.12], [60, 40, 0.12, 0.1],
+  [100, -10, 0.18, 0.2], [150, 30, 0.2, 0.14], [-120, 15, 0.16, 0.18], [-160, -30, 0.22, 0.14], [-80, 50, 0.12, 0.1],
+];
+
+// ---------- MoonGlobe: a grey cratered moon (a Planet preset). face: orange pin on the near side (lon 0). ----------
+export const MoonGlobe: React.FC<{ x: number; y: number; r: number; rot?: number; tilt?: number; id: string; face?: boolean }> = ({ x, y, r, rot = 0, tilt = 0, id, face = false }) => (
+  <Planet id={id} x={x} y={y} r={r} rot={rot} tilt={tilt} ocean="#C9CED6" land="#8E95A3" lands={MOON_CRATERS} halo="#DDE6FF" marker={face ? { lon: 0, lat: 5, color: "#FF9F1C" } : undefined} />
+);
+
+// ---------- OrbitView: top-down orbit. A moon circles (cx,cy) at radius R; angle in degrees.
+// faceDir = absolute direction (deg) its orange "face" points; leave undefined to always face the centre (tidally locked).
+export const OrbitView: React.FC<{ cx: number; cy: number; R: number; angle: number; moonR?: number; faceDir?: number; trail?: boolean; color?: string; showFace?: boolean }> = ({ cx, cy, R, angle, moonR = 46, faceDir, trail = true, color = "#9DB4FF", showFace = true }) => {
+  const a = (angle * Math.PI) / 180;
+  const mx = cx + R * Math.cos(a), my = cy + R * Math.sin(a);
+  const toward = angle + 180;
+  const fd = ((faceDir ?? toward) * Math.PI) / 180;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <circle cx={cx} cy={cy} r={R} fill="none" stroke={color} strokeWidth={4} strokeDasharray="14 16" opacity={0.55} />
+      {trail ? Array.from({ length: 8 }, (_, i) => {
+        const b = ((angle - (i + 1) * 5) * Math.PI) / 180;
+        return <circle key={i} cx={cx + R * Math.cos(b)} cy={cy + R * Math.sin(b)} r={moonR * (0.5 - i * 0.05)} fill="#DDE6FF" opacity={0.25 - i * 0.03} />;
+      }) : null}
+      <circle cx={mx} cy={my} r={moonR} fill="#C9CED6" stroke="#FFFFFF" strokeWidth={4} />
+      <circle cx={mx - moonR * 0.3} cy={my + moonR * 0.2} r={moonR * 0.22} fill="#8E95A3" />
+      <circle cx={mx + moonR * 0.35} cy={my - moonR * 0.3} r={moonR * 0.15} fill="#8E95A3" />
+      {showFace ? (
+        <g>
+          <line x1={mx} y1={my} x2={mx + Math.cos(fd) * moonR * 1.9} y2={my + Math.sin(fd) * moonR * 1.9} stroke="#FF9F1C" strokeWidth={8} strokeLinecap="round" />
+          <circle cx={mx + Math.cos(fd) * moonR * 0.75} cy={my + Math.sin(fd) * moonR * 0.75} r={moonR * 0.28} fill="#FF9F1C" stroke="#FFFFFF" strokeWidth={4} />
+        </g>
+      ) : null}
+    </svg>
+  );
+};
+
+// ---------- TideBulge: a water shell around a planet stretched toward `angle` (deg). stretch 0..1 ----------
+export const TideBulge: React.FC<{ x: number; y: number; r: number; angle: number; stretch?: number; color?: string }> = ({ x, y, r, angle, stretch = 1, color = "#3FA9FF" }) => {
+  const t = useT();
+  const k = stretch * (1 + 0.05 * Math.sin(t * 4));
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <ellipse cx={x} cy={y} rx={r * (1.08 + 0.32 * k)} ry={r * (1.08 - 0.04 * k)} transform={`rotate(${angle} ${x} ${y})`} fill={color} opacity={0.35} stroke={color} strokeWidth={5} />
+    </svg>
+  );
+};
+
+// ---------- Birds: a flock of V-shaped birds flying across. dir 1 = left to right ----------
+export const Birds: React.FC<{ y: number; n?: number; speed?: number; dir?: 1 | -1; color?: string; s?: number; start?: number }> = ({ y, n = 6, speed = 160, dir = 1, color = "#FFFFFF", s = 1, start = 0 }) => {
+  const t = useT();
+  const tt = Math.max(0, t - start);
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      {Array.from({ length: n }, (_, i) => {
+        const bx0 = -120 - (i % 3) * 70 - Math.floor(i / 3) * 40;
+        const bx = bx0 + tt * speed;
+        const x = dir === 1 ? bx : 1080 - bx;
+        const by = y + (i % 3) * 50 * (i % 2 ? 1 : -1) + Math.sin(tt * 2 + i) * 10;
+        const flap = Math.sin(tt * 10 + i) * 14 * s;
+        const w = 34 * s;
+        return <path key={i} d={`M ${x - w} ${by - flap} Q ${x - w / 2} ${by - 8 * s} ${x} ${by} Q ${x + w / 2} ${by - 8 * s} ${x + w} ${by - flap}`} fill="none" stroke={color} strokeWidth={6 * s} strokeLinecap="round" />;
+      })}
+    </svg>
+  );
+};

@@ -1,0 +1,67 @@
+{
+  "id": "010-chaand-gaayab",
+  "title": "Agar chaand gaayab ho jaaye toh? 🌑 #shorts",
+  "category": "space",
+  "description": "Agar aaj raat chaand gaayab ho jaaye toh Earth par kya badlega? Andheri raatein, chhote tides, aur end mein sabse bada khatra. 45 second mein samjho.\n\n#science #space #moon #whatif #hinglish",
+  "tags": [
+    "agar chaand gaayab ho jaaye",
+    "what if the moon disappeared",
+    "moon facts hindi",
+    "tides kaise bante hain",
+    "earth axial tilt",
+    "space facts hinglish",
+    "science shorts hindi"
+  ],
+  "sources": [
+    "The Moon is a source of light at night; some birds use moonlight as a migration cue; coral spawning on the Great Barrier Reef is timed to moonrise - Space.com, 'What would happen if the moon disappeared?' (with NASA Artemis 3 project scientist Noah Petro)",
+    "Earth's axis is tilted 23.4 degrees; without the Moon its wobble could become extreme and erratic, changing climate over long times - Space.com, same article",
+    "Tides are caused mainly by the Moon's gravity; the Sun's tide-generating force is about half that of the Moon - NOAA Ocean Service, 'Tides and Water Levels: What Causes Tides?' (oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html)"
+  ],
+  "scenes": [
+    {
+      "visual": "cgHook",
+      "tts": "अगर आज रात चाँद गायब हो जाए? सबसे बड़ा खतरा एंड में!",
+      "caption": "Agar aaj raat CHAAND gaayab ho jaaye? Sabse bada KHATRA end mein!"
+    },
+    {
+      "visual": "cgNight",
+      "tts": "पहले तो रातें बहुत अँधेरी हो जाएँगी। बस तारे बचेंगे।",
+      "caption": "Pehle toh raatein bahut ANDHERI ho jaayengi. Bas TAARE bachenge."
+    },
+    {
+      "visual": "cgTide",
+      "tts": "समुंदर के टाइड्स, यानी ज्वार-भाटा, ज़्यादातर चाँद की ग्रैविटी से आते हैं।",
+      "caption": "Samundar ke TIDES, yaani jwaar-bhaata, zyaadatar CHAAND ki gravity se aate hain."
+    },
+    {
+      "visual": "cgSmall",
+      "tts": "चाँद गया, तो सिर्फ़ सूरज वाले टाइड्स बचेंगे। और उनकी ताकत चाँद से लगभग आधी है।",
+      "caption": "Chaand gaya, toh sirf SOORAJ wale tides bachenge. Aur unki taakat chaand se lagbhag AADHI hai."
+    },
+    {
+      "visual": "cgRehook",
+      "tts": "पर रुको, असली डेंजर अभी बाकी है!",
+      "caption": "Par ruko, asli DANGER abhi baaki hai!"
+    },
+    {
+      "visual": "cgAnimals",
+      "tts": "कई पंछी चाँद की रोशनी देखकर माइग्रेट करते हैं। कोरल्स भी चाँद के हिसाब से स्पॉन करते हैं।",
+      "caption": "Kai PANCHHI chaand ki roshni dekhkar migrate karte hain. CORALS bhi chaand ke hisaab se spawn karte hain."
+    },
+    {
+      "visual": "cgTilt",
+      "tts": "अभी अर्थ तेईस पॉइंट चार डिग्री झुकी है। और चाँद इस झुकाव को स्टेडी रखता है।",
+      "caption": "Abhi Earth 23.4 DEGREE jhuki hai. Aur chaand is jhukaav ko STEADY rakhta hai."
+    },
+    {
+      "visual": "cgWobble",
+      "tts": "चाँद नहीं, तो अर्थ बुरी तरह डगमगा सकती है। लंबे समय में मौसम ही उल्टा-पुल्टा!",
+      "caption": "Chaand nahi, toh Earth buri tarah DAGMAGA sakti hai. Lambe samay mein MAUSAM hi ulta-pulta!"
+    },
+    {
+      "visual": "outro010",
+      "tts": "अगला शॉर्ट: नंबर वन, स्पेस में आवाज़ क्यों नहीं होती? या नंबर टू, अर्थ के आर-पार सुरंग में कूदो तो? कमेंट में वन या टू लिखो!",
+      "caption": "Agla Short: number 1) SPACE mein awaaz kyun nahi hoti? Ya number 2) Earth ke AAR-PAAR surang mein koodo toh? Comment mein 1 ya 2 likho!"
+    }
+  ]
+}

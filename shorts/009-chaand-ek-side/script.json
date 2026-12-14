@@ -1,0 +1,68 @@
+{
+  "id": "009-chaand-ek-side",
+  "title": "Chaand hamesha ek hi side kyun dikhata hai? 🌕 #shorts",
+  "category": "space",
+  "description": "Chaand bhi ghoomta hai, phir bhi humein hamesha uska ek hi chehra kyun dikhta hai? Tidal locking ka raaz, aur end mein ek twist. 45 second mein samjho.\n\n#science #space #moon #hinglish #facts",
+  "tags": [
+    "chaand ek hi side kyun",
+    "why we see same side of moon",
+    "tidal locking hindi",
+    "moon facts hindi",
+    "far side of the moon",
+    "space facts hinglish",
+    "science shorts hindi"
+  ],
+  "sources": [
+    "The Moon spins on its axis in exactly the time it takes to orbit Earth, so the same side always faces us; Earth's tidal forces slowed its spin until the two matched (tidal locking) - NASA Science, 'Tidal Locking' (science.nasa.gov/moon/tidal-locking/)",
+    "The Moon's orbit around Earth takes about 27 days; because of libration (wobble) we see about 59 percent of the lunar surface over time - NASA Scientific Visualization Studio, 'Moon Wobble' (svs.gsfc.nasa.gov/10836)",
+    "59% of the Moon's surface is visible from Earth over time due to libration - Hong Kong Observatory, 'What is Lunar Libration?'",
+    "The far 'dark side' is not darker than the near side; it gets plenty of sunlight - PBS NewsHour, 'Why we never see the far side of the moon'"
+  ],
+  "scenes": [
+    {
+      "visual": "cmHook",
+      "tts": "चाँद भी घूमता है! फिर भी हमेशा एक ही चेहरा क्यों दिखाता है?",
+      "caption": "Chaand bhi GHOOMTA hai! Phir bhi hamesha ek hi CHEHRA kyun dikhata hai?"
+    },
+    {
+      "visual": "cmSpin",
+      "tts": "चाँद अपनी एक्सिस पर घूमता है। एक चक्कर में लगभग सत्ताईस दिन।",
+      "caption": "Chaand apni AXIS par ghoomta hai. Ek chakkar mein lagbhag 27 DIN."
+    },
+    {
+      "visual": "cmOrbit",
+      "tts": "और अर्थ का चक्कर लगाने में भी, लगभग उतना ही टाइम!",
+      "caption": "Aur EARTH ka chakkar lagane mein bhi, lagbhag UTNA hi time!"
+    },
+    {
+      "visual": "cmSync",
+      "tts": "दोनों का टाइम बराबर। इसलिए वही साइड हमेशा हमारी तरफ़।",
+      "caption": "Dono ka time BARABAR. Isliye wahi SIDE hamesha humari taraf."
+    },
+    {
+      "visual": "cmRehook",
+      "tts": "पर ये बराबर हुआ कैसे? और एंड में एक ट्विस्ट भी है!",
+      "caption": "Par yeh barabar hua KAISE? Aur end mein ek TWIST bhi hai!"
+    },
+    {
+      "visual": "cmLock",
+      "tts": "बहुत पहले चाँद तेज़ घूमता था। अर्थ की ग्रैविटी ने उसे स्लो कर दिया। ये है टाइडल लॉकिंग।",
+      "caption": "Bahut pehle chaand TEZ ghoomta tha. Earth ki GRAVITY ne use slow kar diya. Yeh hai TIDAL LOCKING."
+    },
+    {
+      "visual": "cmDark",
+      "tts": "और पीछे वाली साइड डार्क नहीं है। उसे भी उतनी ही धूप मिलती है।",
+      "caption": "Aur peeche wali side DARK nahi hai. Use bhi utni hi DHOOP milti hai."
+    },
+    {
+      "visual": "cmWobble",
+      "tts": "ट्विस्ट? चाँद थोड़ा हिलता-डुलता है। इसलिए हम आधा नहीं, उनसठ परसेंट चाँद देख लेते हैं!",
+      "caption": "Twist? Chaand thoda HILTA-DULTA hai. Isliye hum aadha nahi, 59 PERCENT chaand dekh lete hain!"
+    },
+    {
+      "visual": "outro009",
+      "tts": "अगला शॉर्ट: नंबर वन, चाँद गायब हो जाए तो? या नंबर टू, स्पेस में आवाज़ क्यों नहीं होती? कमेंट में वन या टू लिखो!",
+      "caption": "Agla Short: number 1) CHAAND gaayab ho jaaye toh? Ya number 2) SPACE mein awaaz kyun nahi hoti? Comment mein 1 ya 2 likho!"
+    }
+  ]
+}
