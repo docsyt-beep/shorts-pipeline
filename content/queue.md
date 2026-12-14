@@ -13,8 +13,8 @@ Full 60-idea calendar: the owner's "Hinglish Curiosity Shorts – Channel Plan" 
 | 006 | 2026-12-10 | Sote waqt girne jaisa jhatka kyun lagta hai? | psychology | published (youtu.be/Fz2i2zktn-w, 6 pm 10 Dec + Instagram) |
 | 007 | 2026-12-11 | Bermuda Triangle ka asli sach kya hai? | geography | published (youtu.be/SGObpz2m5b0, 6 pm 11 Dec + Instagram scheduled) |
 | 008 | 2026-12-12 | Tumhare body mein kitna sona hai? | body | published (youtu.be/ORaZvYE42-U, 6 pm 12 Dec + Instagram reel) |
-| 009 | 2026-12-14 | Chaand hamesha ek hi side kyun dikhata hai? | space | todo |
-| 010 | 2026-12-15 | Agar chaand gaayab ho jaaye toh kya hoga? | space | todo |
+| 009 | 2026-12-14 | Chaand hamesha ek hi side kyun dikhata hai? | space | made (12 pm slot, waiting for OK) |
+| 010 | 2026-12-14 | Agar chaand gaayab ho jaaye toh kya hoga? | space | made (6 pm slot, waiting for OK) |
 | 011 | 2026-12-16 | Space mein awaaz kyun nahi hoti? | space | todo |
 | 012 | 2026-12-17 | Earth ke aar-paar surang khod ke kood jaao toh kya hoga? | how | todo |
 | 013 | 2026-12-18 | Ek planet jahaan din saal se bhi lamba hai! | space | todo |
