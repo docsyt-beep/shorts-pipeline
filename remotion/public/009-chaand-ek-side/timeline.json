@@ -1,7 +1,7 @@
 {
  "id": "009-chaand-ek-side",
  "category": "space",
- "duration": 38.529,
+ "duration": 38.378,
  "scenes": [
   {
    "visual": "cmHook",
@@ -34,244 +34,244 @@
   {
    "visual": "cmSpin",
    "start": 3.368,
-   "speech": 3.825,
-   "end": 7.493,
+   "speech": 3.838,
+   "end": 7.506,
    "captions": [
     {
      "text": "Chaand apni AXIS par",
      "start": 3.368,
-     "end": 4.602
+     "end": 4.606
     },
     {
      "text": "ghoomta hai.",
-     "start": 4.602,
-     "end": 5.342
+     "start": 4.606,
+     "end": 5.349
     },
     {
      "text": "Ek chakkar mein lagbhag",
-     "start": 5.342,
-     "end": 6.761
+     "start": 5.349,
+     "end": 6.772
     },
     {
      "text": "27 DIN.",
-     "start": 6.761,
-     "end": 7.193
+     "start": 6.772,
+     "end": 7.206
     }
    ]
   },
   {
    "visual": "cmOrbit",
-   "start": 7.493,
-   "speech": 2.964,
-   "end": 10.756,
+   "start": 7.506,
+   "speech": 3.036,
+   "end": 10.841,
    "captions": [
     {
      "text": "Aur EARTH ka chakkar",
-     "start": 7.493,
-     "end": 8.533
+     "start": 7.506,
+     "end": 8.571
     },
     {
      "text": "lagane mein bhi,",
-     "start": 8.533,
-     "end": 9.364
+     "start": 8.571,
+     "end": 9.423
     },
     {
      "text": "lagbhag UTNA hi time!",
-     "start": 9.364,
-     "end": 10.456
+     "start": 9.423,
+     "end": 10.541
     }
    ]
   },
   {
    "visual": "cmSync",
-   "start": 10.756,
-   "speech": 3.198,
-   "end": 14.254,
+   "start": 10.841,
+   "speech": 3.308,
+   "end": 14.449,
    "captions": [
     {
      "text": "Dono ka time BARABAR.",
-     "start": 10.756,
-     "end": 11.914
+     "start": 10.841,
+     "end": 12.039
     },
     {
      "text": "Isliye wahi SIDE hamesha",
-     "start": 11.914,
-     "end": 13.237
+     "start": 12.039,
+     "end": 13.408
     },
     {
      "text": "humari taraf.",
-     "start": 13.237,
-     "end": 13.954
+     "start": 13.408,
+     "end": 14.149
     }
    ]
   },
   {
    "visual": "cmRehook",
-   "start": 14.254,
-   "speech": 2.785,
-   "end": 17.339,
+   "start": 14.449,
+   "speech": 2.822,
+   "end": 17.571,
    "captions": [
     {
      "text": "Par yeh barabar hua",
-     "start": 14.254,
-     "end": 15.234
+     "start": 14.449,
+     "end": 15.442
     },
     {
      "text": "KAISE?",
-     "start": 15.234,
-     "end": 15.543
+     "start": 15.442,
+     "end": 15.756
     },
     {
      "text": "Aur end mein ek",
-     "start": 15.543,
-     "end": 16.317
+     "start": 15.756,
+     "end": 16.539
     },
     {
      "text": "TWIST bhi hai!",
-     "start": 16.317,
-     "end": 17.039
+     "start": 16.539,
+     "end": 17.271
     }
    ]
   },
   {
    "visual": "cmLock",
-   "start": 17.339,
-   "speech": 4.791,
-   "end": 22.429,
+   "start": 17.571,
+   "speech": 4.872,
+   "end": 22.743,
    "captions": [
     {
      "text": "Bahut pehle chaand TEZ",
-     "start": 17.339,
-     "end": 18.472
+     "start": 17.571,
+     "end": 18.723
     },
     {
      "text": "ghoomta tha.",
-     "start": 18.472,
-     "end": 19.09
+     "start": 18.723,
+     "end": 19.352
     },
     {
      "text": "Earth ki GRAVITY ne",
-     "start": 19.09,
-     "end": 20.069
+     "start": 19.352,
+     "end": 20.348
     },
     {
      "text": "use slow kar diya.",
-     "start": 20.069,
-     "end": 20.996
+     "start": 20.348,
+     "end": 21.291
     },
     {
      "text": "Yeh hai TIDAL LOCKING.",
-     "start": 20.996,
-     "end": 22.129
+     "start": 21.291,
+     "end": 22.443
     }
    ]
   },
   {
    "visual": "cmDark",
-   "start": 22.429,
-   "speech": 3.426,
-   "end": 26.156,
+   "start": 22.743,
+   "speech": 3.345,
+   "end": 26.388,
    "captions": [
     {
      "text": "Aur peeche wali side",
-     "start": 22.429,
-     "end": 23.484
+     "start": 22.743,
+     "end": 23.772
     },
     {
      "text": "DARK nahi hai.",
-     "start": 23.484,
-     "end": 24.222
+     "start": 23.772,
+     "end": 24.493
     },
     {
      "text": "Use bhi utni hi",
-     "start": 24.222,
-     "end": 25.012
+     "start": 24.493,
+     "end": 25.265
     },
     {
      "text": "DHOOP milti hai.",
-     "start": 25.012,
-     "end": 25.856
+     "start": 25.265,
+     "end": 26.088
     }
    ]
   },
   {
    "visual": "cmWobble",
-   "start": 26.156,
-   "speech": 4.911,
-   "end": 31.366,
+   "start": 26.388,
+   "speech": 4.521,
+   "end": 31.21,
    "captions": [
     {
-     "text": "Twist?",
-     "start": 26.156,
-     "end": 26.487
+     "text": "TWIST!",
+     "start": 26.388,
+     "end": 26.711
     },
     {
-     "text": "Chaand thoda HILTA-DULTA hai.",
-     "start": 26.487,
-     "end": 28.087
+     "text": "Chaand thoda HILTA hai.",
+     "start": 26.711,
+     "end": 27.949
     },
     {
      "text": "Isliye hum aadha nahi,",
-     "start": 28.087,
-     "end": 29.301
+     "start": 27.949,
+     "end": 29.133
     },
     {
      "text": "59 PERCENT chaand dekh",
-     "start": 29.301,
-     "end": 30.515
+     "start": 29.133,
+     "end": 30.317
     },
     {
-     "text": "lete hain!",
-     "start": 30.515,
-     "end": 31.066
+     "text": "paate hain!",
+     "start": 30.317,
+     "end": 30.909
     }
    ]
   },
   {
    "visual": "outro009",
-   "start": 31.366,
-   "speech": 6.063,
-   "end": 37.729,
+   "start": 31.209,
+   "speech": 6.068,
+   "end": 37.578,
    "captions": [
     {
      "text": "Agla Short: number 1)",
-     "start": 31.366,
-     "end": 32.473
+     "start": 31.209,
+     "end": 32.318
     },
     {
      "text": "CHAAND gaayab ho jaaye",
-     "start": 32.473,
-     "end": 33.633
+     "start": 32.318,
+     "end": 33.479
     },
     {
      "text": "toh?",
-     "start": 33.633,
-     "end": 33.844
+     "start": 33.479,
+     "end": 33.69
     },
     {
      "text": "Ya number 2) SPACE",
-     "start": 33.844,
-     "end": 34.793
+     "start": 33.69,
+     "end": 34.639
     },
     {
      "text": "mein awaaz kyun nahi",
-     "start": 34.793,
-     "end": 35.848
+     "start": 34.639,
+     "end": 35.695
     },
     {
      "text": "hoti?",
-     "start": 35.848,
-     "end": 36.111
+     "start": 35.695,
+     "end": 35.959
     },
     {
      "text": "Comment mein 1 ya",
-     "start": 36.111,
-     "end": 37.008
+     "start": 35.959,
+     "end": 36.856
     },
     {
      "text": "2 likho!",
-     "start": 37.008,
-     "end": 37.429
+     "start": 36.856,
+     "end": 37.278
     }
    ]
   }
