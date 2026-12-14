@@ -1623,7 +1623,7 @@ const CmRehook: React.FC<SceneProps> = ({ talking }) => {
       <div style={{ position: "absolute", left: 330, top: 620, width: 200, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 220, color: "#FF6B6B", transform: `scale(${prog(t, 0.3, STD, EASE_POP)}) rotate(${Math.sin(t * 4) * 8}deg)`, textShadow: "0 0 30px #000" }}>?</div>
       <Title words={["KAISE?"]} y={150} size={124} highlight={[0]} />
       <Badge x={780} y={420} text="TWIST!" color={HIGHLIGHT} at={1.3} r={115} />
-      <Sid x={860} y={1230} size={190} talking={talking} enter="hop" keys={[{ at: 0, pose: "think", face: "think" }, { at: 1.3, pose: "point", face: "laugh" }]} />
+      <Sid x={860} y={1230} size={190} talking={talking} enter="none" keys={[{ at: 0, pose: "think", face: "think" }, { at: 1.3, pose: "point", face: "laugh" }]} />
     </AbsoluteFill>
   );
 };
@@ -1668,7 +1668,7 @@ const CmDark: React.FC<SceneProps> = ({ dur, talking }) => {
       <MoonGlobe id="cd" x={480} y={760} r={210} rot={180 + t * 10} />
       <div style={{ position: "absolute", left: 480 - 260, top: 760 - 260, width: 520, height: 520, borderRadius: "50%", background: `radial-gradient(circle at ${50 + 45 * Math.cos(sa)}% ${50 + 45 * Math.sin(sa)}%, rgba(255,240,190,0.35) 0%, rgba(0,0,0,0) 55%)` }} />
       <Pill text="DARK SIDE?" x={300} y={320} color="#FF6B6B" start={0.1} />
-      <XMark x={480} y={360} size={260} at={xAt} />
+      <XMark x={470} y={365} size={110} at={xAt} />
       <Title words={["PEECHE", "WALI", "SIDE"]} y={150} size={84} highlight={[0]} />
       <Pill text="DHOOP MILTI HAI ☀" x={90} y={1140} color={HIGHLIGHT} start={xAt + 0.8} />
       <Sid x={870} y={1240} size={170} talking={talking} keys={[{ at: 0, pose: "think", face: "think" }, { at: xAt, pose: "point", face: "smile" }]} />
@@ -1681,13 +1681,13 @@ const CmWobble: React.FC<SceneProps> = ({ dur, talking }) => {
   const t = useT();
   const total = dur / 30;
   const hit = Math.max(2.0, total * 0.5);
-  const shown = t < hit ? 50 : Math.round(interpolate(t, [hit, hit + 0.7], [50, 59], { ...clamp, easing: EASE_POP }));
+  const shown = t < hit ? 50 : Math.min(59, Math.round(interpolate(t, [hit, hit + 0.7], [50, 59], { ...clamp, easing: EASE_SOFT })));
   return (
     <AbsoluteFill>
       <Sky top="#2A0E4A" bottom={MOON_BOT} />
       <Stars seed={98} drift={5} />
       <MoonGlobe id="cw" x={460} y={700} r={250} rot={9 * Math.sin(t * 2.6)} tilt={7 * Math.sin(t * 1.9)} face />
-      <Title words={["HILTA-DULTA!"]} y={150} size={104} highlight={[0]} />
+      <Title words={["THODA", "HILTA!"]} y={150} size={104} highlight={[1]} />
       <div style={{ position: "absolute", left: 160, top: 1010, width: 600, height: 54, borderRadius: 27, background: "rgba(255,255,255,0.15)", border: "4px solid #FFFFFF" }}>
         <div style={{ width: `${shown}%`, height: "100%", borderRadius: 24, background: t < hit ? "#9DB4FF" : HIGHLIGHT }} />
       </div>
@@ -1703,7 +1703,7 @@ const CmWobble: React.FC<SceneProps> = ({ dur, talking }) => {
 // Hook: full moon over the sea pops out of existence with a flash.
 const CgHook: React.FC<SceneProps> = ({ talking }) => {
   const t = useT();
-  const gone = 0.9;
+  const gone = 1.3;
   const s = t < gone ? 1 + 0.04 * Math.sin(t * 12) : Math.max(0, 1 - (t - gone) / 0.25);
   return (
     <AbsoluteFill>
@@ -1715,7 +1715,7 @@ const CgHook: React.FC<SceneProps> = ({ talking }) => {
       <Flash at={[gone]} color="#FFFFFF" strength={0.7} />
       <Title words={["CHAAND"]} y={130} size={120} start={0} />
       <Title words={["GAAYAB?!"]} y={260} size={120} highlight={[0]} start={0.1} />
-      <Badge x={800} y={880} text="KHATRA!" color="#FF6B6B" at={1.6} r={110} />
+      <Badge x={790} y={880} text="KHATRA!" color="#FF6B6B" at={1.8} r={135} />
       <Sid x={860} y={1230} size={180} talking={talking} enter="none" keys={[{ at: 0, pose: "lookUp", face: "smile" }, { at: gone, pose: "shock", face: "shock" }]} />
     </AbsoluteFill>
   );
@@ -1753,7 +1753,7 @@ const CgTide: React.FC<SceneProps> = ({ dur, talking }) => {
       <OrbitView cx={460} cy={760} R={350} angle={angle} moonR={56} showFace={false} />
       <Arcs x={460} y={760} dir={angle} spread={20} color="#7CF3FF" count={3} maxR={260} start={0.3} />
       <Title words={["JWAAR-BHAATA"]} y={150} size={96} highlight={[0]} />
-      <Pill text="CHAAND KI GRAVITY" x={90} y={1170} color="#7CF3FF" start={Math.min(1.6, dur / 30 * 0.45)} />
+      <Pill text="CHAAND KI GRAVITY" x={90} y={1110} color="#7CF3FF" start={Math.min(1.6, dur / 30 * 0.45)} />
       <Sid x={870} y={1240} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: 2.2, pose: "think", face: "think" }]} />
     </AbsoluteFill>
   );
@@ -1767,7 +1767,7 @@ const CgSmall: React.FC<SceneProps> = ({ dur, talking }) => {
   return (
     <AbsoluteFill>
       <Sky top="#13204F" bottom="#04081A" />
-      <GlowSun x={820} y={300} r={70} />
+      <GlowSun x={840} y={600} r={60} />
       <CompareBars x={170} y={980} h={480} items={[{ label: "CHAAND", value: 1, color: "#C9CED6", at: 0.1 }, { label: "SOORAJ", value: 0.5, color: "#FFC93C", at: 0.4 }]} bw={180} gap={120} />
       <XMark x={260} y={760} size={180} at={out} />
       <Ocean top={1120} storm={interpolate(t, [out, out + 1.2], [0.7, 0.05], clamp)} />
@@ -1806,7 +1806,7 @@ const CgAnimals: React.FC<SceneProps> = ({ dur, talking }) => {
       <Moon x={780} y={320} />
       <Birds y={520} n={7} speed={220} start={0} />
       <Ocean top={820} color="#155A8A" deep="#031424" speed={0.6} />
-      {Array.from({ length: 7 }, (_, i) => <div key={i} style={{ position: "absolute", left: 90 + i * 120, top: 1160 - (i % 2) * 30, width: 80, height: 90, borderRadius: "40px 40px 10px 10px", background: ["#FF6B9A", "#FF9F1C", "#BF5AF2"][i % 3], opacity: 0.9, transform: `scaleY(${1 + 0.05 * Math.sin(t * 3 + i)})` }} />)}
+      {Array.from({ length: 7 }, (_, i) => <div key={i} style={{ position: "absolute", left: 40 + i * 105, top: 1160 - (i % 2) * 30, width: 80, height: 90, borderRadius: "40px 40px 10px 10px", background: ["#FF6B9A", "#FF9F1C", "#BF5AF2"][i % 3], opacity: 0.9, transform: `scaleY(${1 + 0.05 * Math.sin(t * 3 + i)})` }} />)}
       {t > coral ? <Dust count={40} seed={105} color="#FFB3D1" /> : null}
       <Pill text="PANCHHI" x={90} y={330} color="#9DB4FF" start={0.3} />
       <Pill text="CORALS" x={90} y={1010} color="#FF6B9A" start={coral} />

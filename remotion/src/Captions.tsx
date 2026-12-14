@@ -21,7 +21,7 @@ export const Captions: React.FC<{ captions: Caption[]; y?: number }> = ({ captio
   const words = cur.text.split(" ");
   const span = cur.end - cur.start;
   return (
-    <div style={{ position: "absolute", left: 60, right: 60, top: y, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 84, lineHeight: 1.18 }}>
+    <div style={{ position: "absolute", left: 80, right: 150, top: y, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 84, lineHeight: 1.18 }}>
       {words.map((w, i) => {
         const at = cur.start + (span * i) / Math.max(words.length, 1) * 0.85;
         const p = interpolate(t, [at, at + 0.18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE_POP });
