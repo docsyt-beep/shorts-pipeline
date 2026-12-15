@@ -1871,15 +1871,16 @@ const SaHook: React.FC<SceneProps> = ({ talking }) => {
       <Sky top={SA_TOP} bottom={SA_BOT} />
       <Stars seed={111} drift={5} />
       <AbsoluteFill style={{ transform: `scale(${cam})`, transformOrigin: "460px 700px" }}>
-        <Burst x={360} y={700} r={260} at={-0.5} dur={2.2} />
-        <Burst x={420} y={760} r={200} at={2.1} dur={1.8} colors={["#9DE7FF", "#5E5CE6"]} />
-        <BlackHole id="sah" x={780} y={1000} r={70} spin={1.2} />
-        <Notes x={780} y={930} n={4} start={1.2} size={60} spread={180} rise={220} />
+        <Burst x={360} y={700} r={260} at={-0.5} dur={2.6} />
+        <Burst x={330} y={720} r={230} at={1.4} dur={2.6} colors={["#FFC46B", "#FF3B30"]} />
+        <Burst x={400} y={680} r={220} at={3.2} dur={2.4} colors={["#9DE7FF", "#5E5CE6"]} />
+        <BlackHole id="sah" x={730} y={1000} r={55} spin={1.2} />
+        <Notes x={730} y={940} n={4} start={1.2} size={60} spread={180} rise={220} />
       </AbsoluteFill>
       <Title words={["DHAMAKA"]} y={130} size={118} start={0} />
       <Title words={["KHAMOSH?!"]} y={260} size={118} highlight={[0]} start={0.1} />
-      <Badge x={230} y={1010} text="MUTE" color="#FF6B6B" at={0.5} r={110} />
-      <Sid x={870} y={1240} size={170} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.6, pose: "pointLeft", face: "think" }]} />
+      <Badge x={360} y={700} text="MUTE" color="#FF6B6B" at={0.5} r={110} />
+      <Sid x={870} y={1195} size={170} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.6, pose: "pointLeft", face: "think" }]} />
     </AbsoluteFill>
   );
 };
@@ -1894,7 +1895,7 @@ const SaPush: React.FC<SceneProps> = ({ dur, talking }) => {
       <ParticleWave x={290} y={560} w={600} h={330} start={0.3} />
       <Title words={["AAWAAZ", "=", "DHAKKA"]} y={150} size={100} highlight={[2]} />
       <Pill text="HAWA KE KAN →" x={300} y={960} color="#7CF3FF" start={Math.min(1.6, total * 0.45)} />
-      <Sid x={870} y={1240} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: Math.min(1.6, total * 0.45), pose: "point", face: "smile" }]} />
+      <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: Math.min(1.6, total * 0.45), pose: "point", face: "smile" }]} />
       <Dust count={16} seed={111} />
     </AbsoluteFill>
   );
@@ -1904,7 +1905,7 @@ const SaPush: React.FC<SceneProps> = ({ dur, talking }) => {
 const SaEar: React.FC<SceneProps> = ({ dur, talking }) => {
   const t = useT();
   const total = dur / 30;
-  const cut = Math.max(1.8, total * 0.55);
+  const cut = Math.max(1.5, total * 0.4);
   const empty = prog(t, cut, 0.6, EASE_SOFT);
   const hx = 760, hy = 700, hs = 0.8;
   return (
@@ -1916,7 +1917,7 @@ const SaEar: React.FC<SceneProps> = ({ dur, talking }) => {
       <Title words={["KAAN", "TAK"]} y={280} size={80} start={0.3} />
       <Pill text="HAWA NAHI = AWAAZ NAHI" x={90} y={1010} color="#FF6B6B" start={cut} />
       <XMark x={340} y={710} size={200} at={cut + 0.3} />
-      <Sid x={190} y={1240} size={160} talking={talking} flip keys={[{ at: 0, pose: "think", face: "think" }, { at: cut, pose: "shock", face: "shock" }]} />
+      <Sid x={190} y={1195} size={160} talking={talking} flip keys={[{ at: 0, pose: "think", face: "think" }, { at: cut, pose: "shock", face: "shock" }]} />
     </AbsoluteFill>
   );
 };
@@ -1934,7 +1935,7 @@ const SaVacuum: React.FC<SceneProps> = ({ dur, talking }) => {
       <Astronaut x={interpolate(t, [0, total], [980, 620])} y={430} s={1.1} rot={-15 + t * 6} />
       <Title words={["VACUUM"]} y={150} size={120} highlight={[0]} />
       <Badge x={600} y={1000} text="0 KAN" color={HIGHLIGHT} at={Math.min(1.6, total * 0.45)} r={110} />
-      <Sid x={870} y={1240} size={170} talking={talking} keys={[{ at: 0, pose: "lookUp", face: "think" }, { at: Math.min(1.6, total * 0.45), pose: "shock", face: "shock" }]} />
+      <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "lookUp", face: "think" }, { at: Math.min(1.6, total * 0.45), pose: "shock", face: "shock" }]} />
     </AbsoluteFill>
   );
 };
@@ -1954,7 +1955,7 @@ const SaRehook: React.FC<SceneProps> = ({ talking }) => {
       <Title words={["GAANE", "WALA"]} y={130} size={104} />
       <Title words={["BLACK", "HOLE?"]} y={250} size={104} highlight={[0, 1]} start={0.2} />
       <Badge x={790} y={1000} text="RUKO!" color={HIGHLIGHT} at={0.4} r={100} />
-      <Sid x={870} y={1240} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.2, pose: "point", face: "think" }]} />
+      <Sid x={870} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.2, pose: "point", face: "think" }]} />
     </AbsoluteFill>
   );
 };
@@ -1973,8 +1974,8 @@ const SaRadio: React.FC<SceneProps> = ({ dur, talking }) => {
       <Arcs x={250} y={600} dir={0} spread={60} color="#34F5C5" start={0.3} maxR={380} />
       <Arcs x={680} y={660} dir={180} spread={60} color="#FFD60A" start={Math.min(1.8, total * 0.5)} maxR={380} />
       <Title words={["RADIO", "✓"]} y={150} size={120} highlight={[0]} />
-      <Pill text="HAWA KI ZAROORAT NAHI" x={110} y={420} color="#34F5C5" start={Math.min(1.8, total * 0.5)} />
-      <Sid x={870} y={1240} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: Math.min(1.8, total * 0.5), pose: "cheer", face: "laugh" }]} />
+      <Pill text="HAWA KI ZAROORAT NAHI" x={110} y={350} color="#34F5C5" start={Math.min(1.8, total * 0.5)} />
+      <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: Math.min(1.8, total * 0.5), pose: "cheer", face: "laugh" }]} />
     </AbsoluteFill>
   );
 };
@@ -1995,7 +1996,7 @@ const SaGas: React.FC<SceneProps> = ({ dur, talking }) => {
       <Title words={["PERSEUS"]} y={130} size={112} highlight={[0]} />
       <Title words={["CLUSTER"]} y={250} size={88} start={0.2} />
       <Pill text="GARAM GAS ~" x={110} y={1130} color="#C084FC" start={Math.min(1.8, total * 0.5)} />
-      <Sid x={870} y={1240} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: Math.min(1.8, total * 0.5), pose: "think", face: "think" }]} />
+      <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: Math.min(1.8, total * 0.5), pose: "think", face: "think" }]} />
     </AbsoluteFill>
   );
 };
@@ -2014,10 +2015,10 @@ const SaSing: React.FC<SceneProps> = ({ dur, talking }) => {
       <BlackHole id="sasb" x={460} y={760} r={70} spin={2} />
       <Notes x={460} y={700} n={7} size={84} spread={520} rise={360} start={up} />
       <Title words={["LEHREIN!"]} y={130} size={112} highlight={[0]} />
-      <Counter x={460} y={1000} to={57} start={hit} dur={1.0} suffix=" OCTAVE ↓" size={84} />
+      <Counter x={470} y={1010} to={57} start={hit} dur={1.0} suffix=" OCTAVE NEECHE" size={64} />
       <Pill text="NASA: UPAR KARKE SUNAYA ♪" x={70} y={1150} color={HIGHLIGHT} start={up} />
       <Flash at={[hit]} color="#FFB3E6" strength={0.35} />
-      <Sid x={870} y={1240} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "think", face: "think" }, { at: hit, pose: "shock", face: "shock" }, { at: up, pose: "cheer", face: "laugh" }]} />
+      <Sid x={870} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "think", face: "think" }, { at: hit, pose: "shock", face: "shock" }, { at: up, pose: "cheer", face: "laugh" }]} />
     </AbsoluteFill>
   );
 };
@@ -2040,7 +2041,7 @@ const EsHook: React.FC<SceneProps> = ({ talking }) => {
       <Title words={["AAR-PAAR"]} y={130} size={118} highlight={[0]} start={0} />
       <Title words={["KOODO?!"]} y={260} size={110} start={0.1} />
       <Badge x={800} y={560} text="? MIN" color="#FF6B6B" at={0.4} r={105} />
-      <Sid x={870} y={1240} size={170} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.5, pose: "pointLeft", face: "think" }]} />
+      <Sid x={870} y={1195} size={170} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.5, pose: "pointLeft", face: "think" }]} />
     </AbsoluteFill>
   );
 };
@@ -2059,7 +2060,7 @@ const EsTunnel: React.FC<SceneProps> = ({ dur, talking }) => {
       <Arrow x1={EC.x - EC.r - 70} y1={EC.y} x2={EC.x - EC.r - 70} y2={EC.y + EC.r} start={0.2 + Math.min(1.6, total * 0.45)} color={HIGHLIGHT} width={10} />
       <Title words={["SEEDHI", "SURANG"]} y={150} size={104} highlight={[1]} />
       <Pill text="≈ 12,700 KM" x={110} y={1110} color={HIGHLIGHT} start={Math.min(1.8, total * 0.5)} />
-      <Sid x={870} y={1240} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: Math.min(1.8, total * 0.5), pose: "think", face: "think" }]} />
+      <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: Math.min(1.8, total * 0.5), pose: "think", face: "think" }]} />
     </AbsoluteFill>
   );
 };
@@ -2072,9 +2073,9 @@ const EsKola: React.FC<SceneProps> = ({ dur, talking }) => {
     <AbsoluteFill>
       <Sky top="#2A1E5A" bottom="#0B0F33" />
       <Title words={["SIRF", "12 KM!"]} y={150} size={112} highlight={[1]} />
-      <CompareBars x={130} y={1000} h={600} bw={240} gap={140} items={[{ label: "Earth 12,742", value: 1, color: "#3FA9FF", at: 0.2 }, { label: "KOLA 12", value: 0.012, color: "#FF6B6B", at: at2 }]} />
+      <CompareBars x={130} y={1000} h={600} bw={240} gap={140} items={[{ label: "Earth ≈12,700 KM", value: 1, color: "#3FA9FF", at: 0.2 }, { label: "KOLA 12 KM", value: 0.012, color: "#FF6B6B", at: at2 }]} />
       <Badge x={630} y={880} text="!!" color="#FF6B6B" at={at2 + 0.5} r={70} />
-      <Sid x={870} y={1240} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: at2 + 0.5, pose: "shock", face: "shock" }]} />
+      <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: at2 + 0.5, pose: "shock", face: "shock" }]} />
     </AbsoluteFill>
   );
 };
@@ -2094,7 +2095,7 @@ const EsJump: React.FC<SceneProps> = ({ dur, talking }) => {
       <Astronaut x={EC.x} y={y} s={0.6} rot={t < go ? 0 : 180} />
       <Title words={["KOOD", "GAYE!"]} y={150} size={112} highlight={[0]} />
       <Pill text="HAWA NAHI ✓" x={90} y={1110} color="#7CF3FF" start={0.6} />
-      <Sid x={870} y={1240} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: go, pose: "cheer", face: "laugh" }]} />
+      <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: go, pose: "cheer", face: "laugh" }]} />
     </AbsoluteFill>
   );
 };
@@ -2109,9 +2110,9 @@ const EsRehook: React.FC<SceneProps> = ({ talking }) => {
       <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: `${EC.x}px ${EC.y}px` }}>
         <EarthCut id="esr" x={EC.x} y={EC.y} r={EC.r} coreGlow={1} />
       </AbsoluteFill>
-      <Badge x={EC.x} y={EC.y} text="?" color={HIGHLIGHT} at={0.3} r={90} />
+      <Badge x={EC.x} y={EC.y} text="?" color={HIGHLIGHT} at={0.3} r={140} />
       <Title words={["BEECH", "MEIN?"]} y={150} size={112} highlight={[1]} />
-      <Sid x={870} y={1240} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.0, pose: "think", face: "think" }]} />
+      <Sid x={870} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.0, pose: "think", face: "think" }]} />
     </AbsoluteFill>
   );
 };
@@ -2133,7 +2134,7 @@ const EsFall: React.FC<SceneProps> = ({ dur, talking }) => {
       <Speedometer x={790} y={520} r={110} value={Math.sin(ph)} text="TEZ!" unit="" />
       <Title words={["SPEED", "BADHI"]} y={150} size={104} highlight={[0]} />
       <Pill text="CENTER: GRAVITY = 0" x={90} y={1110} color={HIGHLIGHT} start={centre} />
-      <Sid x={870} y={1240} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: centre, pose: "shock", face: "shock" }]} />
+      <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: centre, pose: "shock", face: "shock" }]} />
     </AbsoluteFill>
   );
 };
@@ -2154,7 +2155,7 @@ const EsSlow: React.FC<SceneProps> = ({ dur, talking }) => {
       <Speedometer x={790} y={520} r={110} value={Math.sin(ph)} text="DHEEMA" unit="" color="#34F5C5" />
       <Title words={["RUKOGE", "NAHI!"]} y={150} size={104} highlight={[1]} />
       <Badge x={EC.x + 230} y={EC.y + EC.r + 30} text="PAHUNCHE!" color="#34F5C5" at={arrive} r={100} />
-      <Sid x={870} y={1240} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: arrive, pose: "cheer", face: "laugh" }]} />
+      <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: arrive, pose: "cheer", face: "laugh" }]} />
     </AbsoluteFill>
   );
 };
@@ -2164,20 +2165,20 @@ const EsPayoff: React.FC<SceneProps> = ({ dur, talking }) => {
   const t = useT();
   const total = dur / 30;
   const hit = Math.min(2.4, total * 0.3);
-  const swing = Math.max(hit + 1.6, total * 0.6);
-  const ph = t < swing ? 0 : (t - swing) * 2.2;
+  const swing = hit + 0.9;
+  const ph = t < swing ? 0 : (t - swing) * 2.4;
   return (
     <AbsoluteFill style={{ transform: `translateX(${t > hit && t < hit + 0.35 ? Math.sin(t * 80) * 10 : 0}px)` }}>
       <Sky top="#2A0E3E" bottom="#07030F" />
       <Stars seed={126} drift={4} />
       <EarthCut id="esp" x={EC.x} y={EC.y} r={EC.r} coreGlow={t > hit ? 0.8 : 0} />
-      {t >= swing ? <Astronaut x={EC.x} y={tunnelY(ph)} s={0.55} rot={180} /> : null}
-      <div style={{ position: "absolute", left: 60, top: 140, width: 400, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 96, color: "#FFFFFF", opacity: 0.85 }}>42 MIN</div>
-      <XMark x={260} y={200} size={180} at={hit - 0.3} />
-      <Counter x={690} y={140} from={42} to={38} start={hit} dur={0.6} suffix=" MIN" size={110} />
+      <Astronaut x={EC.x} y={tunnelY(ph)} s={0.55} rot={180} />
+      <div style={{ position: "absolute", left: 60, top: 200, width: 400, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 96, color: "#FFFFFF", opacity: 0.85 }}>42 MIN</div>
+      <XMark x={260} y={260} size={150} at={hit - 0.3} />
+      <Counter x={690} y={200} from={42} to={38} start={hit} dur={0.6} suffix=" MIN" size={110} />
       <Pill text="AAGE-PEECHE, HAMESHA ↕" x={90} y={1130} color="#FF6B6B" start={swing} />
       <Flash at={[hit]} color="#FFE29A" strength={0.4} />
-      <Sid x={870} y={1240} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "think", face: "think" }, { at: hit, pose: "shock", face: "shock" }, { at: swing, pose: "cheer", face: "laugh" }]} />
+      <Sid x={870} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "think", face: "think" }, { at: hit, pose: "shock", face: "shock" }, { at: swing, pose: "cheer", face: "laugh" }]} />
     </AbsoluteFill>
   );
 };
@@ -2200,7 +2201,7 @@ export const SCENES: Record<string, React.FC<SceneProps>> = {
   esFall: EsFall,
   esSlow: EsSlow,
   esPayoff: EsPayoff,
-  outro012: makeChoiceOutro(["Din saal se lamba?", "Samundar ka sabse gehra?"], [1.0, 3.4]),
+  outro012: makeChoiceOutro(["Din saal se lamba?", "Sabse gehri jagah?"], [1.0, 3.4]),
   cmHook: CmHook,
   cmSpin: CmSpin,
   cmOrbit: CmOrbit,

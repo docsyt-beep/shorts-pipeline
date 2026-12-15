@@ -1151,7 +1151,7 @@ export const EarthCut: React.FC<{ x: number; y: number; r: number; id: string; t
       {labels ? (
         <g fontFamily={FONT} fontWeight={800} fontSize={34} fill="#FFFFFF" opacity={prog(t, 0.6, 0.5)}>
           <text x={x + r * 0.62} y={y - r * 0.55}>MANTLE</text>
-          <text x={x + r * 0.08} y={y + r * 0.42}>CORE</text>
+          <text x={x + r * 0.16} y={y + r * 0.42}>CORE</text>
         </g>
       ) : null}
     </svg>
