@@ -1,0 +1,68 @@
+{
+  "id": "012-earth-surang",
+  "title": "Earth ke aar-paar surang mein koodo toh? 🕳️ #shorts",
+  "category": "how",
+  "description": "Agar Earth ke ek taraf se doosri taraf tak seedhi surang ho aur tum usme kood jaao, toh kitne minute mein doosri taraf niklo ge? Gravity ka mazedaar hisaab, 45 second mein.\n\n#science #physics #earth #whatif #hinglish",
+  "tags": [
+    "earth ke aar paar surang",
+    "hole through the earth",
+    "what if you jumped through earth",
+    "gravity tunnel hindi",
+    "physics facts hinglish",
+    "science shorts hindi",
+    "kola superdeep borehole"
+  ],
+  "sources": [
+    "Earth's diameter is about 12,742 km - NASA Science, 'Earth: Facts' (science.nasa.gov/earth/facts)",
+    "The deepest hole ever drilled, the Kola Superdeep Borehole in Russia, reached 12,262 m (about 12 km) - Guinness World Records, 'Deepest penetration into the Earth's crust'",
+    "In a straight tunnel through the centre (ignoring air), gravity speeds you up until the centre, where the pull is zero, then slows you so you just reach the other end; with no one to catch you, you fall back and forth - Live Science, 'How Long Would It Take to Fall Through the Earth?' (2015, livescience.com/50312-how-long-to-fall-through-earth.html)",
+    "The classic answer for a uniform Earth is about 42 minutes; using Earth's real density (a dense core), Alexander Klotz calculated about 38 minutes - A. Klotz, 'The gravity tunnel in a non-uniform Earth', American Journal of Physics 83, 231 (2015) (arxiv.org/abs/1308.1342); Phys.org, 'New way to calculate how long it would take to fall through a hole in the Earth' (2015)"
+  ],
+  "scenes": [
+    {
+      "visual": "esHook",
+      "tts": "अर्थ के आर-पार सुरंग में कूदो, तो कितने मिनट में दूसरी तरफ़?",
+      "caption": "Earth ke AAR-PAAR surang mein koodo, toh kitne MINUTE mein doosri taraf?"
+    },
+    {
+      "visual": "esTunnel",
+      "tts": "एक तरफ़ से सीधे दूसरी तरफ़। लगभग बारह हज़ार सात सौ किलोमीटर लंबी सुरंग।",
+      "caption": "Ek taraf se seedhe DOOSRI taraf. Lagbhag 12,700 KM lambi surang."
+    },
+    {
+      "visual": "esKola",
+      "tts": "असल में सबसे गहरा छेद सिर्फ़ बारह किलोमीटर है। रूस का कोला बोरहोल।",
+      "caption": "Asal mein sabse gehra chhed sirf 12 KM hai. Russia ka KOLA borehole."
+    },
+    {
+      "visual": "esJump",
+      "tts": "पर मान लो सुरंग बन गई, हवा भी नहीं। और तुम कूद गए!",
+      "caption": "Par maan lo surang ban gayi, HAWA bhi nahi. Aur tum KOOD gaye!"
+    },
+    {
+      "visual": "esRehook",
+      "tts": "बीच में पहुँचकर एक अजीब ट्विस्ट होगा!",
+      "caption": "Beech mein pahunchkar ek AJEEB twist hoga!"
+    },
+    {
+      "visual": "esFall",
+      "tts": "ग्रैविटी नीचे खींचती है, स्पीड बढ़ती जाती है। सेंटर पर ग्रैविटी का खिंचाव ज़ीरो!",
+      "caption": "Gravity neeche kheenchti hai, SPEED badhti jaati hai. Center par gravity ka kheenchaav ZERO!"
+    },
+    {
+      "visual": "esSlow",
+      "tts": "पर तुम रुकोगे नहीं। आगे निकलोगे, ग्रैविटी धीमा करेगी, और ठीक दूसरे मुँह पर!",
+      "caption": "Par tum rukoge NAHI. Aage nikloge, gravity DHEEMA karegi, aur theek doosre muh par!"
+    },
+    {
+      "visual": "esPayoff",
+      "tts": "पहले जवाब था बयालीस मिनट। पर अर्थ का भारी कोर गिनो, तो सिर्फ़ अड़तीस मिनट! कोई न पकड़े, तो हमेशा आगे-पीछे झूलोगे।",
+      "caption": "Pehle jawaab tha 42 MINUTE. Par Earth ka bhaari core gino, toh sirf 38 MINUTE! Koi na pakde, toh hamesha AAGE-PEECHE jhoologe."
+    },
+    {
+      "visual": "outro012",
+      "tts": "अगला शॉर्ट: नंबर वन, जहाँ दिन साल से लंबा? या नंबर टू, समुंदर की सबसे गहरी जगह? कमेंट में वन या टू!",
+      "caption": "Agla Short: 1) jahaan DIN saal se lamba? Ya 2) samundar ki sabse GEHRI jagah? Comment mein 1 ya 2!"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "011-space-awaaz",
+  "title": "Space mein awaaz kyun nahi hoti? 🔇 #shorts",
+  "category": "space",
+  "description": "Space mein dhamaka bhi khamosh kyun hota hai? Awaaz asal mein kya hai, astronauts baat kaise karte hain, aur end mein ek black hole jo 'gaata' hai. 45 second mein samjho.\n\n#science #space #sound #blackhole #hinglish",
+  "tags": [
+    "space mein awaaz kyun nahi hoti",
+    "why is there no sound in space",
+    "sound in vacuum hindi",
+    "black hole sound nasa",
+    "space facts hinglish",
+    "science shorts hindi",
+    "astronaut radio"
+  ],
+  "sources": [
+    "Sound is a vibration that travels by particles of a medium (like air) pushing on each other; space is a near-perfect vacuum, so sound cannot travel through it - NASA Chandra X-ray Observatory, 'A Universe of Sound: Perseus' (chandra.si.edu/sound/perseus.html)",
+    "Astronauts on spacewalks talk using radios; radio waves are light-type (electromagnetic) waves that need no air - NASA, 'Data Sonifications' and Space Communications pages (science.nasa.gov/learners/highlights/data-sonifications)",
+    "The Perseus galaxy cluster is filled with hot gas; pressure waves sent out by its central black hole ripple that gas, a note about 57 octaves below middle C, far too low for humans to hear; NASA scaled it up 57-58 octaves so people can hear it - NASA, 'New NASA Black Hole Sonifications with a Remix' (2022, nasa.gov/missions/chandra/new-nasa-black-hole-sonifications-with-a-remix)"
+  ],
+  "scenes": [
+    {
+      "visual": "saHook",
+      "tts": "स्पेस में धमाका भी खामोश है! पर एक ब्लैक होल गाता है।",
+      "caption": "Space mein DHAMAKA bhi khamosh hai! Par ek BLACK HOLE gaata hai."
+    },
+    {
+      "visual": "saPush",
+      "tts": "आवाज़ असल में एक धक्का है। हवा के कण एक-दूसरे को धकेलते हैं।",
+      "caption": "AAWAAZ asal mein ek dhakka hai. Hawa ke KAN ek-doosre ko dhakelte hain."
+    },
+    {
+      "visual": "saEar",
+      "tts": "यही वाइब्रेशन तुम्हारे कान तक पहुँचता है। हवा नहीं, तो आवाज़ नहीं।",
+      "caption": "Yahi VIBRATION tumhare kaan tak pahunchta hai. HAWA nahi, toh awaaz nahi."
+    },
+    {
+      "visual": "saVacuum",
+      "tts": "और स्पेस लगभग खाली है, यानी वैक्यूम। धकेलने वाला कोई कण ही नहीं!",
+      "caption": "Aur SPACE lagbhag khaali hai, yaani VACUUM. Dhakelne wala koi kan hi nahi!"
+    },
+    {
+      "visual": "saRehook",
+      "tts": "पर रुको, वो गाने वाला ब्लैक होल अभी बाकी है!",
+      "caption": "Par ruko, woh GAANE wala black hole abhi BAAKI hai!"
+    },
+    {
+      "visual": "saRadio",
+      "tts": "इसीलिए एस्ट्रोनॉट्स रेडियो से बात करते हैं। रेडियो वेव्स को हवा नहीं चाहिए।",
+      "caption": "Isiliye ASTRONAUTS RADIO se baat karte hain. Radio waves ko hawa nahi chahiye."
+    },
+    {
+      "visual": "saGas",
+      "tts": "अब पर्सियस क्लस्टर देखो। वहाँ ब्लैक होल के चारों तरफ़ गरम गैस है।",
+      "caption": "Ab PERSEUS cluster dekho. Wahan black hole ke chaaron taraf GARAM GAS hai."
+    },
+    {
+      "visual": "saSing",
+      "tts": "ब्लैक होल उस गैस में लहरें बनाता है। एक सुर, मिडल सी से सत्तावन ऑक्टेव नीचे! नासा ने उसे ऊपर करके सुनाया।",
+      "caption": "Black hole us gas mein LEHREIN banata hai. Ek sur, middle C se 57 OCTAVE neeche! NASA ne use upar karke sunaya."
+    },
+    {
+      "visual": "outro011",
+      "tts": "अगला शॉर्ट: नंबर वन, अर्थ के आर-पार सुरंग? या नंबर टू, जहाँ दिन साल से लंबा? कमेंट में वन या टू!",
+      "caption": "Agla Short: 1) Earth ke AAR-PAAR surang? Ya 2) jahaan DIN saal se lamba? Comment mein 1 ya 2!"
+    }
+  ]
+}

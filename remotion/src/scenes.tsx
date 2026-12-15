@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, interpolate } from "remotion";
 import { clamp, Dust, EASE_IN, EASE_POP, EASE_SOFT, GlowSun, Pill, prog, STD, Title, useT } from "./fx";
 import { Sid } from "./Sid";
-import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Arrow, Astronaut, BlackHole, Brain, Flash, PeopleRow, Sleeper, Debris, Ocean, Ship, Plane, Hurricane, MapShape, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform, BodyOutline, GoldBar, Coin, DigitalScale, MoonGlobe, OrbitView, TideBulge, Birds } from "./kit";
+import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Arrow, Astronaut, BlackHole, Brain, Flash, PeopleRow, Sleeper, Debris, Ocean, Ship, Plane, Hurricane, MapShape, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform, BodyOutline, GoldBar, Coin, DigitalScale, MoonGlobe, OrbitView, TideBulge, Birds, ParticleWave, Speaker, Burst, GasRipples, Notes, EarthCut } from "./kit";
 import { FONT, HIGHLIGHT } from "./theme";
 
 export type SceneProps = { dur: number; accent: string; talking: [number, number][] };
@@ -1859,7 +1859,348 @@ const CgWobble: React.FC<SceneProps> = ({ dur, talking }) => {
   );
 };
 
+// ================= Short 011: space mein awaaz kyun nahi =================
+const SA_TOP = "#120E3A", SA_BOT = "#03040F";
+
+// Hook: a silent explosion already mid-burst on frame 1 (mute badge), a black hole hums with notes on the right.
+const SaHook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const cam = interpolate(t, [0, 3], [1.12, 1], { ...clamp, easing: EASE_SOFT });
+  return (
+    <AbsoluteFill>
+      <Sky top={SA_TOP} bottom={SA_BOT} />
+      <Stars seed={111} drift={5} />
+      <AbsoluteFill style={{ transform: `scale(${cam})`, transformOrigin: "460px 700px" }}>
+        <Burst x={360} y={700} r={260} at={-0.5} dur={2.2} />
+        <Burst x={420} y={760} r={200} at={2.1} dur={1.8} colors={["#9DE7FF", "#5E5CE6"]} />
+        <BlackHole id="sah" x={780} y={1000} r={70} spin={1.2} />
+        <Notes x={780} y={930} n={4} start={1.2} size={60} spread={180} rise={220} />
+      </AbsoluteFill>
+      <Title words={["DHAMAKA"]} y={130} size={118} start={0} />
+      <Title words={["KHAMOSH?!"]} y={260} size={118} highlight={[0]} start={0.1} />
+      <Badge x={230} y={1010} text="MUTE" color="#FF6B6B" at={0.5} r={110} />
+      <Sid x={870} y={1240} size={170} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.6, pose: "pointLeft", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Sound = a push: a speaker pumps and a compression wave runs through air particles.
+const SaPush: React.FC<SceneProps> = ({ dur, talking }) => {
+  const total = dur / 30;
+  return (
+    <AbsoluteFill>
+      <Sky top="#1B2A6B" bottom="#0A0F2E" />
+      <Speaker x={170} y={720} s={0.9} />
+      <ParticleWave x={290} y={560} w={600} h={330} start={0.3} />
+      <Title words={["AAWAAZ", "=", "DHAKKA"]} y={150} size={100} highlight={[2]} />
+      <Pill text="HAWA KE KAN →" x={300} y={960} color="#7CF3FF" start={Math.min(1.6, total * 0.45)} />
+      <Sid x={870} y={1240} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: Math.min(1.6, total * 0.45), pose: "point", face: "smile" }]} />
+      <Dust count={16} seed={111} />
+    </AbsoluteFill>
+  );
+};
+
+// The push reaches an ear (head profile); then the air empties and the wave dies.
+const SaEar: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const cut = Math.max(1.8, total * 0.55);
+  const empty = prog(t, cut, 0.6, EASE_SOFT);
+  const hx = 760, hy = 700, hs = 0.8;
+  return (
+    <AbsoluteFill>
+      <Sky top="#14315E" bottom="#071226" />
+      <ParticleWave x={90} y={560} w={500} h={300} cols={13} empty={empty} drift={empty > 0 ? 1 : 0} />
+      <HeadProfile x={hx} y={hy} s={hs} earGlow={t < cut ? 0.4 + 0.4 * Math.abs(Math.sin(t * 6)) : 0} />
+      <Title words={["VIBRATION"]} y={150} size={108} highlight={[0]} />
+      <Title words={["KAAN", "TAK"]} y={280} size={80} start={0.3} />
+      <Pill text="HAWA NAHI = AWAAZ NAHI" x={90} y={1010} color="#FF6B6B" start={cut} />
+      <XMark x={340} y={710} size={200} at={cut + 0.3} />
+      <Sid x={190} y={1240} size={160} talking={talking} flip keys={[{ at: 0, pose: "think", face: "think" }, { at: cut, pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Vacuum: in black space the speaker pumps but there are no particles; an astronaut floats by.
+const SaVacuum: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  return (
+    <AbsoluteFill>
+      <Sky top="#05061A" bottom="#000000" />
+      <Stars seed={112} count={120} drift={3} />
+      <Speaker x={200} y={700} s={0.8} color="#FF6B6B" />
+      <ParticleWave x={320} y={590} w={520} h={240} cols={11} rows={5} empty={0.94} start={0.2} color="#FFFFFF" />
+      <Astronaut x={interpolate(t, [0, total], [980, 620])} y={430} s={1.1} rot={-15 + t * 6} />
+      <Title words={["VACUUM"]} y={150} size={120} highlight={[0]} />
+      <Badge x={600} y={1000} text="0 KAN" color={HIGHLIGHT} at={Math.min(1.6, total * 0.45)} r={110} />
+      <Sid x={870} y={1240} size={170} talking={talking} keys={[{ at: 0, pose: "lookUp", face: "think" }, { at: Math.min(1.6, total * 0.45), pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Re-hook: the black hole pulses, notes swirl out.
+const SaRehook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const z = 1 + 0.06 * Math.sin(t * 5);
+  return (
+    <AbsoluteFill>
+      <Sky top="#2A0A3E" bottom="#07020F" />
+      <Stars seed={113} drift={6} />
+      <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "460px 720px" }}>
+        <BlackHole id="sar" x={460} y={720} r={130} spin={1.5} />
+      </AbsoluteFill>
+      <Notes x={460} y={640} n={6} size={80} spread={420} rise={300} />
+      <Title words={["GAANE", "WALA"]} y={130} size={104} />
+      <Title words={["BLACK", "HOLE?"]} y={250} size={104} highlight={[0, 1]} start={0.2} />
+      <Badge x={790} y={1000} text="RUKO!" color={HIGHLIGHT} at={0.4} r={100} />
+      <Sid x={870} y={1240} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.2, pose: "point", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Radio: two astronauts above Earth talk with radio waves.
+const SaRadio: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  return (
+    <AbsoluteFill>
+      <Sky top={SA_TOP} bottom={SA_BOT} />
+      <Stars seed={114} drift={2} />
+      <Planet id="sap" x={460} y={1500} r={560} rot={t * 8} />
+      <Astronaut x={210} y={640} s={1.2} rot={-12} />
+      <Astronaut x={720} y={700} s={1.2} rot={14} tint="#FFE7C2" />
+      <Arcs x={250} y={600} dir={0} spread={60} color="#34F5C5" start={0.3} maxR={380} />
+      <Arcs x={680} y={660} dir={180} spread={60} color="#FFD60A" start={Math.min(1.8, total * 0.5)} maxR={380} />
+      <Title words={["RADIO", "✓"]} y={150} size={120} highlight={[0]} />
+      <Pill text="HAWA KI ZAROORAT NAHI" x={110} y={420} color="#34F5C5" start={Math.min(1.8, total * 0.5)} />
+      <Sid x={870} y={1240} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: Math.min(1.8, total * 0.5), pose: "cheer", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Perseus: camera pushes into a glowing gas cloud with a black hole at the heart.
+const SaGas: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const cam = interpolate(t, [0, total], [0.75, 1.1], { ...clamp, easing: EASE_SOFT });
+  return (
+    <AbsoluteFill>
+      <Sky top="#1A0B3A" bottom="#05020F" />
+      <Stars seed={115} count={130} drift={2} />
+      <AbsoluteFill style={{ transform: `scale(${cam})`, transformOrigin: "460px 740px" }}>
+        <GasRipples id="sag" x={460} y={740} r={360} speed={0.35} strength={0.5} />
+        <BlackHole id="sagb" x={460} y={740} r={60} spin={1.2} />
+      </AbsoluteFill>
+      <Title words={["PERSEUS"]} y={130} size={112} highlight={[0]} />
+      <Title words={["CLUSTER"]} y={250} size={88} start={0.2} />
+      <Pill text="GARAM GAS ~" x={110} y={1130} color="#C084FC" start={Math.min(1.8, total * 0.5)} />
+      <Sid x={870} y={1240} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: Math.min(1.8, total * 0.5), pose: "think", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Payoff: strong ripples, the counter climbs to 57 octaves, notes burst out as NASA "turns it up".
+const SaSing: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const hit = Math.min(2.2, total * 0.3);
+  const up = Math.max(hit + 1.5, total * 0.65);
+  return (
+    <AbsoluteFill style={{ transform: `translateX(${t > hit && t < hit + 0.35 ? Math.sin(t * 80) * 10 : 0}px)` }}>
+      <Sky top="#2A0B4A" bottom="#06020F" />
+      <Stars seed={116} drift={4} />
+      <GasRipples id="sas" x={460} y={760} r={380} speed={0.8} strength={1} color="#F472B6" />
+      <BlackHole id="sasb" x={460} y={760} r={70} spin={2} />
+      <Notes x={460} y={700} n={7} size={84} spread={520} rise={360} start={up} />
+      <Title words={["LEHREIN!"]} y={130} size={112} highlight={[0]} />
+      <Counter x={460} y={1000} to={57} start={hit} dur={1.0} suffix=" OCTAVE ↓" size={84} />
+      <Pill text="NASA: UPAR KARKE SUNAYA ♪" x={70} y={1150} color={HIGHLIGHT} start={up} />
+      <Flash at={[hit]} color="#FFB3E6" strength={0.35} />
+      <Sid x={870} y={1240} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "think", face: "think" }, { at: hit, pose: "shock", face: "shock" }, { at: up, pose: "cheer", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// ================= Short 012: Earth ke aar-paar surang =================
+const EC = { x: 440, y: 760, r: 290 };
+// position along the tunnel for phase ph (0 = top mouth, PI/2 = centre, PI = bottom mouth): simple harmonic motion
+const tunnelY = (ph: number) => EC.y - EC.r * Math.cos(ph);
+
+// Hook: Earth cut open, a jumper already falling through the tunnel, "? MIN" timer.
+const EsHook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const ph = 0.6 + t * 0.9;
+  return (
+    <AbsoluteFill>
+      <Sky top="#0E1A4A" bottom="#03081A" />
+      <Stars seed={121} drift={5} />
+      <EarthCut id="esh" x={EC.x} y={EC.y} r={EC.r} />
+      <Astronaut x={EC.x} y={tunnelY(ph)} s={0.55} rot={180 + Math.sin(t * 3) * 20} />
+      <Title words={["AAR-PAAR"]} y={130} size={118} highlight={[0]} start={0} />
+      <Title words={["KOODO?!"]} y={260} size={110} start={0.1} />
+      <Badge x={800} y={560} text="? MIN" color="#FF6B6B" at={0.4} r={105} />
+      <Sid x={870} y={1240} size={170} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.5, pose: "pointLeft", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// The tunnel draws itself through the centre, with a 12,700 km measuring arrow.
+const EsTunnel: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const k = prog(t, 0.2, Math.min(1.6, total * 0.45), EASE_SOFT);
+  return (
+    <AbsoluteFill>
+      <Sky top="#0C1E4A" bottom="#03081A" />
+      <Stars seed={122} drift={2} />
+      <EarthCut id="est" x={EC.x} y={EC.y} r={EC.r} tunnel={k} labels />
+      <Arrow x1={EC.x - EC.r - 70} y1={EC.y} x2={EC.x - EC.r - 70} y2={EC.y - EC.r} start={0.2 + Math.min(1.6, total * 0.45)} color={HIGHLIGHT} width={10} />
+      <Arrow x1={EC.x - EC.r - 70} y1={EC.y} x2={EC.x - EC.r - 70} y2={EC.y + EC.r} start={0.2 + Math.min(1.6, total * 0.45)} color={HIGHLIGHT} width={10} />
+      <Title words={["SEEDHI", "SURANG"]} y={150} size={104} highlight={[1]} />
+      <Pill text="≈ 12,700 KM" x={110} y={1110} color={HIGHLIGHT} start={Math.min(1.8, total * 0.5)} />
+      <Sid x={870} y={1240} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: Math.min(1.8, total * 0.5), pose: "think", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Reality check: the deepest hole (12 km) next to Earth's width; the Kola bar is a sliver.
+const EsKola: React.FC<SceneProps> = ({ dur, talking }) => {
+  const total = dur / 30;
+  const at2 = Math.min(1.6, total * 0.4);
+  return (
+    <AbsoluteFill>
+      <Sky top="#2A1E5A" bottom="#0B0F33" />
+      <Title words={["SIRF", "12 KM!"]} y={150} size={112} highlight={[1]} />
+      <CompareBars x={130} y={1000} h={600} bw={240} gap={140} items={[{ label: "Earth 12,742", value: 1, color: "#3FA9FF", at: 0.2 }, { label: "KOLA 12", value: 0.012, color: "#FF6B6B", at: at2 }]} />
+      <Badge x={630} y={880} text="!!" color="#FF6B6B" at={at2 + 0.5} r={70} />
+      <Sid x={870} y={1240} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: at2 + 0.5, pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// The jump: the jumper bounces on the top mouth and dives in.
+const EsJump: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const go = Math.max(1.6, total * 0.6);
+  const ty = EC.y - EC.r - 70;
+  const y = t < go ? ty - Math.abs(Math.sin(t * 4)) * 50 : ty + (t - go) * (t - go) * 500;
+  return (
+    <AbsoluteFill>
+      <Sky top="#14244E" bottom="#050A1E" />
+      <Stars seed={123} drift={2} />
+      <EarthCut id="esj" x={EC.x} y={EC.y} r={EC.r} />
+      <Astronaut x={EC.x} y={y} s={0.6} rot={t < go ? 0 : 180} />
+      <Title words={["KOOD", "GAYE!"]} y={150} size={112} highlight={[0]} />
+      <Pill text="HAWA NAHI ✓" x={90} y={1110} color="#7CF3FF" start={0.6} />
+      <Sid x={870} y={1240} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: go, pose: "cheer", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Re-hook: zoom into the glowing centre with a big question mark.
+const EsRehook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const z = interpolate(t, [0, 2], [1, 1.25], { ...clamp, easing: EASE_SOFT });
+  return (
+    <AbsoluteFill>
+      <Sky top="#3A0A1E" bottom="#0A0208" />
+      <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: `${EC.x}px ${EC.y}px` }}>
+        <EarthCut id="esr" x={EC.x} y={EC.y} r={EC.r} coreGlow={1} />
+      </AbsoluteFill>
+      <Badge x={EC.x} y={EC.y} text="?" color={HIGHLIGHT} at={0.3} r={90} />
+      <Title words={["BEECH", "MEIN?"]} y={150} size={112} highlight={[1]} />
+      <Sid x={870} y={1240} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.0, pose: "think", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Falling: top -> centre, speeding up; speedometer climbs; "GRAVITY = 0" at the centre.
+const EsFall: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const k = prog(t, 0.1, total * 0.6, (x) => x);
+  const ph = (k * Math.PI) / 2;
+  const centre = 0.1 + total * 0.6;
+  return (
+    <AbsoluteFill>
+      <Sky top="#0C1E4A" bottom="#03081A" />
+      <Stars seed={124} drift={2} />
+      <EarthCut id="esf" x={EC.x} y={EC.y} r={EC.r} />
+      {t < centre ? <Arrow x1={EC.x + 90} y1={tunnelY(ph) - 40} x2={EC.x + 90} y2={tunnelY(ph) + 80 * (1 - k) + 10} color="#FF6B6B" width={12} /> : null}
+      <Astronaut x={EC.x} y={tunnelY(ph)} s={0.55} rot={180} />
+      <Speedometer x={790} y={520} r={110} value={Math.sin(ph)} text="TEZ!" unit="" />
+      <Title words={["SPEED", "BADHI"]} y={150} size={104} highlight={[0]} />
+      <Pill text="CENTER: GRAVITY = 0" x={90} y={1110} color={HIGHLIGHT} start={centre} />
+      <Sid x={870} y={1240} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: centre, pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Coasting out: centre -> bottom mouth, slowing down; arrives exactly at the other end.
+const EsSlow: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const k = prog(t, 0.2, total * 0.65, (x) => x);
+  const ph = Math.PI / 2 + (k * Math.PI) / 2;
+  const arrive = 0.2 + total * 0.65;
+  return (
+    <AbsoluteFill>
+      <Sky top="#14244E" bottom="#050A1E" />
+      <Stars seed={125} drift={2} />
+      <EarthCut id="ess" x={EC.x} y={EC.y} r={EC.r} />
+      <Astronaut x={EC.x} y={tunnelY(ph)} s={0.55} rot={t < arrive ? 180 : 0} />
+      <Speedometer x={790} y={520} r={110} value={Math.sin(ph)} text="DHEEMA" unit="" color="#34F5C5" />
+      <Title words={["RUKOGE", "NAHI!"]} y={150} size={104} highlight={[1]} />
+      <Badge x={EC.x + 230} y={EC.y + EC.r + 30} text="PAHUNCHE!" color="#34F5C5" at={arrive} r={100} />
+      <Sid x={870} y={1240} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: arrive, pose: "cheer", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Payoff: 42 MIN is crossed out, 38 MIN slams in, then the jumper swings back and forth forever.
+const EsPayoff: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const hit = Math.min(2.4, total * 0.3);
+  const swing = Math.max(hit + 1.6, total * 0.6);
+  const ph = t < swing ? 0 : (t - swing) * 2.2;
+  return (
+    <AbsoluteFill style={{ transform: `translateX(${t > hit && t < hit + 0.35 ? Math.sin(t * 80) * 10 : 0}px)` }}>
+      <Sky top="#2A0E3E" bottom="#07030F" />
+      <Stars seed={126} drift={4} />
+      <EarthCut id="esp" x={EC.x} y={EC.y} r={EC.r} coreGlow={t > hit ? 0.8 : 0} />
+      {t >= swing ? <Astronaut x={EC.x} y={tunnelY(ph)} s={0.55} rot={180} /> : null}
+      <div style={{ position: "absolute", left: 60, top: 140, width: 400, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 96, color: "#FFFFFF", opacity: 0.85 }}>42 MIN</div>
+      <XMark x={260} y={200} size={180} at={hit - 0.3} />
+      <Counter x={690} y={140} from={42} to={38} start={hit} dur={0.6} suffix=" MIN" size={110} />
+      <Pill text="AAGE-PEECHE, HAMESHA ↕" x={90} y={1130} color="#FF6B6B" start={swing} />
+      <Flash at={[hit]} color="#FFE29A" strength={0.4} />
+      <Sid x={870} y={1240} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "think", face: "think" }, { at: hit, pose: "shock", face: "shock" }, { at: swing, pose: "cheer", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
 export const SCENES: Record<string, React.FC<SceneProps>> = {
+  saHook: SaHook,
+  saPush: SaPush,
+  saEar: SaEar,
+  saVacuum: SaVacuum,
+  saRehook: SaRehook,
+  saRadio: SaRadio,
+  saGas: SaGas,
+  saSing: SaSing,
+  outro011: makeChoiceOutro(["Earth ke aar-paar?", "Din saal se lamba?"], [1.0, 3.4]),
+  esHook: EsHook,
+  esTunnel: EsTunnel,
+  esKola: EsKola,
+  esJump: EsJump,
+  esRehook: EsRehook,
+  esFall: EsFall,
+  esSlow: EsSlow,
+  esPayoff: EsPayoff,
+  outro012: makeChoiceOutro(["Din saal se lamba?", "Samundar ka sabse gehra?"], [1.0, 3.4]),
   cmHook: CmHook,
   cmSpin: CmSpin,
   cmOrbit: CmOrbit,

@@ -1015,3 +1015,145 @@ export const Birds: React.FC<{ y: number; n?: number; speed?: number; dir?: 1 | 
     </svg>
   );
 };
+
+// ================= Added for Shorts 011/012 (reusable: sound particles, speaker, burst, gas ripples, earth cut-away, notes) =================
+
+// ---------- ParticleWave: a grid of air particles; a compression wave runs left -> right. `empty` 0..1 removes particles (vacuum). ----------
+export const ParticleWave: React.FC<{ x: number; y: number; w: number; h: number; cols?: number; rows?: number; amp?: number; speed?: number; wavelength?: number; color?: string; empty?: number; drift?: number; start?: number }> = ({ x, y, w, h, cols = 16, rows = 7, amp = 18, speed = 1.4, wavelength = 260, color = "#7CF3FF", empty = 0, drift = 0, start = 0 }) => {
+  const t = useT();
+  const tt = Math.max(0, t - start);
+  const k = (2 * Math.PI) / wavelength;
+  const dx = w / (cols - 1), dy = h / (rows - 1);
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      {Array.from({ length: cols * rows }, (_, i) => {
+        const c = i % cols, r = Math.floor(i / cols);
+        const gone = ((i * 7919) % 100) / 100 < empty;
+        if (gone && drift <= 0) return null;
+        const bx = x + c * dx, by = y + r * dy + ((c % 2) * dy) / 2;
+        const ph = k * bx - tt * speed * 2 * Math.PI;
+        const front = t >= start ? Math.min(1, Math.max(0, (tt * speed * wavelength - (bx - x)) / 80)) : 0;
+        const ox = Math.sin(ph) * amp * front;
+        const dense = 0.55 + 0.45 * Math.cos(ph) * front;
+        const fly = gone ? drift * tt * 140 : 0;
+        const ang = i * 2.39;
+        return <circle key={i} cx={bx + ox + Math.cos(ang) * fly} cy={by + Math.sin(ang) * fly} r={9 + 4 * dense} fill={color} opacity={(gone ? Math.max(0, 1 - tt * 0.8) : 1) * (0.45 + 0.55 * dense)} />;
+      })}
+    </svg>
+  );
+};
+
+// ---------- Speaker: a loudspeaker box whose cone pumps; `level` 0..1 ----------
+export const Speaker: React.FC<{ x: number; y: number; s?: number; level?: number; color?: string }> = ({ x, y, s = 1, level = 1, color = "#5E5CE6" }) => {
+  const t = useT();
+  const pump = 1 + 0.08 * level * Math.sin(t * 2 * Math.PI * 1.4);
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <g transform={`translate(${x} ${y}) scale(${s})`}>
+        <rect x={-90} y={-150} width={180} height={300} rx={28} fill="#1B1F3B" stroke={color} strokeWidth={8} />
+        <circle cx={0} cy={-80} r={34} fill="#2B2F55" stroke={color} strokeWidth={6} />
+        <g transform={`translate(0 40) scale(${pump})`}>
+          <circle r={70} fill="#2B2F55" stroke={color} strokeWidth={7} />
+          <circle r={26} fill={color} />
+        </g>
+      </g>
+    </svg>
+  );
+};
+
+// ---------- Burst: an explosion that flashes and throws shards; starts at `at` (can be negative to be mid-burst on frame 1) ----------
+export const Burst: React.FC<{ x: number; y: number; r?: number; at: number; colors?: [string, string]; dur?: number; shards?: number }> = ({ x, y, r = 220, at, colors = ["#FFE29A", "#FF6B3D"], dur = 1.6, shards = 14 }) => {
+  const t = useT();
+  const p = (t - at) / dur;
+  if (p < 0 || p > 1) return null;
+  const e = 1 - Math.pow(1 - p, 3);
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <circle cx={x} cy={y} r={r * (0.3 + 0.9 * e)} fill={colors[0]} opacity={(1 - p) * 0.35} />
+      <circle cx={x} cy={y} r={r * 0.55 * (1 - p * 0.6)} fill={colors[1]} opacity={1 - p} />
+      <circle cx={x} cy={y} r={r * 0.3 * (1 - p)} fill="#FFFFFF" opacity={1 - p} />
+      {Array.from({ length: shards }, (_, i) => {
+        const a = (i / shards) * 2 * Math.PI + i * 0.3;
+        const d = r * (0.4 + 1.1 * e) * (0.7 + ((i * 37) % 10) / 20);
+        return <polygon key={i} points="-14,-6 16,0 -14,6" fill={i % 2 ? colors[0] : colors[1]} opacity={1 - p} transform={`translate(${x + Math.cos(a) * d} ${y + Math.sin(a) * d}) rotate(${(a * 180) / Math.PI + p * 200})`} />;
+      })}
+    </svg>
+  );
+};
+
+// ---------- GasRipples: a glowing gas cloud with rings rippling outward from its centre ----------
+export const GasRipples: React.FC<{ x: number; y: number; r: number; id: string; color?: string; speed?: number; strength?: number; count?: number }> = ({ x, y, r, id, color = "#C084FC", speed = 0.5, strength = 1, count = 5 }) => {
+  const t = useT();
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <defs>
+        <radialGradient id={`${id}g`} cx="50%" cy="50%" r="50%"><stop offset="0" stopColor={color} stopOpacity="0.75" /><stop offset="0.6" stopColor={color} stopOpacity="0.25" /><stop offset="1" stopColor={color} stopOpacity="0" /></radialGradient>
+        <filter id={`${id}b`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" /></filter>
+      </defs>
+      <circle cx={x} cy={y} r={r} fill={`url(#${id}g)`} />
+      {Array.from({ length: 6 }, (_, i) => (
+        <ellipse key={`b${i}`} cx={x + Math.cos(i * 1.1 + t * 0.2) * r * 0.45} cy={y + Math.sin(i * 1.7 + t * 0.15) * r * 0.35} rx={r * 0.35} ry={r * 0.22} fill={color} opacity={0.12} />
+      ))}
+      <g filter={`url(#${id}b)`}>
+        {Array.from({ length: count }, (_, i) => {
+          const k = (t * speed + i / count) % 1;
+          return <circle key={i} cx={x} cy={y} r={r * (0.12 + 0.88 * k)} fill="none" stroke="#FFFFFF" strokeWidth={5 + 10 * strength * (1 - k)} opacity={(1 - k) * 0.7 * strength} />;
+        })}
+      </g>
+    </svg>
+  );
+};
+
+// ---------- Notes: musical notes that rise and sway from a point ----------
+export const Notes: React.FC<{ x: number; y: number; n?: number; color?: string; size?: number; spread?: number; start?: number; rise?: number }> = ({ x, y, n = 5, color = "#FFD60A", size = 70, spread = 260, start = 0, rise = 320 }) => {
+  const t = useT();
+  if (t < start) return null;
+  return (
+    <>
+      {Array.from({ length: n }, (_, i) => {
+        const k = ((t - start) * 0.45 + i / n) % 1;
+        const px = x + (((i * 53) % 100) / 100 - 0.5) * spread + Math.sin(k * 6 + i) * 30;
+        return <div key={i} style={{ position: "absolute", left: px - size / 2, top: y - k * rise - size / 2, fontSize: size, color, opacity: Math.sin(k * Math.PI), fontWeight: 900, textShadow: `0 0 20px ${color}` }}>{i % 2 ? "♪" : "♫"}</div>;
+      })}
+    </>
+  );
+};
+
+// ---------- EarthCut: Earth's cross-section (crust, mantle, outer + inner core) with an optional straight tunnel through the centre ----------
+// tunnel 0..1 draws the tunnel from top to bottom; angle rotates it; coreGlow 0..1 pulses the core.
+export const EarthCut: React.FC<{ x: number; y: number; r: number; id: string; tunnel?: number; angle?: number; coreGlow?: number; labels?: boolean }> = ({ x, y, r, id, tunnel = 1, angle = 0, coreGlow = 0, labels = false }) => {
+  const t = useT();
+  const pulse = 1 + coreGlow * 0.05 * Math.sin(t * 6);
+  const tw = r * 0.13;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <defs>
+        <radialGradient id={`${id}m`} cx="50%" cy="50%" r="50%"><stop offset="0.5" stopColor="#FF8A3D" /><stop offset="1" stopColor="#B23A1E" /></radialGradient>
+        <radialGradient id={`${id}c`} cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#FFF6C8" /><stop offset="1" stopColor="#FFC93C" /></radialGradient>
+        <filter id={`${id}b`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16" /></filter>
+      </defs>
+      <g transform={`translate(${x} ${y})`}>
+        <circle r={r * 1.08} fill="#6FB8FF" opacity={0.18} />
+        <circle r={r} fill="#2F6FD0" />
+        <circle r={r * 0.96} fill="#7A5236" />
+        <circle r={r * 0.88} fill={`url(#${id}m)`} />
+        <circle r={r * 0.55 * pulse} fill="#FF5A1F" />
+        <circle r={r * 0.25 * pulse} fill={`url(#${id}c)`} />
+        {coreGlow > 0 ? <circle r={r * 0.4} fill="#FFD60A" opacity={coreGlow * (0.4 + 0.2 * Math.sin(t * 6))} filter={`url(#${id}b)`} /> : null}
+        <path d={`M ${-r * 0.5} ${-r * 0.86} Q 0 ${-r * 1.05} ${r * 0.5} ${-r * 0.86}`} fill="none" stroke="#3DBE6A" strokeWidth={r * 0.05} strokeLinecap="round" />
+        <path d={`M ${-r * 0.45} ${r * 0.89} Q 0 ${r * 1.06} ${r * 0.45} ${r * 0.89}`} fill="none" stroke="#3DBE6A" strokeWidth={r * 0.05} strokeLinecap="round" />
+        {tunnel > 0 ? (
+          <g transform={`rotate(${angle})`}>
+            <rect x={-tw / 2} y={-r * 1.02} width={tw} height={r * 2.04 * tunnel} rx={tw / 2} fill="#0B0F22" stroke="#FFFFFF" strokeWidth={4} strokeDasharray="14 10" />
+          </g>
+        ) : null}
+      </g>
+      {labels ? (
+        <g fontFamily={FONT} fontWeight={800} fontSize={34} fill="#FFFFFF" opacity={prog(t, 0.6, 0.5)}>
+          <text x={x + r * 0.62} y={y - r * 0.55}>MANTLE</text>
+          <text x={x + r * 0.08} y={y + r * 0.42}>CORE</text>
+        </g>
+      ) : null}
+    </svg>
+  );
+};
