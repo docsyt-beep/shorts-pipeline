@@ -15,8 +15,8 @@ Full 60-idea calendar: the owner's "Hinglish Curiosity Shorts – Channel Plan" 
 | 008 | 2026-12-12 | Tumhare body mein kitna sona hai? | body | published (youtu.be/ORaZvYE42-U, 6 pm 12 Dec + Instagram reel) |
 | 009 | 2026-12-14 | Chaand hamesha ek hi side kyun dikhata hai? | space | published (youtu.be/JGQfjJPDjbo, 12 pm 14 Dec + Instagram scheduled) |
 | 010 | 2026-12-14 | Agar chaand gaayab ho jaaye toh kya hoga? | space | published (youtu.be/YkT1UxO0Ums, 6 pm 14 Dec + Instagram scheduled) |
-| 011 | 2026-12-16 | Space mein awaaz kyun nahi hoti? | space | todo |
-| 012 | 2026-12-17 | Earth ke aar-paar surang khod ke kood jaao toh kya hoga? | how | todo |
+| 011 | 2026-12-16 | Space mein awaaz kyun nahi hoti? | space | made (Short A, 15 Dec 12 pm slot, waiting for owner OK) |
+| 012 | 2026-12-17 | Earth ke aar-paar surang khod ke kood jaao toh kya hoga? | how | made (Short B, 15 Dec 6 pm slot, waiting for owner OK) |
 | 013 | 2026-12-18 | Ek planet jahaan din saal se bhi lamba hai! | space | todo |
 | 014 | 2026-12-19 | Samundar ki sabse gehri jagah mein kya hai? | geography | todo |
 | 015 | 2026-12-20 | Bijli sooraj se 5 guna garam kaise? | how | todo |
