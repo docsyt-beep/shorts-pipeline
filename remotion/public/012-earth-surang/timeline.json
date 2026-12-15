@@ -1,0 +1,279 @@
+{
+ "id": "012-earth-surang",
+ "category": "how",
+ "duration": 41.212,
+ "scenes": [
+  {
+   "visual": "esHook",
+   "start": 0.0,
+   "speech": 3.268,
+   "end": 3.568,
+   "captions": [
+    {
+     "text": "Earth ke AAR-PAAR surang",
+     "start": 0.0,
+     "end": 1.137
+    },
+    {
+     "text": "mein koodo,",
+     "start": 1.137,
+     "end": 1.658
+    },
+    {
+     "text": "toh kitne MINUTE mein",
+     "start": 1.658,
+     "end": 2.652
+    },
+    {
+     "text": "doosri taraf?",
+     "start": 2.652,
+     "end": 3.268
+    }
+   ]
+  },
+  {
+   "visual": "esTunnel",
+   "start": 3.568,
+   "speech": 4.396,
+   "end": 8.264,
+   "captions": [
+    {
+     "text": "Ek taraf se seedhe",
+     "start": 3.568,
+     "end": 4.865
+    },
+    {
+     "text": "DOOSRI taraf.",
+     "start": 4.865,
+     "end": 5.802
+    },
+    {
+     "text": "Lagbhag 12,700 KM lambi",
+     "start": 5.802,
+     "end": 7.459
+    },
+    {
+     "text": "surang.",
+     "start": 7.459,
+     "end": 7.964
+    }
+   ]
+  },
+  {
+   "visual": "esKola",
+   "start": 8.264,
+   "speech": 3.896,
+   "end": 12.46,
+   "captions": [
+    {
+     "text": "Asal mein sabse gehra",
+     "start": 8.264,
+     "end": 9.523
+    },
+    {
+     "text": "chhed sirf 12 KM",
+     "start": 9.523,
+     "end": 10.482
+    },
+    {
+     "text": "hai.",
+     "start": 10.482,
+     "end": 10.721
+    },
+    {
+     "text": "Russia ka KOLA borehole.",
+     "start": 10.721,
+     "end": 12.16
+    }
+   ]
+  },
+  {
+   "visual": "esJump",
+   "start": 12.46,
+   "speech": 2.984,
+   "end": 15.744,
+   "captions": [
+    {
+     "text": "Par maan lo surang",
+     "start": 12.46,
+     "end": 13.37
+    },
+    {
+     "text": "ban gayi,",
+     "start": 13.37,
+     "end": 13.826
+    },
+    {
+     "text": "HAWA bhi nahi.",
+     "start": 13.826,
+     "end": 14.534
+    },
+    {
+     "text": "Aur tum KOOD gaye!",
+     "start": 14.534,
+     "end": 15.444
+    }
+   ]
+  },
+  {
+   "visual": "esRehook",
+   "start": 15.744,
+   "speech": 2.052,
+   "end": 18.096,
+   "captions": [
+    {
+     "text": "Beech mein pahunchkar ek",
+     "start": 15.744,
+     "end": 16.945
+    },
+    {
+     "text": "AJEEB twist hoga!",
+     "start": 16.945,
+     "end": 17.796
+    }
+   ]
+  },
+  {
+   "visual": "esFall",
+   "start": 18.096,
+   "speech": 4.147,
+   "end": 22.543,
+   "captions": [
+    {
+     "text": "Gravity neeche kheenchti hai,",
+     "start": 18.096,
+     "end": 19.447
+    },
+    {
+     "text": "SPEED badhti jaati hai.",
+     "start": 19.447,
+     "end": 20.519
+    },
+    {
+     "text": "Center par gravity ka",
+     "start": 20.519,
+     "end": 21.498
+    },
+    {
+     "text": "kheenchaav ZERO!",
+     "start": 21.498,
+     "end": 22.243
+    }
+   ]
+  },
+  {
+   "visual": "esSlow",
+   "start": 22.543,
+   "speech": 4.218,
+   "end": 27.062,
+   "captions": [
+    {
+     "text": "Par tum rukoge NAHI.",
+     "start": 22.543,
+     "end": 23.611
+    },
+    {
+     "text": "Aage nikloge,",
+     "start": 23.611,
+     "end": 24.306
+    },
+    {
+     "text": "gravity DHEEMA karegi,",
+     "start": 24.306,
+     "end": 25.48
+    },
+    {
+     "text": "aur theek doosre muh",
+     "start": 25.48,
+     "end": 26.548
+    },
+    {
+     "text": "par!",
+     "start": 26.548,
+     "end": 26.762
+    }
+   ]
+  },
+  {
+   "visual": "esPayoff",
+   "start": 27.062,
+   "speech": 6.774,
+   "end": 34.136,
+   "captions": [
+    {
+     "text": "Pehle jawaab tha 42",
+     "start": 27.062,
+     "end": 28.134
+    },
+    {
+     "text": "MINUTE.",
+     "start": 28.134,
+     "end": 28.53
+    },
+    {
+     "text": "Par Earth ka bhaari",
+     "start": 28.53,
+     "end": 29.602
+    },
+    {
+     "text": "core gino,",
+     "start": 29.602,
+     "end": 30.167
+    },
+    {
+     "text": "toh sirf 38 MINUTE!",
+     "start": 30.167,
+     "end": 31.239
+    },
+    {
+     "text": "Koi na pakde,",
+     "start": 31.239,
+     "end": 31.973
+    },
+    {
+     "text": "toh hamesha AAGE-PEECHE jhoologe.",
+     "start": 31.973,
+     "end": 33.836
+    }
+   ]
+  },
+  {
+   "visual": "outro012",
+   "start": 34.136,
+   "speech": 5.977,
+   "end": 40.412,
+   "captions": [
+    {
+     "text": "Agla Short: 1) jahaan",
+     "start": 34.136,
+     "end": 35.485
+    },
+    {
+     "text": "DIN saal se lamba?",
+     "start": 35.485,
+     "end": 36.642
+    },
+    {
+     "text": "Ya 2) samundar ki",
+     "start": 36.642,
+     "end": 37.734
+    },
+    {
+     "text": "sabse GEHRI jagah?",
+     "start": 37.734,
+     "end": 38.891
+    },
+    {
+     "text": "Comment mein 1 ya",
+     "start": 38.891,
+     "end": 39.984
+    },
+    {
+     "text": "2!",
+     "start": 39.984,
+     "end": 40.112
+    }
+   ]
+  }
+ ]
+}

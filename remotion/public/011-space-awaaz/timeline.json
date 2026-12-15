@@ -1,0 +1,284 @@
+{
+ "id": "011-space-awaaz",
+ "category": "space",
+ "duration": 39.885,
+ "scenes": [
+  {
+   "visual": "saHook",
+   "start": 0.0,
+   "speech": 3.048,
+   "end": 3.348,
+   "captions": [
+    {
+     "text": "Space mein DHAMAKA bhi",
+     "start": 0.0,
+     "end": 1.099
+    },
+    {
+     "text": "khamosh hai!",
+     "start": 1.099,
+     "end": 1.699
+    },
+    {
+     "text": "Par ek BLACK HOLE",
+     "start": 1.699,
+     "end": 2.548
+    },
+    {
+     "text": "gaata hai.",
+     "start": 2.548,
+     "end": 3.048
+    }
+   ]
+  },
+  {
+   "visual": "saPush",
+   "start": 3.348,
+   "speech": 3.574,
+   "end": 7.222,
+   "captions": [
+    {
+     "text": "AAWAAZ asal mein ek",
+     "start": 3.348,
+     "end": 4.346
+    },
+    {
+     "text": "dhakka hai.",
+     "start": 4.346,
+     "end": 4.925
+    },
+    {
+     "text": "Hawa ke KAN ek-doosre",
+     "start": 4.925,
+     "end": 6.029
+    },
+    {
+     "text": "ko dhakelte hain.",
+     "start": 6.029,
+     "end": 6.922
+    }
+   ]
+  },
+  {
+   "visual": "saEar",
+   "start": 7.222,
+   "speech": 3.717,
+   "end": 11.24,
+   "captions": [
+    {
+     "text": "Yahi VIBRATION tumhare kaan",
+     "start": 7.222,
+     "end": 8.656
+    },
+    {
+     "text": "tak pahunchta hai.",
+     "start": 8.656,
+     "end": 9.612
+    },
+    {
+     "text": "HAWA nahi,",
+     "start": 9.612,
+     "end": 10.143
+    },
+    {
+     "text": "toh awaaz nahi.",
+     "start": 10.143,
+     "end": 10.94
+    }
+   ]
+  },
+  {
+   "visual": "saVacuum",
+   "start": 11.24,
+   "speech": 3.668,
+   "end": 15.207,
+   "captions": [
+    {
+     "text": "Aur SPACE lagbhag khaali",
+     "start": 11.24,
+     "end": 12.497
+    },
+    {
+     "text": "hai,",
+     "start": 12.497,
+     "end": 12.707
+    },
+    {
+     "text": "yaani VACUUM.",
+     "start": 12.707,
+     "end": 13.388
+    },
+    {
+     "text": "Dhakelne wala koi kan",
+     "start": 13.388,
+     "end": 14.488
+    },
+    {
+     "text": "hi nahi!",
+     "start": 14.488,
+     "end": 14.907
+    }
+   ]
+  },
+  {
+   "visual": "saRehook",
+   "start": 15.207,
+   "speech": 2.185,
+   "end": 17.692,
+   "captions": [
+    {
+     "text": "Par ruko,",
+     "start": 15.207,
+     "end": 15.608
+    },
+    {
+     "text": "woh GAANE wala black",
+     "start": 15.608,
+     "end": 16.5
+    },
+    {
+     "text": "hole abhi BAAKI hai!",
+     "start": 16.5,
+     "end": 17.392
+    }
+   ]
+  },
+  {
+   "visual": "saRadio",
+   "start": 17.692,
+   "speech": 4.106,
+   "end": 22.098,
+   "captions": [
+    {
+     "text": "Isiliye ASTRONAUTS RADIO se",
+     "start": 17.692,
+     "end": 19.17
+    },
+    {
+     "text": "baat karte hain.",
+     "start": 19.17,
+     "end": 20.046
+    },
+    {
+     "text": "Radio waves ko hawa",
+     "start": 20.046,
+     "end": 21.086
+    },
+    {
+     "text": "nahi chahiye.",
+     "start": 21.086,
+     "end": 21.798
+    }
+   ]
+  },
+  {
+   "visual": "saGas",
+   "start": 22.098,
+   "speech": 3.952,
+   "end": 26.35,
+   "captions": [
+    {
+     "text": "Ab PERSEUS cluster dekho.",
+     "start": 22.098,
+     "end": 23.49
+    },
+    {
+     "text": "Wahan black hole ke",
+     "start": 23.49,
+     "end": 24.547
+    },
+    {
+     "text": "chaaron taraf GARAM GAS",
+     "start": 24.547,
+     "end": 25.828
+    },
+    {
+     "text": "hai.",
+     "start": 25.828,
+     "end": 26.05
+    }
+   ]
+  },
+  {
+   "visual": "saSing",
+   "start": 26.35,
+   "speech": 6.309,
+   "end": 32.959,
+   "captions": [
+    {
+     "text": "Black hole us gas",
+     "start": 26.35,
+     "end": 27.372
+    },
+    {
+     "text": "mein LEHREIN banata hai.",
+     "start": 27.372,
+     "end": 28.814
+    },
+    {
+     "text": "Ek sur,",
+     "start": 28.814,
+     "end": 29.234
+    },
+    {
+     "text": "middle C se 57",
+     "start": 29.234,
+     "end": 30.076
+    },
+    {
+     "text": "OCTAVE neeche!",
+     "start": 30.076,
+     "end": 30.917
+    },
+    {
+     "text": "NASA ne use upar",
+     "start": 30.917,
+     "end": 31.878
+    },
+    {
+     "text": "karke sunaya.",
+     "start": 31.878,
+     "end": 32.659
+    }
+   ]
+  },
+  {
+   "visual": "outro011",
+   "start": 32.959,
+   "speech": 5.826,
+   "end": 39.085,
+   "captions": [
+    {
+     "text": "Agla Short: 1) Earth",
+     "start": 32.959,
+     "end": 34.283
+    },
+    {
+     "text": "ke AAR-PAAR surang?",
+     "start": 34.283,
+     "end": 35.541
+    },
+    {
+     "text": "Ya 2) jahaan DIN",
+     "start": 35.541,
+     "end": 36.601
+    },
+    {
+     "text": "saal se lamba?",
+     "start": 36.601,
+     "end": 37.528
+    },
+    {
+     "text": "Comment mein 1 ya",
+     "start": 37.528,
+     "end": 38.653
+    },
+    {
+     "text": "2!",
+     "start": 38.653,
+     "end": 38.785
+    }
+   ]
+  }
+ ]
+}
