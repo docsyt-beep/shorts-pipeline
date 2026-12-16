@@ -1,0 +1,70 @@
+{
+  "id": "014-samundar-gehra",
+  "title": "Samundar ki sabse gehri jagah mein kya hai? 🌊 #shorts",
+  "category": "geography",
+  "description": "Duniya ki sabse gehri jagah, Mariana Trench ka Challenger Deep: itna gehra ki Everest bhi doob jaaye. Wahan andhera, bhaari pressure, ajeeb machhliyan... aur ek cheez jo humne wahan pahuncha di. 45 second mein.\n\n#ocean #marianatrench #deepsea #science #hinglish",
+  "tags": [
+    "mariana trench hindi",
+    "challenger deep",
+    "samundar ki sabse gehri jagah",
+    "deepest point in ocean",
+    "deep sea facts hinglish",
+    "science shorts hindi",
+    "plastic in mariana trench"
+  ],
+  "sources": [
+    "The Challenger Deep in the Mariana Trench (western Pacific) is the deepest known point in the ocean, about 10,935 m deep - Greenaway et al., 'Revisiting the Challenger Deep', Oceanography 34(2), 2021 (doi.org/10.5670/oceanog.2021.201); NOAA Ocean Exploration",
+    "Mount Everest is 8,848.86 m tall (2020 China-Nepal survey), so it would fit in the Challenger Deep with about 2 km of water above its peak - Britannica, 'Mount Everest'",
+    "Sunlight does not reach below about 1,000 m in the ocean; the deep sea below is completely dark - NOAA Ocean Service, 'How far does light travel in the ocean?' (oceanservice.noaa.gov/facts/light_travel.html)",
+    "Water pressure at the bottom of the Mariana Trench is more than 1,000 times the pressure at sea level - NOAA Ocean Service, 'How deep is the ocean?' / NOAA Ocean Exploration, Mariana Trench facts",
+    "A snailfish filmed at 8,336 m in the Izu-Ogasawara Trench near Japan (2022) is the deepest fish ever recorded - Natural History Museum London, 'Deepest ever fish filmed at a depth of 8,336 metres' (2023); NPR (2023)",
+    "A plastic bag was found at 10,898 m in the Mariana Trench, the deepest known piece of plastic debris - Chiba et al., Marine Policy (2018); National Geographic, 'Plastic bag found at the bottom of world's deepest ocean trench' (2018); Guinness World Records, 'Deepest plastic debris found in the sea'"
+  ],
+  "scenes": [
+    {
+      "visual": "dpHook",
+      "tts": "दुनिया की सबसे गहरी जगह पर क्या मिला? जवाब चौंका देगा!",
+      "caption": "Duniya ki sabse GEHRI jagah par kya mila? Jawab CHAUNKA dega!"
+    },
+    {
+      "visual": "dpTrench",
+      "tts": "पैसिफ़िक ओशन में मारियाना ट्रेंच। उसका सबसे गहरा हिस्सा, चैलेंजर डीप।",
+      "caption": "Pacific Ocean mein MARIANA Trench. Uska sabse gehra hissa, CHALLENGER Deep."
+    },
+    {
+      "visual": "dpEverest",
+      "tts": "गहराई लगभग ग्यारह किलोमीटर! एवरेस्ट डुबा दो, फिर भी दो किलोमीटर पानी ऊपर।",
+      "caption": "Gehraai lagbhag 11 KM! EVEREST dubaa do, phir bhi 2 KM paani upar."
+    },
+    {
+      "visual": "dpDark",
+      "tts": "वहाँ घुप अंधेरा। एक किलोमीटर के नीचे सूरज की रोशनी पहुँचती ही नहीं।",
+      "caption": "Wahan ghup ANDHERA. 1 KM ke neeche sooraj ki ROSHNI pahunchti hi nahi."
+    },
+    {
+      "visual": "dpRehook",
+      "tts": "पर रुको! सबसे नीचे जो मिला, वो सबसे अजीब है।",
+      "caption": "Par ruko! Sabse NEECHE jo mila, woh sabse AJEEB hai."
+    },
+    {
+      "visual": "dpPressure",
+      "tts": "पानी का प्रेशर, सतह से हज़ार गुना से भी ज़्यादा!",
+      "caption": "Paani ka PRESSURE, surface se 1000 GUNA se bhi zyada!"
+    },
+    {
+      "visual": "dpFish",
+      "tts": "फिर भी ज़िंदगी है! जापान के पास आठ किलोमीटर नीचे, स्नेलफ़िश मछली तैरती दिखी।",
+      "caption": "Phir bhi ZINDAGI hai! Japan ke paas 8 KM neeche, SNAILFISH machhli tairti dikhi."
+    },
+    {
+      "visual": "dpBag",
+      "tts": "और मारियाना ट्रेंच में, लगभग ग्यारह किलोमीटर नीचे, मिला एक प्लास्टिक बैग! हमारा कचरा वहाँ भी पहुँच गया।",
+      "caption": "Aur Mariana Trench mein, lagbhag 11 KM neeche, mila ek PLASTIC BAG! Humara KACHRA wahan bhi pahunch gaya."
+    },
+    {
+      "visual": "outro014",
+      "tts": "अगला शॉर्ट: नंबर वन, बिजली सूरज से गरम कैसे? या नंबर टू, माइक्रोवेव खाना कैसे गरम करता है? कमेंट में वन या टू!",
+      "caption": "Agla Short: 1) bijli sooraj se GARAM kaise? Ya 2) MICROWAVE khaana kaise garam karta hai? Comment mein 1 ya 2!"
+    }
+  ]
+}

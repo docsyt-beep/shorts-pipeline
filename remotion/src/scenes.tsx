@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, interpolate } from "remotion";
 import { clamp, Dust, EASE_IN, EASE_POP, EASE_SOFT, GlowSun, Pill, prog, STD, Title, useT } from "./fx";
 import { Sid } from "./Sid";
-import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Arrow, Astronaut, BlackHole, Brain, Flash, PeopleRow, Sleeper, Debris, Ocean, Ship, Plane, Hurricane, MapShape, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform, BodyOutline, GoldBar, Coin, DigitalScale, MoonGlobe, OrbitView, TideBulge, Birds, ParticleWave, Speaker, Burst, GasRipples, Notes, EarthCut } from "./kit";
+import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Arrow, Astronaut, BlackHole, Brain, Flash, PeopleRow, Sleeper, Debris, Ocean, Ship, Plane, Hurricane, MapShape, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform, BodyOutline, GoldBar, Coin, DigitalScale, MoonGlobe, OrbitView, TideBulge, Birds, ParticleWave, Speaker, Burst, GasRipples, Notes, EarthCut, SunOrbit, DayClock, Seafloor, DepthRuler, Fish, PlasticBag } from "./kit";
 import { FONT, HIGHLIGHT } from "./theme";
 
 export type SceneProps = { dur: number; accent: string; talking: [number, number][] };
@@ -2183,7 +2183,361 @@ const EsPayoff: React.FC<SceneProps> = ({ dur, talking }) => {
   );
 };
 
+// ================= Short 013: Venus, din saal se lamba =================
+const VN = { ocean: "#E8B96A", land: "#C98A3E", halo: "#FFD38A" };
+const Venus: React.FC<{ id: string; x: number; y: number; r: number; rot: number }> = (p) => <Planet {...p} ocean={VN.ocean} land={VN.land} halo={VN.halo} />;
+
+// Hook: giant Venus turning, SAAL ring races to full while the DIN ring crawls behind.
+const VnHook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const cam = interpolate(t, [0, 3], [1.15, 1], { ...clamp, easing: EASE_SOFT });
+  return (
+    <AbsoluteFill>
+      <Sky top="#3A1A0E" bottom="#0B0610" />
+      <Stars seed={131} drift={5} />
+      <AbsoluteFill style={{ transform: `scale(${cam})`, transformOrigin: "460px 700px" }}>
+        <GlowSun x={170} y={430} r={80} />
+        <Venus id="vnh" x={500} y={720} r={250} rot={-t * 12} />
+      </AbsoluteFill>
+      <Title words={["EK", "DIN"]} y={130} size={112} highlight={[1]} start={0} />
+      <Title words={["SAAL", "SE", "LAMBA?!"]} y={255} size={100} start={0.1} />
+      <DayClock x={220} y={1080} r={95} fill={(t * 0.6) % 1.05} text="SAAL" color="#34F5C5" />
+      <DayClock x={520} y={1080} r={95} fill={Math.min(1, t * 0.35) * 0.93} text="DIN" color={HIGHLIGHT} />
+      <Sid x={870} y={1195} size={170} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.6, pose: "pointLeft", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Day = one spin: Earth turns fast with a spin arrow and a noon marker.
+const VnSpin: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  return (
+    <AbsoluteFill>
+      <Sky top="#0E1A4A" bottom="#03081A" />
+      <Stars seed={132} drift={3} />
+      <Planet id="vns" x={460} y={720} r={260} rot={t * 90} marker={{ lon: 78, lat: 21, color: "#FF9F1C" }} />
+      <SpinArrow x={460} y={720} r={330} start={0.3} />
+      <Title words={["DIN", "="]} y={130} size={112} highlight={[0]} />
+      <Title words={["EK", "BAAR", "GHOOMNA"]} y={255} size={90} start={0.2} />
+      <Pill text="1 GHOOMNA = 1 DIN" x={140} y={1110} color={HIGHLIGHT} start={Math.min(1.8, total * 0.5)} />
+      <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: Math.min(1.8, total * 0.5), pose: "think", face: "think" }]} />
+      <Dust count={14} seed={132} />
+    </AbsoluteFill>
+  );
+};
+
+// Year = one trip round the Sun.
+const VnOrbit: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  return (
+    <AbsoluteFill>
+      <Sky top="#14103A" bottom="#03040F" />
+      <Stars seed={133} drift={2} />
+      <GlowSun x={460} y={740} r={90} />
+      <SunOrbit cx={460} cy={740} R={360} angle={-90 + (t / total) * 360} color="#3FA9FF" ring="#9DB4FF" label="EARTH" />
+      <Title words={["SAAL", "="]} y={130} size={112} highlight={[0]} />
+      <Title words={["SOORAJ", "KA", "CHAKKAR"]} y={255} size={88} start={0.2} />
+      <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: total * 0.5, pose: "lookUp", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Earth: 24 hours ring spins round and round while the 365 days ring fills once.
+const VnEarth: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const at2 = Math.min(2, total * 0.45);
+  return (
+    <AbsoluteFill>
+      <Sky top="#0C2A5A" bottom="#03081A" />
+      <Stars seed={134} drift={2} />
+      <Planet id="vne" x={460} y={620} r={170} rot={t * 120} />
+      <DayClock x={250} y={1000} r={110} fill={(t * 1.2) % 1} text="24" sub="GHANTE" color="#34F5C5" />
+      <DayClock x={640} y={1000} r={110} fill={prog(t, at2, Math.max(0.8, total - at2 - 0.3), EASE_SOFT)} text="365" sub="DIN" color={HIGHLIGHT} />
+      <Title words={["EARTH"]} y={150} size={118} highlight={[0]} />
+      <Pill text="DIN ✓  SAAL ✓" x={290} y={330} color="#3FA9FF" start={at2} />
+      <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: at2, pose: "pointLeft", face: "smile" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Re-hook: a dark mystery planet pulses with a "?" badge.
+const VnRehook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const z = 1 + 0.05 * Math.sin(t * 5);
+  return (
+    <AbsoluteFill>
+      <Sky top="#2A0A3E" bottom="#07020F" />
+      <Stars seed={135} drift={6} />
+      <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "460px 720px", filter: "brightness(0.35)" }}>
+        <Venus id="vnr" x={460} y={720} r={230} rot={-t * 20} />
+      </AbsoluteFill>
+      <Badge x={460} y={720} text="?" color={HIGHLIGHT} at={0.2} r={120} />
+      <Title words={["ULTA"]} y={130} size={118} highlight={[0]} />
+      <Title words={["TWIST", "AANE", "WALA!"]} y={260} size={92} start={0.2} />
+      <Sid x={870} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.2, pose: "think", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Venus revealed: it zips round the Sun; the 225-day ring fills with each lap.
+const VnVenus: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const lap = prog(t, 0.6, Math.max(1, total - 1), EASE_SOFT);
+  return (
+    <AbsoluteFill>
+      <Sky top="#3A1A0E" bottom="#0B0610" />
+      <Stars seed={136} drift={2} />
+      <GlowSun x={460} y={700} r={80} />
+      <SunOrbit cx={460} cy={700} R={330} angle={-90 + lap * 360} color={VN.ocean} label="VENUS" />
+      <DayClock x={300} y={1090} r={95} fill={lap} text="225" sub="DIN" color="#34F5C5" />
+      <Title words={["VENUS"]} y={130} size={118} highlight={[0]} start={0} />
+      <Title words={["(SHUKRA)"]} y={260} size={80} start={0.25} />
+      <Sid x={870} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "cheer", face: "laugh" }, { at: 1.2, pose: "pointLeft", face: "smile" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Spin race: SAAL bar 225 vs DIN bar 243, DIN tops it.
+const VnSlow: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const at2 = Math.min(1.5, total * 0.35);
+  return (
+    <AbsoluteFill>
+      <Sky top="#3A1A0E" bottom="#0B0610" />
+      <Stars seed={137} drift={2} />
+      <Venus id="vnsl" x={760} y={470} r={120} rot={-t * 4} />
+      <SpinArrow x={760} y={470} r={160} ccw start={0.2} color={HIGHLIGHT} />
+      <CompareBars x={110} y={1040} h={560} bw={230} gap={130} items={[{ label: "SAAL 225", value: 225 / 243, color: "#34F5C5", at: 0.2 }, { label: "DIN 243", value: 1, color: HIGHLIGHT, at: at2 }]} />
+      <Title words={["243", "DIN!"]} y={130} size={118} highlight={[0]} />
+      <Badge x={600} y={420} text="DIN > SAAL" color="#FF6B6B" at={at2 + 0.7} r={100} />
+      <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "think", face: "think" }, { at: at2 + 0.7, pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Payoff: on Venus ground the Sun rises in the WEST (left) — compass labels, flash, Sid shocked then cheering.
+const VnPayoff: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const hit = Math.min(2.0, total * 0.3);
+  const sunY = interpolate(t, [0.3, total * 0.8], [1060, 520], { ...clamp, easing: EASE_SOFT });
+  return (
+    <AbsoluteFill style={{ transform: `translateX(${t > hit && t < hit + 0.35 ? Math.sin(t * 80) * 10 : 0}px)` }}>
+      <Sky top={mix("#2A0E3E", "#FF8A3D", prog(t, 0.3, total * 0.7, EASE_SOFT))} bottom="#2A0E10" />
+      <GlowSun x={220} y={sunY} r={90} />
+      <Mountain x={640} base={1250} w={600} h={260} flag={false} color="#8A4A22" />
+      <Mountain x={230} base={1250} w={520} h={170} flag={false} color="#A85A2A" />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}><rect x={0} y={1080} width={1080} height={840} fill="#6E3A1C" /></svg>
+      <SpinArrow x={760} y={560} r={90} ccw start={0.3} color="#FFFFFF" />
+      <Title words={["SOORAJ", "ULTA", "UGTA!"]} y={130} size={100} highlight={[1]} start={0.1} />
+      <Pill text="← PASHCHIM" x={70} y={1120} color={HIGHLIGHT} start={hit} />
+      <Pill text="POORAB →" x={440} y={1120} color="#3FA9FF" start={hit + 0.6} from="right" />
+      <Flash at={[hit]} color="#FFE29A" strength={0.35} />
+      <Sid x={870} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "lookUp", face: "think" }, { at: hit, pose: "shock", face: "shock" }, { at: hit + 1.4, pose: "cheer", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// ================= Short 014: Samundar ki sabse gehri jagah =================
+const SEA = { top: 380, floor: 700, bottom: 1150 };
+const kmY = (km: number) => SEA.top + ((SEA.bottom - SEA.top) * km) / 11;
+// A little sub with a headlight cone.
+const Sub: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => {
+  const t = useT();
+  return (
+    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+      <g transform={`translate(${x} ${y + Math.sin(t * 2) * 6}) scale(${s})`}>
+        <polygon points="40,10 260,120 260,-40" fill="#FFF6C8" opacity={0.18} transform="rotate(60)" />
+        <ellipse cx={0} cy={0} rx={70} ry={38} fill={HIGHLIGHT} stroke="#FFFFFF" strokeWidth={4} />
+        <rect x={-20} y={-62} width={40} height={30} rx={8} fill={HIGHLIGHT} stroke="#FFFFFF" strokeWidth={4} />
+        <circle cx={28} cy={0} r={14} fill="#7CF3FF" stroke="#FFFFFF" strokeWidth={4} />
+        <path d={`M -70 0 L -95 ${-18 + Math.sin(t * 20) * 6} L -95 ${18 - Math.sin(t * 20) * 6} Z`} fill="#FFFFFF" />
+      </g>
+    </svg>
+  );
+};
+
+// Hook: a sub plunges into the trench, depth counter flying up, "?" at the bottom.
+const DpHook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const y = interpolate(t, [0, 3.2], [kmY(1.5), kmY(10)], { ...clamp, easing: EASE_SOFT });
+  return (
+    <AbsoluteFill>
+      <Sky top="#5FB4FF" bottom="#2A6FD0" />
+      <Seafloor id="dph" top={SEA.top} floor={SEA.floor} bottom={SEA.bottom} light={0.25} />
+      <Sub x={460} y={y} s={0.7} />
+      <Badge x={460} y={SEA.bottom + 70} text="?" color="#FF6B6B" at={0.6} r={70} />
+      <Counter x={250} y={500} to={11} start={0} dur={3} suffix=" KM ↓" size={84} />
+      <Title words={["SABSE", "GEHRI"]} y={100} size={112} highlight={[1]} start={0} />
+      <Title words={["JAGAH", "MEIN?!"]} y={225} size={100} start={0.1} />
+      <Sid x={870} y={1195} size={170} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.6, pose: "pointLeft", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// The trench draws itself; labels Mariana and Challenger Deep pop in.
+const DpTrench: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const at2 = Math.min(2, total * 0.5);
+  return (
+    <AbsoluteFill>
+      <Sky top="#5FB4FF" bottom="#2A6FD0" />
+      <Ship x={760} y={SEA.top - 20} s={0.6} rock={Math.sin(t * 2) * 3} />
+      <Seafloor id="dpt" top={SEA.top} floor={SEA.floor} bottom={SEA.bottom} reveal={prog(t, 0.1, 1.2, EASE_SOFT)} />
+      <Pill text="MARIANA TRENCH" x={90} y={760} color="#3FA9FF" start={0.6} />
+      <Arrow x1={240} y1={1120} x2={420} y2={SEA.bottom - 10} start={at2} color={HIGHLIGHT} width={12} />
+      <Pill text="CHALLENGER DEEP" x={60} y={1180} color={HIGHLIGHT} start={at2} />
+      <Title words={["PACIFIC", "OCEAN"]} y={150} size={104} highlight={[0]} />
+      <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: at2, pose: "pointLeft", face: "smile" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Everest rises inside the trench and still ends ~2 km under the surface.
+const DpEverest: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const at2 = Math.min(2.2, total * 0.45);
+  const grow = prog(t, at2 - 0.6, 1.2, EASE_POP);
+  return (
+    <AbsoluteFill>
+      <Sky top="#5FB4FF" bottom="#2A6FD0" />
+      <Seafloor id="dpe" top={SEA.top} floor={SEA.floor} bottom={SEA.bottom} light={0.2} />
+      <Mountain x={460} base={SEA.bottom} w={420} h={kmY(11) - kmY(2.1)} grow={grow} />
+      <DepthRuler x={90} y0={SEA.top} y1={SEA.bottom} maxKm={11} step={2} at={11} />
+      {grow > 0.95 ? <Arrow x1={620} y1={kmY(2.1)} x2={620} y2={SEA.top + 10} start={at2 + 0.7} color="#FF6B6B" width={10} /> : null}
+      <Badge x={730} y={kmY(1)} text="2 KM" color="#FF6B6B" at={at2 + 0.9} r={80} />
+      <Counter x={300} y={100} to={11} start={0.1} dur={0.8} suffix=" KM!" size={110} />
+      <Title words={["EVEREST", "DOOBA"]} y={250} size={84} highlight={[0]} start={at2} />
+      <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: at2 + 0.9, pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Darkness: the camera sinks, light fades, only the sub's lamp remains.
+const DpDark: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const dark = prog(t, 0.3, Math.max(1, total * 0.6), EASE_SOFT);
+  return (
+    <AbsoluteFill>
+      <Seafloor id="dpd" top={SEA.top - 260} floor={SEA.floor} bottom={SEA.bottom} light={0.12} />
+      <div style={{ position: "absolute", inset: 0, background: "#000", opacity: dark * 0.7 }} />
+      <Sub x={interpolate(t, [0, total], [300, 520])} y={kmY(4)} s={0.75} />
+      <Dust count={18} seed={141} />
+      <Title words={["GHUP"]} y={130} size={118} start={0} />
+      <Title words={["ANDHERA"]} y={255} size={110} highlight={[0]} start={0.15} />
+      <Pill text="1 KM NEECHE: ROSHNI KHATAM" x={60} y={1150} color="#7CF3FF" start={Math.min(1.8, total * 0.45)} />
+      <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "think", face: "think" }, { at: Math.min(1.8, total * 0.45), pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Re-hook: zoom into the trench bottom, pulsing "?".
+const DpRehook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const z = interpolate(t, [0, 2.5], [1, 1.35], { ...clamp, easing: EASE_SOFT });
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: `460px ${SEA.bottom}px` }}>
+        <Seafloor id="dpr" top={SEA.top} floor={SEA.floor} bottom={SEA.bottom} light={0.1} />
+      </AbsoluteFill>
+      <Badge x={460} y={SEA.bottom - 60} text="?" color={HIGHLIGHT} at={0.2} r={100 + 8 * Math.sin(t * 6)} />
+      <Title words={["SABSE", "NEECHE..."]} y={130} size={100} />
+      <Title words={["KYA", "MILA?"]} y={250} size={110} highlight={[1]} start={0.2} />
+      <Sid x={870} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.2, pose: "point", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Pressure: arrows squeeze in on the sub from all sides; 1000x counter.
+const DpPressure: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const at2 = Math.min(1.2, total * 0.3);
+  const sq = 1 - 0.06 * prog(t, at2, 0.6) * (1 + Math.sin(t * 10) * 0.3);
+  const c = { x: 460, y: 720 };
+  return (
+    <AbsoluteFill>
+      <Sky top="#061A3A" bottom="#01040C" />
+      <Dust count={20} seed={142} />
+      <AbsoluteFill style={{ transform: `scale(${sq}, ${2 - sq})`, transformOrigin: `${c.x}px ${c.y}px` }}>
+        <Sub x={c.x} y={c.y} s={1.3} />
+      </AbsoluteFill>
+      {[[c.x - 380, c.y], [c.x + 380, c.y], [c.x, c.y - 330], [c.x, c.y + 330]].map(([x, y], i) => (
+        <Arrow key={i} x1={x} y1={y} x2={c.x + (x - c.x) * 0.45} y2={c.y + (y - c.y) * 0.45} start={0.2 + i * 0.12} color="#FF6B6B" width={16} />
+      ))}
+      <Title words={["PRESSURE"]} y={130} size={112} highlight={[0]} />
+      <Counter x={460} y={1100} to={1000} start={at2} dur={1.0} suffix="x" size={110} />
+      <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "think" }, { at: at2 + 1, pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Life: a pale snailfish glides across the dark; depth marker at 8.3 km.
+const DpFish: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const at2 = Math.min(1.8, total * 0.4);
+  return (
+    <AbsoluteFill>
+      <Sky top="#04142E" bottom="#01040C" />
+      <Dust count={24} seed={143} />
+      <DepthRuler x={90} y0={SEA.top} y1={SEA.bottom} maxKm={10} step={2} at={8.3} />
+      <Fish x={interpolate(t, [0, total], [980, 420])} y={kmY(7.5)} s={1.6} flip ghost glow />
+      <Fish x={interpolate(t, [0, total], [1100, 700])} y={kmY(5)} s={0.8} flip ghost color="#C9D7FF" />
+      <Title words={["ZINDAGI", "HAI!"]} y={130} size={112} highlight={[0]} />
+      <Pill text="SNAILFISH · 8.3 KM" x={230} y={1150} color="#FFB3C7" start={at2} />
+      <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "cheer", face: "laugh" }, { at: at2, pose: "pointLeft", face: "smile" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Payoff: a plastic bag drifts down to the trench floor; flash, ~11 KM badge, Sid shocked.
+const DpBag: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const hit = Math.min(2.4, total * 0.35);
+  const sink = prog(t, 0, hit, EASE_SOFT);
+  return (
+    <AbsoluteFill style={{ transform: `translateX(${t > hit && t < hit + 0.35 ? Math.sin(t * 80) * 10 : 0}px)` }}>
+      <Seafloor id="dpb" top={SEA.top - 200} floor={SEA.floor} bottom={SEA.bottom} light={0.1} />
+      <div style={{ position: "absolute", inset: 0, background: "#000", opacity: 0.35 }} />
+      <PlasticBag x={460} y={620} s={1.3} sink={sink} fall={SEA.bottom - 700} />
+      <Badge x={720} y={SEA.bottom - 90} text="~11 KM" color="#FF6B6B" at={hit} r={90} />
+      <Title words={["PLASTIC", "BAG!"]} y={130} size={112} highlight={[1]} start={hit - 0.4} />
+      <Pill text="HUMARA KACHRA 😬" x={150} y={1190} color="#FF6B6B" start={hit + 1.2} />
+      <Flash at={[hit]} color="#FFFFFF" strength={0.35} />
+      <Sid x={870} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "think", face: "think" }, { at: hit, pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
 export const SCENES: Record<string, React.FC<SceneProps>> = {
+  vnHook: VnHook,
+  vnSpin: VnSpin,
+  vnOrbit: VnOrbit,
+  vnEarth: VnEarth,
+  vnRehook: VnRehook,
+  vnVenus: VnVenus,
+  vnSlow: VnSlow,
+  vnPayoff: VnPayoff,
+  outro013: makeChoiceOutro(["Sabse gehri jagah?", "Bijli sooraj se garam?"], [1.0, 3.4]),
+  dpHook: DpHook,
+  dpTrench: DpTrench,
+  dpEverest: DpEverest,
+  dpDark: DpDark,
+  dpRehook: DpRehook,
+  dpPressure: DpPressure,
+  dpFish: DpFish,
+  dpBag: DpBag,
+  outro014: makeChoiceOutro(["Bijli sooraj se garam?", "Microwave kaise?"], [1.0, 3.4]),
   saHook: SaHook,
   saPush: SaPush,
   saEar: SaEar,

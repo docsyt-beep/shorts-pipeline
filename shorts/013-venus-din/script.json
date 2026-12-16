@@ -1,0 +1,67 @@
+{
+  "id": "013-venus-din",
+  "title": "Kis planet par din saal se lamba hai? 🪐 #shorts",
+  "category": "space",
+  "description": "Ek planet jahaan apni dhuri par ek baar ghoomne mein, Sooraj ka chakkar lagane se bhi zyada time lagta hai. Aur wahan sooraj ulta ugta hai! Venus ka mazedaar sach, 45 second mein.\n\n#space #venus #planets #science #hinglish",
+  "tags": [
+    "venus din saal se lamba",
+    "venus facts hindi",
+    "shukra grah",
+    "day longer than year",
+    "space facts hinglish",
+    "science shorts hindi",
+    "sun rises in west venus"
+  ],
+  "sources": [
+    "Venus takes about 243 Earth days to spin once on its axis and about 225 Earth days to orbit the Sun, so its day (one rotation) is longer than its year - NASA Science, 'Venus: Facts' (science.nasa.gov/venus/facts); NASA Space Place, 'All About Venus' (spaceplace.nasa.gov/all-about-venus)",
+    "Venus spins backwards (retrograde) compared with most planets, so on Venus the Sun rises in the west and sets in the east - NASA Science, 'Venus: Facts' (science.nasa.gov/venus/facts)",
+    "Earth spins once in about 24 hours and orbits the Sun in about 365 days - NASA Science, 'Earth: Facts' (science.nasa.gov/earth/facts)"
+  ],
+  "scenes": [
+    {
+      "visual": "vnHook",
+      "tts": "एक प्लैनेट जहाँ एक दिन, पूरे साल से भी लंबा है। कौन सा?",
+      "caption": "Ek planet jahaan ek DIN, poore SAAL se bhi lamba hai. Kaun sa?"
+    },
+    {
+      "visual": "vnSpin",
+      "tts": "पहले समझो: दिन मतलब प्लैनेट का अपनी धुरी पर एक बार घूमना।",
+      "caption": "Pehle samjho: DIN matlab planet ka apni dhuri par ek baar GHOOMNA."
+    },
+    {
+      "visual": "vnOrbit",
+      "tts": "और साल मतलब सूरज का एक पूरा चक्कर।",
+      "caption": "Aur SAAL matlab Sooraj ka ek poora CHAKKAR."
+    },
+    {
+      "visual": "vnEarth",
+      "tts": "अर्थ चौबीस घंटे में एक बार घूमती है, और तीन सौ पैंसठ दिन में एक चक्कर।",
+      "caption": "Earth 24 GHANTE mein ek baar ghoomti hai, aur 365 DIN mein ek chakkar."
+    },
+    {
+      "visual": "vnRehook",
+      "tts": "अब वो प्लैनेट... और एंड में एक उल्टा ट्विस्ट भी है!",
+      "caption": "Ab woh planet... aur end mein ek ULTA twist bhi hai!"
+    },
+    {
+      "visual": "vnVenus",
+      "tts": "ये है वीनस, यानी शुक्र! सूरज का एक चक्कर सिर्फ़ दो सौ पच्चीस दिन में।",
+      "caption": "Yeh hai VENUS, yaani Shukra! Sooraj ka ek chakkar sirf 225 DIN mein."
+    },
+    {
+      "visual": "vnSlow",
+      "tts": "पर एक बार घूमने में दो सौ तैंतालीस दिन! मतलब दिन, साल से लंबा।",
+      "caption": "Par ek baar GHOOMNE mein 243 DIN! Matlab din, saal se LAMBA."
+    },
+    {
+      "visual": "vnPayoff",
+      "tts": "और वीनस उल्टा घूमता है। वहाँ सूरज पश्चिम से उगता है, और पूरब में डूबता है!",
+      "caption": "Aur Venus ULTA ghoomta hai. Wahan sooraj PASHCHIM se ugta hai, aur POORAB mein doobta hai!"
+    },
+    {
+      "visual": "outro013",
+      "tts": "अगला शॉर्ट: नंबर वन, समुंदर की सबसे गहरी जगह? या नंबर टू, बिजली सूरज से गरम कैसे? कमेंट में वन या टू!",
+      "caption": "Agla Short: 1) samundar ki sabse GEHRI jagah? Ya 2) bijli sooraj se GARAM kaise? Comment mein 1 ya 2!"
+    }
+  ]
+}

@@ -1157,3 +1157,116 @@ export const EarthCut: React.FC<{ x: number; y: number; r: number; id: string; t
     </svg>
   );
 };
+
+// ---------- SunOrbit: a planet circling a point on a tilted (squashed) orbit. angle in degrees.
+// spinDir (deg) draws a white "noon line" on the planet to show how far it has turned; leave undefined to hide it.
+export const SunOrbit: React.FC<{ cx: number; cy: number; R: number; angle: number; squash?: number; r?: number; color?: string; ring?: string; spinDir?: number; trail?: boolean; label?: string }> = ({ cx, cy, R, angle, squash = 0.42, r = 46, color = "#F2B35B", ring = "#FFD86B", spinDir, trail = true, label }) => {
+  const a = (angle * Math.PI) / 180;
+  const px = cx + R * Math.cos(a), py = cy + R * squash * Math.sin(a);
+  const sd = spinDir === undefined ? 0 : (spinDir * Math.PI) / 180;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <ellipse cx={cx} cy={cy} rx={R} ry={R * squash} fill="none" stroke={ring} strokeWidth={4} strokeDasharray="14 16" opacity={0.5} />
+      {trail ? Array.from({ length: 8 }, (_, i) => {
+        const b = ((angle - (i + 1) * 5) * Math.PI) / 180;
+        return <circle key={i} cx={cx + R * Math.cos(b)} cy={cy + R * squash * Math.sin(b)} r={r * (0.55 - i * 0.05)} fill={color} opacity={0.28 - i * 0.03} />;
+      }) : null}
+      <circle cx={px} cy={py} r={r} fill={color} stroke="#FFFFFF" strokeWidth={4} />
+      <circle cx={px - r * 0.3} cy={py - r * 0.3} r={r * 0.5} fill="#FFFFFF" opacity={0.18} />
+      {spinDir !== undefined ? <line x1={px} y1={py} x2={px + Math.cos(sd) * r} y2={py + Math.sin(sd) * r} stroke="#FFFFFF" strokeWidth={7} strokeLinecap="round" /> : null}
+      {label ? <text x={px} y={py + r + 46} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={38} fill="#FFFFFF">{label}</text> : null}
+    </svg>
+  );
+};
+
+// ---------- DayClock: a ring that fills 0..1 with a big number in the middle (e.g. "243 DIN") ----------
+export const DayClock: React.FC<{ x: number; y: number; r?: number; fill: number; text: string; sub?: string; color?: string }> = ({ x, y, r = 120, fill, text, sub, color = "#FFD60A" }) => {
+  const c = 2 * Math.PI * r;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <circle cx={x} cy={y} r={r} fill="rgba(10,14,40,0.75)" stroke="#FFFFFF" strokeOpacity={0.25} strokeWidth={18} />
+      <circle cx={x} cy={y} r={r} fill="none" stroke={color} strokeWidth={18} strokeLinecap="round" strokeDasharray={`${c * Math.max(0, Math.min(1, fill))} ${c}`} transform={`rotate(-90 ${x} ${y})`} />
+      <text x={x} y={y + (sub ? 6 : 16)} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={r * 0.5} fill="#FFFFFF">{text}</text>
+      {sub ? <text x={x} y={y + r * 0.45} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={r * 0.24} fill={color}>{sub}</text> : null}
+    </svg>
+  );
+};
+
+// ---------- Seafloor: side-view cut of the sea with a deep V trench. Water from `top` down; trench bottom at `bottom`.
+// reveal 0..1 draws the trench downward; light 0..1 = how far sunlight reaches (fraction of the depth).
+export const Seafloor: React.FC<{ top: number; floor: number; bottom: number; cx?: number; w?: number; reveal?: number; light?: number; id: string }> = ({ top, floor, bottom, cx = 460, w = 380, reveal = 1, light = 0.15, id }) => {
+  const t = useT();
+  const b = floor + (bottom - floor) * reveal;
+  const d = `M 0 ${floor} L ${cx - w} ${floor} Q ${cx - w * 0.55} ${floor + 30} ${cx - w * 0.3} ${(floor + b) / 2} L ${cx - 30} ${b} L ${cx + 30} ${b} L ${cx + w * 0.3} ${(floor + b) / 2} Q ${cx + w * 0.55} ${floor + 30} ${cx + w} ${floor} L 1080 ${floor} L 1080 1920 L 0 1920 Z`;
+  const ly = top + (bottom - top) * light;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <defs>
+        <linearGradient id={`${id}w`} x1="0" y1={top} x2="0" y2={bottom} gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#2A8BE0" /><stop offset="0.25" stopColor="#0B3A78" /><stop offset="0.6" stopColor="#041634" /><stop offset="1" stopColor="#01040C" /></linearGradient>
+        <linearGradient id={`${id}l`} x1="0" y1={top} x2="0" y2={ly} gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#FFF6C8" stopOpacity="0.35" /><stop offset="1" stopColor="#FFF6C8" stopOpacity="0" /></linearGradient>
+      </defs>
+      <rect x={0} y={top} width={1080} height={1920 - top} fill={`url(#${id}w)`} />
+      {[0, 1, 2, 3].map((i) => {
+        const x = 120 + i * 230 + Math.sin(t * 0.8 + i) * 30;
+        return <polygon key={i} points={`${x - 40},${top} ${x + 40},${top} ${x + 90},${ly} ${x - 10},${ly}`} fill={`url(#${id}l)`} />;
+      })}
+      <path d={`M 0 ${top} ${Array.from({ length: 37 }, (_, i) => `L ${i * 30} ${top + Math.sin(i * 0.5 + t * 2) * 8}`).join(" ")} L 1080 ${top}`} fill="none" stroke="#BFE6FF" strokeWidth={6} opacity={0.8} />
+      <path d={d} fill="#2B2236" stroke="#4A3B5C" strokeWidth={6} />
+    </svg>
+  );
+};
+
+// ---------- DepthRuler: vertical ruler from y0 (0 m) to y1 (maxKm); marker at `at` km with a label ----------
+export const DepthRuler: React.FC<{ x: number; y0: number; y1: number; maxKm: number; at?: number; step?: number; color?: string }> = ({ x, y0, y1, maxKm, at, step = 2, color = "#FFD60A" }) => {
+  const yOf = (km: number) => y0 + ((y1 - y0) * km) / maxKm;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <line x1={x} y1={y0} x2={x} y2={y1} stroke="#FFFFFF" strokeWidth={5} opacity={0.7} />
+      {Array.from({ length: Math.floor(maxKm / step) + 1 }, (_, i) => (
+        <g key={i}>
+          <line x1={x - 14} y1={yOf(i * step)} x2={x + 14} y2={yOf(i * step)} stroke="#FFFFFF" strokeWidth={4} opacity={0.7} />
+          <text x={x + 24} y={yOf(i * step) + 12} fontFamily={FONT} fontWeight={800} fontSize={32} fill="#FFFFFF" opacity={0.8}>{i * step} km</text>
+        </g>
+      ))}
+      {at !== undefined ? (
+        <g>
+          <line x1={x - 40} y1={yOf(at)} x2={x + 40} y2={yOf(at)} stroke={color} strokeWidth={8} strokeLinecap="round" />
+          <circle cx={x} cy={yOf(at)} r={14} fill={color} stroke="#FFFFFF" strokeWidth={4} />
+        </g>
+      ) : null}
+    </svg>
+  );
+};
+
+// ---------- Fish: side-view fish swimming (tail wag). ghost = see-through pale deep-sea look ----------
+export const Fish: React.FC<{ x: number; y: number; s?: number; flip?: boolean; color?: string; ghost?: boolean; glow?: boolean }> = ({ x, y, s = 1, flip = false, color = "#FFB3C7", ghost = false, glow = false }) => {
+  const t = useT();
+  const wag = Math.sin(t * 8) * 12;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <g transform={`translate(${x} ${y + Math.sin(t * 2) * 8}) scale(${flip ? -s : s} ${s})`} opacity={ghost ? 0.85 : 1}>
+        {glow ? <ellipse cx={0} cy={0} rx={150} ry={80} fill={color} opacity={0.18} /> : null}
+        <path d={`M -70 0 L -125 ${-34 + wag} L -118 0 L -125 ${34 + wag} Z`} fill={color} opacity={0.85} />
+        <path d="M 90 0 Q 60 -52 -20 -40 Q -70 -26 -80 0 Q -70 26 -20 40 Q 60 52 90 0 Z" fill={color} opacity={ghost ? 0.7 : 1} stroke="#FFFFFF" strokeOpacity={0.5} strokeWidth={3} />
+        <path d={`M -10 -38 Q 10 ${-62 - wag * 0.3} 40 -40`} fill={color} opacity={0.7} />
+        <circle cx={52} cy={-10} r={9} fill="#0B0F22" />
+        <circle cx={55} cy={-13} r={3} fill="#FFFFFF" />
+      </g>
+    </svg>
+  );
+};
+
+// ---------- PlasticBag: a floating, swaying plastic bag. sink 0..1 drifts it down by `fall` px ----------
+export const PlasticBag: React.FC<{ x: number; y: number; s?: number; sink?: number; fall?: number; color?: string }> = ({ x, y, s = 1, sink = 1, fall = 0, color = "#E8EEF8" }) => {
+  const t = useT();
+  const sway = Math.sin(t * 1.6) * 10;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <g transform={`translate(${x + Math.sin(t * 1.1) * 14} ${y + fall * sink}) rotate(${sway}) scale(${s})`}>
+        <path d="M -55 -40 Q -70 -95 -38 -100 Q -20 -70 -20 -40 M 20 -40 Q 20 -70 38 -100 Q 70 -95 55 -40" fill="none" stroke={color} strokeWidth={10} opacity={0.8} />
+        <path d={`M -60 -40 L 60 -40 Q 78 30 ${62 + sway} 80 Q 0 ${100 + sway} ${-62 + sway} 80 Q -78 30 -60 -40 Z`} fill={color} opacity={0.55} stroke="#FFFFFF" strokeWidth={4} />
+        <path d="M -30 -20 Q -20 30 -34 70 M 20 -20 Q 34 30 24 72" stroke="#FFFFFF" strokeWidth={4} fill="none" opacity={0.5} />
+      </g>
+    </svg>
+  );
+};
