@@ -223,7 +223,7 @@ export const ChoiceCards: React.FC<{ x: number; y: number; w: number; options: s
 };
 
 // ---------- Badge: a small spinning starburst with a word (re-hooks, "twist") ----------
-export const Badge: React.FC<{ x: number; y: number; text: string; color?: string; at: number; r?: number }> = ({ x, y, text, color = "#FFD60A", at, r = 120 }) => {
+export const Badge: React.FC<{ x: number; y: number; text: string; color?: string; at: number; r?: number; textScale?: number }> = ({ x, y, text, color = "#FFD60A", at, r = 120, textScale = 0.36 }) => {
   const t = useT();
   const p = prog(t, at, STD, EASE_POP);
   if (p <= 0) return null;
@@ -237,7 +237,7 @@ export const Badge: React.FC<{ x: number; y: number; text: string; color?: strin
       <svg width={r * 2} height={r * 2} style={{ position: "absolute", inset: 0 }}>
         <polygon points={pts} transform={`translate(${r} ${r}) rotate(${t * 20})`} fill={color} />
       </svg>
-      <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT, fontWeight: 900, fontSize: r * 0.36, color: "#111827", textAlign: "center", lineHeight: 1 }}>{text}</div>
+      <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT, fontWeight: 900, fontSize: r * textScale, color: "#111827", textAlign: "center", lineHeight: 1 }}>{text}</div>
     </div>
   );
 };

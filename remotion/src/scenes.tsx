@@ -2274,7 +2274,7 @@ const VnRehook: React.FC<SceneProps> = ({ talking }) => {
       <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "460px 720px", filter: "brightness(0.35)" }}>
         <Venus id="vnr" x={460} y={720} r={230} rot={-t * 20} />
       </AbsoluteFill>
-      <Badge x={460} y={720} text="?" color={HIGHLIGHT} at={0.2} r={120} />
+      <Badge x={460} y={720} text="?" color={HIGHLIGHT} at={0.2} r={130} textScale={1.1} />
       <Title words={["ULTA"]} y={130} size={118} highlight={[0]} />
       <Title words={["TWIST", "AANE", "WALA!"]} y={260} size={92} start={0.2} />
       <Sid x={870} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.2, pose: "think", face: "think" }]} />
@@ -2310,11 +2310,11 @@ const VnSlow: React.FC<SceneProps> = ({ dur, talking }) => {
     <AbsoluteFill>
       <Sky top="#3A1A0E" bottom="#0B0610" />
       <Stars seed={137} drift={2} />
-      <Venus id="vnsl" x={760} y={470} r={120} rot={-t * 4} />
-      <SpinArrow x={760} y={470} r={160} ccw start={0.2} color={HIGHLIGHT} />
-      <CompareBars x={110} y={1040} h={560} bw={230} gap={130} items={[{ label: "SAAL 225", value: 225 / 243, color: "#34F5C5", at: 0.2 }, { label: "DIN 243", value: 1, color: HIGHLIGHT, at: at2 }]} />
+      <Venus id="vnsl" x={820} y={480} r={85} rot={-t * 4} />
+      <SpinArrow x={820} y={480} r={112} ccw start={0.2} color={HIGHLIGHT} />
+      <CompareBars x={110} y={1040} h={480} bw={230} gap={130} items={[{ label: "SAAL 225", value: 225 / 243, color: "#34F5C5", at: 0.2 }, { label: "DIN 243", value: 1, color: HIGHLIGHT, at: at2 }]} />
       <Title words={["243", "DIN!"]} y={130} size={118} highlight={[0]} />
-      <Badge x={600} y={420} text="DIN > SAAL" color="#FF6B6B" at={at2 + 0.7} r={100} />
+      <Pill text="DIN > SAAL!" x={280} y={290} color="#FF6B6B" start={at2 + 0.7} />
       <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "think", face: "think" }, { at: at2 + 0.7, pose: "shock", face: "shock" }]} />
     </AbsoluteFill>
   );
@@ -2325,18 +2325,17 @@ const VnPayoff: React.FC<SceneProps> = ({ dur, talking }) => {
   const t = useT();
   const total = dur / 30;
   const hit = Math.min(2.0, total * 0.3);
-  const sunY = interpolate(t, [0.3, total * 0.8], [1060, 520], { ...clamp, easing: EASE_SOFT });
+  const sunY = interpolate(t, [0.2, total], [1230, 860], { ...clamp, easing: EASE_SOFT });
   return (
     <AbsoluteFill style={{ transform: `translateX(${t > hit && t < hit + 0.35 ? Math.sin(t * 80) * 10 : 0}px)` }}>
-      <Sky top={mix("#2A0E3E", "#FF8A3D", prog(t, 0.3, total * 0.7, EASE_SOFT))} bottom="#2A0E10" />
+      <Sky top="#1A0A2E" bottom={mix("#3A1430", "#FF8A3D", prog(t, 0.3, total * 0.7, EASE_SOFT))} />
       <GlowSun x={220} y={sunY} r={90} />
-      <Mountain x={640} base={1250} w={600} h={260} flag={false} color="#8A4A22" />
-      <Mountain x={230} base={1250} w={520} h={170} flag={false} color="#A85A2A" />
-      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}><rect x={0} y={1080} width={1080} height={840} fill="#6E3A1C" /></svg>
-      <SpinArrow x={760} y={560} r={90} ccw start={0.3} color="#FFFFFF" />
+      <Mountain x={640} base={1110} w={600} h={240} flag={false} color="#8A4A22" />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}><rect x={0} y={1100} width={1080} height={820} fill="#6E3A1C" /></svg>
+      <Arrow x1={400} y1={1060} x2={400} y2={760} start={0.5} color="#FFFFFF" width={12} />
       <Title words={["SOORAJ", "ULTA", "UGTA!"]} y={130} size={100} highlight={[1]} start={0.1} />
-      <Pill text="← PASHCHIM" x={70} y={1120} color={HIGHLIGHT} start={hit} />
-      <Pill text="POORAB →" x={440} y={1120} color="#3FA9FF" start={hit + 0.6} from="right" />
+      <Pill text="← PASHCHIM" x={70} y={1140} color={HIGHLIGHT} start={hit} />
+      <Pill text="POORAB →" x={440} y={1140} color="#3FA9FF" start={hit + 0.6} from="right" />
       <Flash at={[hit]} color="#FFE29A" strength={0.35} />
       <Sid x={870} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "lookUp", face: "think" }, { at: hit, pose: "shock", face: "shock" }, { at: hit + 1.4, pose: "cheer", face: "laugh" }]} />
     </AbsoluteFill>
@@ -2371,10 +2370,10 @@ const DpHook: React.FC<SceneProps> = ({ talking }) => {
       <Sky top="#5FB4FF" bottom="#2A6FD0" />
       <Seafloor id="dph" top={SEA.top} floor={SEA.floor} bottom={SEA.bottom} light={0.25} />
       <Sub x={460} y={y} s={0.7} />
-      <Badge x={460} y={SEA.bottom + 70} text="?" color="#FF6B6B" at={0.6} r={70} />
-      <Counter x={250} y={500} to={11} start={0} dur={3} suffix=" KM ↓" size={84} />
-      <Title words={["SABSE", "GEHRI"]} y={100} size={112} highlight={[1]} start={0} />
-      <Title words={["JAGAH", "MEIN?!"]} y={225} size={100} start={0.1} />
+      <Badge x={460} y={SEA.bottom + 60} text="?" color="#FF6B6B" at={0.6} r={90} textScale={1.1} />
+      <Counter x={250} y={500} to={11} start={0} dur={1.2} suffix=" KM ↓" size={84} />
+      <Title words={["SABSE", "GEHRI"]} y={130} size={112} highlight={[1]} start={0} />
+      <Title words={["JAGAH", "MEIN?!"]} y={255} size={100} start={0.1} />
       <Sid x={870} y={1195} size={170} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.6, pose: "pointLeft", face: "think" }]} />
     </AbsoluteFill>
   );
@@ -2403,7 +2402,7 @@ const DpTrench: React.FC<SceneProps> = ({ dur, talking }) => {
 const DpEverest: React.FC<SceneProps> = ({ dur, talking }) => {
   const t = useT();
   const total = dur / 30;
-  const at2 = Math.min(2.2, total * 0.45);
+  const at2 = Math.min(1.6, total * 0.35);
   const grow = prog(t, at2 - 0.6, 1.2, EASE_POP);
   return (
     <AbsoluteFill>
@@ -2411,9 +2410,9 @@ const DpEverest: React.FC<SceneProps> = ({ dur, talking }) => {
       <Seafloor id="dpe" top={SEA.top} floor={SEA.floor} bottom={SEA.bottom} light={0.2} />
       <Mountain x={460} base={SEA.bottom} w={420} h={kmY(11) - kmY(2.1)} grow={grow} />
       <DepthRuler x={90} y0={SEA.top} y1={SEA.bottom} maxKm={11} step={2} at={11} />
-      {grow > 0.95 ? <Arrow x1={620} y1={kmY(2.1)} x2={620} y2={SEA.top + 10} start={at2 + 0.7} color="#FF6B6B" width={10} /> : null}
-      <Badge x={730} y={kmY(1)} text="2 KM" color="#FF6B6B" at={at2 + 0.9} r={80} />
-      <Counter x={300} y={100} to={11} start={0.1} dur={0.8} suffix=" KM!" size={110} />
+      <Arrow x1={600} y1={kmY(2.1)} x2={600} y2={SEA.top + 10} start={at2 + 0.6} color="#FF6B6B" width={10} />
+      <Pill text="2 KM PAANI ↑" x={630} y={kmY(1.1) - 40} color="#FF6B6B" start={at2 + 0.7} from="right" />
+      <Counter x={540} y={110} to={11} start={0.1} dur={0.8} suffix=" KM!" size={110} />
       <Title words={["EVEREST", "DOOBA"]} y={250} size={84} highlight={[0]} start={at2} />
       <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: at2 + 0.9, pose: "shock", face: "shock" }]} />
     </AbsoluteFill>
@@ -2428,13 +2427,13 @@ const DpDark: React.FC<SceneProps> = ({ dur, talking }) => {
   return (
     <AbsoluteFill>
       <Seafloor id="dpd" top={SEA.top - 260} floor={SEA.floor} bottom={SEA.bottom} light={0.12} />
-      <div style={{ position: "absolute", inset: 0, background: "#000", opacity: dark * 0.7 }} />
+      <div style={{ position: "absolute", inset: 0, background: "#000", opacity: dark * 0.45 }} />
       <Sub x={interpolate(t, [0, total], [300, 520])} y={kmY(4)} s={0.75} />
       <Dust count={18} seed={141} />
       <Title words={["GHUP"]} y={130} size={118} start={0} />
       <Title words={["ANDHERA"]} y={255} size={110} highlight={[0]} start={0.15} />
-      <Pill text="1 KM NEECHE: ROSHNI KHATAM" x={60} y={1150} color="#7CF3FF" start={Math.min(1.8, total * 0.45)} />
-      <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "think", face: "think" }, { at: Math.min(1.8, total * 0.45), pose: "shock", face: "shock" }]} />
+      <Pill text="ROSHNI SIRF 1 KM TAK" x={60} y={1150} color="#7CF3FF" start={Math.min(1.8, total * 0.45)} />
+      <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "think", face: "think" }]} />
     </AbsoluteFill>
   );
 };
@@ -2474,7 +2473,7 @@ const DpPressure: React.FC<SceneProps> = ({ dur, talking }) => {
         <Arrow key={i} x1={x} y1={y} x2={c.x + (x - c.x) * 0.45} y2={c.y + (y - c.y) * 0.45} start={0.2 + i * 0.12} color="#FF6B6B" width={16} />
       ))}
       <Title words={["PRESSURE"]} y={130} size={112} highlight={[0]} />
-      <Counter x={460} y={1100} to={1000} start={at2} dur={1.0} suffix="x" size={110} />
+      <Counter x={460} y={1100} to={1000} start={0.3} dur={0.7} suffix="x+" size={110} />
       <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "think" }, { at: at2 + 1, pose: "shock", face: "shock" }]} />
     </AbsoluteFill>
   );
@@ -2510,7 +2509,7 @@ const DpBag: React.FC<SceneProps> = ({ dur, talking }) => {
       <Seafloor id="dpb" top={SEA.top - 200} floor={SEA.floor} bottom={SEA.bottom} light={0.1} />
       <div style={{ position: "absolute", inset: 0, background: "#000", opacity: 0.35 }} />
       <PlasticBag x={460} y={620} s={1.3} sink={sink} fall={SEA.bottom - 700} />
-      <Badge x={720} y={SEA.bottom - 90} text="~11 KM" color="#FF6B6B" at={hit} r={90} />
+      <Pill text="~11 KM NEECHE" x={430} y={960} color="#FF6B6B" start={hit} from="right" />
       <Title words={["PLASTIC", "BAG!"]} y={130} size={112} highlight={[1]} start={hit - 0.4} />
       <Pill text="HUMARA KACHRA 😬" x={150} y={1190} color="#FF6B6B" start={hit + 1.2} />
       <Flash at={[hit]} color="#FFFFFF" strength={0.35} />
