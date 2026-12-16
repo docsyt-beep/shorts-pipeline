@@ -2509,7 +2509,7 @@ const DpBag: React.FC<SceneProps> = ({ dur, talking }) => {
       <Seafloor id="dpb" top={SEA.top - 200} floor={SEA.floor} bottom={SEA.bottom} light={0.1} />
       <div style={{ position: "absolute", inset: 0, background: "#000", opacity: 0.35 }} />
       <PlasticBag x={460} y={620} s={1.3} sink={sink} fall={SEA.bottom - 700} />
-      <Pill text="~11 KM NEECHE" x={590} y={880} color="#FF6B6B" start={hit} from="right" />
+      <Pill text="~11 KM NEECHE" x={480} y={790} color="#FF6B6B" start={hit} from="right" />
       <Title words={["PLASTIC", "BAG!"]} y={130} size={112} highlight={[1]} start={hit - 0.4} />
       <Pill text="HUMARA KACHRA 😬" x={150} y={1190} color="#FF6B6B" start={hit + 1.2} />
       <Flash at={[hit]} color="#FFFFFF" strength={0.35} />

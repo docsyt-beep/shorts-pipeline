@@ -17,3 +17,7 @@
 - qc.json passed. Scenes 0, 2, 3, 5 fixed as planned (11 KM, "2 KM PAANI ↑", pill clear of Sid, 1000x+ on time).
 - Scene 7: the new "~11 KM NEECHE" pill covered the plastic bag (the payoff). Fixed: pill moved up and right, clear of the bag. Re-render (voice kept).
 - Minor, left as is: "SID EXPLAINS" label is low-contrast on the bright sky in scenes 0 and 2 (same channel label as all Shorts).
+
+## Round 3 (run 49709934602) — checked by Claude itself
+- qc.json passed (40.7 s). Plastic bag now clear and readable in scene 7.
+- The "~11 KM NEECHE" pill's right edge reached x ≈ 1010 (inside YouTube's right 140 px). Fixed: pill moved left/up (x 480, y 790), still clear of the bag. Last re-render (voice kept).
