@@ -12,3 +12,8 @@
   - Scene 7: "~11 KM" badge text small. Fixed: replaced with a readable pill.
   - Scene 8 (minor): 3-line caption ends near y 1610 (same caption layout as earlier Shorts); left as is.
 - Re-render with the same voice (rerender touched).
+
+## Round 2 (run 49708470558) — checked by Claude itself
+- qc.json passed. Scenes 0, 2, 3, 5 fixed as planned (11 KM, "2 KM PAANI ↑", pill clear of Sid, 1000x+ on time).
+- Scene 7: the new "~11 KM NEECHE" pill covered the plastic bag (the payoff). Fixed: pill moved up and right, clear of the bag. Re-render (voice kept).
+- Minor, left as is: "SID EXPLAINS" label is low-contrast on the bright sky in scenes 0 and 2 (same channel label as all Shorts).

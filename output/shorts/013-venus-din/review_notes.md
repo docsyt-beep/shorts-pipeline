@@ -9,3 +9,6 @@
   - Scene 7: sun sat high in the sky and the arrow read as "setting"; channel label hard to read on orange sky. Fixed: sun now rises from the horizon on the PASHCHIM side, arrow points up, darker top sky.
   - Scene 4: "?" too small. Fixed: Badge got a reusable textScale prop; "?" ~3x bigger.
 - Re-render with the same voice (rerender touched).
+
+## Round 2 (run 49708470558) — checked by Claude itself (frames 4, 6, 7 re-checked)
+- qc.json passed. Scene 4 "?" big and clear; scene 6 Venus clear of the bars, "DIN > SAAL!" readable; scene 7 sun rises from the horizon on the PASHCHIM side with an up arrow, label readable. All boxes ticked.
