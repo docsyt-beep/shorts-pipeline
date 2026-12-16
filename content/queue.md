@@ -17,8 +17,8 @@ Full 60-idea calendar: the owner's "Hinglish Curiosity Shorts – Channel Plan" 
 | 010 | 2026-12-14 | Agar chaand gaayab ho jaaye toh kya hoga? | space | published (youtu.be/YkT1UxO0Ums, 6 pm 14 Dec + Instagram scheduled) |
 | 011 | 2026-12-16 | Space mein awaaz kyun nahi hoti? | space | published (youtu.be/-zPmLU3jdY8, 12 pm 15 Dec + Instagram scheduled) |
 | 012 | 2026-12-17 | Earth ke aar-paar surang khod ke kood jaao toh kya hoga? | how | published (youtu.be/5FRia_3I5LE, 6 pm 15 Dec + Instagram scheduled) |
-| 013 | 2026-12-16 | Ek planet jahaan din saal se bhi lamba hai! | space | made (Short A, waiting for OK; 12 pm) |
-| 014 | 2026-12-16 | Samundar ki sabse gehri jagah mein kya hai? | geography | made (Short B, waiting for OK; 6 pm) |
+| 013 | 2026-12-16 | Ek planet jahaan din saal se bhi lamba hai! | space | published (youtu.be/DRpG8rTsRHY, 12 pm 16 Dec + Instagram scheduled) |
+| 014 | 2026-12-16 | Samundar ki sabse gehri jagah mein kya hai? | geography | published (youtu.be/A-r9QrQrirY, 6 pm 16 Dec + Instagram scheduled) |
 | 015 | 2026-12-20 | Bijli sooraj se 5 guna garam kaise? | how | todo |
 
 ## Week 2 rule (owner OK 13 Dec)
