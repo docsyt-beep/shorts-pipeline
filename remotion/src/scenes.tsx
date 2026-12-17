@@ -2727,7 +2727,7 @@ export const SCENES: Record<string, React.FC<SceneProps>> = {
   bjThunder: BjThunder,
   bjTree: BjTree,
   bjGlass: BjGlass,
-  outro015: makeChoiceOutro(["Microwave kaise?", "Pyaaz se aansu kyun?"], [1.0, 3.6]),
+  outro015: makeChoiceOutro(["Chammach pahaad jaisa?", "Saturn tairega?"], [1.0, 3.6]),
   vnHook: VnHook,
   vnSpin: VnSpin,
   vnOrbit: VnOrbit,

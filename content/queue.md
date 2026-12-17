@@ -19,7 +19,14 @@ Full 60-idea calendar: the owner's "Hinglish Curiosity Shorts – Channel Plan" 
 | 012 | 2026-12-17 | Earth ke aar-paar surang khod ke kood jaao toh kya hoga? | how | published (youtu.be/5FRia_3I5LE, 6 pm 15 Dec + Instagram scheduled) |
 | 013 | 2026-12-16 | Ek planet jahaan din saal se bhi lamba hai! | space | published (youtu.be/DRpG8rTsRHY, 12 pm 16 Dec + Instagram scheduled) |
 | 014 | 2026-12-16 | Samundar ki sabse gehri jagah mein kya hai? | geography | published (youtu.be/A-r9QrQrirY, 6 pm 16 Dec + Instagram scheduled) |
-| 015 | 2026-12-17 | Bijli sooraj se 5 guna garam kaise? | how | made (waiting for owner OK) |
+| 015 | 2026-12-17 | Bijli sooraj se 5 guna garam kaise? | how | made (Short A, 12 pm; end changed on owner request) |
+| 016 | 2026-12-17 | Ek chammach jo pahaad se bhi bhaari! (neutron star) | space | todo (Short B, 6 pm) |
+| 017 | 2026-12-18 | Itna bada planet paani mein tair jaayega! (Saturn) | space | todo |
+| 018 | 2026-12-18 | Ek jaanwar jiske 3 dil aur neela khoon! (octopus) | body | todo |
+| 019 | 2026-12-19 | Agar sooraj gaayab ho jaaye toh 8 minute tak pata nahi chalega! | space | todo |
+| 020 | 2026-12-19 | Taare timtimaate kyun hain? | space | todo |
+| 021 | 2026-12-20 | Microwave khaana kaise garam karta hai? (viewers ko 014 mein offer kiya tha) | how | todo |
+| 022 | 2026-12-20 | Pyaaz kaatne par aansu kyun aate hain? | body | todo |
 
 ## Week 2 rule (owner OK 13 Dec)
 - Week 1 winners were what-if / space / mystery / surprising-number topics (~1,300 views each on YouTube and Instagram); everyday-feeling topics got ~150.
