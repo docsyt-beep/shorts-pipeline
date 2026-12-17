@@ -18,3 +18,9 @@
   - Sid's raised hand reached into the right 140 px. Fixed: Sid moved 18 px left in all 015 scenes.
   - Minor, left as is: a few +/− charges overlap in scene 1 (they jostle, so it changes every frame).
 - Re-render with the same voice (rerender touched).
+
+## Round 2 (run 49963643036) — checked by Claude itself
+- qc.json passed (36.7 s, same voice, scores unchanged).
+- All round-1 fixes confirmed: titles clear of the "SID EXPLAINS" label, "2 THEORIES" inside its badge, hail readable, bolts start below titles in scenes 3–4, BOOM badge big and readable, pill clear of the tree, Sid clear of the right zone.
+- Minor, left as is: in scene 5 the bolt passes behind "= GARAJ!" (title stays on top and readable).
+- Review passed. No further re-render.

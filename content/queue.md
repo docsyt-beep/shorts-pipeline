@@ -19,7 +19,7 @@ Full 60-idea calendar: the owner's "Hinglish Curiosity Shorts – Channel Plan" 
 | 012 | 2026-12-17 | Earth ke aar-paar surang khod ke kood jaao toh kya hoga? | how | published (youtu.be/5FRia_3I5LE, 6 pm 15 Dec + Instagram scheduled) |
 | 013 | 2026-12-16 | Ek planet jahaan din saal se bhi lamba hai! | space | published (youtu.be/DRpG8rTsRHY, 12 pm 16 Dec + Instagram scheduled) |
 | 014 | 2026-12-16 | Samundar ki sabse gehri jagah mein kya hai? | geography | published (youtu.be/A-r9QrQrirY, 6 pm 16 Dec + Instagram scheduled) |
-| 015 | 2026-12-20 | Bijli sooraj se 5 guna garam kaise? | how | todo |
+| 015 | 2026-12-17 | Bijli sooraj se 5 guna garam kaise? | how | made (waiting for owner OK) |
 
 ## Week 2 rule (owner OK 13 Dec)
 - Week 1 winners were what-if / space / mystery / surprising-number topics (~1,300 views each on YouTube and Instagram); everyday-feeling topics got ~150.
