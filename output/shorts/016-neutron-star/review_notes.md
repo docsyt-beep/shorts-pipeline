@@ -9,3 +9,6 @@
   - Scene 5: "SHEHAR JITNA" pill sat on the star; "2x SOORAJ" pill on the skyline. Fixed: pills moved clear of both.
   - Scene 6: counter still at 41,700 when "43,000" is spoken. Fixed: counter reaches 43,000 faster.
 - Re-render with the same voice (rerender touched).
+
+## Round 2 (run 49990969594) — checked by Claude itself
+- qc.json passed (35.0 s, same voice). Hook title now 2 lines, pills clear of the star and skyline, counter shows 43,000 when spoken. Review passed.
