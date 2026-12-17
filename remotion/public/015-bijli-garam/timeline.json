@@ -1,0 +1,289 @@
+{
+ "id": "015-bijli-garam",
+ "category": "how",
+ "duration": 36.739,
+ "scenes": [
+  {
+   "visual": "bjHook",
+   "start": 0.0,
+   "speech": 3.524,
+   "end": 3.824,
+   "captions": [
+    {
+     "text": "Ek bijli,",
+     "start": 0.0,
+     "end": 0.538
+    },
+    {
+     "text": "sooraj se 5 GUNA",
+     "start": 0.538,
+     "end": 1.493
+    },
+    {
+     "text": "garam!",
+     "start": 1.493,
+     "end": 1.852
+    },
+    {
+     "text": "Par itni garmi aati",
+     "start": 1.852,
+     "end": 2.987
+    },
+    {
+     "text": "KAHAN se?",
+     "start": 2.987,
+     "end": 3.524
+    }
+   ]
+  },
+  {
+   "visual": "bjTheory",
+   "start": 3.824,
+   "speech": 3.389,
+   "end": 7.513,
+   "captions": [
+    {
+     "text": "Toofani baadal mein CHARGE",
+     "start": 3.824,
+     "end": 5.048
+    },
+    {
+     "text": "kaise jamta hai?",
+     "start": 5.048,
+     "end": 5.801
+    },
+    {
+     "text": "Scientists ki DO theories",
+     "start": 5.801,
+     "end": 6.978
+    },
+    {
+     "text": "hain.",
+     "start": 6.978,
+     "end": 7.213
+    }
+   ]
+  },
+  {
+   "visual": "bjCollide",
+   "start": 7.513,
+   "speech": 3.111,
+   "end": 10.925,
+   "captions": [
+    {
+     "text": "Ek: OLE aur boondein",
+     "start": 7.513,
+     "end": 8.501
+    },
+    {
+     "text": "TAKRAATE hain.",
+     "start": 8.501,
+     "end": 9.192
+    },
+    {
+     "text": "Charge bahut hua,",
+     "start": 9.192,
+     "end": 10.032
+    },
+    {
+     "text": "toh DHADAAM!",
+     "start": 10.032,
+     "end": 10.625
+    }
+   ]
+  },
+  {
+   "visual": "bjTemp",
+   "start": 10.925,
+   "speech": 4.113,
+   "end": 15.338,
+   "captions": [
+    {
+     "text": "Hawa lagbhag 28,000 DEGREE",
+     "start": 10.925,
+     "end": 12.622
+    },
+    {
+     "text": "tak garam!",
+     "start": 12.622,
+     "end": 13.275
+    },
+    {
+     "text": "Sooraj ki surface se",
+     "start": 13.275,
+     "end": 14.581
+    },
+    {
+     "text": "5 GUNA!",
+     "start": 14.581,
+     "end": 15.038
+    }
+   ]
+  },
+  {
+   "visual": "bjRehook",
+   "start": 15.338,
+   "speech": 2.674,
+   "end": 18.312,
+   "captions": [
+    {
+     "text": "Par ruko!",
+     "start": 15.338,
+     "end": 15.792
+    },
+    {
+     "text": "Yeh garmi zameen par",
+     "start": 15.792,
+     "end": 16.801
+    },
+    {
+     "text": "kuch AJEEB bana deti",
+     "start": 16.801,
+     "end": 17.81
+    },
+    {
+     "text": "hai.",
+     "start": 17.81,
+     "end": 18.012
+    }
+   ]
+  },
+  {
+   "visual": "bjThunder",
+   "start": 18.312,
+   "speech": 3.167,
+   "end": 21.779,
+   "captions": [
+    {
+     "text": "Itni garam hawa ekdum",
+     "start": 18.312,
+     "end": 19.368
+    },
+    {
+     "text": "PHAILTI hai,",
+     "start": 19.368,
+     "end": 19.971
+    },
+    {
+     "text": "dhamaake jaisi.",
+     "start": 19.971,
+     "end": 20.725
+    },
+    {
+     "text": "Wahi hai GARAJ!",
+     "start": 20.725,
+     "end": 21.479
+    }
+   ]
+  },
+  {
+   "visual": "bjTree",
+   "start": 21.779,
+   "speech": 2.903,
+   "end": 24.983,
+   "captions": [
+    {
+     "text": "Ped par giri,",
+     "start": 21.779,
+     "end": 22.419
+    },
+    {
+     "text": "toh andar ka paani",
+     "start": 22.419,
+     "end": 23.305
+    },
+    {
+     "text": "BHAAP,",
+     "start": 23.305,
+     "end": 23.6
+    },
+    {
+     "text": "aur ped PHAT sakta",
+     "start": 23.6,
+     "end": 24.486
+    },
+    {
+     "text": "hai!",
+     "start": 24.486,
+     "end": 24.683
+    }
+   ]
+  },
+  {
+   "visual": "bjGlass",
+   "start": 24.983,
+   "speech": 3.683,
+   "end": 28.966,
+   "captions": [
+    {
+     "text": "Aur ret par giri,",
+     "start": 24.983,
+     "end": 25.903
+    },
+    {
+     "text": "toh ret pighalkar KAANCH",
+     "start": 25.903,
+     "end": 27.204
+    },
+    {
+     "text": "ki nali!",
+     "start": 27.204,
+     "end": 27.637
+    },
+    {
+     "text": "Naam hai,",
+     "start": 27.637,
+     "end": 28.124
+    },
+    {
+     "text": "FULGURITE!",
+     "start": 28.124,
+     "end": 28.666
+    }
+   ]
+  },
+  {
+   "visual": "outro015",
+   "start": 28.966,
+   "speech": 6.673,
+   "end": 35.939,
+   "captions": [
+    {
+     "text": "Agla Short: 1) MICROWAVE",
+     "start": 28.966,
+     "end": 30.506
+    },
+    {
+     "text": "khaana kaise garam karta",
+     "start": 30.506,
+     "end": 32.046
+    },
+    {
+     "text": "hai?",
+     "start": 32.046,
+     "end": 32.303
+    },
+    {
+     "text": "Ya 2) PYAAZ kaatne",
+     "start": 32.303,
+     "end": 33.458
+    },
+    {
+     "text": "par aansu kyun?",
+     "start": 33.458,
+     "end": 34.42
+    },
+    {
+     "text": "Comment mein 1 ya",
+     "start": 34.42,
+     "end": 35.511
+    },
+    {
+     "text": "2!",
+     "start": 35.511,
+     "end": 35.639
+    }
+   ]
+  }
+ ]
+}
