@@ -2738,8 +2738,8 @@ const NsHook: React.FC<SceneProps> = ({ talking }) => {
       </AbsoluteFill>
       <Flash at={[land]} color="#9FD8FF" strength={0.35} />
       <Badge x={460} y={760} text="=" color="#FF6B6B" at={1} r={70} textScale={0.9} />
-      <Title words={["CHEENI", "JITNA"]} y={140} size={100} start={0} />
-      <Title words={["PAHAAD", "JITNA", "BHAARI!"]} y={260} size={92} highlight={[0, 2]} start={0.08} />
+      <Title words={["CHEENI", "JITNA,"]} y={140} size={100} start={0} />
+      <Title words={["PAHAAD", "BHAARI!"]} y={260} size={104} highlight={[0, 1]} start={0.08} />
       <Sid x={852} y={1195} size={170} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.8, pose: "pointLeft", face: "think" }]} />
     </Shake>
   );
@@ -2839,9 +2839,8 @@ const NsSize: React.FC<SceneProps> = ({ dur, talking }) => {
       <Stars seed={177} drift={5} />
       <Pulsar id="ns" x={430} y={640} r={130 * prog(t, 0, 0.6, EASE_POP)} beams={0} />
       <Skyline x={60} base={1250} w={700} h={330} rise={prog(t, 0.4, 0.8, EASE_POP)} />
-      <Arrow x1={290} y1={830} x2={570} y2={830} start={0.7} color="#7CF3FF" width={10} />
-      <Pill text="SHEHAR JITNA" x={90} y={460} color="#7CF3FF" start={0.8} />
-      <Pill text="2x SOORAJ TAK BHAARI" x={70} y={1120} color={HIGHLIGHT} start={at2} />
+      <Pill text="SHEHAR JITNA" x={190} y={800} color="#7CF3FF" start={0.8} />
+      <Pill text="2x SOORAJ TAK BHAARI" x={90} y={400} color={HIGHLIGHT} start={at2} />
       <Title words={["NEUTRON"]} y={140} size={116} highlight={[0]} start={0} />
       <Title words={["STAR"]} y={265} size={110} start={0.15} />
       <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: at2, pose: "shock", face: "shock" }]} />
@@ -2860,7 +2859,7 @@ const NsSpin: React.FC<SceneProps> = ({ dur, talking }) => {
       <Stars seed={178} drift={10} />
       <Pulsar id="nsp" x={430} y={800} r={70} spin={spin} beams={1} />
       <SpinArrow x={430} y={800} r={190} start={0.2} />
-      <BigNum x={430} y={1060} to={43000} start={0.3} dur={Math.max(1, total * 0.6)} suffix="" size={104} />
+      <BigNum x={430} y={1060} to={43000} start={0.3} dur={Math.min(1.2, total * 0.35)} suffix="" size={104} />
       <Pill text="BAAR / MINUTE" x={210} y={1190} color="#7CF3FF" start={0.6} />
       <Title words={["GHOOMTA"]} y={140} size={118} highlight={[0]} start={0} />
       <Title words={["HAI!"]} y={265} size={110} start={0.15} />
