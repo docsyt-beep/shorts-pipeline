@@ -1,0 +1,70 @@
+{
+  "id": "015-bijli-garam",
+  "title": "Bijli sooraj se 5 guna garam kaise? ⚡ #shorts",
+  "category": "how",
+  "description": "Ek bijli hawa ko sooraj ki surface se 5 guna garam kar deti hai! Charge kaise jamta hai, garaj kahan se aati hai, ped kyun phat sakta hai... aur ret ke saath bijli kya jaadu karti hai. 45 second mein.\n\n#lightning #bijli #thunder #science #hinglish",
+  "tags": [
+    "bijli kaise banti hai",
+    "lightning hotter than sun",
+    "bijli sooraj se garam",
+    "thunder kyun hota hai",
+    "fulgurite hindi",
+    "science shorts hindi",
+    "lightning facts hinglish"
+  ],
+  "sources": [
+    "Lightning can heat the air it passes through to 50,000 °F (about 28,000 °C), 5 times hotter than the surface of the sun - NOAA National Weather Service, 'Lightning Temperature' (weather.gov/safety/lightning-temperature)",
+    "How a cloud builds up charge is still debated; one theory says raindrops, hail and graupel get charged as they collide, another (convection) says updrafts carry charges up - NOAA National Severe Storms Laboratory, 'Severe Weather 101: Lightning' (nssl.noaa.gov/education/svrwx101/lightning/)",
+    "Lightning happens when the built-up opposite charges become strong enough to break down the air's insulating capacity - NOAA NSSL, 'Severe Weather 101: Lightning'",
+    "Thunder: energy from the lightning channel heats the air, which expands rapidly and creates a sound wave - NOAA NSSL, 'Severe Weather 101: Lightning'",
+    "When lightning strikes a tree, the heat vaporizes water in its path, possibly causing the tree to explode or bark to be blown off - NOAA National Weather Service, 'Lightning Temperature'",
+    "Lightning striking sand melts it into tubes of dark glass called fulgurites - US National Park Service, Great Sand Dunes, 'Fulgurites' (nps.gov/articles/grsa-fulgurites.htm)"
+  ],
+  "scenes": [
+    {
+      "visual": "bjHook",
+      "tts": "एक बिजली, सूरज से पाँच गुना गरम! पर इतनी गर्मी आती कहाँ से?",
+      "caption": "Ek bijli, sooraj se 5 GUNA garam! Par itni garmi aati KAHAN se?"
+    },
+    {
+      "visual": "bjTheory",
+      "tts": "तूफ़ानी बादल में चार्ज कैसे जमता है? साइंटिस्ट्स की दो थ्योरीज़ हैं।",
+      "caption": "Toofani baadal mein CHARGE kaise jamta hai? Scientists ki DO theories hain."
+    },
+    {
+      "visual": "bjCollide",
+      "tts": "एक: ओले और बूँदें टकराते हैं। चार्ज बहुत हुआ, तो धड़ाम!",
+      "caption": "Ek: OLE aur boondein TAKRAATE hain. Charge bahut hua, toh DHADAAM!"
+    },
+    {
+      "visual": "bjTemp",
+      "tts": "हवा लगभग अट्ठाईस हज़ार डिग्री तक गरम! सूरज की सरफ़ेस से पाँच गुना!",
+      "caption": "Hawa lagbhag 28,000 DEGREE tak garam! Sooraj ki surface se 5 GUNA!"
+    },
+    {
+      "visual": "bjRehook",
+      "tts": "पर रुको! ये गर्मी ज़मीन पर कुछ अजीब बना देती है।",
+      "caption": "Par ruko! Yeh garmi zameen par kuch AJEEB bana deti hai."
+    },
+    {
+      "visual": "bjThunder",
+      "tts": "इतनी गरम हवा एकदम फैलती है, धमाके जैसी। वही है गरज!",
+      "caption": "Itni garam hawa ekdum PHAILTI hai, dhamaake jaisi. Wahi hai GARAJ!"
+    },
+    {
+      "visual": "bjTree",
+      "tts": "पेड़ पर गिरी, तो अंदर का पानी भाप, और पेड़ फट सकता है!",
+      "caption": "Ped par giri, toh andar ka paani BHAAP, aur ped PHAT sakta hai!"
+    },
+    {
+      "visual": "bjGlass",
+      "tts": "और रेत पर गिरी, तो रेत पिघलकर काँच की नली! नाम है, फ़ुल्गुराइट!",
+      "caption": "Aur ret par giri, toh ret pighalkar KAANCH ki nali! Naam hai, FULGURITE!"
+    },
+    {
+      "visual": "outro015",
+      "tts": "अगला शॉर्ट: नंबर वन, माइक्रोवेव खाना कैसे गरम करता है? या नंबर टू, प्याज़ काटने पर आँसू क्यों? कमेंट में वन या टू!",
+      "caption": "Agla Short: 1) MICROWAVE khaana kaise garam karta hai? Ya 2) PYAAZ kaatne par aansu kyun? Comment mein 1 ya 2!"
+    }
+  ]
+}

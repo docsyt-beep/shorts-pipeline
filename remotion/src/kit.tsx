@@ -1270,3 +1270,132 @@ export const PlasticBag: React.FC<{ x: number; y: number; s?: number; sink?: num
     </svg>
   );
 };
+
+// ================= Added for Short 015 (reusable: storm cloud, lightning bolt, charges, tree, fulgurite) =================
+
+const rnd = (seed: number) => {
+  const v = Math.sin(seed * 127.1 + 311.7) * 43758.5453;
+  return v - Math.floor(v);
+};
+
+// ---------- StormCloud: a dark, slowly boiling cloud bank across the top. `glow` 0..1 lights it from inside. ----------
+export const StormCloud: React.FC<{ y: number; h?: number; id: string; glow?: number; color?: string; drift?: number }> = ({ y, h = 260, id, glow = 0, color = "#2B3148", drift = 10 }) => {
+  const t = useT();
+  const puffs = Array.from({ length: 9 }, (_, i) => ({ x: -80 + i * 150 + Math.sin(t * 0.6 + i) * drift, r: 110 + rnd(i + 3) * 70, dy: rnd(i + 11) * h * 0.4 }));
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <defs>
+        <filter id={`sc${id}`} x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="10" /></filter>
+        <radialGradient id={`scg${id}`}><stop offset="0%" stopColor="#CFE0FF" stopOpacity={glow} /><stop offset="100%" stopColor="#CFE0FF" stopOpacity={0} /></radialGradient>
+      </defs>
+      <rect x={0} y={0} width={1080} height={y} fill={color} />
+      <g filter={`url(#sc${id})`}>
+        {puffs.map((p, i) => <circle key={i} cx={p.x} cy={y + p.dy - 40} r={p.r} fill={i % 2 ? color : "#363D57"} />)}
+      </g>
+      {glow > 0 && <ellipse cx={540} cy={y - 40} rx={520} ry={h * 0.7} fill={`url(#scg${id})`} />}
+    </svg>
+  );
+};
+
+// ---------- Bolt: a seeded zig-zag lightning bolt from (x1,y1) to (x2,y2). Strikes at `at`, flickers, then fades unless `hold`. ----------
+export const Bolt: React.FC<{ x1: number; y1: number; x2: number; y2: number; at: number; seed?: number; width?: number; color?: string; hold?: boolean; branches?: number; segs?: number }> = ({ x1, y1, x2, y2, at, seed = 1, width = 14, color = "#FFF7C2", hold = false, branches = 3, segs = 12 }) => {
+  const t = useT();
+  const dt = t - at;
+  if (dt < 0) return null;
+  const draw = Math.min(1, dt / 0.15);
+  const flick = dt < 0.6 ? 0.55 + 0.45 * Math.abs(Math.sin(dt * 40)) : 1;
+  const fade = hold ? 1 : Math.max(0, 1 - Math.max(0, dt - 0.6) / 0.5);
+  const o = flick * fade;
+  if (o <= 0) return null;
+  const len = Math.hypot(x2 - x1, y2 - y1);
+  const nx = -(y2 - y1) / len, ny = (x2 - x1) / len;
+  const pts: [number, number][] = Array.from({ length: segs + 1 }, (_, i) => {
+    const f = i / segs;
+    const j = i === 0 || i === segs ? 0 : (rnd(seed * 31 + i) - 0.5) * len * 0.16;
+    return [x1 + (x2 - x1) * f + nx * j, y1 + (y2 - y1) * f + ny * j];
+  });
+  const shown = pts.slice(0, Math.max(2, Math.ceil(draw * (segs + 1))));
+  const d = shown.map((p, i) => `${i ? "L" : "M"} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" ");
+  const br = Array.from({ length: branches }, (_, b) => {
+    const k = 2 + Math.floor(rnd(seed * 7 + b) * (segs - 4));
+    if (k >= shown.length) return "";
+    const [bx, by] = pts[k];
+    const side = rnd(seed + b * 5) > 0.5 ? 1 : -1;
+    const l = len * (0.12 + rnd(seed * 3 + b) * 0.12);
+    return `M ${bx} ${by} L ${bx + side * l * 0.5} ${by + l * 0.45} L ${bx + side * l * 0.75} ${by + l}`;
+  }).join(" ");
+  return (
+    <svg width={1080} height={1920} style={{ ...svgFull, opacity: o }}>
+      <path d={d + " " + br} stroke={color} strokeWidth={width * 3.2} fill="none" strokeLinejoin="round" opacity={0.25} />
+      <path d={d} stroke={color} strokeWidth={width * 1.6} fill="none" strokeLinejoin="round" opacity={0.5} />
+      <path d={br} stroke="#FFFFFF" strokeWidth={width * 0.5} fill="none" strokeLinejoin="round" />
+      <path d={d} stroke="#FFFFFF" strokeWidth={width * 0.7} fill="none" strokeLinejoin="round" />
+    </svg>
+  );
+};
+
+// ---------- Charges: + and − signs jostling in a box (x,y,w,h); `split` 0..1 moves − to the bottom and + to the top. ----------
+export const Charges: React.FC<{ x: number; y: number; w: number; h: number; n?: number; split?: number; seed?: number; jitter?: number }> = ({ x, y, w, h, n = 16, split = 0, seed = 5, jitter = 1 }) => {
+  const t = useT();
+  return (
+    <>
+      {Array.from({ length: n }, (_, i) => {
+        const plus = i % 2 === 0;
+        const bx = x + rnd(seed + i) * w;
+        const by0 = y + rnd(seed * 2 + i) * h;
+        const by1 = plus ? y + rnd(seed * 3 + i) * h * 0.35 : y + h * 0.65 + rnd(seed * 3 + i) * h * 0.35;
+        const yy = by0 + (by1 - by0) * split + Math.sin(t * 5 + i) * 12 * jitter;
+        const xx = bx + Math.cos(t * 4 + i * 1.7) * 14 * jitter;
+        return (
+          <div key={i} style={{ position: "absolute", left: xx - 34, top: yy - 34, width: 68, height: 68, borderRadius: 34, background: plus ? "#FF6B6B" : "#3FA9FF", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT, fontWeight: 900, fontSize: 56, color: "#FFFFFF", boxShadow: `0 0 24px ${plus ? "#FF6B6B" : "#3FA9FF"}88`, lineHeight: 1 }}>{plus ? "+" : "−"}</div>
+        );
+      })}
+    </>
+  );
+};
+
+// ---------- Tree: a simple tree standing on `base`. `split` 0..1 cracks the trunk open; `steam` 0..1 puffs vapour out. ----------
+export const Tree: React.FC<{ x: number; base: number; s?: number; split?: number; steam?: number; color?: string }> = ({ x, base, s = 1, split = 0, steam = 0, color = "#2FA35A" }) => {
+  const t = useT();
+  const g = split * 22;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <g transform={`translate(${x} ${base}) scale(${s})`}>
+        <g transform={`translate(${-g} 0) rotate(${-split * 8} 0 0)`}>
+          <path d="M -40 0 L -26 -300 L 0 -300 L 0 0 Z" fill="#7A4A2A" />
+          <ellipse cx={-70} cy={-360} rx={130} ry={120} fill={color} />
+        </g>
+        <g transform={`translate(${g} 0) rotate(${split * 8} 0 0)`}>
+          <path d="M 0 0 L 0 -300 L 26 -300 L 40 0 Z" fill="#6A3E22" />
+          <ellipse cx={70} cy={-360} rx={130} ry={120} fill={color} opacity={0.92} />
+        </g>
+        <ellipse cx={0} cy={-450} rx={120} ry={100} fill={color} transform={`translate(0 ${-split * 30})`} />
+        {split > 0 && <path d="M 0 -300 L -10 -220 L 8 -150 L -6 -70 L 0 0" stroke="#FFD60A" strokeWidth={10} fill="none" opacity={Math.min(1, split * 2)} />}
+        {steam > 0 && Array.from({ length: 6 }, (_, i) => {
+          const k = ((t * 0.9 + i / 6) % 1);
+          return <circle key={i} cx={Math.sin(i * 2 + t) * 40} cy={-150 - k * 380} r={30 + k * 50} fill="#FFFFFF" opacity={steam * (1 - k) * 0.7} />;
+        })}
+      </g>
+    </svg>
+  );
+};
+
+// ---------- Fulgurite: cross-section of sand with a branching glass tube growing down from (x,top). `grow` 0..1, `glow` 0..1 (hot). ----------
+export const Fulgurite: React.FC<{ x: number; top: number; depth?: number; grow?: number; glow?: number; sand?: string; seed?: number }> = ({ x, top, depth = 520, grow = 1, glow = 0, sand = "#E9C27A", seed = 4 }) => {
+  const segs = 8;
+  const pts: [number, number][] = Array.from({ length: segs + 1 }, (_, i) => [x + (i && i < segs ? (rnd(seed + i) - 0.5) * 70 : 0), top + (depth * i) / segs]);
+  const n = Math.max(2, Math.ceil(grow * (segs + 1)));
+  const d = pts.slice(0, n).map((p, i) => `${i ? "L" : "M"} ${p[0]} ${p[1]}`).join(" ");
+  const br = [3, 5].filter((k) => k < n).map((k, j) => `M ${pts[k][0]} ${pts[k][1]} q ${j ? 60 : -60} 40 ${j ? 110 : -110} 120`).join(" ");
+  const hot = `rgba(255,${Math.round(140 + 60 * (1 - glow))},60,${0.3 + glow * 0.6})`;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <defs><linearGradient id={`fg${seed}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={sand} /><stop offset="100%" stopColor="#B88A45" /></linearGradient></defs>
+      <path d={`M 0 ${top} Q 270 ${top - 40} 540 ${top} T 1080 ${top} L 1080 1920 L 0 1920 Z`} fill={`url(#fg${seed})`} />
+      {Array.from({ length: 40 }, (_, i) => <circle key={i} cx={rnd(seed * 9 + i) * 1080} cy={top + 30 + rnd(seed * 5 + i) * 700} r={4 + rnd(i) * 5} fill="#A8793A" opacity={0.5} />)}
+      {glow > 0 && <path d={d + " " + br} stroke={hot} strokeWidth={70} fill="none" strokeLinecap="round" strokeLinejoin="round" />}
+      <path d={d + " " + br} stroke="#3B3F46" strokeWidth={34} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={d + " " + br} stroke="#9FB4C8" strokeWidth={12} fill="none" strokeLinecap="round" strokeLinejoin="round" opacity={0.9} />
+    </svg>
+  );
+};

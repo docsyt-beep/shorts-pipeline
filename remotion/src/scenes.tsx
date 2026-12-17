@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, interpolate } from "remotion";
 import { clamp, Dust, EASE_IN, EASE_POP, EASE_SOFT, GlowSun, Pill, prog, STD, Title, useT } from "./fx";
 import { Sid } from "./Sid";
-import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Arrow, Astronaut, BlackHole, Brain, Flash, PeopleRow, Sleeper, Debris, Ocean, Ship, Plane, Hurricane, MapShape, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform, BodyOutline, GoldBar, Coin, DigitalScale, MoonGlobe, OrbitView, TideBulge, Birds, ParticleWave, Speaker, Burst, GasRipples, Notes, EarthCut, SunOrbit, DayClock, Seafloor, DepthRuler, Fish, PlasticBag } from "./kit";
+import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Arrow, Astronaut, BlackHole, Brain, Flash, PeopleRow, Sleeper, Debris, Ocean, Ship, Plane, Hurricane, MapShape, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform, BodyOutline, GoldBar, Coin, DigitalScale, MoonGlobe, OrbitView, TideBulge, Birds, ParticleWave, Speaker, Burst, GasRipples, Notes, EarthCut, SunOrbit, DayClock, Seafloor, DepthRuler, Fish, PlasticBag, StormCloud, Bolt, Charges, Tree, Fulgurite } from "./kit";
 import { FONT, HIGHLIGHT } from "./theme";
 
 export type SceneProps = { dur: number; accent: string; talking: [number, number][] };
@@ -2518,7 +2518,216 @@ const DpBag: React.FC<SceneProps> = ({ dur, talking }) => {
   );
 };
 
+// ================= Short 015: bijli sooraj se 5 guna garam =================
+const NIGHT_TOP = "#141A33", NIGHT_BOT = "#05070F", GROUND = 1290;
+const Ground: React.FC<{ color?: string }> = ({ color = "#1B2A22" }) => <div style={{ position: "absolute", left: 0, right: 0, top: GROUND, bottom: 0, background: color }} />;
+const Shake: React.FC<{ at: number[]; children: React.ReactNode }> = ({ at, children }) => {
+  const t = useT();
+  const k = at.some((a) => t > a && t < a + 0.35) ? Math.sin(t * 90) * 12 : 0;
+  return <AbsoluteFill style={{ transform: `translate(${k}px, ${k * 0.5}px)` }}>{children}</AbsoluteFill>;
+};
+const BigNum: React.FC<{ x: number; y: number; to: number; start: number; dur?: number; suffix?: string; size?: number; color?: string }> = ({ x, y, to, start, dur = 1, suffix = "", size = 110, color = HIGHLIGHT }) => {
+  const t = useT();
+  if (t < start) return null;
+  const v = Math.round((to * prog(t, start, dur, EASE_SOFT)) / 100) * 100;
+  return <div style={{ position: "absolute", left: x - 300, width: 600, top: y, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: size, color, textShadow: "0 0 30px #000, 0 8px 0 rgba(0,0,0,0.4)" }}>{v.toLocaleString("en-US")}{suffix}</div>;
+};
+
+// Hook: a bolt cracks down at frame 1; sun-vs-bijli bars shoot up (5x).
+const BjHook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const cam = interpolate(t, [0, 3], [1.12, 1], { ...clamp, easing: EASE_SOFT });
+  return (
+    <Shake at={[0.05, 1.5]}>
+      <AbsoluteFill style={{ transform: `scale(${cam})` }}>
+        <Sky top={NIGHT_TOP} bottom={NIGHT_BOT} />
+        <StormCloud id="bh" y={470} glow={t < 0.6 || (t > 1.5 && t < 2) ? 0.8 : 0.15} />
+        <Ground />
+        <Bolt x1={260} y1={450} x2={240} y2={GROUND} at={0} seed={3} hold />
+        <Bolt x1={700} y1={450} x2={760} y2={GROUND - 200} at={1.5} seed={8} width={9} />
+      </AbsoluteFill>
+      <Flash at={[0, 1.5]} strength={0.45} />
+      <CompareBars x={430} y={1180} h={560} bw={130} gap={50} items={[{ label: "SOORAJ", value: 0.2, color: "#FF9F0A", at: 0.3 }, { label: "BIJLI", value: 1, color: "#FFE45C", at: 0.7 }]} />
+      <Badge x={680} y={560} text="5x" color="#FF6B6B" at={1.1} r={80} textScale={0.55} />
+      <Title words={["SOORAJ", "SE"]} y={110} size={96} start={0} />
+      <Title words={["5", "GUNA", "GARAM!"]} y={225} size={110} highlight={[0, 1]} start={0.08} />
+      <Sid x={870} y={1195} size={170} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.8, pose: "think", face: "think" }]} />
+    </Shake>
+  );
+};
+
+// Inside the storm cloud: + and − charges jostle; "2 THEORIES" badge pops.
+const BjTheory: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const at2 = Math.min(1.8, total * 0.5);
+  const z = interpolate(t, [0, total], [1, 1.12], clamp);
+  return (
+    <AbsoluteFill>
+      <Sky top={NIGHT_TOP} bottom={NIGHT_BOT} />
+      <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "460px 760px" }}>
+        <StormCloud id="bt" y={1050} h={300} glow={0.25 + 0.15 * Math.sin(t * 7)} />
+      </AbsoluteFill>
+      <Charges x={110} y={480} w={620} h={520} n={18} seed={7} />
+      <Title words={["CHARGE"]} y={120} size={118} highlight={[0]} start={0} />
+      <Title words={["KAISE", "JAMTA?"]} y={250} size={96} start={0.15} />
+      <Badge x={430} y={1150} text="2 THEORIES" color={HIGHLIGHT} at={at2} r={130} textScale={0.32} />
+      <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "lookUp", face: "think" }, { at: at2, pose: "pointLeft", face: "smile" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Theory 1: hail and drops collide, charges separate, then DHADAAM — a bolt.
+const BjCollide: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const hit = Math.max(1.6, total * 0.68);
+  const split = prog(t, 0.8, Math.max(0.6, hit - 1), EASE_SOFT);
+  return (
+    <Shake at={[hit]}>
+      <Sky top={NIGHT_TOP} bottom={NIGHT_BOT} />
+      <StormCloud id="bc" y={1000} h={280} glow={t > hit && t < hit + 0.6 ? 0.9 : 0.2} />
+      {Array.from({ length: 8 }, (_, i) => {
+        const ph = (t * 1.3 + i * 0.37) % 1;
+        const ice = i % 2 === 0;
+        const x = 140 + (i % 4) * 160 + Math.sin(t * 3 + i) * 40;
+        const y = ice ? 900 - ph * 420 : 480 + ph * 420;
+        return <div key={i} style={{ position: "absolute", left: x - 26, top: y - 26, width: 52, height: 52, borderRadius: ice ? 12 : 26, background: ice ? "#DFF3FF" : "#3FA9FF", transform: `rotate(${t * 120 + i * 40}deg)`, opacity: 0.9 }} />;
+      })}
+      <Charges x={110} y={470} w={620} h={480} n={14} split={split} seed={9} jitter={1 - split * 0.6} />
+      <Bolt x1={420} y1={1000} x2={400} y2={1290} at={hit} seed={12} width={16} hold />
+      <Flash at={[hit]} strength={0.6} />
+      <Title words={["TAKKAR!"]} y={120} size={118} highlight={[0]} start={0} />
+      {t > hit - 0.1 && <Title words={["DHADAAM!"]} y={250} size={120} color={HIGHLIGHT} start={hit - 0.1} />}
+      <Pill text="OLE + BOONDEIN" x={80} y={1110} color="#7CF3FF" start={0.4} />
+      <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: hit, pose: "shock", face: "shock" }]} />
+    </Shake>
+  );
+};
+
+// Temperature: thermometer shoots past the sun mark; 28,000 °C counter.
+const BjTemp: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const fill = prog(t, 0.2, Math.min(1.6, total * 0.45), EASE_SOFT);
+  const at2 = Math.min(2.4, total * 0.6);
+  return (
+    <AbsoluteFill>
+      <Sky top="#2A0F1A" bottom="#0A0306" />
+      <Bolt x1={160} y1={0} x2={190} y2={1290} at={0} seed={21} width={10} hold />
+      <GlowSun x={700} y={560} r={70 + 6 * Math.sin(t * 3)} />
+      <Thermometer x={430} y={1140} h={720} value={fill} mark={0.2} markText="SOORAJ" color="#FFE45C" />
+      <BigNum x={540} y={240} to={28000} start={0.2} dur={Math.min(1.6, total * 0.45)} suffix="°C" size={120} />
+      <Title words={["HAWA", "KA", "TEMP"]} y={110} size={90} start={0} />
+      <Pill text="5x SOORAJ SE!" x={90} y={1200} color="#FF6B6B" start={at2} />
+      <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: at2, pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Re-hook: camera drifts over night dunes; a pulsing "?" where a bolt will land.
+const BjRehook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const z = interpolate(t, [0, 2.6], [1, 1.25], { ...clamp, easing: EASE_SOFT });
+  return (
+    <AbsoluteFill>
+      <Sky top={NIGHT_TOP} bottom={NIGHT_BOT} />
+      <Stars seed={151} drift={5} />
+      <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "460px 1000px" }}>
+        <Fulgurite x={460} top={1000} grow={0} seed={4} />
+      </AbsoluteFill>
+      <Bolt x1={480} y1={0} x2={460} y2={1000} at={1.1} seed={31} width={8} />
+      <Flash at={[1.1]} strength={0.3} />
+      <Badge x={460} y={800} text="?" color={HIGHLIGHT} at={0.2} r={95 + 8 * Math.sin(t * 6)} textScale={1} />
+      <Title words={["PAR", "RUKO!"]} y={120} size={110} highlight={[1]} start={0} />
+      <Title words={["ZAMEEN", "PAR..."]} y={250} size={96} start={0.2} />
+      <Sid x={870} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "wave", face: "laugh" }, { at: 1.1, pose: "pointLeft", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Thunder: the hot channel pushes air out as rings; BOOM badge.
+const BjThunder: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const at2 = Math.min(2, total * 0.55);
+  return (
+    <Shake at={[at2]}>
+      <Sky top="#101830" bottom={NIGHT_BOT} />
+      <StormCloud id="bth" y={330} glow={0.5} />
+      <Ground />
+      <Bolt x1={440} y1={330} x2={430} y2={GROUND} at={0} seed={41} width={14} hold />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        {Array.from({ length: 5 }, (_, i) => {
+          const k = ((t * 0.8 + i / 5) % 1);
+          return <ellipse key={i} cx={435} cy={820} rx={30 + k * 380} ry={60 + k * 520} fill="none" stroke="#9FD4FF" strokeWidth={10} opacity={(1 - k) * 0.8} />;
+        })}
+      </svg>
+      <Badge x={640} y={1080} text="BOOM!" color="#FF6B6B" at={at2} r={105} textScale={0.42} />
+      <Title words={["HAWA", "PHAILI"]} y={110} size={100} start={0} />
+      {t > at2 - 0.2 && <Title words={["=", "GARAJ!"]} y={235} size={116} highlight={[1]} start={at2 - 0.2} />}
+      <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: at2, pose: "shock", face: "laugh" }]} />
+    </Shake>
+  );
+};
+
+// Tree: bolt hits, sap turns to steam, trunk cracks open.
+const BjTree: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const hit = Math.min(0.9, total * 0.25);
+  const steam = prog(t, hit, 0.6);
+  const split = prog(t, hit + Math.min(1.2, total * 0.3), 0.5, EASE_POP);
+  return (
+    <Shake at={[hit]}>
+      <Sky top="#18223F" bottom={NIGHT_BOT} />
+      <StormCloud id="btr" y={380} glow={0.3} />
+      <Ground color="#20331F" />
+      <Tree x={430} base={GROUND} s={1.25} split={split} steam={steam} />
+      <Bolt x1={420} y1={380} x2={430} y2={GROUND - 520} at={hit} seed={51} width={14} />
+      <Flash at={[hit]} strength={0.5} />
+      <Pill text="PAANI → BHAAP" x={80} y={600} color="#7CF3FF" start={hit + 0.3} />
+      <Title words={["PED"]} y={110} size={110} start={0} />
+      {t > hit + 0.9 && <Title words={["PHAT", "SAKTA!"]} y={235} size={110} highlight={[0]} start={hit + 0.9} />}
+      <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "think" }, { at: hit + 0.9, pose: "shock", face: "shock" }]} />
+    </Shake>
+  );
+};
+
+// Payoff: bolt hits sand; a glowing glass tube grows down and cools — FULGURITE.
+const BjGlass: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const hit = 0.4;
+  const grow = prog(t, hit, 1.2, EASE_SOFT);
+  const glow = 1 - prog(t, hit + 1.4, 1.4, EASE_SOFT);
+  const at2 = Math.min(3, total * 0.6);
+  return (
+    <Shake at={[hit]}>
+      <Sky top={NIGHT_TOP} bottom={NIGHT_BOT} />
+      <Stars seed={161} drift={4} />
+      <Fulgurite x={430} top={700} depth={560} grow={grow} glow={glow} seed={4} />
+      <Bolt x1={440} y1={0} x2={430} y2={700} at={hit} seed={61} width={14} />
+      <Flash at={[hit]} strength={0.5} />
+      <Pill text="RET → KAANCH" x={500} y={760} color="#FF9F0A" start={hit + 0.6} from="right" />
+      <Pill text="FULGURITE!" x={60} y={470} color={HIGHLIGHT} start={at2} />
+      <Title words={["RET", "BANI"]} y={110} size={104} start={0} />
+      <Title words={["KAANCH!"]} y={235} size={124} highlight={[0]} start={hit + 0.4} />
+      <Sid x={870} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "think", face: "think" }, { at: hit + 0.3, pose: "shock", face: "shock" }, { at: at2, pose: "cheer", face: "laugh" }]} />
+    </Shake>
+  );
+};
+
 export const SCENES: Record<string, React.FC<SceneProps>> = {
+  bjHook: BjHook,
+  bjTheory: BjTheory,
+  bjCollide: BjCollide,
+  bjTemp: BjTemp,
+  bjRehook: BjRehook,
+  bjThunder: BjThunder,
+  bjTree: BjTree,
+  bjGlass: BjGlass,
+  outro015: makeChoiceOutro(["Microwave kaise?", "Pyaaz se aansu kyun?"], [1.0, 3.6]),
   vnHook: VnHook,
   vnSpin: VnSpin,
   vnOrbit: VnOrbit,
