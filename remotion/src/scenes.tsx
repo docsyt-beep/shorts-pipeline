@@ -2519,7 +2519,7 @@ const DpBag: React.FC<SceneProps> = ({ dur, talking }) => {
 };
 
 // ================= Short 015: bijli sooraj se 5 guna garam =================
-const NIGHT_TOP = "#141A33", NIGHT_BOT = "#05070F", GROUND = 1290;
+const BJ_TOP = "#141A33", BJ_BOT = "#05070F", GROUND = 1290;
 const Ground: React.FC<{ color?: string }> = ({ color = "#1B2A22" }) => <div style={{ position: "absolute", left: 0, right: 0, top: GROUND, bottom: 0, background: color }} />;
 const Shake: React.FC<{ at: number[]; children: React.ReactNode }> = ({ at, children }) => {
   const t = useT();
@@ -2540,7 +2540,7 @@ const BjHook: React.FC<SceneProps> = ({ talking }) => {
   return (
     <Shake at={[0.05, 1.5]}>
       <AbsoluteFill style={{ transform: `scale(${cam})` }}>
-        <Sky top={NIGHT_TOP} bottom={NIGHT_BOT} />
+        <Sky top={BJ_TOP} bottom={BJ_BOT} />
         <StormCloud id="bh" y={470} glow={t < 0.6 || (t > 1.5 && t < 2) ? 0.8 : 0.15} />
         <Ground />
         <Bolt x1={260} y1={450} x2={240} y2={GROUND} at={0} seed={3} hold />
@@ -2564,7 +2564,7 @@ const BjTheory: React.FC<SceneProps> = ({ dur, talking }) => {
   const z = interpolate(t, [0, total], [1, 1.12], clamp);
   return (
     <AbsoluteFill>
-      <Sky top={NIGHT_TOP} bottom={NIGHT_BOT} />
+      <Sky top={BJ_TOP} bottom={BJ_BOT} />
       <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "460px 760px" }}>
         <StormCloud id="bt" y={1050} h={300} glow={0.25 + 0.15 * Math.sin(t * 7)} />
       </AbsoluteFill>
@@ -2585,7 +2585,7 @@ const BjCollide: React.FC<SceneProps> = ({ dur, talking }) => {
   const split = prog(t, 0.8, Math.max(0.6, hit - 1), EASE_SOFT);
   return (
     <Shake at={[hit]}>
-      <Sky top={NIGHT_TOP} bottom={NIGHT_BOT} />
+      <Sky top={BJ_TOP} bottom={BJ_BOT} />
       <StormCloud id="bc" y={1000} h={280} glow={t > hit && t < hit + 0.6 ? 0.9 : 0.2} />
       {Array.from({ length: 8 }, (_, i) => {
         const ph = (t * 1.3 + i * 0.37) % 1;
@@ -2631,7 +2631,7 @@ const BjRehook: React.FC<SceneProps> = ({ talking }) => {
   const z = interpolate(t, [0, 2.6], [1, 1.25], { ...clamp, easing: EASE_SOFT });
   return (
     <AbsoluteFill>
-      <Sky top={NIGHT_TOP} bottom={NIGHT_BOT} />
+      <Sky top={BJ_TOP} bottom={BJ_BOT} />
       <Stars seed={151} drift={5} />
       <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "460px 1000px" }}>
         <Fulgurite x={460} top={1000} grow={0} seed={4} />
@@ -2653,7 +2653,7 @@ const BjThunder: React.FC<SceneProps> = ({ dur, talking }) => {
   const at2 = Math.min(2, total * 0.55);
   return (
     <Shake at={[at2]}>
-      <Sky top="#101830" bottom={NIGHT_BOT} />
+      <Sky top="#101830" bottom={BJ_BOT} />
       <StormCloud id="bth" y={330} glow={0.5} />
       <Ground />
       <Bolt x1={440} y1={330} x2={430} y2={GROUND} at={0} seed={41} width={14} hold />
@@ -2680,7 +2680,7 @@ const BjTree: React.FC<SceneProps> = ({ dur, talking }) => {
   const split = prog(t, hit + Math.min(1.2, total * 0.3), 0.5, EASE_POP);
   return (
     <Shake at={[hit]}>
-      <Sky top="#18223F" bottom={NIGHT_BOT} />
+      <Sky top="#18223F" bottom={BJ_BOT} />
       <StormCloud id="btr" y={380} glow={0.3} />
       <Ground color="#20331F" />
       <Tree x={430} base={GROUND} s={1.25} split={split} steam={steam} />
@@ -2704,7 +2704,7 @@ const BjGlass: React.FC<SceneProps> = ({ dur, talking }) => {
   const at2 = Math.min(3, total * 0.6);
   return (
     <Shake at={[hit]}>
-      <Sky top={NIGHT_TOP} bottom={NIGHT_BOT} />
+      <Sky top={BJ_TOP} bottom={BJ_BOT} />
       <Stars seed={161} drift={4} />
       <Fulgurite x={430} top={700} depth={560} grow={grow} glow={glow} seed={4} />
       <Bolt x1={440} y1={0} x2={430} y2={700} at={hit} seed={61} width={14} />
