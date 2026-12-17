@@ -24,3 +24,8 @@
 - All round-1 fixes confirmed: titles clear of the "SID EXPLAINS" label, "2 THEORIES" inside its badge, hail readable, bolts start below titles in scenes 3–4, BOOM badge big and readable, pill clear of the tree, Sid clear of the right zone.
 - Minor, left as is: in scene 5 the bolt passes behind "= GARAJ!" (title stays on top and readable).
 - Review passed. No further re-render.
+
+## Round 3 (run 49983878129) — owner asked for new closing choices; voice re-made, checked by Claude itself
+- New last line: "1) Ek chammach jo pahaad se bhaari? Ya 2) Saturn paani mein tairega?" (next two queue topics 016/017). Whisper now hears "number ek / number do" correctly.
+- qc.json passed (36.4 s). New voice: scene 2 at 0.69 (owner asked to listen), others 0.78–0.95.
+- Minor, left as is (no time before 12 pm): end card 1 text "Chammach pahaad jaisa?" touches the card's right edge.
