@@ -20,7 +20,7 @@ Full 60-idea calendar: the owner's "Hinglish Curiosity Shorts – Channel Plan" 
 | 013 | 2026-12-16 | Ek planet jahaan din saal se bhi lamba hai! | space | published (youtu.be/DRpG8rTsRHY, 12 pm 16 Dec + Instagram scheduled) |
 | 014 | 2026-12-16 | Samundar ki sabse gehri jagah mein kya hai? | geography | published (youtu.be/A-r9QrQrirY, 6 pm 16 Dec + Instagram scheduled) |
 | 015 | 2026-12-17 | Bijli sooraj se 5 guna garam kaise? | how | made (Short A, 12 pm; end changed on owner request) |
-| 016 | 2026-12-17 | Ek chammach jo pahaad se bhi bhaari! (neutron star) | space | todo (Short B, 6 pm) |
+| 016 | 2026-12-17 | Cheeni jitna tukda, pahaad jitna bhaari! (neutron star) | space | todo (Short B, 6 pm) |
 | 017 | 2026-12-18 | Itna bada planet paani mein tair jaayega! (Saturn) | space | todo |
 | 018 | 2026-12-18 | Ek jaanwar jiske 3 dil aur neela khoon! (octopus) | body | todo |
 | 019 | 2026-12-19 | Agar sooraj gaayab ho jaaye toh 8 minute tak pata nahi chalega! | space | todo |

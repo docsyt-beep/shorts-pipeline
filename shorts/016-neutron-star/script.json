@@ -1,0 +1,68 @@
+{
+  "id": "016-neutron-star",
+  "title": "Cheeni jitna tukda, pahaad jitna bhaari kaise? 🌟 #shorts",
+  "category": "space",
+  "description": "Space mein ek aisi cheez hai jiska cheeni-cube jitna tukda Earth par ek arab ton ka hoga! Ek vishaal taara, supernova dhamaka, aur bacha hua neutron star: shehar jitna chhota, sooraj se bhaari, aur minute mein 43,000 baar ghoomta. 40 second mein.\n\n#neutronstar #space #supernova #science #hinglish",
+  "tags": [
+    "neutron star hindi",
+    "neutron star kya hai",
+    "supernova hindi",
+    "pulsar hindi",
+    "space facts hinglish",
+    "science shorts hindi",
+    "heaviest thing in universe"
+  ],
+  "sources": [
+    "Neutron stars form when a star of roughly 7 to 19 times the Sun's mass runs out of fuel: its core collapses and the outer layers blow off in a supernova - NASA Science, 'Neutron Stars Are Weird!' (science.nasa.gov/universe/neutron-stars-are-weird)",
+    "Neutron stars squeeze up to two solar masses into a city-size volume - NASA Science, 'Neutron Stars Are Weird!'",
+    "The fastest known pulsar, PSR J1748-2446ad, spins 43,000 times every minute - NASA Science, 'Neutron Stars Are Weird!'",
+    "One sugar cube of neutron star material would weigh about 1 trillion kg (1 billion tons) on Earth, about as much as a mountain - NASA Science, 'Neutron Stars Are Weird!'"
+  ],
+  "scenes": [
+    {
+      "visual": "nsHook",
+      "tts": "चीनी के क्यूब जितना टुकड़ा, पर वज़न एक पहाड़ जितना! कैसे?",
+      "caption": "Cheeni ke CUBE jitna tukda, par wazan ek PAHAAD jitna! Kaise?"
+    },
+    {
+      "visual": "nsStar",
+      "tts": "कहानी शुरू होती है एक विशाल तारे से, सूरज से कई गुना भारी।",
+      "caption": "Kahani shuru hoti hai ek VISHAAL taare se, sooraj se kai guna bhaari."
+    },
+    {
+      "visual": "nsCollapse",
+      "tts": "उसका फ़्यूल ख़त्म! तारे का कोर अंदर धँस जाता है।",
+      "caption": "Uska FUEL khatam! Taare ka CORE andar dhas jaata hai."
+    },
+    {
+      "visual": "nsNova",
+      "tts": "और बाहर की परतें उड़ जाती हैं, सुपरनोवा धमाके में!",
+      "caption": "Aur bahar ki parten ud jaati hain, SUPERNOVA dhamaake mein!"
+    },
+    {
+      "visual": "nsRehook",
+      "tts": "पर रुको! असली कमाल तो बचा हुआ कोर है।",
+      "caption": "Par ruko! ASLI kamaal toh bacha hua core hai."
+    },
+    {
+      "visual": "nsSize",
+      "tts": "नाम: न्यूट्रॉन स्टार। सूरज से दो गुना तक भारी, पर बस एक शहर जितना!",
+      "caption": "Naam: NEUTRON STAR. Sooraj se 2 guna tak bhaari, par bas ek SHEHAR jitna!"
+    },
+    {
+      "visual": "nsSpin",
+      "tts": "और सबसे तेज़ वाला, एक मिनट में तैंतालीस हज़ार बार घूमता है!",
+      "caption": "Aur sabse tez wala, ek minute mein 43,000 baar GHOOMTA hai!"
+    },
+    {
+      "visual": "nsCube",
+      "tts": "इतना ठूँसा हुआ, कि चीनी के क्यूब जितना टुकड़ा, धरती पर एक अरब टन का! एक पहाड़ जितना!",
+      "caption": "Itna thoosa hua, ki cheeni-cube jitna tukda, Earth par 1 ARAB TON ka! Ek PAHAAD jitna!"
+    },
+    {
+      "visual": "outro016",
+      "tts": "अगला शॉर्ट: नंबर एक, सैटर्न पानी में तैरेगा? या नंबर दो, तीन दिल वाला जानवर? कमेंट में एक या दो!",
+      "caption": "Agla Short: 1) SATURN paani mein tairega? Ya 2) 3 DIL wala jaanwar? Comment mein 1 ya 2!"
+    }
+  ]
+}

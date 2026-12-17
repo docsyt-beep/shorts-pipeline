@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, interpolate } from "remotion";
 import { clamp, Dust, EASE_IN, EASE_POP, EASE_SOFT, GlowSun, Pill, prog, STD, Title, useT } from "./fx";
 import { Sid } from "./Sid";
-import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Arrow, Astronaut, BlackHole, Brain, Flash, PeopleRow, Sleeper, Debris, Ocean, Ship, Plane, Hurricane, MapShape, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform, BodyOutline, GoldBar, Coin, DigitalScale, MoonGlobe, OrbitView, TideBulge, Birds, ParticleWave, Speaker, Burst, GasRipples, Notes, EarthCut, SunOrbit, DayClock, Seafloor, DepthRuler, Fish, PlasticBag, StormCloud, Bolt, Charges, Tree, Fulgurite } from "./kit";
+import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Arrow, Astronaut, BlackHole, Brain, Flash, PeopleRow, Sleeper, Debris, Ocean, Ship, Plane, Hurricane, MapShape, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform, BodyOutline, GoldBar, Coin, DigitalScale, MoonGlobe, OrbitView, TideBulge, Birds, ParticleWave, Speaker, Burst, GasRipples, Notes, EarthCut, SunOrbit, DayClock, Seafloor, DepthRuler, Fish, PlasticBag, StormCloud, Bolt, Charges, Tree, Fulgurite, Pulsar, SugarCube, Skyline } from "./kit";
 import { FONT, HIGHLIGHT } from "./theme";
 
 export type SceneProps = { dur: number; accent: string; talking: [number, number][] };
@@ -2718,7 +2718,190 @@ const BjGlass: React.FC<SceneProps> = ({ dur, talking }) => {
   );
 };
 
+// ================= Short 016: neutron star — cheeni-cube jitna tukda, pahaad jitna bhaari =================
+const NS_TOP = "#0B1030", NS_BOT = "#02030A";
+
+// Hook: a glowing cube slams onto a scale next to a mountain; the scale goes crazy.
+const NsHook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const land = 0.35;
+  const y = interpolate(t, [0, land], [300, 900], { ...clamp, easing: EASE_IN });
+  const cam = interpolate(t, [0, 3], [1.1, 1], { ...clamp, easing: EASE_SOFT });
+  return (
+    <Shake at={[land]}>
+      <AbsoluteFill style={{ transform: `scale(${cam})` }}>
+        <Sky top={NS_TOP} bottom={NS_BOT} />
+        <Stars seed={171} drift={6} />
+        <Mountain x={640} base={1250} w={420} h={560} grow={prog(t, 0.6, 0.8, EASE_POP)} flag={false} />
+        <DigitalScale x={260} y={1000} w={340} text="1 ARAB TON" at={3.5} />
+        <SugarCube x={260} y={y} s={1.1} glow={0.6 + 0.4 * Math.sin(t * 8)} />
+      </AbsoluteFill>
+      <Flash at={[land]} color="#9FD8FF" strength={0.35} />
+      <Badge x={460} y={760} text="=" color="#FF6B6B" at={1} r={70} textScale={0.9} />
+      <Title words={["CHEENI", "JITNA"]} y={140} size={100} start={0} />
+      <Title words={["PAHAAD", "JITNA", "BHAARI!"]} y={260} size={92} highlight={[0, 2]} start={0.08} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.8, pose: "pointLeft", face: "think" }]} />
+    </Shake>
+  );
+};
+
+// A giant star swells beside our tiny sun.
+const NsStar: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const r = interpolate(t, [0, 1.2], [90, 230], { ...clamp, easing: EASE_POP }) + 8 * Math.sin(t * 4);
+  return (
+    <AbsoluteFill>
+      <Sky top={NS_TOP} bottom={NS_BOT} />
+      <Stars seed={172} drift={8} />
+      <GlowSun x={420} y={760} r={r} core="#FFE2B0" halo="#FF6B3D" rays={false} />
+      <GlowSun x={800} y={520} r={30} />
+      <Pill text="SOORAJ" x={700} y={580} color="#FFD60A" start={Math.min(1.2, total * 0.35)} from="right" />
+      <Dust count={20} seed={173} color="#FFB38A" />
+      <Title words={["VISHAAL"]} y={140} size={118} highlight={[0]} start={0} />
+      <Title words={["TAARA"]} y={265} size={104} start={0.15} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "lookUp", face: "smile" }, { at: Math.min(1.4, total * 0.4), pose: "pointLeft", face: "smile" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Fuel runs out: the star collapses inward, arrows squeezing the core.
+const NsCollapse: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const k = prog(t, 0.6, Math.max(1, total * 0.55), EASE_SOFT);
+  const r = 230 - 180 * k;
+  return (
+    <AbsoluteFill>
+      <Sky top={NS_TOP} bottom={NS_BOT} />
+      <Stars seed={174} drift={4} />
+      <GlowSun x={420} y={760} r={r} core="#FFF2D6" halo={mix("#FF6B3D", "#9FD8FF", k)} rays={false} />
+      {[[0, -1], [1, 0], [0, 1], [-1, 0]].map(([dx, dy], i) => (
+        <Arrow key={i} x1={420 + dx * 380} y1={760 + dy * 380} x2={420 + dx * (r + 40)} y2={760 + dy * (r + 40)} start={0.4 + i * 0.1} color="#FF6B6B" width={14} />
+      ))}
+      <Pill text="FUEL KHATAM" x={80} y={1150} color="#FF6B6B" start={0.2} />
+      <Title words={["CORE", "ANDAR"]} y={140} size={110} start={0} />
+      <Title words={["DHAS", "GAYA!"]} y={265} size={110} highlight={[0]} start={0.3} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "think" }, { at: Math.min(2, total * 0.6), pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Supernova: the outer layers blast away; a tiny bright core is left.
+const NsNova: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  return (
+    <Shake at={[0.15]}>
+      <Sky top="#1A0B26" bottom={NS_BOT} />
+      <Stars seed={175} drift={4} />
+      <Burst x={420} y={760} r={460} at={0.1} dur={2.2} shards={18} />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        {[0, 1, 2].map((i) => {
+          const k = Math.max(0, Math.min(1, (t - 0.1 - i * 0.25) / 1.6));
+          return k > 0 ? <circle key={i} cx={420} cy={760} r={60 + k * 520} fill="none" stroke={i === 1 ? "#FF6B3D" : "#FFD86B"} strokeWidth={18 * (1 - k) + 2} opacity={1 - k} /> : null;
+        })}
+      </svg>
+      <Pulsar id="nn" x={420} y={760} r={26} beams={0} />
+      <Flash at={[0.1]} color="#FFE9C2" strength={0.7} />
+      <Title words={["SUPERNOVA!"]} y={140} size={120} highlight={[0]} start={0.15} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.6, pose: "cheer", face: "laugh" }]} />
+    </Shake>
+  );
+};
+
+// Re-hook: camera pushes in on the leftover core; pulsing "?".
+const NsRehook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const z = interpolate(t, [0, 2.6], [1, 1.5], { ...clamp, easing: EASE_SOFT });
+  return (
+    <AbsoluteFill>
+      <Sky top={NS_TOP} bottom={NS_BOT} />
+      <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "420px 760px" }}>
+        <Stars seed={176} drift={3} />
+        <Pulsar id="nr" x={420} y={760} r={34} beams={0.5} spin={0.3} />
+      </AbsoluteFill>
+      <Badge x={640} y={1000} text="?" color={HIGHLIGHT} at={0.2} r={95 + 8 * Math.sin(t * 6)} textScale={1} />
+      <Title words={["PAR", "RUKO!"]} y={140} size={110} highlight={[1]} start={0} />
+      <Title words={["ASLI", "KAMAAL..."]} y={265} size={96} start={0.2} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "wave", face: "laugh" }, { at: 1.1, pose: "pointLeft", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Neutron star sits over a city skyline: city-size, up to 2x the sun's mass.
+const NsSize: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const at2 = Math.min(2, total * 0.5);
+  return (
+    <AbsoluteFill>
+      <Sky top={NS_TOP} bottom={NS_BOT} />
+      <Stars seed={177} drift={5} />
+      <Pulsar id="ns" x={430} y={640} r={130 * prog(t, 0, 0.6, EASE_POP)} beams={0} />
+      <Skyline x={60} base={1250} w={700} h={330} rise={prog(t, 0.4, 0.8, EASE_POP)} />
+      <Arrow x1={290} y1={830} x2={570} y2={830} start={0.7} color="#7CF3FF" width={10} />
+      <Pill text="SHEHAR JITNA" x={90} y={460} color="#7CF3FF" start={0.8} />
+      <Pill text="2x SOORAJ TAK BHAARI" x={70} y={1120} color={HIGHLIGHT} start={at2} />
+      <Title words={["NEUTRON"]} y={140} size={116} highlight={[0]} start={0} />
+      <Title words={["STAR"]} y={265} size={110} start={0.15} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: at2, pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Spin: beams sweep faster and faster; counter to 43,000 per minute.
+const NsSpin: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const spin = 0.3 + 2.2 * prog(t, 0.3, Math.max(1, total * 0.6), EASE_SOFT);
+  return (
+    <AbsoluteFill>
+      <Sky top={NS_TOP} bottom={NS_BOT} />
+      <Stars seed={178} drift={10} />
+      <Pulsar id="nsp" x={430} y={800} r={70} spin={spin} beams={1} />
+      <SpinArrow x={430} y={800} r={190} start={0.2} />
+      <BigNum x={430} y={1060} to={43000} start={0.3} dur={Math.max(1, total * 0.6)} suffix="" size={104} />
+      <Pill text="BAAR / MINUTE" x={210} y={1190} color="#7CF3FF" start={0.6} />
+      <Title words={["GHOOMTA"]} y={140} size={118} highlight={[0]} start={0} />
+      <Title words={["HAI!"]} y={265} size={110} start={0.15} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "laugh" }, { at: Math.min(2.2, total * 0.6), pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Payoff: a sugar-cube piece lands on the scale -> "1 ARAB TON", a mountain rises behind it.
+const NsCube: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const land = Math.min(1.2, total * 0.25);
+  const y = interpolate(t, [0, land], [420, 930], { ...clamp, easing: EASE_IN });
+  const at2 = Math.min(3, total * 0.65);
+  return (
+    <Shake at={[land]}>
+      <Sky top={NS_TOP} bottom={NS_BOT} />
+      <Stars seed={179} drift={4} />
+      <Mountain x={600} base={1250} w={520} h={640} grow={prog(t, land + 0.3, 1, EASE_POP)} flag={false} />
+      <DigitalScale x={300} y={1030} w={400} text="1 ARAB TON" at={land} />
+      <SugarCube x={300} y={y} s={1.2} glow={1} />
+      <Flash at={[land]} color="#9FD8FF" strength={0.45} />
+      <Pill text="= EK PAHAAD!" x={470} y={470} color="#FF6B6B" start={at2} from="right" />
+      <Title words={["1", "ARAB"]} y={140} size={120} highlight={[1]} start={land - 0.2} />
+      <Title words={["TON!"]} y={265} size={120} start={land} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "think", face: "think" }, { at: land, pose: "shock", face: "shock" }, { at: at2, pose: "cheer", face: "laugh" }]} />
+    </Shake>
+  );
+};
+
 export const SCENES: Record<string, React.FC<SceneProps>> = {
+  nsHook: NsHook,
+  nsStar: NsStar,
+  nsCollapse: NsCollapse,
+  nsNova: NsNova,
+  nsRehook: NsRehook,
+  nsSize: NsSize,
+  nsSpin: NsSpin,
+  nsCube: NsCube,
+  outro016: makeChoiceOutro(["Saturn tairega?", "3 dil wala jaanwar?"], [1.0, 3.6]),
   bjHook: BjHook,
   bjTheory: BjTheory,
   bjCollide: BjCollide,

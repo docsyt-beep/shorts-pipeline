@@ -1399,3 +1399,64 @@ export const Fulgurite: React.FC<{ x: number; top: number; depth?: number; grow?
     </svg>
   );
 };
+
+// ================= Added for Short 016 (reusable: pulsar / neutron star, sugar cube, city skyline) =================
+
+// ---------- Pulsar: a small, very bright star with two sweeping beams. `spin` = beam turns per second; `beams` 0..1 opacity. ----------
+export const Pulsar: React.FC<{ x: number; y: number; r?: number; spin?: number; beams?: number; color?: string; id: string }> = ({ x, y, r = 60, spin = 0.5, beams = 1, color = "#9FD8FF", id }) => {
+  const t = useT();
+  const a = t * spin * 360;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <defs>
+        <radialGradient id={`ps${id}`}><stop offset="0%" stopColor="#FFFFFF" /><stop offset="45%" stopColor={color} /><stop offset="100%" stopColor={color} stopOpacity={0} /></radialGradient>
+        <linearGradient id={`pb${id}`} x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor={color} stopOpacity={0.9} /><stop offset="100%" stopColor={color} stopOpacity={0} /></linearGradient>
+      </defs>
+      {beams > 0 && (
+        <g transform={`translate(${x} ${y}) rotate(${a})`} opacity={beams}>
+          <path d={`M 0 ${-r * 0.3} L ${r * 12} ${-r * 1.6} L ${r * 12} ${r * 1.6} L 0 ${r * 0.3} Z`} fill={`url(#pb${id})`} />
+          <path d={`M 0 ${-r * 0.3} L ${r * 12} ${-r * 1.6} L ${r * 12} ${r * 1.6} L 0 ${r * 0.3} Z`} fill={`url(#pb${id})`} transform="rotate(180)" />
+        </g>
+      )}
+      <circle cx={x} cy={y} r={r * 2.4 * (1 + 0.06 * Math.sin(t * 9))} fill={`url(#ps${id})`} opacity={0.7} />
+      <circle cx={x} cy={y} r={r} fill="#FFFFFF" />
+      <circle cx={x} cy={y} r={r} fill={color} opacity={0.35} />
+    </svg>
+  );
+};
+
+// ---------- SugarCube: a glowing cube (x,y = centre). `glow` 0..1 makes it look hot/dense. ----------
+export const SugarCube: React.FC<{ x: number; y: number; s?: number; glow?: number; color?: string }> = ({ x, y, s = 1, glow = 0, color = "#F4F7FF" }) => {
+  const d = 60 * s;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      {glow > 0 && <circle cx={x} cy={y} r={d * 2.2} fill="#9FD8FF" opacity={0.35 * glow} />}
+      <polygon points={`${x - d},${y - d * 0.4} ${x},${y - d * 0.9} ${x + d},${y - d * 0.4} ${x},${y + d * 0.1}`} fill={color} stroke="#B8C3DA" strokeWidth={4} />
+      <polygon points={`${x - d},${y - d * 0.4} ${x},${y + d * 0.1} ${x},${y + d * 1.1} ${x - d},${y + d * 0.6}`} fill="#DCE3F2" stroke="#B8C3DA" strokeWidth={4} />
+      <polygon points={`${x + d},${y - d * 0.4} ${x},${y + d * 0.1} ${x},${y + d * 1.1} ${x + d},${y + d * 0.6}`} fill="#C6D0E6" stroke="#B8C3DA" strokeWidth={4} />
+    </svg>
+  );
+};
+
+// ---------- Skyline: a row of city buildings on `base`, from x to x+w; `rise` 0..1 grows them; lit windows twinkle. ----------
+export const Skyline: React.FC<{ x: number; base: number; w: number; h?: number; rise?: number; seed?: number; color?: string }> = ({ x, base, w, h = 320, rise = 1, seed = 2, color = "#2D3655" }) => {
+  const t = useT();
+  const n = Math.max(4, Math.round(w / 70));
+  const bw = w / n;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      {Array.from({ length: n }, (_, i) => {
+        const hh = h * (0.4 + rnd(seed * 13 + i) * 0.6) * rise;
+        const bx = x + i * bw;
+        return (
+          <g key={i}>
+            <rect x={bx + 3} y={base - hh} width={bw - 6} height={hh} fill={color} />
+            {Array.from({ length: Math.floor(hh / 46) }, (_, k) => (
+              <rect key={k} x={bx + bw * 0.3} y={base - hh + 16 + k * 46} width={bw * 0.4} height={18} fill="#FFD86B" opacity={rnd(i * 17 + k + Math.floor(t * 2)) > 0.35 ? 0.85 : 0.15} />
+            ))}
+          </g>
+        );
+      })}
+    </svg>
+  );
+};
