@@ -2549,9 +2549,9 @@ const BjHook: React.FC<SceneProps> = ({ talking }) => {
       <Flash at={[0, 1.5]} strength={0.45} />
       <CompareBars x={430} y={1180} h={560} bw={130} gap={50} items={[{ label: "SOORAJ", value: 0.2, color: "#FF9F0A", at: 0.3 }, { label: "BIJLI", value: 1, color: "#FFE45C", at: 0.7 }]} />
       <Badge x={680} y={560} text="5x" color="#FF6B6B" at={1.1} r={80} textScale={0.55} />
-      <Title words={["SOORAJ", "SE"]} y={110} size={96} start={0} />
-      <Title words={["5", "GUNA", "GARAM!"]} y={225} size={110} highlight={[0, 1]} start={0.08} />
-      <Sid x={870} y={1195} size={170} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.8, pose: "think", face: "think" }]} />
+      <Title words={["SOORAJ", "SE"]} y={140} size={96} start={0} />
+      <Title words={["5", "GUNA", "GARAM!"]} y={260} size={110} highlight={[0, 1]} start={0.08} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.8, pose: "think", face: "think" }]} />
     </Shake>
   );
 };
@@ -2569,10 +2569,10 @@ const BjTheory: React.FC<SceneProps> = ({ dur, talking }) => {
         <StormCloud id="bt" y={1050} h={300} glow={0.25 + 0.15 * Math.sin(t * 7)} />
       </AbsoluteFill>
       <Charges x={110} y={480} w={620} h={520} n={18} seed={7} />
-      <Title words={["CHARGE"]} y={120} size={118} highlight={[0]} start={0} />
-      <Title words={["KAISE", "JAMTA?"]} y={250} size={96} start={0.15} />
-      <Badge x={430} y={1150} text="2 THEORIES" color={HIGHLIGHT} at={at2} r={130} textScale={0.32} />
-      <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "lookUp", face: "think" }, { at: at2, pose: "pointLeft", face: "smile" }]} />
+      <Title words={["CHARGE"]} y={140} size={118} highlight={[0]} start={0} />
+      <Title words={["KAISE", "JAMTA?"]} y={265} size={96} start={0.15} />
+      <Badge x={430} y={1150} text="2 THEORIES" color={HIGHLIGHT} at={at2} r={140} textScale={0.24} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "lookUp", face: "think" }, { at: at2, pose: "pointLeft", face: "smile" }]} />
     </AbsoluteFill>
   );
 };
@@ -2592,15 +2592,15 @@ const BjCollide: React.FC<SceneProps> = ({ dur, talking }) => {
         const ice = i % 2 === 0;
         const x = 140 + (i % 4) * 160 + Math.sin(t * 3 + i) * 40;
         const y = ice ? 900 - ph * 420 : 480 + ph * 420;
-        return <div key={i} style={{ position: "absolute", left: x - 26, top: y - 26, width: 52, height: 52, borderRadius: ice ? 12 : 26, background: ice ? "#DFF3FF" : "#3FA9FF", transform: `rotate(${t * 120 + i * 40}deg)`, opacity: 0.9 }} />;
+        return <div key={i} style={{ position: "absolute", left: x - 42, top: y - 42, width: 84, height: 84, borderRadius: ice ? 22 : 42, background: ice ? "#BFE6FF" : "#3FA9FF", border: ice ? "5px solid #FFFFFF" : "none", boxShadow: ice ? "inset -10px -10px 0 #8CC8F0" : "none", transform: `rotate(${t * 120 + i * 40}deg)`, opacity: 0.9 }} />;
       })}
       <Charges x={110} y={470} w={620} h={480} n={14} split={split} seed={9} jitter={1 - split * 0.6} />
       <Bolt x1={420} y1={1000} x2={400} y2={1290} at={hit} seed={12} width={16} hold />
       <Flash at={[hit]} strength={0.6} />
-      <Title words={["TAKKAR!"]} y={120} size={118} highlight={[0]} start={0} />
-      {t > hit - 0.1 && <Title words={["DHADAAM!"]} y={250} size={120} color={HIGHLIGHT} start={hit - 0.1} />}
+      <Title words={["TAKKAR!"]} y={140} size={118} highlight={[0]} start={0} />
+      {t > hit - 0.1 && <Title words={["DHADAAM!"]} y={265} size={120} color={HIGHLIGHT} start={hit - 0.1} />}
       <Pill text="OLE + BOONDEIN" x={80} y={1110} color="#7CF3FF" start={0.4} />
-      <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: hit, pose: "shock", face: "shock" }]} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: hit, pose: "shock", face: "shock" }]} />
     </Shake>
   );
 };
@@ -2610,17 +2610,17 @@ const BjTemp: React.FC<SceneProps> = ({ dur, talking }) => {
   const t = useT();
   const total = dur / 30;
   const fill = prog(t, 0.2, Math.min(1.6, total * 0.45), EASE_SOFT);
-  const at2 = Math.min(2.4, total * 0.6);
+  const at2 = Math.min(2.4, total * 0.42);
   return (
     <AbsoluteFill>
       <Sky top="#2A0F1A" bottom="#0A0306" />
-      <Bolt x1={160} y1={0} x2={190} y2={1290} at={0} seed={21} width={10} hold />
+      <Bolt x1={160} y1={400} x2={190} y2={1290} at={0} seed={21} width={10} hold />
       <GlowSun x={700} y={560} r={70 + 6 * Math.sin(t * 3)} />
       <Thermometer x={430} y={1140} h={720} value={fill} mark={0.2} markText="SOORAJ" color="#FFE45C" />
       <BigNum x={540} y={240} to={28000} start={0.2} dur={Math.min(1.6, total * 0.45)} suffix="°C" size={120} />
-      <Title words={["HAWA", "KA", "TEMP"]} y={110} size={90} start={0} />
+      <Title words={["HAWA", "KA", "TEMP"]} y={140} size={90} start={0} />
       <Pill text="5x SOORAJ SE!" x={90} y={1200} color="#FF6B6B" start={at2} />
-      <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: at2, pose: "shock", face: "shock" }]} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: at2, pose: "shock", face: "shock" }]} />
     </AbsoluteFill>
   );
 };
@@ -2636,12 +2636,12 @@ const BjRehook: React.FC<SceneProps> = ({ talking }) => {
       <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "460px 1000px" }}>
         <Fulgurite x={460} top={1000} grow={0} seed={4} />
       </AbsoluteFill>
-      <Bolt x1={480} y1={0} x2={460} y2={1000} at={1.1} seed={31} width={8} />
+      <Bolt x1={480} y1={400} x2={460} y2={1000} at={1.1} seed={31} width={8} />
       <Flash at={[1.1]} strength={0.3} />
       <Badge x={460} y={800} text="?" color={HIGHLIGHT} at={0.2} r={95 + 8 * Math.sin(t * 6)} textScale={1} />
-      <Title words={["PAR", "RUKO!"]} y={120} size={110} highlight={[1]} start={0} />
-      <Title words={["ZAMEEN", "PAR..."]} y={250} size={96} start={0.2} />
-      <Sid x={870} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "wave", face: "laugh" }, { at: 1.1, pose: "pointLeft", face: "think" }]} />
+      <Title words={["PAR", "RUKO!"]} y={140} size={110} highlight={[1]} start={0} />
+      <Title words={["ZAMEEN", "PAR..."]} y={265} size={96} start={0.2} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "wave", face: "laugh" }, { at: 1.1, pose: "pointLeft", face: "think" }]} />
     </AbsoluteFill>
   );
 };
@@ -2650,7 +2650,7 @@ const BjRehook: React.FC<SceneProps> = ({ talking }) => {
 const BjThunder: React.FC<SceneProps> = ({ dur, talking }) => {
   const t = useT();
   const total = dur / 30;
-  const at2 = Math.min(2, total * 0.55);
+  const at2 = Math.min(1.6, total * 0.38);
   return (
     <Shake at={[at2]}>
       <Sky top="#101830" bottom={BJ_BOT} />
@@ -2663,10 +2663,10 @@ const BjThunder: React.FC<SceneProps> = ({ dur, talking }) => {
           return <ellipse key={i} cx={435} cy={820} rx={30 + k * 380} ry={60 + k * 520} fill="none" stroke="#9FD4FF" strokeWidth={10} opacity={(1 - k) * 0.8} />;
         })}
       </svg>
-      <Badge x={640} y={1080} text="BOOM!" color="#FF6B6B" at={at2} r={105} textScale={0.42} />
-      <Title words={["HAWA", "PHAILI"]} y={110} size={100} start={0} />
-      {t > at2 - 0.2 && <Title words={["=", "GARAJ!"]} y={235} size={116} highlight={[1]} start={at2 - 0.2} />}
-      <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: at2, pose: "shock", face: "laugh" }]} />
+      <Badge x={620} y={880} text="BOOM!" color="#FF6B6B" at={at2} r={125} textScale={0.38} />
+      <Title words={["HAWA", "PHAILI"]} y={140} size={100} start={0} />
+      {t > at2 - 0.2 && <Title words={["=", "GARAJ!"]} y={262} size={116} highlight={[1]} start={at2 - 0.2} />}
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: at2, pose: "shock", face: "laugh" }]} />
     </Shake>
   );
 };
@@ -2684,12 +2684,12 @@ const BjTree: React.FC<SceneProps> = ({ dur, talking }) => {
       <StormCloud id="btr" y={380} glow={0.3} />
       <Ground color="#20331F" />
       <Tree x={430} base={GROUND} s={1.25} split={split} steam={steam} />
-      <Bolt x1={420} y1={380} x2={430} y2={GROUND - 520} at={hit} seed={51} width={14} />
+      <Bolt x1={420} y1={380} x2={430} y2={GROUND - 520} at={hit} seed={51} width={22} color="#FFFDE0" />
       <Flash at={[hit]} strength={0.5} />
-      <Pill text="PAANI → BHAAP" x={80} y={600} color="#7CF3FF" start={hit + 0.3} />
-      <Title words={["PED"]} y={110} size={110} start={0} />
-      {t > hit + 0.9 && <Title words={["PHAT", "SAKTA!"]} y={235} size={110} highlight={[0]} start={hit + 0.9} />}
-      <Sid x={870} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "think" }, { at: hit + 0.9, pose: "shock", face: "shock" }]} />
+      <Pill text="PAANI → BHAAP" x={470} y={440} color="#7CF3FF" start={hit + 0.3} />
+      <Title words={["PED"]} y={140} size={110} start={0} />
+      {t > hit + 0.9 && <Title words={["PHAT", "SAKTA!"]} y={262} size={110} highlight={[0]} start={hit + 0.9} />}
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "think" }, { at: hit + 0.9, pose: "shock", face: "shock" }]} />
     </Shake>
   );
 };
@@ -2711,9 +2711,9 @@ const BjGlass: React.FC<SceneProps> = ({ dur, talking }) => {
       <Flash at={[hit]} strength={0.5} />
       <Pill text="RET → KAANCH" x={500} y={760} color="#FF9F0A" start={hit + 0.6} from="right" />
       <Pill text="FULGURITE!" x={60} y={470} color={HIGHLIGHT} start={at2} />
-      <Title words={["RET", "BANI"]} y={110} size={104} start={0} />
-      <Title words={["KAANCH!"]} y={235} size={124} highlight={[0]} start={hit + 0.4} />
-      <Sid x={870} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "think", face: "think" }, { at: hit + 0.3, pose: "shock", face: "shock" }, { at: at2, pose: "cheer", face: "laugh" }]} />
+      <Title words={["RET", "BANI"]} y={140} size={104} start={0} />
+      <Title words={["KAANCH!"]} y={262} size={124} highlight={[0]} start={hit + 0.4} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "think", face: "think" }, { at: hit + 0.3, pose: "shock", face: "shock" }, { at: at2, pose: "cheer", face: "laugh" }]} />
     </Shake>
   );
 };
