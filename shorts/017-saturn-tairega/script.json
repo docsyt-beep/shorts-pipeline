@@ -1,0 +1,68 @@
+{
+  "id": "017-saturn-tairega",
+  "title": "Itna bada Saturn paani mein tairega? 🪐 #shorts",
+  "category": "space",
+  "description": "Saturn Earth se 9 guna chauda hai, phir bhi ek bade bathtub mein doobega nahi, tairega! Gas ka gola, 10 metre patle rings, aur paani se kam density. 40 second mein.\n\n#saturn #space #planets #science #hinglish",
+  "tags": [
+    "saturn hindi",
+    "saturn paani mein tairega",
+    "saturn facts hindi",
+    "saturn rings",
+    "space facts hinglish",
+    "science shorts hindi",
+    "planets hindi"
+  ],
+  "sources": [
+    "Saturn's equatorial diameter is about 120,500 km, 9 times wider than Earth; if Earth were the size of a nickel, Saturn would be about as big as a volleyball - NASA Science, 'Saturn: Facts' (science.nasa.gov/saturn/facts)",
+    "Saturn is made mostly of hydrogen and helium - NASA Science, 'Saturn: Facts'",
+    "Saturn's rings extend up to 282,000 km from the planet, but the main rings are typically only about 10 m (30 feet) tall - NASA Science, 'Saturn: Facts'",
+    "Saturn is the only planet in our solar system whose average density is less than water; it could float in a bathtub if one big enough existed - NASA Science, 'Saturn: Facts'"
+  ],
+  "scenes": [
+    {
+      "visual": "satHook",
+      "tts": "धरती से नौ गुना चौड़ा प्लैनेट, पर पानी में तैर जाएगा! कैसे?",
+      "caption": "Earth se 9 guna CHAUDA planet, par PAANI mein tair jaayega! Kaise?"
+    },
+    {
+      "visual": "satSize",
+      "tts": "ये है सैटर्न! अगर अर्थ एक सिक्का हो, तो ये एक वॉलीबॉल जितना!",
+      "caption": "Ye hai SATURN! Agar Earth ek SIKKA ho, toh ye ek VOLLEYBALL jitna!"
+    },
+    {
+      "visual": "satGas",
+      "tts": "पर ये पत्थर का नहीं, ज़्यादातर हाइड्रोजन और हीलियम गैस का बना है।",
+      "caption": "Par ye pathar ka nahi, zyaadatar HYDROGEN aur HELIUM gas ka bana hai."
+    },
+    {
+      "visual": "satRings",
+      "tts": "इसके रिंग्स लगभग तीन लाख किलोमीटर तक फैले, पर सिर्फ़ दस मीटर ऊँचे!",
+      "caption": "Iske RINGS lagbhag 3 LAAKH km tak faile, par sirf 10 METRE oonche!"
+    },
+    {
+      "visual": "satRehook",
+      "tts": "पर रुको! असली ट्विस्ट तो इसके वज़न में छुपा है।",
+      "caption": "Par ruko! Asli TWIST toh iske WAZAN mein chhupa hai."
+    },
+    {
+      "visual": "satDensity",
+      "tts": "सैटर्न की डेंसिटी, यानी साइज़ के हिसाब से वज़न, पानी से कम!",
+      "caption": "Saturn ki DENSITY, yaani size ke hisaab se wazan, PAANI se KAM!"
+    },
+    {
+      "visual": "satOnly",
+      "tts": "पूरे सोलर सिस्टम में ऐसा सिर्फ़ एक ही प्लैनेट है: सैटर्न!",
+      "caption": "Poore SOLAR SYSTEM mein aisa sirf EK hi planet hai: SATURN!"
+    },
+    {
+      "visual": "satFloat",
+      "tts": "तो अगर इतना बड़ा बाथटब मिल जाए, तो सैटर्न उसमें डूबेगा नहीं, तैरेगा!",
+      "caption": "Toh agar itna bada BATHTUB mil jaaye, toh Saturn usme doobega nahi, TAIREGA!"
+    },
+    {
+      "visual": "outro017",
+      "tts": "अगला शॉर्ट: नंबर एक, तीन दिल वाला जानवर? या नंबर दो, सूरज गायब, आठ मिनट तक पता नहीं? कमेंट में एक या दो!",
+      "caption": "Agla Short: 1) 3 DIL wala jaanwar? Ya 2) SOORAJ gaayab, 8 min tak pata nahi? Comment mein 1 ya 2!"
+    }
+  ]
+}

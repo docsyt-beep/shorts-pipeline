@@ -1,0 +1,69 @@
+{
+  "id": "018-octopus-dil",
+  "title": "Kis jaanwar ke 3 dil aur neela khoon? 🐙 #shorts",
+  "category": "body",
+  "description": "Octopus ke 3 dil hain aur khoon neela! Do dil gills ke liye, ek poori body ke liye, khoon mein copper, haathon mein neurons, aur tairte waqt ek dil ruk jaata hai. 40 second mein.\n\n#octopus #animals #science #facts #hinglish",
+  "tags": [
+    "octopus hindi",
+    "octopus 3 dil",
+    "octopus neela khoon",
+    "animal facts hindi",
+    "ocean facts hinglish",
+    "science shorts hindi",
+    "octopus facts"
+  ],
+  "sources": [
+    "Octopuses have three hearts: two move blood past the gills, the third circulates blood to the organs and muscles - Smithsonian Magazine, 'Ten Wild Facts About Octopuses' (smithsonianmag.com)",
+    "Octopus blood uses the copper-containing protein hemocyanin instead of iron-based hemoglobin; the copper makes it look blue - Smithsonian Magazine, 'Ten Wild Facts About Octopuses'",
+    "Hemocyanin carries oxygen more efficiently in the cold, low-oxygen deep-sea water octopuses live in - Smithsonian Magazine, 'Ten Wild Facts About Octopuses'",
+    "Two-thirds of an octopus's neurons are in its arms, not its head - Smithsonian Magazine, 'Ten Wild Facts About Octopuses'",
+    "The organ-supplying heart stops beating when the octopus swims, which is why octopuses prefer crawling - Smithsonian Magazine, 'Ten Wild Facts About Octopuses'"
+  ],
+  "scenes": [
+    {
+      "visual": "ocHook",
+      "tts": "एक समुंदरी जानवर जिसके तीन दिल हैं, और खून नीला! कौन?",
+      "caption": "Ek samundari jaanwar jiske 3 DIL hain, aur khoon NEELA! Kaun?"
+    },
+    {
+      "visual": "ocGills",
+      "tts": "ये है ऑक्टोपस! इसके दो दिल सिर्फ़ गिल्स तक खून भेजते हैं, साँस के लिए।",
+      "caption": "Ye hai OCTOPUS! Iske do dil sirf GILLS tak khoon bhejte hain, saans ke liye."
+    },
+    {
+      "visual": "ocBody",
+      "tts": "और तीसरा दिल, पूरी बॉडी में ऑक्सीजन वाला खून पहुँचाता है।",
+      "caption": "Aur teesra dil, poori BODY mein OXYGEN wala khoon pahunchaata hai."
+    },
+    {
+      "visual": "ocBlue",
+      "tts": "खून नीला क्यों? क्योंकि इसमें लोहा नहीं, कॉपर वाला प्रोटीन है!",
+      "caption": "Khoon NEELA kyun? Kyunki isme loha nahi, COPPER wala protein hai!"
+    },
+    {
+      "visual": "ocRehook",
+      "tts": "पर रुको! सबसे अजीब बात तो अभी बाकी है।",
+      "caption": "Par ruko! Sabse AJEEB baat toh abhi baaki hai."
+    },
+    {
+      "visual": "ocDeep",
+      "tts": "ये ठंडे, कम ऑक्सीजन वाले गहरे समुंदर में बेहतर काम करता है।",
+      "caption": "Ye THANDE, kam OXYGEN wale gehre samundar mein behtar kaam karta hai."
+    },
+    {
+      "visual": "ocArms",
+      "tts": "और इसके दो-तिहाई न्यूरॉन्स दिमाग में नहीं, हाथों में हैं!",
+      "caption": "Aur iske do-tihaai NEURONS dimaag mein nahi, HAATHON mein hain!"
+    },
+    {
+      "visual": "ocStop",
+      "tts": "पर जब ये तैरता है, तो बॉडी वाला दिल रुक जाता है! इसलिए ये रेंगना पसंद करता है।",
+      "caption": "Par jab ye TAIRTA hai, toh body wala DIL RUK jaata hai! Isliye ye RENGNA pasand karta hai."
+    },
+    {
+      "visual": "outro018",
+      "tts": "अगला शॉर्ट: नंबर एक, सूरज गायब, आठ मिनट तक पता नहीं? या नंबर दो, तारे टिमटिमाते क्यों? कमेंट में एक या दो!",
+      "caption": "Agla Short: 1) SOORAJ gaayab, 8 min tak pata nahi? Ya 2) TAARE timtimaate kyun? Comment mein 1 ya 2!"
+    }
+  ]
+}

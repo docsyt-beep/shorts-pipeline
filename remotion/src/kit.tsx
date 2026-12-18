@@ -1460,3 +1460,159 @@ export const Skyline: React.FC<{ x: number; base: number; w: number; h?: number;
     </svg>
   );
 };
+
+// ================= Short 017/018 parts =================
+
+// ---------- RingedPlanet: banded gas giant with rings (Saturn by default). rings 0..1 grows the rings; ringThin = how flat they look (0.05 edge-on). ----------
+export const RingedPlanet: React.FC<{ x: number; y: number; r: number; id: string; tilt?: number; spin?: number; rings?: number; ringW?: number; ringThin?: number; bands?: string[]; ringColor?: string; opacity?: number }> = ({ x, y, r, id, tilt = -16, spin = 1, rings = 1, ringW = 2.1, ringThin = 0.24, bands = ["#E9CF96", "#D7B271", "#F1DDAE", "#C99A5B", "#E6C88B", "#B98A4E"], ringColor = "#E8D3A0", opacity = 1 }) => {
+  const t = useT();
+  const rx = r * (1.15 + (ringW - 1.15) * rings), ry = rx * ringThin;
+  const ringArcs = (front: boolean) => [1, 0.86, 0.72].map((k, i) => (
+    <path key={i} d={`M ${-rx * k} 0 A ${rx * k} ${ry * k} 0 0 ${front ? 0 : 1} ${rx * k} 0`} fill="none" stroke={i === 1 ? "#BFA673" : ringColor} strokeWidth={r * (i === 1 ? 0.07 : 0.11)} opacity={rings * (front ? 0.95 : 0.7)} />
+  ));
+  return (
+    <svg width={1080} height={1920} style={svgFull} opacity={opacity}>
+      <defs>
+        <clipPath id={`${id}c`}><circle r={r} /></clipPath>
+        <radialGradient id={`${id}s`} cx="35%" cy="30%" r="80%"><stop offset="0" stopColor="#FFFFFF" stopOpacity="0.3" /><stop offset="0.55" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.6" /></radialGradient>
+        <radialGradient id={`${id}h`}><stop offset="0.6" stopColor="#FFD98A" stopOpacity="0.35" /><stop offset="1" stopColor="#FFD98A" stopOpacity="0" /></radialGradient>
+      </defs>
+      <g transform={`translate(${x} ${y}) rotate(${tilt})`}>
+        <circle r={r * 1.25} fill={`url(#${id}h)`} />
+        {rings > 0 && ringArcs(false)}
+        <circle r={r} fill={bands[0]} />
+        <g clipPath={`url(#${id}c)`}>
+          {bands.map((c, i) => {
+            const by = -r + ((i + 0.5) * 2 * r) / bands.length;
+            return <ellipse key={i} cx={Math.sin(t * spin + i * 1.3) * r * 0.08} cy={by + Math.sin(t * spin * 0.7 + i) * 4} rx={r * 1.3} ry={r / bands.length * 0.75} fill={c} />;
+          })}
+          <circle r={r} fill={`url(#${id}s)`} />
+        </g>
+        {rings > 0 && ringArcs(true)}
+      </g>
+    </svg>
+  );
+};
+
+// ---------- WaterTank: a glass tank / bathtub of water. Render part="back" before the floating object and part="front" after it.
+// (x = centre, y = rim top). Waterline = y + h * (1 - level). splashAt makes the surface jump. ----------
+export const WaterTank: React.FC<{ part: "back" | "front"; x: number; y: number; w: number; h: number; level?: number; color?: string; feet?: boolean; splashAt?: number }> = ({ part, x, y, w, h, level = 0.6, color = "#3FA9FF", feet = true, splashAt }) => {
+  const t = useT();
+  const wl = y + h * (1 - level);
+  const sp = splashAt !== undefined && t > splashAt ? Math.exp(-(t - splashAt) * 2.2) : 0;
+  const left = x - w / 2, right = x + w / 2, bot = y + h;
+  let d = `M ${left} ${bot - 60}`;
+  for (let xx = left; xx <= right; xx += 20) d += ` L ${xx} ${wl + Math.sin(xx * 0.02 + t * 3) * (8 + 40 * sp) + Math.sin(xx * 0.05 - t * 4) * 4}`;
+  d += ` L ${right} ${bot - 60} Q ${right} ${bot} ${right - 60} ${bot} L ${left + 60} ${bot} Q ${left} ${bot} ${left} ${bot - 60} Z`;
+  const shell = `M ${left} ${y} L ${left} ${bot - 60} Q ${left} ${bot} ${left + 60} ${bot} L ${right - 60} ${bot} Q ${right} ${bot} ${right} ${bot - 60} L ${right} ${y}`;
+  if (part === "back") {
+    return (
+      <svg width={1080} height={1920} style={svgFull}>
+        <path d={`${shell} Z`} fill="rgba(160,200,255,0.10)" />
+        <path d={d} fill={color} opacity={0.35} />
+      </svg>
+    );
+  }
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <path d={d} fill={color} opacity={0.45} />
+      {Array.from({ length: 6 }, (_, i) => {
+        const k = (t * 0.4 + i / 6) % 1;
+        return <circle key={i} cx={left + 60 + ((i * 97) % (w - 120))} cy={bot - 30 - k * (bot - wl - 40)} r={6 + (i % 3) * 3} fill="#FFFFFF" opacity={0.35 * (1 - k)} />;
+      })}
+      <path d={shell} fill="none" stroke="#F2F5FA" strokeWidth={14} strokeLinecap="round" />
+      <line x1={left + 30} y1={y + 40} x2={left + 30} y2={bot - 90} stroke="#FFFFFF" strokeWidth={8} opacity={0.3} strokeLinecap="round" />
+      {feet && [left + 70, right - 70].map((fx, i) => <path key={i} d={`M ${fx - 24} ${bot} L ${fx + 24} ${bot} L ${fx + 10} ${bot + 46} L ${fx - 10} ${bot + 46} Z`} fill="#F2F5FA" />)}
+    </svg>
+  );
+};
+
+// ---------- Heart: a beating cartoon heart (x,y = centre). stopAt = seconds when it stops and greys out. ----------
+export const Heart: React.FC<{ x: number; y: number; s?: number; color?: string; bpm?: number; at?: number; stopAt?: number; label?: string }> = ({ x, y, s = 1, color = "#FF4D6D", bpm = 90, at = 0, stopAt, label }) => {
+  const t = useT();
+  const pop = prog(t, at, STD, EASE_POP);
+  if (pop <= 0) return null;
+  const stopped = stopAt !== undefined && t > stopAt;
+  const g = stopped ? Math.min(1, (t - stopAt!) / 0.6) : 0;
+  const ph = (t * bpm) / 60;
+  const beat = stopped ? 0 : Math.pow(Math.max(0, Math.sin(ph * Math.PI * 2)), 6) * 0.16;
+  const k = s * pop * (1 + beat);
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <g transform={`translate(${x} ${y}) scale(${k})`}>
+        <circle r={70} fill={color} opacity={(1 - g) * (0.15 + beat * 2)} />
+        <path d="M 0 42 C -78 -6 -70 -74 -20 -66 C -6 -64 0 -52 0 -44 C 0 -52 6 -64 20 -66 C 70 -74 78 -6 0 42 Z" fill={color} stroke="#FFFFFF" strokeWidth={5} opacity={1 - g * 0.6} />
+        {g > 0 && <path d="M 0 42 C -78 -6 -70 -74 -20 -66 C -6 -64 0 -52 0 -44 C 0 -52 6 -64 20 -66 C 70 -74 78 -6 0 42 Z" fill="#6B7080" opacity={g * 0.7} />}
+        <ellipse cx={-28} cy={-40} rx={12} ry={8} fill="#FFFFFF" opacity={0.6} />
+      </g>
+      {label && <text x={x} y={y + 80 * s + 34} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={38} fill={INK} stroke="#000" strokeWidth={6} paintOrder="stroke" opacity={pop}>{label}</text>}
+    </svg>
+  );
+};
+
+// ---------- Drop: a liquid drop (blood, water). x,y = centre of the round part. ----------
+export const Drop: React.FC<{ x: number; y: number; s?: number; color?: string; at?: number; label?: string }> = ({ x, y, s = 1, color = "#3B82F6", at = 0, label }) => {
+  const t = useT();
+  const p = prog(t, at, STD, EASE_POP);
+  if (p <= 0) return null;
+  const wob = 1 + Math.sin(t * 5) * 0.03;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <g transform={`translate(${x} ${y}) scale(${s * p * wob} ${s * p / wob})`}>
+        <path d="M 0 -150 C 30 -90 90 -40 90 20 C 90 72 50 110 0 110 C -50 110 -90 72 -90 20 C -90 -40 -30 -90 0 -150 Z" fill={color} stroke="#FFFFFF" strokeWidth={6} />
+        <ellipse cx={-36} cy={0} rx={16} ry={30} fill="#FFFFFF" opacity={0.5} />
+      </g>
+      {label && <text x={x} y={y + 110 * s + 60} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={44} fill={INK} stroke="#000" strokeWidth={6} paintOrder="stroke" opacity={p}>{label}</text>}
+    </svg>
+  );
+};
+
+// ---------- Octopus: front view, 8 wiggling arms (x,y = head centre). swim 0..1 pulls the arms back like a jet; sparks 0..1 lights neurons in the arms. ----------
+export const Octopus: React.FC<{ x: number; y: number; s?: number; color?: string; swim?: number; sparks?: number; blink?: boolean }> = ({ x, y, s = 1, color = "#FF7A59", swim = 0, sparks = 0, blink = true }) => {
+  const t = useT();
+  const N = 12, L = 300;
+  const arms = Array.from({ length: 8 }, (_, i) => {
+    const spread = (i - 3.5) / 3.5; // -1..1
+    const base = Math.PI / 2 - spread * (1.25 - 0.9 * swim);
+    const pts: [number, number][] = [];
+    let px = spread * 70, py = 60, a = base;
+    for (let k = 0; k <= N; k++) {
+      const u = k / N;
+      pts.push([px, py]);
+      a = base + Math.sin(t * (3 + swim * 3) + i * 0.9 + u * 4) * 0.45 * u * (1 - swim * 0.6) + spread * u * 0.6 * (1 - swim);
+      px += Math.cos(a) * (L / N) * (1 + swim * 0.2);
+      py += Math.sin(a) * (L / N) * (1 + swim * 0.2);
+    }
+    return pts;
+  });
+  const squash = 1 + swim * 0.18 * Math.sin(t * 6);
+  const eyeH = blink && (t % 3.2) > 3.05 ? 2 : 22;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <g transform={`translate(${x} ${y}) scale(${s})`}>
+        {arms.map((pts, i) => (
+          <g key={i}>
+            {pts.slice(1).map(([qx, qy], k) => (
+              <line key={k} x1={pts[k][0]} y1={pts[k][1]} x2={qx} y2={qy} stroke={color} strokeWidth={40 * (1 - (k / N) * 0.8)} strokeLinecap="round" />
+            ))}
+            {pts.filter((_, k) => k % 3 === 2).map(([qx, qy], k) => <circle key={`s${k}`} cx={qx} cy={qy} r={6 - k} fill="#FFD3C4" opacity={0.8} />)}
+            {sparks > 0 && pts.filter((_, k) => k % 2 === 1).map(([qx, qy], k) => {
+              const f = 0.5 + 0.5 * Math.sin(t * 9 + i * 1.7 + k * 2.3);
+              return <circle key={`n${k}`} cx={qx} cy={qy} r={8 + 6 * f} fill="#FFE45C" opacity={sparks * (0.4 + 0.6 * f)} />;
+            })}
+          </g>
+        ))}
+        <g transform={`scale(${1 / squash} ${squash})`}>
+          <path d="M -110 40 C -140 -60 -110 -230 0 -230 C 110 -230 140 -60 110 40 C 70 80 -70 80 -110 40 Z" fill={color} stroke="#FFFFFF" strokeOpacity={0.35} strokeWidth={4} />
+          <ellipse cx={-40} cy={-170} rx={34} ry={22} fill="#FFFFFF" opacity={0.25} />
+          {[-48, 48].map((ex) => (
+            <g key={ex}>
+              <ellipse cx={ex} cy={-10} rx={30} ry={Math.max(eyeH + 8, 6)} fill="#FFFFFF" />
+              <ellipse cx={ex + 4} cy={-6} rx={13} ry={Math.max(eyeH * 0.6, 2)} fill="#0B0F22" />
+            </g>
+          ))}
+        </g>
+      </g>
+    </svg>
+  );
+};
