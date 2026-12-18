@@ -21,8 +21,8 @@ Full 60-idea calendar: the owner's "Hinglish Curiosity Shorts – Channel Plan" 
 | 014 | 2026-12-16 | Samundar ki sabse gehri jagah mein kya hai? | geography | published (youtu.be/A-r9QrQrirY, 6 pm 16 Dec + Instagram scheduled) |
 | 015 | 2026-12-17 | Bijli sooraj se 5 guna garam kaise? | how | published (youtu.be/FD9qUSlbgvw, 12 pm 17 Dec + Instagram instagram.com/reel/DhCigHLPVuR) |
 | 016 | 2026-12-17 | Cheeni jitna tukda, pahaad jitna bhaari! (neutron star) | space | published (youtu.be/BdszW69sHQE, 6 pm 17 Dec + Instagram scheduled) |
-| 017 | 2026-12-18 | Itna bada planet paani mein tair jaayega! (Saturn) | space | published (scheduled 6 pm 18 Dec on YouTube + Instagram; owner OK 11:36, after the 11:30 cutoff) |
-| 018 | 2026-12-19 | Ek jaanwar jiske 3 dil aur neela khoon! (octopus) | body | made (owner OK'd 18 Dec; already scheduled 12 pm 19 Dec on YouTube + Instagram, vidIQ post ea6ab2ec. Counts as 19 Dec's Short A: do not publish again, make only one new Short) |
+| 017 | 2026-12-18 | Itna bada planet paani mein tair jaayega! (Saturn) | space | published (youtu.be/7bzgQbf21To, 6 pm 18 Dec + Instagram scheduled; owner OK 11:36, after the 11:30 cutoff) |
+| 018 | 2026-12-19 | Ek jaanwar jiske 3 dil aur neela khoon! (octopus) | body | made (owner OK'd 18 Dec; already scheduled 12 pm 19 Dec: youtu.be/04G_hJ5RpM8 (private till then) + Instagram, vidIQ post ea6ab2ec. Counts as 19 Dec's Short A: do not publish again, make only one new Short) |
 | 019 | 2026-12-19 | Agar sooraj gaayab ho jaaye toh 8 minute tak pata nahi chalega! | space | todo |
 | 020 | 2026-12-19 | Taare timtimaate kyun hain? | space | todo |
 | 021 | 2026-12-20 | Microwave khaana kaise garam karta hai? (viewers ko 014 mein offer kiya tha) | how | todo |
