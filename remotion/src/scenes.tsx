@@ -2925,15 +2925,15 @@ const SatSize: React.FC<SceneProps> = ({ dur, talking }) => {
   const t = useT();
   const total = dur / 30;
   const at2 = Math.min(1.8, total * 0.45);
-  const r = 40 + 190 * prog(t, at2 - 0.3, 0.8, EASE_POP);
+  const r = 40 + 160 * prog(t, at2 - 0.3, 0.8, EASE_POP);
   return (
     <AbsoluteFill>
       <Sky top={SAT_TOP} bottom={SAT_BOT} />
       <Stars seed={182} drift={8} />
       <RingedPlanet id="ss" x={520} y={720} r={r} rings={prog(t, at2, 0.6)} spin={1.2} />
-      <Coin x={190} y={1060} r={70} text="EARTH" at={0.2} />
-      <Pill text="SIKKA" x={110} y={1160} color="#7CF3FF" start={0.5} />
-      <Pill text="VOLLEYBALL!" x={430} y={1010} color={HIGHLIGHT} start={at2 + 0.3} from="right" />
+      <Planet id="se" x={190} y={1060} r={55 * prog(t, 0.1, 0.4, EASE_POP)} rot={t * 50} />
+      <Pill text="EARTH = SIKKA" x={70} y={1150} color="#7CF3FF" start={0.5} />
+      <Pill text="VOLLEYBALL!" x={360} y={410} color={HIGHLIGHT} start={at2 + 0.3} from="right" />
       <Title words={["SATURN"]} y={140} size={124} highlight={[0]} start={0} />
       <Title words={["KITNA", "BADA?"]} y={270} size={96} start={0.2} />
       <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: at2, pose: "shock", face: "shock" }]} />
@@ -2972,7 +2972,7 @@ const SatRings: React.FC<SceneProps> = ({ dur, talking }) => {
     <AbsoluteFill>
       <Sky top={SAT_TOP} bottom={SAT_BOT} />
       <Stars seed={184} drift={10} />
-      <RingedPlanet id="sr" x={420} y={760} r={150} tilt={-14 + 10 * flat} ringW={2.7} ringThin={0.3 - 0.27 * flat} spin={1} />
+      <RingedPlanet id="sr" x={480} y={760} r={150} tilt={-14 + 10 * flat} ringW={2.7} ringThin={0.3 - 0.27 * flat} spin={1} />
       <Arrow x1={80} y1={560} x2={760} y2={560} start={0.5} color="#7CF3FF" width={12} />
       <Pill text="~3 LAKH KM" x={240} y={440} color="#7CF3FF" start={0.6} />
       <Pill text="SIRF 10 METRE!" x={160} y={1000} color={HIGHLIGHT} start={at2} from="right" />
@@ -3016,7 +3016,7 @@ const SatDensity: React.FC<SceneProps> = ({ dur, talking }) => {
       <RingedPlanet id="sd" x={585} y={1130 - 600 * 0.69 - 110} r={60} spin={1.5} rings={prog(t, at2 + 0.4, 0.5)} />
       <Pill text="KAM!" x={510} y={400} color="#FF6B6B" start={at2 + 0.6} from="right" />
       <Title words={["DENSITY"]} y={140} size={116} highlight={[0]} start={0} />
-      <Title words={["= SIZE", "KA WAZAN"]} y={265} size={84} start={0.2} />
+      <Title words={["KITNA", "BHAARI?"]} y={265} size={100} start={0.2} />
       <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: at2 + 0.5, pose: "shock", face: "shock" }]} />
     </AbsoluteFill>
   );
@@ -3027,7 +3027,7 @@ const SAT_ROW = [["#B7B7B7"], ["#E8B86A"], ["#2E7BEA"], ["#D2643C"], ["#D9A877"]
 const SatOnly: React.FC<SceneProps> = ({ dur, talking }) => {
   const t = useT();
   const total = dur / 30;
-  const step = Math.min(0.28, (total * 0.5) / 7);
+  const step = Math.min(0.2, (total * 0.35) / 7);
   const pos = (i: number) => ({ x: 150 + (i % 4) * 190, y: 620 + Math.floor(i / 4) * 300 });
   const satAt = 0.3 + 7 * step + 0.2;
   return (
@@ -3041,6 +3041,7 @@ const SatOnly: React.FC<SceneProps> = ({ dur, talking }) => {
           ? <RingedPlanet key={i} id="so" x={x} y={yy} r={62 * (1 + 0.35 * prog(t, satAt, 0.5, EASE_POP))} spin={1.5} />
           : <Planet key={i} id={`so${i}`} x={x} y={yy} r={58} rot={t * 40} ocean={c} lands={[]} halo={c} />;
       })}
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}><circle cx={pos(5).x} cy={pos(5).y} r={120 + 8 * Math.sin(t * 6)} fill="#FFD60A" opacity={0.18} stroke="#FFD60A" strokeWidth={8} strokeOpacity={0.9} /></svg>
       {SAT_ROW.map(([c], i) => (c === "SAT" ? null : <XMark key={`x${i}`} x={pos(i).x} y={pos(i).y} size={44} at={0.3 + (i > 5 ? i - 1 : i) * step} />))}
       <Badge x={pos(5).x + 90} y={pos(5).y - 130} text="SIRF 1" color={HIGHLIGHT} at={satAt} r={80} textScale={0.32} />
       <Title words={["SIRF", "EK"]} y={140} size={116} highlight={[1]} start={0} />
@@ -3062,10 +3063,10 @@ const SatFloat: React.FC<SceneProps> = ({ dur, talking }) => {
     <Shake at={[land]}>
       <Sky top="#1B2E6B" bottom={SAT_BOT} />
       <Stars seed={188} drift={4} />
-      <WaterTank part="back" x={420} y={640} w={700} h={560} level={0.5} splashAt={land} color="#5AB8FF" />
-      <RingedPlanet id="sf" x={420} y={y} r={140} tilt={-12} spin={1.2} />
-      <WaterTank part="front" x={420} y={640} w={700} h={560} level={0.5} splashAt={land} color="#5AB8FF" />
-      <Burst x={420} y={wl} r={300} at={land} colors={["#D8EEFF", "#5AB8FF"]} dur={1.3} shards={18} />
+      <WaterTank part="back" x={380} y={640} w={640} h={560} level={0.5} splashAt={land} color="#5AB8FF" />
+      <RingedPlanet id="sf" x={380} y={y} r={130} tilt={-12} spin={1.2} />
+      <WaterTank part="front" x={380} y={640} w={640} h={560} level={0.5} splashAt={land} color="#5AB8FF" />
+      <Burst x={380} y={wl} r={300} at={land} colors={["#D8EEFF", "#5AB8FF"]} dur={1.3} shards={18} />
       <Pill text="BATHTUB" x={90} y={500} color="#7CF3FF" start={0.2} />
       <Pill text="TAIREGA! ✓" x={440} y={470} color={HIGHLIGHT} start={at2} from="right" />
       <Title words={["DOOBEGA", "NAHI,"]} y={140} size={100} start={0} />
@@ -3146,11 +3147,11 @@ const OcBody: React.FC<SceneProps> = ({ talking }) => {
     <AbsoluteFill>
       <OcSea seed={7} />
       <Octopus x={420} y={720} s={1.1} color="#FF8C6B" />
-      <Heart x={420} y={640} s={1.0} at={0.2} bpm={100} color="#FF2D55" />
+      <Heart x={420} y={570} s={0.9} at={0.2} bpm={100} color="#FF2D55" />
       {[-1.4, -0.7, 0, 0.7, 1.4].map((a, i) => (
-        <Travel key={i} a={[420, 680]} c1={[420 + a * 90, 820]} c2={[420 + a * 170, 940]} b={[420 + a * 200, 1080]} color="#FF2D55" start={0.6 + i * 0.12} dots={5} />
+        <Travel key={i} a={[420 + a * 40, 800]} c1={[420 + a * 90, 860]} c2={[420 + a * 170, 940]} b={[420 + a * 200, 1080]} color="#FF2D55" start={0.6 + i * 0.12} dots={5} />
       ))}
-      <Pill text="TEESRA DIL" x={90} y={420} color="#FF6B6B" start={0.3} />
+      <Pill text="TEESRA DIL" x={60} y={370} color="#FF6B6B" start={0.3} />
       <Badge x={690} y={470} text="O₂" color="#34F5C5" at={1.2} r={70} textScale={0.5} />
       <Title words={["POORI", "BODY"]} y={140} size={116} highlight={[1]} start={0} />
       <Title words={["KE", "LIYE"]} y={265} size={100} start={0.15} />
@@ -3187,8 +3188,8 @@ const OcRehook: React.FC<SceneProps> = ({ talking }) => {
     <Shake at={[0.4]}>
       <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "420px 760px" }}>
         <OcSea seed={11} />
-        <Octopus x={420 + interpolate(t, [0.4, 1.2], [0, -120], { ...clamp, easing: EASE_IN })} y={760 - interpolate(t, [0.4, 1.2], [0, 140], { ...clamp, easing: EASE_IN })} s={0.85} swim={prog(t, 0.3, 0.4)} />
-        <Burst x={460} y={980} r={330} at={0.4} colors={["#2A2440", "#0E0B1A"]} dur={2.2} shards={10} />
+        <Octopus x={420 + interpolate(t, [0.4, 1.2], [0, -120], { ...clamp, easing: EASE_IN })} y={880 - interpolate(t, [0.4, 1.2], [0, 120], { ...clamp, easing: EASE_IN })} s={0.85} swim={prog(t, 0.3, 0.4)} />
+        <GasRipples id="ink" x={480} y={1060} r={60 + 280 * prog(t, 0.4, 1.2, EASE_SOFT)} color="#140F24" strength={0.15} />
       </AbsoluteFill>
       <Badge x={640} y={900} text="?" color={HIGHLIGHT} at={0.8} r={85 + 8 * Math.sin(t * 6)} textScale={1} />
       <Title words={["PAR", "RUKO!"]} y={140} size={110} highlight={[1]} start={0} />
@@ -3227,7 +3228,7 @@ const OcArms: React.FC<SceneProps> = ({ dur, talking }) => {
   return (
     <AbsoluteFill>
       <OcSea seed={15} top="#081F3F" />
-      <Octopus x={420} y={680} s={1.15} color="#D9654A" sparks={prog(t, at2, 0.6)} />
+      <Octopus x={460} y={680} s={1.1} color="#D9654A" sparks={prog(t, at2, 0.6)} />
       <Badge x={180} y={480} text="2/3" color={HIGHLIGHT} at={at2 + 0.2} r={90} textScale={0.5} />
       <Pill text="NEURONS HAATH MEIN" x={110} y={1170} color={HIGHLIGHT} start={at2 + 0.5} />
       <Title words={["HAATHON"]} y={140} size={118} highlight={[0]} start={0} />
@@ -3244,7 +3245,7 @@ const OcStop: React.FC<SceneProps> = ({ dur, talking }) => {
   const stop = Math.min(1.6, total * 0.3);
   const back = Math.min(3.6, total * 0.65);
   const up = prog(t, 0.2, 1, EASE_IN) - prog(t, back, 0.8, EASE_SOFT);
-  const ox = 400, oy = 860 - 220 * up;
+  const ox = 360 + 160 * prog(t, back + 0.5, 1.2, EASE_SOFT), oy = 860 - 220 * up;
   return (
     <Shake at={[stop]}>
       <OcSea seed={17} />
@@ -3254,7 +3255,7 @@ const OcStop: React.FC<SceneProps> = ({ dur, talking }) => {
       <Pill text="ISLIYE RENGTA HAI" x={90} y={1170} color={HIGHLIGHT} start={back + 0.3} />
       <Title words={["TAIRE", "TOH"]} y={140} size={108} start={0} />
       <Title words={["DIL", "RUKE!"]} y={265} size={116} highlight={[1]} start={Math.max(0.2, stop - 0.3)} />
-      <Sid x={852} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "point", face: "smile" }, { at: stop, pose: "shock", face: "shock" }, { at: back + 0.3, pose: "cheer", face: "laugh" }]} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "point", face: "smile" }, { at: stop, pose: "shock", face: "shock" }, { at: back + 0.3, pose: "point", face: "smile" }]} />
     </Shake>
   );
 };

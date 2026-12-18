@@ -27,8 +27,8 @@
     },
     {
       "visual": "ocGills",
-      "tts": "ये है ऑक्टोपस! इसके दो दिल सिर्फ़ गिल्स तक खून भेजते हैं, साँस के लिए।",
-      "caption": "Ye hai OCTOPUS! Iske do dil sirf GILLS tak khoon bhejte hain, saans ke liye."
+      "tts": "ये है ऑक्टोपस! इसके दो दिल, बस गिल्स तक खून पहुँचाते हैं।",
+      "caption": "Ye hai OCTOPUS! Iske do dil, bas GILLS tak khoon pahunchaate hain."
     },
     {
       "visual": "ocBody",
@@ -63,7 +63,7 @@
     {
       "visual": "outro018",
       "tts": "अगला शॉर्ट: नंबर एक, सूरज गायब, आठ मिनट तक पता नहीं? या नंबर दो, तारे टिमटिमाते क्यों? कमेंट में एक या दो!",
-      "caption": "Agla Short: 1) SOORAJ gaayab, 8 min tak pata nahi? Ya 2) TAARE timtimaate kyun? Comment mein 1 ya 2!"
+      "caption": "Agla Short: 1) SOORAJ gaayab, 8-min tak pata nahi? Ya 2) TAARE timtimaate kyun? Comment mein 1 ya 2!"
     }
   ]
 }

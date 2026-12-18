@@ -31,8 +31,8 @@
     },
     {
       "visual": "satGas",
-      "tts": "पर ये पत्थर का नहीं, ज़्यादातर हाइड्रोजन और हीलियम गैस का बना है।",
-      "caption": "Par ye pathar ka nahi, zyaadatar HYDROGEN aur HELIUM gas ka bana hai."
+      "tts": "पर ये पत्थर नहीं, ज़्यादातर हाइड्रोजन-हीलियम गैस का बना है।",
+      "caption": "Par ye pathar nahi, zyaadatar HYDROGEN-HELIUM gas ka bana hai."
     },
     {
       "visual": "satRings",
@@ -41,8 +41,8 @@
     },
     {
       "visual": "satRehook",
-      "tts": "पर रुको! असली ट्विस्ट तो इसके वज़न में छुपा है।",
-      "caption": "Par ruko! Asli TWIST toh iske WAZAN mein chhupa hai."
+      "tts": "पर रुको! असली कमाल तो इसके वज़न में है।",
+      "caption": "Par ruko! Asli KAMAAL toh iske WAZAN mein hai."
     },
     {
       "visual": "satDensity",
@@ -62,7 +62,7 @@
     {
       "visual": "outro017",
       "tts": "अगला शॉर्ट: नंबर एक, तीन दिल वाला जानवर? या नंबर दो, सूरज गायब, आठ मिनट तक पता नहीं? कमेंट में एक या दो!",
-      "caption": "Agla Short: 1) 3 DIL wala jaanwar? Ya 2) SOORAJ gaayab, 8 min tak pata nahi? Comment mein 1 ya 2!"
+      "caption": "Agla Short: 1) 3 DIL wala jaanwar? Ya 2) SOORAJ gaayab, 8-min tak pata nahi? Comment mein 1 ya 2!"
     }
   ]
 }
