@@ -12,3 +12,7 @@
   - Scene 7: Sid cheered at "dil ruk jaata hai"; crawling not shown. Sid now shocked then points; octopus sinks and crawls sideways.
   - Scene 8: lone "8" caption chunk. Now "8-min".
 - Re-voice + re-render (script changed).
+
+## Round 2 (run 50216432448) — checked by Claude itself (reviewer sub-agent already used in round 1)
+- qc.json passed: 35.0 s, -14.1 LUFS, voice match 0.81–0.96 (all ≥ 0.6).
+- All round-1 fixes visible in the frames; nothing cut off, captions clear of Sid and titles, nothing in the covered zones. Review passed.

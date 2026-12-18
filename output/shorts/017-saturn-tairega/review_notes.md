@@ -14,3 +14,7 @@
   - Scene 7: tub touched Sid. Tub moved left and narrowed.
   - Scene 8: lone "8" caption chunk. Now "8-min".
 - Re-voice + re-render (script changed).
+
+## Round 2 (run 50216432448) — checked by Claude itself (reviewer sub-agent already used in round 1)
+- qc.json passed: 36.5 s, -13.7 LUFS, voice match 0.74–0.92 (all ≥ 0.6).
+- All round-1 fixes visible in the frames; nothing cut off, captions clear of Sid and titles, nothing in the covered zones. Review passed.
