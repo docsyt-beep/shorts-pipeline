@@ -22,7 +22,7 @@ Full 60-idea calendar: the owner's "Hinglish Curiosity Shorts – Channel Plan" 
 | 015 | 2026-12-17 | Bijli sooraj se 5 guna garam kaise? | how | published (youtu.be/FD9qUSlbgvw, 12 pm 17 Dec + Instagram instagram.com/reel/DhCigHLPVuR) |
 | 016 | 2026-12-17 | Cheeni jitna tukda, pahaad jitna bhaari! (neutron star) | space | published (youtu.be/BdszW69sHQE, 6 pm 17 Dec + Instagram scheduled) |
 | 017 | 2026-12-18 | Itna bada planet paani mein tair jaayega! (Saturn) | space | published (youtu.be/A4ErzH0iWlM + instagram.com/reel/DhFgJAjo0iN, live ~3:45 pm 18 Dec on owner request; old scheduled copy youtu.be/7bzgQbf21To should be private/deleted) |
-| 018 | 2026-12-19 | Ek jaanwar jiske 3 dil aur neela khoon! (octopus) | body | made (owner OK'd 18 Dec; already scheduled 12 pm 19 Dec: youtu.be/04G_hJ5RpM8 (private till then) + Instagram, vidIQ post ea6ab2ec. Counts as 19 Dec's Short A: do not publish again, make only one new Short) |
+| 018 | 2026-12-18 | Ek jaanwar jiske 3 dil aur neela khoon! (octopus) | body | published (youtu.be/6vSnPwtS02c, 6 pm 18 Dec + Instagram scheduled; moved from 19 Dec on owner request. Old 19 Dec copy youtu.be/04G_hJ5RpM8 should be private/deleted) |
 | 019 | 2026-12-19 | Agar sooraj gaayab ho jaaye toh 8 minute tak pata nahi chalega! | space | todo |
 | 020 | 2026-12-19 | Taare timtimaate kyun hain? | space | todo |
 | 021 | 2026-12-20 | Microwave khaana kaise garam karta hai? (viewers ko 014 mein offer kiya tha) | how | todo |
