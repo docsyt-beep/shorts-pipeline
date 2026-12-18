@@ -1,0 +1,68 @@
+{
+ "id": "017-saturn-tairega",
+ "checks": {
+  "voice": [
+   {
+    "scene": 0,
+    "visual": "satHook",
+    "score": 0.85,
+    "heard": "दर्ती से नोग उना चोडा प्लनेट पर पानी में तेर जाएगा कैसे?"
+   },
+   {
+    "scene": 1,
+    "visual": "satSize",
+    "score": 0.85,
+    "heard": "ये है से टरन, अगर अरते कषिक्का हो, तो ये एक वलीबाल जितना."
+   },
+   {
+    "scene": 2,
+    "visual": "satGas",
+    "score": 0.8,
+    "heard": "पट्तर का नहीं, जाड़ातर हीट्रोजन और हीलियम गैस का बना है"
+   },
+   {
+    "scene": 3,
+    "visual": "satRings",
+    "score": 0.81,
+    "heard": "इसके रिंख्स लगबक 3 लाक किलोमिटर तक फैले पर सिर्फ दस मीटर उंचे"
+   },
+   {
+    "scene": 4,
+    "visual": "satRehook",
+    "score": 0.31,
+    "heard": "बफर रวย than. बफर रू को. आस्ली तुविस तो स्व Nickelodeon तूछ औज़न फिल्ठ़ में जुपा है। अस्ली तूछ तुछ तूछ तूछ जूएगा। वहां पर रूँ बससे है। वहां वहां भीचकिट जैज़न तूछ"
+   },
+   {
+    "scene": 5,
+    "visual": "satDensity",
+    "score": 0.84,
+    "heard": "सैटन की देन्सिती यानी साइस के हिसाब से वजन्पानी से कम"
+   },
+   {
+    "scene": 6,
+    "visual": "satOnly",
+    "score": 0.8,
+    "heard": "पूरे सुलर सिस्तम में आँजा सर्फ एकी प्लनेट है सेटन"
+   },
+   {
+    "scene": 7,
+    "visual": "satFloat",
+    "score": 0.85,
+    "heard": "तो अगर तिना बड़ बाट्टब मिल जाए, तो सेटन उस में दूबगा नहीं तेरेगा."
+   },
+   {
+    "scene": 8,
+    "visual": "outro017",
+    "score": 0.87,
+    "heard": "अगला शोट, नमबर एक तीन दिलवाला जानवर या नमबर दो सूरज गाएब आप मिनद थक पता नहीं कमिट में एक या दो"
+   }
+  ],
+  "duration_s": 36.802,
+  "length_note": "36.8s (target 40-50 s)",
+  "loudness_lufs": -13.9
+ },
+ "problems": [
+  "scene 4 (satRehook): voice may be garbled or mispronounced (match 0.31)"
+ ],
+ "passed": false
+}

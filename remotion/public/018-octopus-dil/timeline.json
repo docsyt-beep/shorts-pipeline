@@ -1,0 +1,274 @@
+{
+ "id": "018-octopus-dil",
+ "category": "body",
+ "duration": 35.83,
+ "scenes": [
+  {
+   "visual": "ocHook",
+   "start": 0.0,
+   "speech": 3.173,
+   "end": 3.473,
+   "captions": [
+    {
+     "text": "Ek samundari jaanwar jiske",
+     "start": 0.0,
+     "end": 1.422
+    },
+    {
+     "text": "3 DIL hain,",
+     "start": 1.422,
+     "end": 2.024
+    },
+    {
+     "text": "aur khoon NEELA!",
+     "start": 2.024,
+     "end": 2.9
+    },
+    {
+     "text": "Kaun?",
+     "start": 2.9,
+     "end": 3.173
+    }
+   ]
+  },
+  {
+   "visual": "ocGills",
+   "start": 3.473,
+   "speech": 3.886,
+   "end": 7.659,
+   "captions": [
+    {
+     "text": "Ye hai OCTOPUS!",
+     "start": 3.473,
+     "end": 4.283
+    },
+    {
+     "text": "Iske do dil sirf",
+     "start": 4.283,
+     "end": 5.146
+    },
+    {
+     "text": "GILLS tak khoon bhejte",
+     "start": 5.146,
+     "end": 6.334
+    },
+    {
+     "text": "hain,",
+     "start": 6.334,
+     "end": 6.604
+    },
+    {
+     "text": "saans ke liye.",
+     "start": 6.604,
+     "end": 7.359
+    }
+   ]
+  },
+  {
+   "visual": "ocBody",
+   "start": 7.659,
+   "speech": 2.97,
+   "end": 10.929,
+   "captions": [
+    {
+     "text": "Aur teesra dil,",
+     "start": 7.659,
+     "end": 8.355
+    },
+    {
+     "text": "poori BODY mein OXYGEN",
+     "start": 8.355,
+     "end": 9.376
+    },
+    {
+     "text": "wala khoon pahunchaata hai.",
+     "start": 9.376,
+     "end": 10.629
+    }
+   ]
+  },
+  {
+   "visual": "ocBlue",
+   "start": 10.929,
+   "speech": 3.185,
+   "end": 14.414,
+   "captions": [
+    {
+     "text": "Khoon NEELA kyun?",
+     "start": 10.929,
+     "end": 11.788
+    },
+    {
+     "text": "Kyunki isme loha nahi,",
+     "start": 11.788,
+     "end": 12.901
+    },
+    {
+     "text": "COPPER wala protein hai!",
+     "start": 12.901,
+     "end": 14.114
+    }
+   ]
+  },
+  {
+   "visual": "ocRehook",
+   "start": 14.414,
+   "speech": 2.036,
+   "end": 16.75,
+   "captions": [
+    {
+     "text": "Par ruko!",
+     "start": 14.414,
+     "end": 14.83
+    },
+    {
+     "text": "Sabse AJEEB baat toh",
+     "start": 14.83,
+     "end": 15.756
+    },
+    {
+     "text": "abhi baaki hai.",
+     "start": 15.756,
+     "end": 16.45
+    }
+   ]
+  },
+  {
+   "visual": "ocDeep",
+   "start": 16.75,
+   "speech": 3.575,
+   "end": 20.625,
+   "captions": [
+    {
+     "text": "Ye THANDE,",
+     "start": 16.75,
+     "end": 17.292
+    },
+    {
+     "text": "kam OXYGEN wale gehre",
+     "start": 17.292,
+     "end": 18.429
+    },
+    {
+     "text": "samundar mein behtar kaam",
+     "start": 18.429,
+     "end": 19.783
+    },
+    {
+     "text": "karta hai.",
+     "start": 19.783,
+     "end": 20.325
+    }
+   ]
+  },
+  {
+   "visual": "ocArms",
+   "start": 20.625,
+   "speech": 2.769,
+   "end": 23.694,
+   "captions": [
+    {
+     "text": "Aur iske do-tihaai NEURONS",
+     "start": 20.625,
+     "end": 21.805
+    },
+    {
+     "text": "dimaag mein nahi,",
+     "start": 21.805,
+     "end": 22.577
+    },
+    {
+     "text": "HAATHON mein hain!",
+     "start": 22.577,
+     "end": 23.394
+    }
+   ]
+  },
+  {
+   "visual": "ocStop",
+   "start": 23.694,
+   "speech": 4.299,
+   "end": 28.293,
+   "captions": [
+    {
+     "text": "Par jab ye TAIRTA",
+     "start": 23.694,
+     "end": 24.554
+    },
+    {
+     "text": "hai,",
+     "start": 24.554,
+     "end": 24.756
+    },
+    {
+     "text": "toh body wala DIL",
+     "start": 24.756,
+     "end": 25.616
+    },
+    {
+     "text": "RUK jaata hai!",
+     "start": 25.616,
+     "end": 26.324
+    },
+    {
+     "text": "Isliye ye RENGNA pasand",
+     "start": 26.324,
+     "end": 27.487
+    },
+    {
+     "text": "karta hai.",
+     "start": 27.487,
+     "end": 27.993
+    }
+   ]
+  },
+  {
+   "visual": "outro018",
+   "start": 28.293,
+   "speech": 6.437,
+   "end": 35.03,
+   "captions": [
+    {
+     "text": "Agla Short: 1) SOORAJ",
+     "start": 28.293,
+     "end": 29.746
+    },
+    {
+     "text": "gaayab,",
+     "start": 29.746,
+     "end": 30.231
+    },
+    {
+     "text": "8 min tak pata",
+     "start": 30.231,
+     "end": 31.2
+    },
+    {
+     "text": "nahi?",
+     "start": 31.2,
+     "end": 31.546
+    },
+    {
+     "text": "Ya 2) TAARE timtimaate",
+     "start": 31.546,
+     "end": 33.069
+    },
+    {
+     "text": "kyun?",
+     "start": 33.069,
+     "end": 33.415
+    },
+    {
+     "text": "Comment mein 1 ya",
+     "start": 33.415,
+     "end": 34.592
+    },
+    {
+     "text": "2!",
+     "start": 34.592,
+     "end": 34.73
+    }
+   ]
+  }
+ ]
+}
