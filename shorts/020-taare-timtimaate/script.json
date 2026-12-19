@@ -1,0 +1,68 @@
+{
+  "id": "020-taare-timtimaate",
+  "title": "Taare timtimaate kyun hain, par space mein nahi? ✨ #shorts",
+  "category": "space",
+  "description": "Taare timtimaate hain, par space se dekho toh bilkul nahi! Asal mein hamari hawa ki garam-thandi layers taare ki roshni ko baar-baar modti hain. Aur planets kyun nahi timtimaate? 40 second mein.\n\n#stars #space #science #facts #hinglish",
+  "tags": [
+    "taare timtimaate kyun",
+    "why do stars twinkle hindi",
+    "stars twinkle planets dont",
+    "space facts hinglish",
+    "science shorts hindi",
+    "night sky hindi",
+    "twinkle twinkle science"
+  ],
+  "sources": [
+    "Stars twinkle because their light passes through turbulent layers of Earth's atmosphere with different temperatures and densities, which bend (refract) the light this way and that; seen from space, stars do not twinkle - Hong Kong Observatory, 'Why do stars twinkle?' (hko.gov.hk); NASA Imagine the Universe, Ask an Astrophysicist (imagine.gsfc.nasa.gov)",
+    "A star's light travels essentially straight through space until it reaches our atmosphere - University of Wisconsin-Madison, 'Curiosities: Why do stars appear to twinkle in the night sky?' (news.wisc.edu)",
+    "Stars are so far away that they appear as single points of light, so small bends make them brighten, dim and shift - EarthSky, 'Why don't planets twinkle as stars do?' (earthsky.org)",
+    "Planets are closer and appear as tiny disks; light from the many points of the disk averages out, so planets shine more steadily - EarthSky (same article); Hong Kong Observatory (same article)"
+  ],
+  "scenes": [
+    {
+      "visual": "twHook",
+      "tts": "तारे टिमटिमाते हैं, पर स्पेस में जाओ तो बिल्कुल नहीं! क्यों?",
+      "caption": "Taare TIMTIMAATE hain, par SPACE mein jaao toh bilkul NAHI! Kyun?"
+    },
+    {
+      "visual": "twStraight",
+      "tts": "असल में तारा खुद नहीं टिमटिमाता। उसकी रोशनी बिल्कुल सीधी आती है।",
+      "caption": "Asal mein taara khud nahi timtimaata. Uski roshni bilkul SEEDHI aati hai."
+    },
+    {
+      "visual": "twAir",
+      "tts": "पर आखिरी सफर में वो हमारी हवा की लेयर्स से गुज़रती है।",
+      "caption": "Par aakhri safar mein wo hamari HAWA ki LAYERS se guzarti hai."
+    },
+    {
+      "visual": "twBend",
+      "tts": "गरम और ठंडी हवा, रोशनी को बार-बार मोड़ती है, इधर-उधर।",
+      "caption": "GARAM aur THANDI hawa, roshni ko baar-baar MODTI hai, idhar-udhar."
+    },
+    {
+      "visual": "twRehook",
+      "tts": "रुको, एंड में एक और ट्विस्ट है!",
+      "caption": "Ruko, end mein ek aur TWIST hai!"
+    },
+    {
+      "visual": "twPoint",
+      "tts": "तारा इतना दूर है कि हमें बस एक छोटा सा पॉइंट दिखता है।",
+      "caption": "Taara itna DOOR hai ki humein bas ek chhota sa POINT dikhta hai."
+    },
+    {
+      "visual": "twFlicker",
+      "tts": "तो हवा की हर हलचल से वो कभी चमकता, कभी धीमा होता है।",
+      "caption": "Toh hawa ki har halchal se wo kabhi CHAMAKTA, kabhi DHEEMA hota hai."
+    },
+    {
+      "visual": "twPlanet",
+      "tts": "पर प्लैनेट्स नहीं टिमटिमाते! वो छोटी डिस्क जैसे दिखते हैं, तो झिलमिल बराबर हो जाती है।",
+      "caption": "Par PLANETS nahi timtimaate! Wo chhoti DISC jaise dikhte hain, toh jhilmil BARABAR ho jaati hai."
+    },
+    {
+      "visual": "outro020",
+      "tts": "अगला शॉर्ट: नंबर एक, माइक्रोवेव खाना कैसे गरम करता है? या नंबर दो, प्याज़ काटने पर आँसू क्यों? कमेंट में एक या दो!",
+      "caption": "Agla Short: 1) MICROWAVE khaana kaise garam karta hai? Ya 2) PYAAZ kaatne par aansu kyun? Comment mein 1 ya 2!"
+    }
+  ]
+}

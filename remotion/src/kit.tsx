@@ -1616,3 +1616,82 @@ export const Octopus: React.FC<{ x: number; y: number; s?: number; color?: strin
     </svg>
   );
 };
+
+// ---------- Timer: digital m:ss clock counting from `from` to `to` seconds over `dur`, starting at `start`. ----------
+export const Timer: React.FC<{ x: number; y: number; from?: number; to: number; start?: number; dur?: number; size?: number; color?: string; label?: string }> = ({ x, y, from = 0, to, start = 0, dur = 2, size = 120, color = "#FFD60A", label }) => {
+  const t = useT();
+  const pop = prog(t, start, STD, EASE_POP);
+  if (pop <= 0) return null;
+  const v = Math.round(from + (to - from) * prog(t, start, dur, EASE_SOFT));
+  const txt = `${Math.floor(v / 60)}:${String(v % 60).padStart(2, "0")}`;
+  const done = t > start + dur;
+  const glow = done ? 0.5 + 0.5 * Math.sin(t * 8) : 0.3;
+  return (
+    <div style={{ position: "absolute", left: x - 230, width: 460, top: y, textAlign: "center", transform: `scale(${0.7 + 0.3 * pop})`, opacity: Math.min(1, pop * 1.5) }}>
+      <div style={{ display: "inline-block", padding: "10px 40px", borderRadius: 30, background: "rgba(8,10,30,0.8)", border: `6px solid ${color}`, boxShadow: `0 0 ${30 + 40 * glow}px ${color}88`, fontFamily: FONT, fontWeight: 900, fontSize: size, color, letterSpacing: 4, fontVariantNumeric: "tabular-nums" }}>{txt}</div>
+      {label && <div style={{ marginTop: 10, fontFamily: FONT, fontWeight: 800, fontSize: 40, color: INK, textShadow: "0 3px 8px #000" }}>{label}</div>}
+    </div>
+  );
+};
+
+// ---------- Twinkle: a 4-point sparkle star. amount 0 = steady, 1 = strong twinkle (size, brightness and colour flicker). ----------
+export const Twinkle: React.FC<{ x: number; y: number; s?: number; amount?: number; seed?: number; color?: string; at?: number }> = ({ x, y, s = 1, amount = 1, seed = 1, color = "#FFFFFF", at = 0 }) => {
+  const t = useT();
+  const pop = prog(t, at, STD, EASE_POP);
+  if (pop <= 0) return null;
+  const n = Math.sin(t * 13 + seed) * Math.sin(t * 7.3 + seed * 2) + 0.5 * Math.sin(t * 23 + seed * 5);
+  const k = 1 + amount * 0.45 * n;
+  const bright = Math.max(0.25, 1 - amount * 0.5 * Math.max(0, -n));
+  const tints = ["#FFFFFF", "#9FD8FF", "#FFD6A0", "#FFFFFF", "#FF9FB0"];
+  const tint = amount > 0.5 ? tints[Math.floor(t * 9 + seed) % tints.length] : color;
+  const r = 90 * s * pop * k;
+  const id = `tw${seed}`;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <defs><radialGradient id={id}><stop offset="0" stopColor={tint} stopOpacity="0.9" /><stop offset="1" stopColor={tint} stopOpacity="0" /></radialGradient></defs>
+      <g transform={`translate(${x} ${y}) rotate(${amount * 8 * n})`} opacity={bright}>
+        <circle r={r * 1.3} fill={`url(#${id})`} />
+        <path d={`M 0 ${-r} Q ${r * 0.12} ${-r * 0.12} ${r} 0 Q ${r * 0.12} ${r * 0.12} 0 ${r} Q ${-r * 0.12} ${r * 0.12} ${-r} 0 Q ${-r * 0.12} ${-r * 0.12} 0 ${-r} Z`} fill={tint} />
+        <circle r={r * 0.16} fill="#FFFFFF" />
+      </g>
+    </svg>
+  );
+};
+
+// ---------- AirLayers: wavy see-through bands of warm and cold air drifting sideways (atmosphere, heat haze). ----------
+export const AirLayers: React.FC<{ y0: number; y1: number; n?: number; speed?: number; opacity?: number; colors?: [string, string]; at?: number }> = ({ y0, y1, n = 6, speed = 1, opacity = 0.35, colors = ["#FF9F5A", "#5AB8FF"], at = 0 }) => {
+  const t = useT();
+  const p = prog(t, at, 0.8, EASE_SOFT);
+  if (p <= 0) return null;
+  const h = (y1 - y0) / n;
+  return (
+    <svg width={1080} height={1920} style={{ ...svgFull, opacity: opacity * p }}>
+      {Array.from({ length: n }, (_, i) => {
+        const yy = y0 + i * h;
+        const pts: string[] = [];
+        for (let xx = -40; xx <= 1120; xx += 40) pts.push(`${xx},${yy + Math.sin(xx / 120 + t * speed * (i % 2 ? 1.4 : -1.1) + i) * 18}`);
+        for (let xx = 1120; xx >= -40; xx -= 40) pts.push(`${xx},${yy + h + Math.sin(xx / 120 + t * speed * (i % 2 ? -1.2 : 1.3) + i * 2) * 18}`);
+        return <polygon key={i} points={pts.join(" ")} fill={colors[i % 2]} />;
+      })}
+    </svg>
+  );
+};
+
+// ---------- Ray: a light ray from (x1,y1) to (x2,y2). wobble bends it sideways in a live zigzag (turbulence). ----------
+export const Ray: React.FC<{ x1: number; y1: number; x2: number; y2: number; wobble?: number; from?: number; color?: string; width?: number; start?: number; seg?: number }> = ({ x1, y1, x2, y2, wobble = 0, from = 0, color = "#FFF4B8", width = 12, start = 0, seg = 10 }) => {
+  const t = useT();
+  const draw = prog(t, start, 0.7, EASE_IN);
+  if (draw <= 0) return null;
+  const pts: string[] = [];
+  for (let i = 0; i <= seg; i++) {
+    const k = (i / seg) * draw;
+    const w = k > from ? wobble * Math.sin(i * 1.9 + t * 9) * Math.sin(t * 3.1 + i) * ((k - from) / Math.max(0.01, 1 - from)) : 0;
+    pts.push(`${x1 + (x2 - x1) * k + w},${y1 + (y2 - y1) * k}`);
+  }
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <polyline points={pts.join(" ")} fill="none" stroke={color} strokeWidth={width * 3.2} opacity={0.25} strokeLinejoin="round" />
+      <polyline points={pts.join(" ")} fill="none" stroke={color} strokeWidth={width} strokeLinejoin="round" strokeLinecap="round" />
+    </svg>
+  );
+};

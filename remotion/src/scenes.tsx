@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, interpolate } from "remotion";
 import { clamp, Dust, EASE_IN, EASE_POP, EASE_SOFT, GlowSun, Pill, prog, STD, Title, useT } from "./fx";
 import { Sid } from "./Sid";
-import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Arrow, Astronaut, BlackHole, Brain, Flash, PeopleRow, Sleeper, Debris, Ocean, Ship, Plane, Hurricane, MapShape, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform, BodyOutline, GoldBar, Coin, DigitalScale, MoonGlobe, OrbitView, TideBulge, Birds, ParticleWave, Speaker, Burst, GasRipples, Notes, EarthCut, SunOrbit, DayClock, Seafloor, DepthRuler, Fish, PlasticBag, StormCloud, Bolt, Charges, Tree, Fulgurite, Pulsar, SugarCube, Skyline, RingedPlanet, WaterTank, Heart, Drop, Octopus } from "./kit";
+import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Arrow, Astronaut, BlackHole, Brain, Flash, PeopleRow, Sleeper, Debris, Ocean, Ship, Plane, Hurricane, MapShape, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform, BodyOutline, GoldBar, Coin, DigitalScale, MoonGlobe, OrbitView, TideBulge, Birds, ParticleWave, Speaker, Burst, GasRipples, Notes, EarthCut, SunOrbit, DayClock, Seafloor, DepthRuler, Fish, PlasticBag, StormCloud, Bolt, Charges, Tree, Fulgurite, Pulsar, SugarCube, Skyline, RingedPlanet, WaterTank, Heart, Drop, Octopus, Timer, Twinkle, AirLayers, Ray } from "./kit";
 import { FONT, HIGHLIGHT } from "./theme";
 
 export type SceneProps = { dur: number; accent: string; talking: [number, number][] };
@@ -3260,7 +3260,415 @@ const OcStop: React.FC<SceneProps> = ({ dur, talking }) => {
   );
 };
 
+// ================= Short 019: sooraj gaayab, 8 minute tak pata nahi =================
+const SU_TOP = "#0B1033", SU_BOT = "#02030C";
+const SuSpace: React.FC<{ seed: number }> = ({ seed }) => (
+  <>
+    <Sky top={SU_TOP} bottom={SU_BOT} />
+    <Stars seed={seed} drift={5} />
+  </>
+);
+// The spot where the sun was: a dashed ring that slowly turns.
+const EmptySpot: React.FC<{ x: number; y: number; r: number; at?: number }> = ({ x, y, r, at = 0 }) => {
+  const t = useT();
+  const p = prog(t, at, STD, EASE_POP);
+  if (p <= 0) return null;
+  return (
+    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+      <circle cx={x} cy={y} r={r * p} fill="none" stroke="#FFD86B" strokeWidth={8} strokeDasharray="26 20" strokeDashoffset={-t * 40} opacity={0.75} />
+      <text x={x} y={y + r * 0.35} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={r * 1.1} fill="#FFD86B" opacity={0.85 * p}>?</text>
+    </svg>
+  );
+};
+const SunAt: React.FC<{ x: number; y: number; r: number; k?: number }> = ({ x, y, r, k = 1 }) =>
+  k <= 0.01 ? null : (
+    <div style={{ position: "absolute", inset: 0, transform: `scale(${k})`, transformOrigin: `${x}px ${y}px` }}>
+      <GlowSun x={x} y={y} r={r} />
+    </div>
+  );
+
+// Hook: the sun blazes at frame 1, then pops out of existence; Earth stays lit, light still on its way.
+const SuHook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const gone = 0.9;
+  const k = 1 - prog(t, gone, 0.35, EASE_IN);
+  const cam = interpolate(t, [0, 3], [1.12, 1], { ...clamp, easing: EASE_SOFT });
+  return (
+    <Shake at={[gone]}>
+      <AbsoluteFill style={{ transform: `scale(${cam})` }}>
+        <SuSpace seed={41} />
+        <SunAt x={260} y={640} r={120} k={k * (1 + 0.05 * Math.sin(t * 6))} />
+        <Burst x={260} y={640} at={gone} r={260} />
+        <EmptySpot x={260} y={640} r={120} at={gone + 0.3} />
+        <Travel a={[380, 690]} c1={[480, 740]} c2={[560, 790]} b={[640, 830]} color="#FFD86B" start={0} drawDur={0.4} dots={4} speed={0.5} />
+        <Planet id="sgh" x={720} y={880} r={95} rot={t * 50} />
+      </AbsoluteFill>
+      <Flash at={[gone]} strength={0.6} />
+      <Timer x={440} y={1040} to={500} start={gone + 0.2} dur={2.6} size={96} />
+      <Title words={["SOORAJ", "GAAYAB!"]} y={140} size={92} highlight={[1]} start={0} />
+      <Title words={["8", "MIN", "PATA", "NAHI?"]} y={265} size={88} highlight={[0]} start={0.1} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="none" keys={[{ at: 0, pose: "lookUp", face: "smile" }, { at: gone, pose: "shock", face: "shock" }]} />
+    </Shake>
+  );
+};
+
+// Light's trip: beam dots stream from the sun to Earth while a clock runs to 8:20.
+const SuLight: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  return (
+    <AbsoluteFill>
+      <SuSpace seed={43} />
+      <SunAt x={160} y={660} r={80} />
+      <Travel a={[250, 660]} c1={[400, 620]} c2={[560, 620]} b={[700, 660]} color="#FFD86B" start={0.2} dots={7} speed={0.35} />
+      <Planet id="sgl" x={770} y={660} r={70} rot={t * 50} />
+      <Timer x={440} y={820} to={500} start={0.4} dur={Math.max(1.5, total * 0.6)} size={120} label="ROSHNI KA SAFAR" />
+      <Pill text="15 CRORE KM" x={250} y={470} color="#FFD86B" start={1.2} />
+      <Title words={["8", "MINUTE"]} y={140} size={118} highlight={[0]} start={0} />
+      <Title words={["KA", "SAFAR"]} y={265} size={100} start={0.15} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: 1.8, pose: "pointLeft", face: "laugh" }]} />
+      <Dust count={20} seed={43} color="#FFD86B" />
+    </AbsoluteFill>
+  );
+};
+
+// Old sun: the sun sits in a tilting photo frame stamped "8 MIN PURANA".
+const SuOld: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const p = prog(t, 0.1, 0.7, EASE_POP);
+  const stamp = Math.min(1.4, total * 0.35);
+  return (
+    <AbsoluteFill>
+      <SuSpace seed={45} />
+      <div style={{ position: "absolute", left: 160, top: 430, width: 560, height: 600, borderRadius: 24, background: "#F4F1E8", transform: `rotate(${-8 + 6 * p + Math.sin(t * 1.5) * 2}deg) scale(${0.6 + 0.4 * p})`, opacity: Math.min(1, p * 1.5), boxShadow: "0 30px 60px rgba(0,0,0,0.5)" }}>
+        <div style={{ position: "absolute", left: 30, top: 30, width: 500, height: 440, borderRadius: 10, background: "linear-gradient(#FF9A3D, #7A1E4A)", overflow: "hidden" }} />
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: 34, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 56, color: "#22264A" }}>SOORAJ ☀</div>
+      </div>
+      <div style={{ position: "absolute", inset: 0, transform: `rotate(${-8 + 6 * p + Math.sin(t * 1.5) * 2}deg)`, transformOrigin: "440px 730px", opacity: Math.min(1, p * 1.5) }}>
+        <GlowSun x={440} y={680} r={110 * p} rays={false} />
+      </div>
+      <Badge x={660} y={980} text="8 MIN" color="#FF6B6B" at={stamp} r={100} textScale={0.36} />
+      <Title words={["8", "MIN", "PURANA"]} y={140} size={108} highlight={[2]} start={0} />
+      <Title words={["SOORAJ!"]} y={265} size={104} start={0.2} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "think", face: "think" }, { at: stamp, pose: "pointLeft", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Sunlight still on its way: the sun's spot is empty, but the beam keeps hitting Earth; clock runs down.
+const SuDhoop: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const tail = 250 + 450 * prog(t, 0.3, Math.max(1.5, total * 0.8), EASE_SOFT);
+  return (
+    <AbsoluteFill>
+      <SuSpace seed={47} />
+      <EmptySpot x={170} y={700} r={90} at={0} />
+      <Travel a={[tail, 700]} c1={[tail + (700 - tail) * 0.33, 700]} c2={[tail + (700 - tail) * 0.66, 700]} b={[700, 700]} color="#FFD86B" start={0} drawDur={0.2} dots={5} speed={0.6} />
+      <Planet id="sgd" x={780} y={700} r={85} rot={t * 50} halo="#FFD86B" />
+      <Timer x={440} y={880} from={500} to={0} start={0.3} dur={Math.max(1.5, total * 0.8)} size={110} color="#34F5C5" />
+      <Pill text="ROSHNI RASTE MEIN" x={110} y={470} color="#FFD86B" start={0.6} />
+      <Title words={["DHOOP", "JAARI!"]} y={140} size={104} highlight={[0]} start={0} />
+      <Title words={["8", "MINUTE", "TAK"]} y={265} size={96} start={0.15} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: 1.8, pose: "cheer", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Re-hook: zoom on the empty spot, a GRAVITY? badge thumps in.
+const SuRehook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const z = interpolate(t, [0, 2.6], [1, 1.25], { ...clamp, easing: EASE_SOFT });
+  return (
+    <Shake at={[0.5]}>
+      <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "440px 700px" }}>
+        <SuSpace seed={49} />
+        <EmptySpot x={440} y={700} r={140} at={0} />
+        <Arcs x={440} y={700} dir={0} spread={180} color="#C084FC" count={4} maxR={420} start={0.5} />
+      </AbsoluteFill>
+      <Badge x={640} y={960} text="GRAVITY?" color="#C084FC" at={0.5} r={125 + 6 * Math.sin(t * 6)} textScale={0.26} />
+      <Title words={["PAR", "RUKO!"]} y={140} size={110} highlight={[1]} start={0} />
+      <Title words={["ASLI", "TWIST..."]} y={265} size={96} start={0.2} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "wave", face: "laugh" }, { at: 1.0, pose: "think", face: "think" }]} />
+    </Shake>
+  );
+};
+
+// Gravity moves at light speed: ripples spread from the empty spot to Earth; "2017" pill.
+const SuGravity: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const at2 = Math.min(2.0, total * 0.5);
+  return (
+    <AbsoluteFill>
+      <SuSpace seed={51} />
+      <EmptySpot x={170} y={680} r={80} />
+      <Arcs x={170} y={680} dir={0} spread={60} color="#C084FC" count={5} maxR={620} start={0.1} />
+      <Ray x1={170} y1={560} x2={720} y2={560} color="#FFD86B" width={8} start={0.3} />
+      <Planet id="sgg" x={800} y={680} r={70} rot={t * 50} />
+      <Pill text="LIGHT" x={360} y={470} color="#FFD86B" start={0.4} />
+      <Pill text="GRAVITY" x={330} y={800} color="#C084FC" start={0.7} />
+      <Pill text="2017: NAAPA GAYA" x={370} y={980} color="#34F5C5" start={at2} from="right" />
+      <Title words={["GRAVITY", "BHI"]} y={140} size={112} highlight={[0]} start={0} />
+      <Title words={["LIGHT", "KI", "SPEED!"]} y={265} size={92} start={0.15} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: at2, pose: "cheer", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Moon goes dark: a bright moon fades to a dark grey disc as its light source vanishes.
+const SuMoon: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const off = Math.min(1.6, total * 0.4);
+  const d = prog(t, off, 0.9, EASE_SOFT);
+  return (
+    <AbsoluteFill>
+      <SuSpace seed={53} />
+      <div style={{ position: "absolute", inset: 0, opacity: 1 - d }}><GlowSun x={120} y={470} r={50} rays={false} /></div>
+      <MoonGlobe id="sgm" x={460} y={740} r={190} rot={t * 12} />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        <circle cx={460} cy={740} r={192} fill="#05060F" opacity={0.85 * d} />
+      </svg>
+      <Pill text="ROSHNI SOORAJ KI" x={90} y={1000} color="#FFD86B" start={0.4} />
+      <Badge x={690} y={540} text="OFF" color="#8E95A3" at={off + 0.2} r={70} textScale={0.42} />
+      <Title words={["CHAAND", "BHI"]} y={140} size={112} highlight={[0]} start={0} />
+      <Title words={["BUJH", "JAAYEGA!"]} y={265} size={94} start={0.15} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "lookUp", face: "smile" }, { at: off, pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Payoff: Earth keeps circling an empty spot for 8 minutes, then flies off in a straight line.
+const SuOrbit: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const rel = Math.min(3.2, total * 0.6);
+  const cx = 440, cy = 720, R = 290, sq = 0.62, w = 1.5, a0 = 0.6;
+  const ang = (tt: number) => a0 + w * tt;
+  const pos = (tt: number): [number, number] => [cx + R * Math.cos(ang(tt)), cy + R * sq * Math.sin(ang(tt))];
+  let [ex, ey] = pos(Math.min(t, rel));
+  if (t > rel) {
+    const a = ang(rel);
+    const vx = -R * w * Math.sin(a), vy = R * sq * w * Math.cos(a);
+    const dt = t - rel;
+    ex += vx * dt * (1 + dt * 0.6);
+    ey += vy * dt * (1 + dt * 0.6);
+  }
+  return (
+    <Shake at={[rel]}>
+      <SuSpace seed={55} />
+      {t > rel && <SpeedLines y0={400} y1={1100} count={14} speed={1400} opacity={0.35} />}
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        <ellipse cx={cx} cy={cy} rx={R} ry={R * sq} fill="none" stroke="#9DB4FF" strokeWidth={5} strokeDasharray="16 16" strokeDashoffset={-t * 30} opacity={t > rel ? 0.25 : 0.6} />
+      </svg>
+      <EmptySpot x={cx} y={cy} r={80} />
+      <Planet id="sgo" x={ex} y={ey} r={62} rot={t * 60} />
+      <Pill text="8 MIN CHAKKAR" x={110} y={1010} color="#9DB4FF" start={0.3} />
+      <Badge x={720} y={1000} text="BYE!" color="#FF6B6B" at={rel} r={95} textScale={0.4} />
+      <Title words={["KHAALI", "JAGAH", "KE"]} y={140} size={86} highlight={[0]} start={0} />
+      <Title words={["CHAKKAR!"]} y={265} size={110} highlight={[0]} start={0.15} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "point", face: "smile" }, { at: rel, pose: "shock", face: "shock" }]} />
+    </Shake>
+  );
+};
+
+// ================= Short 020: taare timtimaate kyun =================
+const TW_TOP = "#0A0F35", TW_BOT = "#03040F";
+const TwNight: React.FC<{ seed: number }> = ({ seed }) => (
+  <>
+    <Sky top={TW_TOP} bottom={TW_BOT} />
+    <Stars seed={seed} drift={3} />
+  </>
+);
+
+// Hook: split screen. Left, from Earth, a big star flickers wildly through wavy air; right, from space, it sits still.
+const TwHook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const cam = interpolate(t, [0, 3], [1.1, 1], { ...clamp, easing: EASE_SOFT });
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ transform: `scale(${cam})` }}>
+        <TwNight seed={61} />
+        <div style={{ position: "absolute", left: 0, top: 380, width: 470, height: 800, overflow: "hidden" }}>
+          <AirLayers y0={-380} y1={1540} n={10} speed={1.6} opacity={0.3} />
+        </div>
+        <Twinkle x={240} y={700} s={1.6} amount={1} seed={3} />
+        <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+          <line x1={480} y1={400} x2={480} y2={1150} stroke="#FFFFFF" strokeWidth={4} strokeDasharray="14 14" opacity={0.5} />
+          <circle cx={680} cy={700} r={180} fill="#050714" stroke="#B9C3D6" strokeWidth={18} />
+        </svg>
+        <Twinkle x={680} y={700} s={1.0} amount={0} seed={4} />
+      </AbsoluteFill>
+      <Pill text="EARTH SE" x={80} y={960} color="#FF9F5A" start={0.2} />
+      <Pill text="SPACE SE" x={520} y={960} color="#5AB8FF" start={0.4} from="right" />
+      <Title words={["TAARE", "TIMTIMAATE"]} y={140} size={82} highlight={[1]} start={0} />
+      <Title words={["SPACE", "MEIN", "NAHI?"]} y={265} size={92} highlight={[2]} start={0.1} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 2.2, pose: "think", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Straight light: a steady star sends one clean, straight ray down towards the air layer.
+const TwStraight: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  return (
+    <AbsoluteFill>
+      <TwNight seed={63} />
+      <AirLayers y0={950} y1={1200} n={4} speed={1} opacity={0.3} at={0.8} />
+      <Twinkle x={220 + Math.sin(t) * 6} y={460} s={0.9} amount={0} seed={6} />
+      <Ray x1={220} y1={520} x2={560} y2={960} color="#FFF4B8" start={0.3} />
+      <Pill text="SEEDHI ROSHNI" x={420} y={560} color="#FFF4B8" start={0.6} from="right" />
+      <Pill text="HAWA" x={90} y={1010} color="#5AB8FF" start={1.0} />
+      <Title words={["TAARA", "NAHI"]} y={140} size={110} start={0} />
+      <Title words={["TIMTIMAATA!"]} y={265} size={100} highlight={[0]} start={0.15} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "wave", face: "laugh" }, { at: 1.6, pose: "pointLeft", face: "smile" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Air layers: the ray enters the warm/cold bands and starts to zigzag.
+const TwAir: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const wob = 10 + 50 * prog(t, 0.6, 1.2, EASE_SOFT);
+  return (
+    <AbsoluteFill>
+      <TwNight seed={65} />
+      <AirLayers y0={500} y1={1160} n={6} speed={1.3} opacity={0.4} />
+      <Twinkle x={440} y={430} s={0.6} amount={0.4} seed={8} />
+      <Ray x1={440} y1={470} x2={440} y2={1140} from={0.05} wobble={wob} start={0.2} seg={14} />
+      <Pill text="GARAM HAWA" x={70} y={560} color="#FF9F5A" start={0.5} />
+      <Pill text="THANDI HAWA" x={480} y={790} color="#5AB8FF" start={0.9} from="right" />
+      <Title words={["HAWA", "KI"]} y={140} size={112} start={0} />
+      <Title words={["LAYERS"]} y={265} size={112} highlight={[0]} start={0.15} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: 1.8, pose: "think", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Bending: the star's image jumps left and right, leaving ghost copies; arrows show the push.
+const TwBend: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const jx = (tt: number) => Math.sin(tt * 5.3) * 70 + Math.sin(tt * 11) * 30;
+  return (
+    <AbsoluteFill>
+      <TwNight seed={67} />
+      <AirLayers y0={820} y1={1160} n={4} speed={2} opacity={0.35} />
+      {[0.5, 0.3, 0.15].map((lag, i) => (
+        <div key={i} style={{ position: "absolute", inset: 0, opacity: 0.25 + i * 0.1 }}><Twinkle x={440 + jx(t - lag)} y={600} s={0.8} amount={0.3} seed={10 + i} /></div>
+      ))}
+      <Twinkle x={440 + jx(t)} y={600} s={1.1} amount={0.8} seed={9} />
+      <Ray x1={440 + jx(t)} y1={680} x2={440} y2={1140} from={0.6} wobble={60} start={0} seg={12} />
+      <Arrow x1={330} y1={850} x2={150} y2={850} color="#FF9F5A" start={0.5} />
+      <Arrow x1={550} y1={850} x2={730} y2={850} color="#5AB8FF" start={0.9} />
+      <Title words={["BAAR-BAAR"]} y={140} size={108} start={0} />
+      <Title words={["MUDTI", "HAI!"]} y={265} size={108} highlight={[0]} start={0.15} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "lookUp", face: "smile" }, { at: 1.5, pose: "shock", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Re-hook: zoom in on a twinkling star; a "?" badge pulses.
+const TwRehook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const z = interpolate(t, [0, 2.6], [1, 1.3], { ...clamp, easing: EASE_SOFT });
+  return (
+    <Shake at={[0.4]}>
+      <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "440px 700px" }}>
+        <TwNight seed={69} />
+        <Twinkle x={440} y={700} s={1.4} amount={1} seed={12} />
+      </AbsoluteFill>
+      <Badge x={660} y={960} text="?" color={HIGHLIGHT} at={0.6} r={85 + 8 * Math.sin(t * 6)} textScale={1} />
+      <Title words={["RUKO!"]} y={140} size={116} highlight={[0]} start={0} />
+      <Title words={["EK", "AUR", "TWIST..."]} y={265} size={92} start={0.2} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "wave", face: "laugh" }, { at: 1.0, pose: "think", face: "think" }]} />
+    </Shake>
+  );
+};
+
+// Far away: the camera pulls back; a big star shrinks to a single tiny point.
+const TwPoint: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const shrink = prog(t, 0.2, Math.max(1.5, total * 0.6), EASE_SOFT);
+  return (
+    <AbsoluteFill>
+      <TwNight seed={71} />
+      <Twinkle x={440} y={700} s={3 - 2.85 * shrink} amount={0} seed={14} />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        <circle cx={440} cy={700} r={40 + 20 * Math.sin(t * 5)} fill="none" stroke={HIGHLIGHT} strokeWidth={6} opacity={shrink} />
+      </svg>
+      <Pill text="BAS EK POINT" x={260} y={840} color={HIGHLIGHT} start={Math.max(0.6, total * 0.55)} />
+      <Arrow x1={130} y1={1120} x2={700} y2={1120} color="#9DB4FF" start={0.3} />
+      <Pill text="BAHUT DOOR" x={110} y={980} color="#9DB4FF" start={0.4} />
+      <Title words={["ITNA"]} y={140} size={116} start={0} />
+      <Title words={["DOOR!"]} y={265} size={116} highlight={[0]} start={0.15} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: 1.6, pose: "pointLeft", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Flicker: the tiny point brightens and dims; a live brightness graph runs below.
+const TwFlicker: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const mid = Math.min(1.8, total * 0.45);
+  return (
+    <AbsoluteFill>
+      <TwNight seed={73} />
+      <AirLayers y0={720} y1={900} n={3} speed={2.2} opacity={0.3} />
+      <Twinkle x={440} y={580} s={0.9} amount={1} seed={16} />
+      <Waveform x={110} y={1030} w={660} h={170} color="#FFF4B8" freq={1.6} thick={14} bars={24} start={0.3} />
+      <Pill text="CHAMAK!" x={80} y={430} color="#FFD60A" start={0.4} />
+      <Pill text="DHEEMA..." x={560} y={430} color="#9DB4FF" start={mid} from="right" />
+      <Title words={["CHAMAK...", "DHEEMA..."]} y={140} size={78} highlight={[0]} start={0} />
+      <Title words={["CHAMAK!"]} y={265} size={100} start={mid} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "think", face: "think" }, { at: mid, pose: "pointLeft", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Payoff: a planet (small disc) shines steady beside a wildly twinkling star.
+const TwPlanet: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const disc = Math.min(2.0, total * 0.45);
+  return (
+    <AbsoluteFill>
+      <TwNight seed={75} />
+      <AirLayers y0={880} y1={1160} n={4} speed={1.6} opacity={0.3} />
+      <Planet id="twp" x={270} y={680} r={110} rot={t * 20} ocean="#D9A066" land="#B0703C" halo="#FFD9A0" />
+      <Twinkle x={660} y={660} s={0.9} amount={1} seed={18} />
+      <Pill text="PLANET: STEADY" x={60} y={850} color="#34F5C5" start={0.4} />
+      <Pill text="TAARA: JHILMIL" x={480} y={500} color="#FF9FB0" start={0.7} from="right" />
+      <Badge x={270} y={680} text="DISC" color={HIGHLIGHT} at={disc} r={75} textScale={0.42} />
+      <Title words={["PLANETS"]} y={140} size={116} highlight={[0]} start={0} />
+      <Title words={["NAHI", "TIMTIMAATE!"]} y={265} size={84} start={0.15} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: disc, pose: "cheer", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
 export const SCENES: Record<string, React.FC<SceneProps>> = {
+  suHook: SuHook,
+  suLight: SuLight,
+  suOld: SuOld,
+  suDhoop: SuDhoop,
+  suRehook: SuRehook,
+  suGravity: SuGravity,
+  suMoon: SuMoon,
+  suOrbit: SuOrbit,
+  outro019: makeChoiceOutro(["Taare timtimaate kyun?", "Microwave kaise?"], [1.0, 3.6]),
+  twHook: TwHook,
+  twStraight: TwStraight,
+  twAir: TwAir,
+  twBend: TwBend,
+  twRehook: TwRehook,
+  twPoint: TwPoint,
+  twFlicker: TwFlicker,
+  twPlanet: TwPlanet,
+  outro020: makeChoiceOutro(["Microwave kaise?", "Pyaaz se aansu kyun?"], [1.0, 3.6]),
   satHook: SatHook,
   satSize: SatSize,
   satGas: SatGas,

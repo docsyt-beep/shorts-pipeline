@@ -1,0 +1,69 @@
+{
+  "id": "019-sooraj-gaayab",
+  "title": "Sooraj gaayab ho jaaye toh 8 min tak pata nahi? ☀️ #shorts",
+  "category": "space",
+  "description": "Agar sooraj abhi gaayab ho jaaye, toh Earth ko 8 minute tak pata hi nahi chalega! Roshni ko 15 crore km aane mein 8 minute lagte hain, aur gravity bhi light ki speed se chalti hai. Toh 8 minute tak Earth ek khaali jagah ke chakkar lagaayegi. 40 second mein.\n\n#sun #space #science #facts #hinglish",
+  "tags": [
+    "sooraj gaayab ho jaaye toh",
+    "sun disappeared hindi",
+    "speed of light hindi",
+    "gravity speed hindi",
+    "space facts hinglish",
+    "science shorts hindi",
+    "what if sun disappeared"
+  ],
+  "sources": [
+    "Sunlight takes about 8 minutes 20 seconds to reach Earth across about 150 million km (15 crore km) - NASA Space Place / Astronomy.com, 'If the Sun suddenly disappeared...' (astronomy.com, May 2012 Ask Astro)",
+    "So the Sun we see is the Sun as it was about 8 minutes ago; after a sudden vanishing, light already on its way would keep arriving for about 8 minutes - Astronomy.com Ask Astro (May 2012); IFLScience, 'If The Sun Suddenly Vanished, It Would Take Earth 8 Minutes And 20 Seconds Before Feeling Any Change'",
+    "Changes in gravity travel at the speed of light; in 2017 gravitational waves (GW170817) and light from the same neutron-star merger arrived almost together, confirming this - University of Illinois 'Ask the Physicist: Speed of Gravity and Light' (van.physics.illinois.edu); Universe Today, 'How Fast is Gravity?'",
+    "So Earth would keep orbiting the Sun's empty position for about 8 minutes, then move off in a straight line - Astronomy.com Ask Astro (May 2012); IFLScience (same article)",
+    "The Moon shines only by reflected sunlight, so it would go dark too - NASA Science, 'Moon' (science.nasa.gov) / Astronomy.com"
+  ],
+  "scenes": [
+    {
+      "visual": "suHook",
+      "tts": "सूरज अभी गायब हो जाए, तो आठ मिनट तक पता नहीं चलेगा!",
+      "caption": "SOORAJ abhi gaayab ho jaaye, toh 8 MINUTE tak pata nahi chalega!"
+    },
+    {
+      "visual": "suLight",
+      "tts": "क्योंकि सूरज की रोशनी को अर्थ तक आने में आठ मिनट लगते हैं।",
+      "caption": "Kyunki sooraj ki ROSHNI ko Earth tak aane mein 8 MINUTE lagte hain."
+    },
+    {
+      "visual": "suOld",
+      "tts": "मतलब जो सूरज तुम देखते हो, वो आठ मिनट पुराना है!",
+      "caption": "Matlab jo sooraj tum dekhte ho, wo 8 MINUTE PURANA hai!"
+    },
+    {
+      "visual": "suDhoop",
+      "tts": "तो गायब होने के बाद भी, आठ मिनट तक धूप और रोशनी मिलती रहेगी।",
+      "caption": "Toh gaayab hone ke baad bhi, 8 minute tak DHOOP aur ROSHNI milti rahegi."
+    },
+    {
+      "visual": "suRehook",
+      "tts": "पर रुको! असली ट्विस्ट तो ग्रैविटी में छुपा है।",
+      "caption": "Par ruko! Asli TWIST toh GRAVITY mein chhupa hai."
+    },
+    {
+      "visual": "suGravity",
+      "tts": "ग्रैविटी भी लाइट की स्पीड से चलती है, दो हज़ार सत्रह में ये नापा गया।",
+      "caption": "GRAVITY bhi LIGHT ki speed se chalti hai, 2017 mein ye NAAPA gaya."
+    },
+    {
+      "visual": "suMoon",
+      "tts": "और चाँद भी बुझ जाएगा, क्योंकि वो सूरज की रोशनी से ही चमकता है।",
+      "caption": "Aur CHAAND bhi bujh jaayega, kyunki wo sooraj ki ROSHNI se hi chamakta hai."
+    },
+    {
+      "visual": "suOrbit",
+      "tts": "आठ मिनट तक अर्थ एक खाली जगह के चक्कर लगाएगी, फिर सीधी भागेगी!",
+      "caption": "8 minute tak Earth ek KHAALI jagah ke CHAKKAR lagaayegi, phir SEEDHI bhaagegi!"
+    },
+    {
+      "visual": "outro019",
+      "tts": "अगला शॉर्ट: नंबर एक, तारे टिमटिमाते क्यों? या नंबर दो, माइक्रोवेव खाना कैसे गरम करता है? कमेंट में एक या दो!",
+      "caption": "Agla Short: 1) TAARE timtimaate kyun? Ya 2) MICROWAVE khaana kaise garam karta hai? Comment mein 1 ya 2!"
+    }
+  ]
+}
