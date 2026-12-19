@@ -1,0 +1,269 @@
+{
+ "id": "020-taare-timtimaate",
+ "category": "space",
+ "duration": 35.095,
+ "scenes": [
+  {
+   "visual": "twHook",
+   "start": 0.0,
+   "speech": 3.078,
+   "end": 3.378,
+   "captions": [
+    {
+     "text": "Taare TIMTIMAATE hain,",
+     "start": 0.0,
+     "end": 1.092
+    },
+    {
+     "text": "par SPACE mein jaao",
+     "start": 1.092,
+     "end": 2.035
+    },
+    {
+     "text": "toh bilkul NAHI!",
+     "start": 2.035,
+     "end": 2.829
+    },
+    {
+     "text": "Kyun?",
+     "start": 2.829,
+     "end": 3.078
+    }
+   ]
+  },
+  {
+   "visual": "twStraight",
+   "start": 3.378,
+   "speech": 3.556,
+   "end": 7.233,
+   "captions": [
+    {
+     "text": "Asal mein taara khud",
+     "start": 3.378,
+     "end": 4.394
+    },
+    {
+     "text": "nahi timtimaata.",
+     "start": 4.394,
+     "end": 5.206
+    },
+    {
+     "text": "Uski roshni bilkul SEEDHI",
+     "start": 5.206,
+     "end": 6.476
+    },
+    {
+     "text": "aati hai.",
+     "start": 6.476,
+     "end": 6.933
+    }
+   ]
+  },
+  {
+   "visual": "twAir",
+   "start": 7.233,
+   "speech": 2.889,
+   "end": 10.422,
+   "captions": [
+    {
+     "text": "Par aakhri safar mein",
+     "start": 7.233,
+     "end": 8.245
+    },
+    {
+     "text": "wo hamari HAWA ki",
+     "start": 8.245,
+     "end": 9.063
+    },
+    {
+     "text": "LAYERS se guzarti hai.",
+     "start": 9.063,
+     "end": 10.122
+    }
+   ]
+  },
+  {
+   "visual": "twBend",
+   "start": 10.422,
+   "speech": 3.198,
+   "end": 13.92,
+   "captions": [
+    {
+     "text": "GARAM aur THANDI hawa,",
+     "start": 10.422,
+     "end": 11.539
+    },
+    {
+     "text": "roshni ko baar-baar MODTI",
+     "start": 11.539,
+     "end": 12.808
+    },
+    {
+     "text": "hai,",
+     "start": 12.808,
+     "end": 13.011
+    },
+    {
+     "text": "idhar-udhar.",
+     "start": 13.011,
+     "end": 13.62
+    }
+   ]
+  },
+  {
+   "visual": "twRehook",
+   "start": 13.92,
+   "speech": 1.597,
+   "end": 15.817,
+   "captions": [
+    {
+     "text": "Ruko,",
+     "start": 13.92,
+     "end": 14.186
+    },
+    {
+     "text": "end mein ek aur",
+     "start": 14.186,
+     "end": 14.985
+    },
+    {
+     "text": "TWIST hai!",
+     "start": 14.985,
+     "end": 15.517
+    }
+   ]
+  },
+  {
+   "visual": "twPoint",
+   "start": 15.817,
+   "speech": 2.908,
+   "end": 19.026,
+   "captions": [
+    {
+     "text": "Taara itna DOOR hai",
+     "start": 15.817,
+     "end": 16.723
+    },
+    {
+     "text": "ki humein bas ek",
+     "start": 16.723,
+     "end": 17.486
+    },
+    {
+     "text": "chhota sa POINT dikhta",
+     "start": 17.486,
+     "end": 18.535
+    },
+    {
+     "text": "hai.",
+     "start": 18.535,
+     "end": 18.726
+    }
+   ]
+  },
+  {
+   "visual": "twFlicker",
+   "start": 19.026,
+   "speech": 2.951,
+   "end": 22.276,
+   "captions": [
+    {
+     "text": "Toh hawa ki har",
+     "start": 19.026,
+     "end": 19.707
+    },
+    {
+     "text": "halchal se wo kabhi",
+     "start": 19.707,
+     "end": 20.569
+    },
+    {
+     "text": "CHAMAKTA,",
+     "start": 20.569,
+     "end": 20.978
+    },
+    {
+     "text": "kabhi DHEEMA hota hai.",
+     "start": 20.978,
+     "end": 21.976
+    }
+   ]
+  },
+  {
+   "visual": "twPlanet",
+   "start": 22.276,
+   "speech": 4.745,
+   "end": 27.322,
+   "captions": [
+    {
+     "text": "Par PLANETS nahi timtimaate!",
+     "start": 22.276,
+     "end": 23.721
+    },
+    {
+     "text": "Wo chhoti DISC jaise",
+     "start": 23.721,
+     "end": 24.752
+    },
+    {
+     "text": "dikhte hain,",
+     "start": 24.752,
+     "end": 25.371
+    },
+    {
+     "text": "toh jhilmil BARABAR ho",
+     "start": 25.371,
+     "end": 26.506
+    },
+    {
+     "text": "jaati hai.",
+     "start": 26.506,
+     "end": 27.022
+    }
+   ]
+  },
+  {
+   "visual": "outro020",
+   "start": 27.322,
+   "speech": 6.673,
+   "end": 34.295,
+   "captions": [
+    {
+     "text": "Agla Short: 1) MICROWAVE",
+     "start": 27.322,
+     "end": 28.862
+    },
+    {
+     "text": "khaana kaise garam karta",
+     "start": 28.862,
+     "end": 30.402
+    },
+    {
+     "text": "hai?",
+     "start": 30.402,
+     "end": 30.658
+    },
+    {
+     "text": "Ya 2) PYAAZ kaatne",
+     "start": 30.658,
+     "end": 31.813
+    },
+    {
+     "text": "par aansu kyun?",
+     "start": 31.813,
+     "end": 32.776
+    },
+    {
+     "text": "Comment mein 1 ya",
+     "start": 32.776,
+     "end": 33.867
+    },
+    {
+     "text": "2!",
+     "start": 33.867,
+     "end": 33.995
+    }
+   ]
+  }
+ ]
+}
