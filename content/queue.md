@@ -23,8 +23,8 @@ Full 60-idea calendar: the owner's "Hinglish Curiosity Shorts – Channel Plan" 
 | 016 | 2026-12-17 | Cheeni jitna tukda, pahaad jitna bhaari! (neutron star) | space | published (youtu.be/BdszW69sHQE, 6 pm 17 Dec + Instagram scheduled) |
 | 017 | 2026-12-18 | Itna bada planet paani mein tair jaayega! (Saturn) | space | published (youtu.be/A4ErzH0iWlM + instagram.com/reel/DhFgJAjo0iN, live ~3:45 pm 18 Dec on owner request; old scheduled copy youtu.be/7bzgQbf21To should be private/deleted) |
 | 018 | 2026-12-18 | Ek jaanwar jiske 3 dil aur neela khoon! (octopus) | body | published (youtu.be/6vSnPwtS02c, 6 pm 18 Dec + Instagram scheduled; moved from 19 Dec on owner request. Old 19 Dec copy youtu.be/04G_hJ5RpM8 should be private/deleted) |
-| 019 | 2026-12-19 | Agar sooraj gaayab ho jaaye toh 8 minute tak pata nahi chalega! | space | published (youtu.be/td08BXprw38, live ~12:12 pm 19 Dec on owner OK after 12 pm + Instagram) |
-| 020 | 2026-12-19 | Taare timtimaate kyun hain? | space | made (owner OK'd; Instagram scheduled 6 pm 19 Dec; YouTube to be scheduled for 6 pm after vidIQ's daily upload limit resets at 1:30 pm) |
+| 019 | 2026-12-19 | Agar sooraj gaayab ho jaaye toh 8 minute tak pata nahi chalega! | space | published (youtu.be/td08BXprw38, live ~12:12 pm 19 Dec on owner OK after 12 pm + instagram.com/reel/DhHtYxqFhWZ) |
+| 020 | 2026-12-19 | Taare timtimaate kyun hain? | space | published (youtu.be/yaaBynbhhgs, 6 pm 19 Dec + Instagram scheduled; YouTube uploaded at ~1:45 pm after vidIQ's daily limit reset) |
 | 021 | 2026-12-20 | Microwave khaana kaise garam karta hai? (viewers ko 014 mein offer kiya tha) | how | todo |
 | 022 | 2026-12-20 | Pyaaz kaatne par aansu kyun aate hain? | body | todo |
 
