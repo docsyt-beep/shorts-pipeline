@@ -1,0 +1,269 @@
+{
+ "id": "022-pyaaz-aansu",
+ "category": "body",
+ "duration": 35.732,
+ "scenes": [
+  {
+   "visual": "pyHook",
+   "start": 0.0,
+   "speech": 2.651,
+   "end": 2.951,
+   "captions": [
+    {
+     "text": "Pyaaz kaato,",
+     "start": 0.0,
+     "end": 0.568
+    },
+    {
+     "text": "AANSU aate hain!",
+     "start": 0.568,
+     "end": 1.325
+    },
+    {
+     "text": "Par andar wo GAS",
+     "start": 1.325,
+     "end": 2.083
+    },
+    {
+     "text": "hai hi nahi!",
+     "start": 2.083,
+     "end": 2.651
+    }
+   ]
+  },
+  {
+   "visual": "pyCells",
+   "start": 2.951,
+   "speech": 2.595,
+   "end": 5.846,
+   "captions": [
+    {
+     "text": "Pyaaz ki CELLS mein",
+     "start": 2.951,
+     "end": 3.832
+    },
+    {
+     "text": "do cheezein ALAG-ALAG band",
+     "start": 3.832,
+     "end": 5.037
+    },
+    {
+     "text": "rehti hain.",
+     "start": 5.037,
+     "end": 5.546
+    }
+   ]
+  },
+  {
+   "visual": "pyCut",
+   "start": 5.846,
+   "speech": 2.582,
+   "end": 8.728,
+   "captions": [
+    {
+     "text": "Chaaku chalte hi cells",
+     "start": 5.846,
+     "end": 6.843
+    },
+    {
+     "text": "TOOTTI hain,",
+     "start": 6.843,
+     "end": 7.386
+    },
+    {
+     "text": "aur dono MIL jaati",
+     "start": 7.386,
+     "end": 8.202
+    },
+    {
+     "text": "hain.",
+     "start": 8.202,
+     "end": 8.428
+    }
+   ]
+  },
+  {
+   "visual": "pyGas",
+   "start": 8.728,
+   "speech": 3.596,
+   "end": 12.624,
+   "captions": [
+    {
+     "text": "ENZYMES milkar sulfur wale",
+     "start": 8.728,
+     "end": 10.189
+    },
+    {
+     "text": "chemical ko ek nayi",
+     "start": 10.189,
+     "end": 11.257
+    },
+    {
+     "text": "GAS bana dete hain.",
+     "start": 11.257,
+     "end": 12.324
+    }
+   ]
+  },
+  {
+   "visual": "pyRehook",
+   "start": 12.624,
+   "speech": 1.611,
+   "end": 14.536,
+   "captions": [
+    {
+     "text": "Par asli TWIST toh",
+     "start": 12.624,
+     "end": 13.503
+    },
+    {
+     "text": "abhi baaki hai!",
+     "start": 13.503,
+     "end": 14.236
+    }
+   ]
+  },
+  {
+   "visual": "pyRise",
+   "start": 14.536,
+   "speech": 2.846,
+   "end": 17.682,
+   "captions": [
+    {
+     "text": "Ye gas hawa mein",
+     "start": 14.536,
+     "end": 15.27
+    },
+    {
+     "text": "udkar seedhi tumhari AANKHON",
+     "start": 15.27,
+     "end": 16.556
+    },
+    {
+     "text": "tak pahunchti hai.",
+     "start": 16.556,
+     "end": 17.382
+    }
+   ]
+  },
+  {
+   "visual": "pyTears",
+   "start": 17.682,
+   "speech": 3.049,
+   "end": 21.031,
+   "captions": [
+    {
+     "text": "NERVES jalan mehsoos karti",
+     "start": 17.682,
+     "end": 18.941
+    },
+    {
+     "text": "hain,",
+     "start": 18.941,
+     "end": 19.183
+    },
+    {
+     "text": "toh AANSU gas ko",
+     "start": 19.183,
+     "end": 19.957
+    },
+    {
+     "text": "dhone aate hain.",
+     "start": 19.957,
+     "end": 20.731
+    }
+   ]
+  },
+  {
+   "visual": "pyNobel",
+   "start": 21.031,
+   "speech": 6.894,
+   "end": 28.225,
+   "captions": [
+    {
+     "text": "Twist?",
+     "start": 21.031,
+     "end": 21.368
+    },
+    {
+     "text": "Scientists ne ye aansu",
+     "start": 21.368,
+     "end": 22.601
+    },
+    {
+     "text": "wala ENZYME dhoondh nikala.",
+     "start": 22.601,
+     "end": 24.114
+    },
+    {
+     "text": "Phir bana diya BINA",
+     "start": 24.114,
+     "end": 25.179
+    },
+    {
+     "text": "AANSU wala pyaaz!",
+     "start": 25.179,
+     "end": 26.132
+    },
+    {
+     "text": "Aur mila mazedaar IG",
+     "start": 26.132,
+     "end": 27.252
+    },
+    {
+     "text": "NOBEL prize!",
+     "start": 27.252,
+     "end": 27.925
+    }
+   ]
+  },
+  {
+   "visual": "outro022",
+   "start": 28.225,
+   "speech": 6.407,
+   "end": 34.932,
+   "captions": [
+    {
+     "text": "Agla Short: 1) HEERON",
+     "start": 28.225,
+     "end": 29.494
+    },
+    {
+     "text": "ki baarish kahan hoti",
+     "start": 29.494,
+     "end": 30.764
+    },
+    {
+     "text": "hai?",
+     "start": 30.764,
+     "end": 31.005
+    },
+    {
+     "text": "Ya 2) DINOSAUR ke",
+     "start": 31.005,
+     "end": 32.033
+    },
+    {
+     "text": "time din chhota kyun",
+     "start": 32.033,
+     "end": 33.242
+    },
+    {
+     "text": "tha?",
+     "start": 33.242,
+     "end": 33.483
+    },
+    {
+     "text": "Comment mein 1 ya",
+     "start": 33.483,
+     "end": 34.511
+    },
+    {
+     "text": "2!",
+     "start": 34.511,
+     "end": 34.632
+    }
+   ]
+  }
+ ]
+}

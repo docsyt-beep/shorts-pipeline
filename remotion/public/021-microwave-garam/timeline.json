@@ -1,0 +1,259 @@
+{
+ "id": "021-microwave-garam",
+ "category": "how",
+ "duration": 37.532,
+ "scenes": [
+  {
+   "visual": "mwHook",
+   "start": 0.0,
+   "speech": 3.198,
+   "end": 3.498,
+   "captions": [
+    {
+     "text": "Microwave mein na AAG",
+     "start": 0.0,
+     "end": 1.066
+    },
+    {
+     "text": "hai,",
+     "start": 1.066,
+     "end": 1.269
+    },
+    {
+     "text": "na garam coil.",
+     "start": 1.269,
+     "end": 1.98
+    },
+    {
+     "text": "Phir khaana GARAM kaise?",
+     "start": 1.98,
+     "end": 3.198
+    }
+   ]
+  },
+  {
+   "visual": "mwMagnetron",
+   "start": 3.498,
+   "speech": 3.396,
+   "end": 7.193,
+   "captions": [
+    {
+     "text": "Andar ek MAGNETRON hai,",
+     "start": 3.498,
+     "end": 4.844
+    },
+    {
+     "text": "jo invisible MICROWAVES chhodta",
+     "start": 4.844,
+     "end": 6.659
+    },
+    {
+     "text": "hai.",
+     "start": 6.659,
+     "end": 6.893
+    }
+   ]
+  },
+  {
+   "visual": "mwBounce",
+   "start": 7.193,
+   "speech": 3.152,
+   "end": 10.646,
+   "captions": [
+    {
+     "text": "Ye waves metal ki",
+     "start": 7.193,
+     "end": 7.981
+    },
+    {
+     "text": "DEEWARON se takra-takra kar",
+     "start": 7.981,
+     "end": 9.233
+    },
+    {
+     "text": "khaane mein ghusti hain.",
+     "start": 9.233,
+     "end": 10.346
+    }
+   ]
+  },
+  {
+   "visual": "mwWater",
+   "start": 10.646,
+   "speech": 3.759,
+   "end": 14.704,
+   "captions": [
+    {
+     "text": "Har khaane mein hote",
+     "start": 10.646,
+     "end": 11.585
+    },
+    {
+     "text": "hain chhote-chhote PAANI ke",
+     "start": 11.585,
+     "end": 12.854
+    },
+    {
+     "text": "molecules.",
+     "start": 12.854,
+     "end": 13.324
+    },
+    {
+     "text": "Yahi asli KHILADI hain!",
+     "start": 13.324,
+     "end": 14.404
+    }
+   ]
+  },
+  {
+   "visual": "mwRehook",
+   "start": 14.704,
+   "speech": 1.783,
+   "end": 16.788,
+   "captions": [
+    {
+     "text": "Ruko,",
+     "start": 14.704,
+     "end": 14.959
+    },
+    {
+     "text": "end mein ek mazedaar",
+     "start": 14.959,
+     "end": 15.978
+    },
+    {
+     "text": "TWIST hai!",
+     "start": 15.978,
+     "end": 16.488
+    }
+   ]
+  },
+  {
+   "visual": "mwFlip",
+   "start": 16.788,
+   "speech": 3.086,
+   "end": 20.174,
+   "captions": [
+    {
+     "text": "Waves inhe ek second",
+     "start": 16.788,
+     "end": 17.816
+    },
+    {
+     "text": "mein lagbhag DHAI ARAB",
+     "start": 17.816,
+     "end": 18.948
+    },
+    {
+     "text": "baar palatti hain!",
+     "start": 18.948,
+     "end": 19.874
+    }
+   ]
+  },
+  {
+   "visual": "mwHeat",
+   "start": 20.174,
+   "speech": 2.293,
+   "end": 22.767,
+   "captions": [
+    {
+     "text": "Is halchal ki RAGAD",
+     "start": 20.174,
+     "end": 21.101
+    },
+    {
+     "text": "se khaana GARAM ho",
+     "start": 21.101,
+     "end": 21.979
+    },
+    {
+     "text": "jaata hai.",
+     "start": 21.979,
+     "end": 22.467
+    }
+   ]
+  },
+  {
+   "visual": "mwChoco",
+   "start": 22.767,
+   "speech": 7.876,
+   "end": 30.943,
+   "captions": [
+    {
+     "text": "Aur twist?",
+     "start": 22.767,
+     "end": 23.429
+    },
+    {
+     "text": "1945 mein ek engineer",
+     "start": 23.429,
+     "end": 24.819
+    },
+    {
+     "text": "ki jeb mein CHOCOLATE",
+     "start": 24.819,
+     "end": 26.208
+    },
+    {
+     "text": "pighal gayi!",
+     "start": 26.208,
+     "end": 27.003
+    },
+    {
+     "text": "Radar ke magnetron se!",
+     "start": 27.003,
+     "end": 28.459
+    },
+    {
+     "text": "Aur yahin se bana",
+     "start": 28.459,
+     "end": 29.584
+    },
+    {
+     "text": "pehla MICROWAVE.",
+     "start": 29.584,
+     "end": 30.643
+    }
+   ]
+  },
+  {
+   "visual": "outro021",
+   "start": 30.943,
+   "speech": 5.489,
+   "end": 36.732,
+   "captions": [
+    {
+     "text": "Agla Short: 1) PYAAZ",
+     "start": 30.943,
+     "end": 32.149
+    },
+    {
+     "text": "se aansu kyun?",
+     "start": 32.149,
+     "end": 32.993
+    },
+    {
+     "text": "Ya 2) HEERON ki",
+     "start": 32.993,
+     "end": 33.898
+    },
+    {
+     "text": "baarish kahan hoti hai?",
+     "start": 33.898,
+     "end": 35.286
+    },
+    {
+     "text": "Comment mein 1 ya",
+     "start": 35.286,
+     "end": 36.311
+    },
+    {
+     "text": "2!",
+     "start": 36.311,
+     "end": 36.432
+    }
+   ]
+  }
+ ]
+}
