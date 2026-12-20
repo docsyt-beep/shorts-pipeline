@@ -4018,18 +4018,18 @@ const PyTears: React.FC<SceneProps> = ({ dur, talking }) => {
 const PyNobel: React.FC<SceneProps> = ({ dur, talking }) => {
   const t = useT();
   const total = dur / 30;
-  const b = Math.max(2.4, total * 0.35), c = Math.max(4.2, total * 0.68);
+  const b = Math.max(1.6, total * 0.3), c = Math.max(3.4, total * 0.62);
   return (
-    <Shake at={[c]}>
+    <Shake at={[b]}>
       <Kitchen seed={98} top="#2A1E6A" bottom="#0B0F33" />
       <Onion x={250} y={790} s={0.85} rot={Math.sin(t * 2) * 6} />
       <Pill text="ENZYME MILA!" x={70} y={430} color="#34F5C5" start={0.4} />
-      <Badge x={250} y={1060} text="NO AANSU" color="#34F5C5" at={b} r={95} textScale={0.24} />
-      <Trophy x={590} y={720} s={0.9} at={c} label="IG NOBEL 2013" />
-      <Burst x={590} y={720} r={300} at={c} />
-      <Title words={["BINA", "AANSU"]} y={140} size={110} highlight={[1]} start={0} />
-      <Title words={["WALA", "PYAAZ!"]} y={265} size={104} start={0.15} />
-      <Sid x={852} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "think", face: "think" }, { at: b, pose: "pointLeft", face: "laugh" }, { at: c, pose: "cheer", face: "laugh" }]} />
+      <Badge x={250} y={1060} text="NO AANSU" color="#34F5C5" at={c} r={95} textScale={0.24} />
+      <Trophy x={590} y={720} s={0.9} at={b} label="IG NOBEL 2013" />
+      <Burst x={590} y={720} r={300} at={b} />
+      <Title words={["IG", "NOBEL", "PRIZE!"]} y={140} size={96} highlight={[1]} start={0} />
+      <Title words={["BINA", "AANSU", "PYAAZ!"]} y={265} size={96} highlight={[1]} start={c} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "think", face: "think" }, { at: b, pose: "cheer", face: "laugh" }, { at: c, pose: "pointLeft", face: "laugh" }]} />
     </Shake>
   );
 };
