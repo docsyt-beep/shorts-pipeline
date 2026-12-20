@@ -7,3 +7,7 @@
 - Hook: line 1 open loop ("andar wo gas hai hi nahi!"); re-hook scene 4; payoff scene 7; closing 1) Heeron ki baarish 2) Dinosaur ka chhota din.
 - Facts: every claim in sources (RSC, Library of Congress, NPR, Nature 2002, Improbable Research, Scientific American). Title is a question, 48 chars, ends with #shorts; description + 7 tags.
 - Fix: payoff line shortened to one sentence ("Is enzyme ki khoj par mila IG NOBEL prize, aur bana BINA AANSU wala pyaaz!"), trophy now pops first to match, re-voiced.
+
+## Round 2 (20 Dec, re-voice + re-render) — PASSED
+- qc.json: passed, 34.1 s, -14.3 LUFS, voice match 0.71–0.96. Payoff scene 7 now 0.76 (Whisper heard "एक नोवेल प्राइज" for "इग नोबेल" — words are clear). Lowest: scene 4 re-hook 0.71.
+- All 9 frames re-checked (Claude itself): trophy pops first ("IG NOBEL 2013"), then "NO AANSU" badge; no overlaps, safe zones clear.
