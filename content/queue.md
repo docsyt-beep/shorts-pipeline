@@ -25,8 +25,8 @@ Full 60-idea calendar: the owner's "Hinglish Curiosity Shorts – Channel Plan" 
 | 018 | 2026-12-18 | Ek jaanwar jiske 3 dil aur neela khoon! (octopus) | body | published (youtu.be/6vSnPwtS02c, 6 pm 18 Dec + Instagram scheduled; moved from 19 Dec on owner request. Old 19 Dec copy youtu.be/04G_hJ5RpM8 should be private/deleted) |
 | 019 | 2026-12-19 | Agar sooraj gaayab ho jaaye toh 8 minute tak pata nahi chalega! | space | published (youtu.be/td08BXprw38, live ~12:12 pm 19 Dec on owner OK after 12 pm + instagram.com/reel/DhHtYxqFhWZ) |
 | 020 | 2026-12-19 | Taare timtimaate kyun hain? | space | published (youtu.be/yaaBynbhhgs, 6 pm 19 Dec + Instagram scheduled; YouTube uploaded at ~1:45 pm after vidIQ's daily limit reset) |
-| 021 | 2026-12-20 | Microwave khaana kaise garam karta hai? (viewers ko 014 mein offer kiya tha) | how | todo |
-| 022 | 2026-12-20 | Pyaaz kaatne par aansu kyun aate hain? | body | todo |
+| 021 | 2026-12-20 | Microwave khaana kaise garam karta hai? (viewers ko 014 mein offer kiya tha) | how | published (youtu.be/-UAayZZW-do, 12 pm 20 Dec + Instagram scheduled 12 pm) |
+| 022 | 2026-12-20 | Pyaaz kaatne par aansu kyun aate hain? | body | published (youtu.be/xlMaTw5ZtYg, 6 pm 20 Dec + Instagram scheduled 6 pm) |
 | 023 | next | Heeron ki baarish kahan hoti hai? (Neptune/Uranus; scientists ki theory) | space | todo (added by Claude 20 Dec so 021/022 can offer real choices; owner to confirm) |
 | 024 | next | Dinosaur ke time din chhota kyun tha? (Earth ka spin dheema ho raha hai) | space | todo (added by Claude 20 Dec; owner to confirm) |
 
