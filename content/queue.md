@@ -27,6 +27,8 @@ Full 60-idea calendar: the owner's "Hinglish Curiosity Shorts – Channel Plan" 
 | 020 | 2026-12-19 | Taare timtimaate kyun hain? | space | published (youtu.be/yaaBynbhhgs, 6 pm 19 Dec + Instagram scheduled; YouTube uploaded at ~1:45 pm after vidIQ's daily limit reset) |
 | 021 | 2026-12-20 | Microwave khaana kaise garam karta hai? (viewers ko 014 mein offer kiya tha) | how | todo |
 | 022 | 2026-12-20 | Pyaaz kaatne par aansu kyun aate hain? | body | todo |
+| 023 | next | Heeron ki baarish kahan hoti hai? (Neptune/Uranus; scientists ki theory) | space | todo (added by Claude 20 Dec so 021/022 can offer real choices; owner to confirm) |
+| 024 | next | Dinosaur ke time din chhota kyun tha? (Earth ka spin dheema ho raha hai) | space | todo (added by Claude 20 Dec; owner to confirm) |
 
 ## Week 2 rule (owner OK 13 Dec)
 - Week 1 winners were what-if / space / mystery / surprising-number topics (~1,300 views each on YouTube and Instagram); everyday-feeling topics got ~150.

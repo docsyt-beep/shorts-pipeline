@@ -1695,3 +1695,249 @@ export const Ray: React.FC<{ x1: number; y1: number; x2: number; y2: number; wob
     </svg>
   );
 };
+
+// ---------- MicrowaveOven: front view (x,y = top-left, w x h). glow 0..1 lights the inside, spin = turntable angle (deg),
+// steam 0..1 shows steam rising from the bowl, waves 0..1 draws wavy microwaves inside, text = display digits. ----------
+export const MicrowaveOven: React.FC<{ x: number; y: number; w?: number; h?: number; glow?: number; spin?: number; steam?: number; waves?: number; text?: string; food?: string; id: string }> = ({ x, y, w = 760, h = 470, glow = 1, spin = 0, steam = 0, waves = 0, text = "0:30", food = "#F2A541", id }) => {
+  const t = useT();
+  const winW = w * 0.68, pad = 34, wx = x + pad, wy = y + pad, wh = h - pad * 2, ww = winW - pad;
+  const px = x + winW + 10, pw = w - winW - 34;
+  const off = Math.sin((spin * Math.PI) / 180) * ww * 0.18;
+  const depth = Math.cos((spin * Math.PI) / 180);
+  const bx = wx + ww / 2 + off, by = wy + wh - 70;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <defs>
+        <radialGradient id={`${id}in`} cx="50%" cy="60%" r="70%"><stop offset="0" stopColor="#FFE9A8" stopOpacity={0.95 * glow} /><stop offset="1" stopColor="#3B2A10" stopOpacity={0.9} /></radialGradient>
+        <pattern id={`${id}mesh`} width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="3.4" fill="#000" opacity="0.35" /></pattern>
+        <clipPath id={`${id}clip`}><rect x={wx} y={wy} width={ww} height={wh} rx={18} /></clipPath>
+      </defs>
+      <rect x={x} y={y} width={w} height={h} rx={34} fill="#D9DEE8" stroke="#2A2F3A" strokeWidth={8} />
+      <rect x={x + 10} y={y + h - 8} width={w - 20} height={16} rx={8} fill="#8C93A3" />
+      <rect x={wx} y={wy} width={ww} height={wh} rx={18} fill="#1A1408" />
+      <g clipPath={`url(#${id}clip)`}>
+        <rect x={wx} y={wy} width={ww} height={wh} fill={`url(#${id}in)`} />
+        {waves > 0 && Array.from({ length: 4 }, (_, i) => {
+          const yy = wy + 50 + i * (wh - 140) / 3;
+          const pts: string[] = [];
+          for (let xx = 0; xx <= ww * waves; xx += 12) pts.push(`${wx + xx},${yy + Math.sin(xx / 22 - t * 14 + i) * 16}`);
+          return <polyline key={i} points={pts.join(" ")} fill="none" stroke="#FFD60A" strokeWidth={6} opacity={0.75} strokeLinecap="round" />;
+        })}
+        <ellipse cx={wx + ww / 2} cy={by + 40} rx={ww * 0.38} ry={26} fill="#F4F1E8" opacity={0.85} />
+        <g transform={`translate(${bx} ${by}) scale(${0.92 + 0.08 * depth} 1)`}>
+          <path d="M -90 -10 Q -84 52 0 56 Q 84 52 90 -10 Z" fill="#F7F7FA" stroke="#2A2F3A" strokeWidth={5} />
+          <ellipse cx={0} cy={-10} rx={90} ry={20} fill={food} stroke="#2A2F3A" strokeWidth={5} />
+        </g>
+        {steam > 0 && [0, 1, 2].map((i) => {
+          const k = (t * 0.7 + i / 3) % 1;
+          const sx = bx - 40 + i * 40;
+          return <path key={i} d={`M ${sx} ${by - 30 - k * 120} q 18 -24 0 -48 q -18 -24 0 -48`} fill="none" stroke="#FFFFFF" strokeWidth={8} strokeLinecap="round" opacity={steam * (1 - k) * 0.9} />;
+        })}
+        <rect x={wx} y={wy} width={ww} height={wh} fill={`url(#${id}mesh)`} />
+      </g>
+      <rect x={wx} y={wy} width={ww} height={wh} rx={18} fill="none" stroke="#2A2F3A" strokeWidth={6} />
+      <rect x={px} y={wy} width={pw} height={64} rx={10} fill="#0B1A12" />
+      <text x={px + pw / 2} y={wy + 48} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={42} fill="#34F5C5">{text}</text>
+      <circle cx={px + pw / 2} cy={wy + 150} r={44} fill="#B9C0CE" stroke="#2A2F3A" strokeWidth={5} />
+      <line x1={px + pw / 2} y1={wy + 150} x2={px + pw / 2 + Math.cos(t * 2) * 34} y2={wy + 150 + Math.sin(t * 2) * 34} stroke="#2A2F3A" strokeWidth={7} strokeLinecap="round" />
+      {[0, 1, 2].map((i) => <rect key={i} x={px + 14} y={wy + 230 + i * 50} width={pw - 28} height={34} rx={8} fill={i === 0 ? "#FF6B6B" : "#9AA3B5"} stroke="#2A2F3A" strokeWidth={4} />)}
+      <rect x={x + winW - 30} y={wy + 40} width={14} height={wh - 80} rx={7} fill="#8C93A3" />
+    </svg>
+  );
+};
+
+// ---------- WaterMolecule: H2O (big O, two H at ~104 deg). rot = degrees; charges shows - and + signs. ----------
+export const WaterMolecule: React.FC<{ x: number; y: number; s?: number; rot?: number; charges?: boolean; opacity?: number; glow?: number }> = ({ x, y, s = 1, rot = 0, charges = false, opacity = 1, glow = 0 }) => (
+  <svg width={1080} height={1920} style={{ ...svgFull, opacity }}>
+    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+      {glow > 0 && <circle r={110} fill="#FF7A3D" opacity={0.35 * glow} />}
+      {[-52, 52].map((a, i) => {
+        const r = (a * Math.PI) / 180;
+        const hx = Math.sin(r) * 70, hy = Math.cos(r) * 70;
+        return (
+          <g key={i}>
+            <line x1={0} y1={0} x2={hx} y2={hy} stroke="#FFFFFF" strokeWidth={10} />
+            <circle cx={hx} cy={hy} r={28} fill="#F4F7FF" stroke="#2A2F3A" strokeWidth={5} />
+            {charges && <text x={hx} y={hy + 12} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={34} fill="#3B82F6">+</text>}
+          </g>
+        );
+      })}
+      <circle r={46} fill="#FF4D4D" stroke="#2A2F3A" strokeWidth={6} />
+      <circle cx={-14} cy={-16} r={12} fill="#FFFFFF" opacity={0.5} />
+      {charges && <text x={0} y={-6} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={44} fill="#FFFFFF">−</text>}
+    </g>
+  </svg>
+);
+
+// ---------- ChocolateBar: plain bar of squares (no brand). melt 0..1 droops it and grows drips; rot in degrees. ----------
+export const ChocolateBar: React.FC<{ x: number; y: number; s?: number; melt?: number; rot?: number; color?: string }> = ({ x, y, s = 1, melt = 0, rot = 0, color = "#6B3A1E" }) => {
+  const t = useT();
+  const cols = 3, rows = 4, cw = 70, chh = 70, W = cols * cw, H = rows * chh;
+  const sag = melt * 40;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+        <path d={`M ${-W / 2} ${-H / 2} L ${W / 2} ${-H / 2} L ${W / 2} ${H / 2 - sag * 0.3} Q 0 ${H / 2 + sag} ${-W / 2} ${H / 2 - sag * 0.3} Z`} fill={color} stroke="#2A140A" strokeWidth={6} />
+        {Array.from({ length: cols * rows }, (_, i) => {
+          const c = i % cols, r = Math.floor(i / cols);
+          const yy = -H / 2 + r * chh + 10 + melt * r * 6;
+          return <rect key={i} x={-W / 2 + c * cw + 10} y={yy} width={cw - 20} height={chh - 20} rx={6 + melt * 24} fill="#8A4F2A" opacity={1 - melt * 0.6} />;
+        })}
+        {[-60, 10, 70].map((dx, i) => {
+          const len = melt * (60 + i * 30) * (1 + 0.08 * Math.sin(t * 3 + i));
+          return len > 2 ? <path key={i} d={`M ${dx - 14} ${H / 2 - 10} L ${dx - 10} ${H / 2 + len} Q ${dx} ${H / 2 + len + 20} ${dx + 10} ${H / 2 + len} L ${dx + 14} ${H / 2 - 10} Z`} fill={color} /> : null;
+        })}
+      </g>
+    </svg>
+  );
+};
+
+// ---------- Onion: whole bulb, or cut in half (cut 0..1 slides the halves apart and shows the rings). ----------
+export const Onion: React.FC<{ x: number; y: number; s?: number; cut?: number; color?: string; inner?: string; rot?: number }> = ({ x, y, s = 1, cut = 0, color = "#B5487A", inner = "#F7E3EE", rot = 0 }) => {
+  const gap = cut * 120;
+  const bulb = "M 0 -150 C 30 -110 130 -70 130 20 C 130 100 70 140 0 140 C -70 140 -130 100 -130 20 C -130 -70 -30 -110 0 -150 Z";
+  if (cut <= 0.02) {
+    return (
+      <svg width={1080} height={1920} style={svgFull}>
+        <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+          <path d={bulb} fill={color} stroke="#4A1530" strokeWidth={7} />
+          {[-70, -30, 30, 70].map((dx, i) => <path key={i} d={`M 0 -140 Q ${dx * 1.4} 0 0 136`} fill="none" stroke="#FFFFFF" strokeWidth={4} opacity={0.35} />)}
+          <path d="M -8 -150 Q 0 -200 18 -214" fill="none" stroke="#C9A36B" strokeWidth={10} strokeLinecap="round" />
+          {[-30, -10, 10, 30].map((dx, i) => <line key={i} x1={0} y1={136} x2={dx} y2={160} stroke="#E8D7B0" strokeWidth={5} />)}
+        </g>
+      </svg>
+    );
+  }
+  const half = (side: number) => (
+    <g transform={`translate(${side * gap / 2} 0)`}>
+      <clipPath id={`onh${side}`}><rect x={side < 0 ? -200 : 0} y={-260} width={200} height={480} /></clipPath>
+      <g clipPath={`url(#onh${side})`}>
+        <path d={bulb} fill={color} stroke="#4A1530" strokeWidth={7} />
+        {[1, 0.78, 0.58, 0.4, 0.22].map((k, i) => (
+          <ellipse key={i} cx={side * 2} cy={10} rx={118 * k * Math.min(1, cut * 2)} ry={120 * k} fill={i % 2 ? "#FFFFFF" : inner} stroke="#D98CB3" strokeWidth={4} />
+        ))}
+      </g>
+    </g>
+  );
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>{half(-1)}{half(1)}</g>
+    </svg>
+  );
+};
+
+// ---------- Knife: kitchen knife, blade pointing left (x,y = blade tip). ----------
+export const Knife: React.FC<{ x: number; y: number; s?: number; rot?: number }> = ({ x, y, s = 1, rot = 0 }) => (
+  <svg width={1080} height={1920} style={svgFull}>
+    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+      <path d="M 0 0 Q 80 -46 300 -46 L 300 14 L 30 14 Z" fill="#DCE3EE" stroke="#2A2F3A" strokeWidth={6} />
+      <line x1={60} y1={-20} x2={290} y2={-20} stroke="#FFFFFF" strokeWidth={5} opacity={0.6} />
+      <rect x={296} y={-40} width={170} height={50} rx={18} fill="#2A2F3A" />
+      {[340, 400].map((cx) => <circle key={cx} cx={cx} cy={-15} r={7} fill="#B9C0CE" />)}
+    </g>
+  </svg>
+);
+
+// ---------- Eye: front view. red 0..1 = irritation veins, tear 0..1 = tears welling and dripping, squint 0..1 narrows it. ----------
+export const Eye: React.FC<{ x: number; y: number; s?: number; red?: number; tear?: number; squint?: number; look?: number; id: string }> = ({ x, y, s = 1, red = 0, tear = 0, squint = 0, look = 0, id }) => {
+  const t = useT();
+  const blink = Math.max(0, 1 - Math.abs(((t + 0.6) % 3.4) - 0.1) * 8);
+  const open = Math.max(0.12, (1 - squint * 0.6) * (1 - blink * 0.9));
+  const ry = 110 * open;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <defs><clipPath id={`${id}c`}><ellipse cx={0} cy={0} rx={190} ry={ry} /></clipPath></defs>
+      <g transform={`translate(${x} ${y}) scale(${s})`}>
+        <path d={`M -230 ${-ry - 40} Q 0 ${-ry - 120} 230 ${-ry - 40}`} fill="none" stroke="#4A2A1A" strokeWidth={22} strokeLinecap="round" />
+        <ellipse cx={0} cy={0} rx={190} ry={ry} fill="#FFFFFF" stroke="#2A2F3A" strokeWidth={8} />
+        <g clipPath={`url(#${id}c)`}>
+          {[[-170, -20, -90, -6], [-180, 30, -100, 18], [170, -10, 96, 4], [176, 40, 104, 24], [-150, 70, -96, 40]].map(([x1, y1, x2, y2], i) => (
+            <path key={i} d={`M ${x1} ${y1} Q ${(x1 + x2) / 2} ${y1 - 18} ${x2} ${y2}`} fill="none" stroke="#E53950" strokeWidth={5} opacity={red} />
+          ))}
+          <ellipse cx={0} cy={0} rx={190} ry={ry} fill="#FF4D6D" opacity={red * 0.18} />
+          <circle cx={look * 40} cy={0} r={78} fill="#5B3A1E" />
+          <circle cx={look * 40} cy={0} r={38} fill="#0B0B12" />
+          <circle cx={look * 40 + 24} cy={-26} r={14} fill="#FFFFFF" />
+          {tear > 0 && <rect x={-190} y={ry - 30 * tear} width={380} height={40} fill="#7CC8FF" opacity={0.55} />}
+        </g>
+        {tear > 0.3 && [0, 1].map((i) => {
+          const k = (t * 0.9 + i * 0.5) % 1;
+          const tx = i ? 140 : -130;
+          return (
+            <path key={i} transform={`translate(${tx} ${ry + 10 + k * 360 * tear}) scale(${0.5 + 0.2 * tear})`} d="M 0 -50 C 12 -30 32 -10 32 10 C 32 28 18 40 0 40 C -18 40 -32 28 -32 10 C -32 -10 -12 -30 0 -50 Z" fill="#7CC8FF" stroke="#FFFFFF" strokeWidth={4} opacity={(1 - k) * Math.min(1, (tear - 0.3) * 3)} />
+          );
+        })}
+      </g>
+    </svg>
+  );
+};
+
+// ---------- CellGrid: a block of plant cells, each holding two kinds of dots kept apart by a wall (vacuole).
+// broken 0..1 cracks the walls and lets the dots mix. ----------
+export const CellGrid: React.FC<{ x: number; y: number; cols?: number; rows?: number; size?: number; broken?: number; colors?: [string, string]; wall?: string }> = ({ x, y, cols = 3, rows = 3, size = 200, broken = 0, colors = ["#FFD60A", "#34F5C5"], wall = "#D98CB3" }) => {
+  const t = useT();
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      {Array.from({ length: cols * rows }, (_, i) => {
+        const c = i % cols, r = Math.floor(i / cols);
+        const cx = x + c * size, cy = y + r * size;
+        return (
+          <g key={i}>
+            <rect x={cx + 6} y={cy + 6} width={size - 12} height={size - 12} rx={30} fill="#FBEAF3" stroke={wall} strokeWidth={8} strokeDasharray={broken > 0.05 ? `${60 - 40 * broken} ${30 * broken}` : undefined} />
+            <circle cx={cx + size * 0.62} cy={cy + size * 0.55} r={size * 0.26} fill="none" stroke="#9B6BD6" strokeWidth={6} opacity={1 - broken} />
+            {Array.from({ length: 8 }, (_, j) => {
+              const kind = j % 2;
+              const homeX = kind ? cx + size * 0.62 + Math.cos(j * 2.1) * size * 0.13 : cx + size * 0.22 + (j % 3) * 8;
+              const homeY = kind ? cy + size * 0.55 + Math.sin(j * 2.1) * size * 0.13 : cy + size * 0.2 + j * size * 0.08;
+              const mixX = cx + size / 2 + Math.sin(j * 1.7 + t * 2.4) * size * 0.3;
+              const mixY = cy + size / 2 + Math.cos(j * 2.3 + t * 2) * size * 0.3;
+              return <circle key={j} cx={homeX + (mixX - homeX) * broken + Math.sin(t * 4 + j) * 3} cy={homeY + (mixY - homeY) * broken} r={size * 0.045} fill={colors[kind]} stroke="#2A2F3A" strokeWidth={3} />;
+            })}
+          </g>
+        );
+      })}
+    </svg>
+  );
+};
+
+// ---------- Wisps: see-through strands of gas rising from (x,y) up to height h, swaying. amount 0..1. ----------
+export const Wisps: React.FC<{ x: number; y: number; h?: number; w?: number; n?: number; amount?: number; color?: string; speed?: number; lean?: number }> = ({ x, y, h = 500, w = 200, n = 5, amount = 1, color = "#C6F27A", speed = 0.5, lean = 0 }) => {
+  const t = useT();
+  if (amount <= 0) return null;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <defs><filter id={`wisp${x}${y}`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9" /></filter></defs>
+      <g filter={`url(#wisp${x}${y})`}>
+      {Array.from({ length: n }, (_, i) => {
+        const k = (t * speed + i / n) % 1;
+        const sx = x - w / 2 + (i / Math.max(1, n - 1)) * w;
+        const top = y - h * k;
+        const d = `M ${sx} ${y} C ${sx + 50 * Math.sin(t * 2 + i)} ${y - h * 0.3} ${sx + lean * 0.5 - 50 * Math.sin(t * 1.6 + i)} ${y - h * 0.6} ${sx + lean * k} ${top}`;
+        return <path key={i} d={d} fill="none" stroke={color} strokeWidth={40} strokeLinecap="round" opacity={amount * 0.55 * (1 - k * 0.6)} />;
+      })}
+      </g>
+    </svg>
+  );
+};
+
+// ---------- Trophy: a gold prize cup that pops in at `at` and gleams; optional label below. ----------
+export const Trophy: React.FC<{ x: number; y: number; s?: number; at?: number; label?: string; color?: string }> = ({ x, y, s = 1, at = 0, label, color = "#FFC93C" }) => {
+  const t = useT();
+  const p = prog(t, at, STD, EASE_POP);
+  if (p <= 0) return null;
+  const shine = ((t - at) * 0.8) % 1.6;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <g transform={`translate(${x} ${y}) scale(${s * p}) rotate(${Math.sin(t * 3) * 3})`}>
+        <path d="M -110 -120 Q -190 -120 -170 -40 Q -150 20 -80 20" fill="none" stroke={color} strokeWidth={18} />
+        <path d="M 110 -120 Q 190 -120 170 -40 Q 150 20 80 20" fill="none" stroke={color} strokeWidth={18} />
+        <path d="M -120 -140 L 120 -140 Q 120 60 0 80 Q -120 60 -120 -140 Z" fill={color} stroke="#8A5A10" strokeWidth={7} />
+        <rect x={-22} y={78} width={44} height={60} fill={color} stroke="#8A5A10" strokeWidth={6} />
+        <rect x={-90} y={134} width={180} height={44} rx={10} fill="#8A5A10" />
+        <path d={`M ${-120 + shine * 200} -140 l 40 0 l -60 200 l -40 0 Z`} fill="#FFFFFF" opacity={shine < 1.2 ? 0.35 : 0} />
+        <text x={0} y={-30} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={80} fill="#8A5A10">★</text>
+      </g>
+      {label && <text x={x} y={y + 230 * s} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={52} fill={INK} stroke="#000" strokeWidth={8} paintOrder="stroke" opacity={p}>{label}</text>}
+    </svg>
+  );
+};

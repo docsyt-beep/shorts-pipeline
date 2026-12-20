@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, interpolate } from "remotion";
 import { clamp, Dust, EASE_IN, EASE_POP, EASE_SOFT, GlowSun, Pill, prog, STD, Title, useT } from "./fx";
 import { Sid } from "./Sid";
-import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Arrow, Astronaut, BlackHole, Brain, Flash, PeopleRow, Sleeper, Debris, Ocean, Ship, Plane, Hurricane, MapShape, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform, BodyOutline, GoldBar, Coin, DigitalScale, MoonGlobe, OrbitView, TideBulge, Birds, ParticleWave, Speaker, Burst, GasRipples, Notes, EarthCut, SunOrbit, DayClock, Seafloor, DepthRuler, Fish, PlasticBag, StormCloud, Bolt, Charges, Tree, Fulgurite, Pulsar, SugarCube, Skyline, RingedPlanet, WaterTank, Heart, Drop, Octopus, Timer, Twinkle, AirLayers, Ray } from "./kit";
+import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Arrow, Astronaut, BlackHole, Brain, Flash, PeopleRow, Sleeper, Debris, Ocean, Ship, Plane, Hurricane, MapShape, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform, BodyOutline, GoldBar, Coin, DigitalScale, MoonGlobe, OrbitView, TideBulge, Birds, ParticleWave, Speaker, Burst, GasRipples, Notes, EarthCut, SunOrbit, DayClock, Seafloor, DepthRuler, Fish, PlasticBag, StormCloud, Bolt, Charges, Tree, Fulgurite, Pulsar, SugarCube, Skyline, RingedPlanet, WaterTank, Heart, Drop, Octopus, Timer, Twinkle, AirLayers, Ray, MicrowaveOven, WaterMolecule, ChocolateBar, Onion, Knife, Eye, CellGrid, Wisps, Trophy } from "./kit";
 import { FONT, HIGHLIGHT } from "./theme";
 
 export type SceneProps = { dur: number; accent: string; talking: [number, number][] };
@@ -3650,7 +3650,409 @@ const TwPlanet: React.FC<SceneProps> = ({ dur, talking }) => {
   );
 };
 
+// ================= Short 021: microwave khaana kaise garam karta hai =================
+const Kitchen: React.FC<{ top?: string; bottom?: string; seed?: number }> = ({ top = "#3B1F57", bottom = "#140A24", seed = 1 }) => {
+  const t = useT();
+  return (
+    <>
+      <Sky top={top} bottom={bottom} />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        {Array.from({ length: 8 }, (_, i) => <line key={`v${i}`} x1={i * 150 + 20} y1={380} x2={i * 150 + 20} y2={1240} stroke="#FFFFFF" strokeWidth={3} opacity={0.05} />)}
+        {Array.from({ length: 6 }, (_, i) => <line key={`h${i}`} x1={0} y1={400 + i * 150} x2={1080} y2={400 + i * 150} stroke="#FFFFFF" strokeWidth={3} opacity={0.05} />)}
+        <rect x={0} y={1250} width={1080} height={670} fill="#0C0618" opacity={0.7} />
+        <rect x={0} y={1244} width={1080} height={12} fill="#FFFFFF" opacity={0.12 + 0.03 * Math.sin(t * 2)} />
+      </svg>
+      <Dust count={22} seed={seed} color="#FFD9A0" />
+    </>
+  );
+};
+const Flame: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => {
+  const t = useT();
+  const k = 1 + 0.08 * Math.sin(t * 14);
+  return (
+    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+      <g transform={`translate(${x} ${y}) scale(${s} ${s * k})`}>
+        <path d="M 0 -90 C 40 -40 60 -10 60 30 C 60 70 30 90 0 90 C -30 90 -60 70 -60 30 C -60 -10 -20 -30 0 -90 Z" fill="#FF7A1A" />
+        <path d="M 0 -20 C 20 10 30 30 30 50 C 30 72 16 84 0 84 C -16 84 -30 72 -30 50 C -30 30 -10 10 0 -20 Z" fill="#FFD60A" />
+      </g>
+    </svg>
+  );
+};
+const Magnetron: React.FC<{ x: number; y: number; s?: number; glow?: number }> = ({ x, y, s = 1, glow = 1 }) => {
+  const t = useT();
+  return (
+    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+      <g transform={`translate(${x} ${y}) scale(${s})`}>
+        <circle r={110} fill="#FFB347" opacity={0.25 * glow * (0.8 + 0.2 * Math.sin(t * 9))} />
+        {Array.from({ length: 7 }, (_, i) => <rect key={i} x={-90} y={-75 + i * 22} width={180} height={10} rx={4} fill="#9AA3B5" stroke="#2A2F3A" strokeWidth={3} />)}
+        <rect x={-50} y={-70} width={100} height={140} rx={16} fill="#C7CEDB" stroke="#2A2F3A" strokeWidth={6} />
+        <rect x={50} y={-18} width={60} height={36} rx={8} fill="#FFB347" stroke="#2A2F3A" strokeWidth={5} />
+      </g>
+    </svg>
+  );
+};
+
+// Hook: a glowing, humming microwave with steaming food; a crossed-out flame says "no fire".
+const MwHook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const cam = interpolate(t, [0, 3], [1.12, 1], { ...clamp, easing: EASE_SOFT });
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ transform: `scale(${cam})` }}>
+        <Kitchen seed={81} />
+        <MicrowaveOven id="mwh" x={60} y={430} w={720} h={450} glow={0.75 + 0.25 * Math.sin(t * 7)} spin={t * 90} steam={1} waves={1} text={`0:${String(Math.max(0, 30 - Math.floor(t))).padStart(2, "0")}`} />
+      </AbsoluteFill>
+      <Flame x={220} y={1070} s={0.9} />
+      <XMark x={220} y={1070} size={110} at={0.5} />
+      <Pill text="AAG? NAHI!" x={340} y={1030} color="#FF6B6B" start={0.8} from="right" />
+      <Title words={["BINA", "AAG"]} y={140} size={110} highlight={[1]} start={0} />
+      <Title words={["GARAM", "KAISE?"]} y={265} size={104} highlight={[0]} start={0.1} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 2.0, pose: "think", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Magnetron: the hidden tube hums and throws out waves.
+const MwMagnetron: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  return (
+    <AbsoluteFill>
+      <Kitchen seed={82} />
+      <Magnetron x={220} y={700} s={1.3} glow={prog(t, 0.2, 0.6)} />
+      <Arcs x={360} y={700} dir={0} spread={60} color="#FFD60A" count={5} speed={1.2} maxR={420} start={0.4} width={14} />
+      <Pill text="MAGNETRON" x={80} y={900} color="#FFB347" start={0.3} />
+      <Pill text="MICROWAVES" x={380} y={480} color="#FFD60A" start={1.0} from="right" />
+      <Badge x={600} y={1040} text="INVISIBLE" color="#7CF3FF" at={1.6} r={95} textScale={0.24} />
+      <Title words={["ANDAR", "HAI"]} y={140} size={110} start={0} />
+      <Title words={["MAGNETRON"]} y={265} size={104} highlight={[0]} start={0.15} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: 1.6, pose: "point", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Bounce: inside the metal box a wave zigzags off the walls and lands in the bowl, which starts to glow.
+const MwBounce: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const pts: [number, number][] = [[110, 500], [700, 640], [110, 800], [700, 940], [400, 1030]];
+  const draw = prog(t, 0.2, 1.8, EASE_SOFT) * (pts.length - 1);
+  const seg: string[] = [];
+  for (let i = 0; i <= Math.floor(draw) && i < pts.length; i++) seg.push(`${pts[i][0]},${pts[i][1]}`);
+  const fi = Math.floor(draw), fr = draw - fi;
+  if (fi < pts.length - 1) seg.push(`${pts[fi][0] + (pts[fi + 1][0] - pts[fi][0]) * fr},${pts[fi][1] + (pts[fi + 1][1] - pts[fi][1]) * fr}`);
+  const hit = prog(t, 2.0, 0.6);
+  return (
+    <AbsoluteFill>
+      <Kitchen seed={83} top="#2B2240" />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        <rect x={90} y={440} width={630} height={700} rx={20} fill="#1A1430" stroke="#B9C3D6" strokeWidth={22} />
+        {[100, 700].map((xx) => <rect key={xx} x={xx - 10} y={460} width={20} height={660} fill="#FFFFFF" opacity={0.15 + 0.3 * Math.abs(Math.sin(t * 6 + xx))} />)}
+        <polyline points={seg.join(" ")} fill="none" stroke="#FFD60A" strokeWidth={30} opacity={0.25} strokeLinejoin="round" />
+        <polyline points={seg.join(" ")} fill="none" stroke="#FFD60A" strokeWidth={10} strokeLinejoin="round" strokeLinecap="round" />
+        <circle cx={400} cy={1060} r={120 * hit} fill="#FF8A3D" opacity={0.35 * hit} />
+        <path d="M 290 1040 Q 296 1100 400 1104 Q 504 1100 510 1040 Z" fill="#F7F7FA" stroke="#2A2F3A" strokeWidth={5} />
+        <ellipse cx={400} cy={1040} rx={110} ry={22} fill="#F2A541" stroke="#2A2F3A" strokeWidth={5} />
+      </svg>
+      <Pill text="METAL DEEWAR" x={130} y={560} color="#B9C3D6" start={0.6} />
+      <Title words={["TAKRA-TAKRA"]} y={140} size={100} start={0} />
+      <Title words={["KHAANE", "MEIN!"]} y={265} size={104} highlight={[0]} start={0.15} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "lookUp", face: "smile" }, { at: 2.0, pose: "pointLeft", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Water: a magnifier over the food reveals tiny water molecules wiggling.
+const MwWater: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const lens = prog(t, 0.3, 0.8, EASE_POP);
+  const mols: [number, number][] = [[300, 640], [470, 600], [380, 760], [230, 800], [540, 780], [420, 900]];
+  return (
+    <AbsoluteFill>
+      <Kitchen seed={84} />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        <path d="M 180 1080 Q 190 1170 400 1176 Q 610 1170 620 1080 Z" fill="#F7F7FA" stroke="#2A2F3A" strokeWidth={6} />
+        <ellipse cx={400} cy={1080} rx={220} ry={40} fill="#F2A541" stroke="#2A2F3A" strokeWidth={6} />
+        <circle cx={390} cy={740} r={250 * lens} fill="#0E2A4A" stroke="#E8EEF8" strokeWidth={16} />
+        <line x1={400} y1={1060} x2={400 - 30 * lens} y2={990} stroke="#E8EEF8" strokeWidth={10} opacity={lens} />
+      </svg>
+      {mols.map(([x, y], i) => <WaterMolecule key={i} x={x + Math.sin(t * 2 + i) * 8} y={y} s={0.6 * lens} rot={Math.sin(t * 1.5 + i * 2) * 25 + i * 60} opacity={prog(t, 0.6 + i * 0.12, 0.4)} />)}
+      <Pill text="H2O" x={110} y={460} color="#7CC8FF" start={1.0} />
+      <Badge x={640} y={500} text="KHILADI!" color={HIGHLIGHT} at={Math.max(1.8, 2.4)} r={90} textScale={0.27} />
+      <Title words={["PAANI", "KE"]} y={140} size={110} start={0} />
+      <Title words={["MOLECULES"]} y={265} size={104} highlight={[0]} start={0.15} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: 2.2, pose: "cheer", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Re-hook: the oven shakes, the timer flashes, a "?" pops.
+const MwRehook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const z = interpolate(t, [0, 2.4], [1, 1.2], { ...clamp, easing: EASE_SOFT });
+  return (
+    <Shake at={[0.4]}>
+      <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "420px 700px" }}>
+        <Kitchen seed={85} top="#4A1F3F" />
+        <MicrowaveOven id="mwr" x={80} y={500} w={680} h={420} glow={0.5 + 0.5 * Math.abs(Math.sin(t * 5))} spin={t * 140} text={Math.floor(t * 3) % 2 ? "0:00" : "??"} />
+      </AbsoluteFill>
+      <Badge x={620} y={1020} text="?" color={HIGHLIGHT} at={0.5} r={85 + 8 * Math.sin(t * 6)} textScale={1} />
+      <Title words={["RUKO!"]} y={140} size={116} highlight={[0]} start={0} />
+      <Title words={["EK", "TWIST..."]} y={265} size={100} start={0.2} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "wave", face: "laugh" }, { at: 1.0, pose: "think", face: "think" }]} />
+    </Shake>
+  );
+};
+
+// Flip: water molecules flip back and forth with the wave; a counter races to 2,450,000,000.
+const MwFlip: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const flip = Math.sign(Math.sin(t * 18)) * 90;
+  const n = Math.round(2450000000 * prog(t, 0.4, Math.max(1.2, total * 0.6), EASE_SOFT));
+  return (
+    <AbsoluteFill>
+      <Kitchen seed={86} top="#1F2A57" />
+      <Waveform x={80} y={470} w={680} h={120} color="#FFD60A" freq={2.2} thick={12} bars={26} start={0.1} />
+      {[[200, 760], [400, 720], [600, 760], [300, 930], [500, 930]].map(([x, y], i) => <WaterMolecule key={i} x={x} y={y} s={0.75} rot={flip + i * 4} charges />)}
+      <div style={{ position: "absolute", left: 60, width: 760, top: 1060, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 78, color: HIGHLIGHT, textShadow: "0 0 30px #000, 0 8px 0 rgba(0,0,0,0.4)", fontVariantNumeric: "tabular-nums" }}>{n.toLocaleString("en-US")}</div>
+      <Pill text="1 SECOND MEIN" x={230} y={620} color="#7CF3FF" start={0.3} from="right" />
+      <Title words={["DHAI", "ARAB"]} y={140} size={116} highlight={[0, 1]} start={0} />
+      <Title words={["BAAR", "PALTI!"]} y={265} size={104} start={0.15} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.8, pose: "pointLeft", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Heat: molecules jostle and glow orange; the thermometer climbs and steam rises.
+const MwHeat: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const heat = prog(t, 0.2, Math.max(1.5, total * 0.7), EASE_SOFT);
+  return (
+    <AbsoluteFill>
+      <Kitchen seed={87} top="#57261F" />
+      {[[180, 620], [350, 560], [520, 640], [250, 790], [440, 780], [330, 950], [560, 900]].map(([x, y], i) => (
+        <WaterMolecule key={i} x={x + Math.sin(t * 16 + i * 3) * 18 * heat} y={y + Math.cos(t * 14 + i) * 18 * heat} s={0.55} rot={Math.sin(t * 20 + i) * 60} glow={heat} />
+      ))}
+      <Burst x={360} y={760} r={260} at={1.0} colors={["#FFD60A", "#FF7A3D"]} />
+      <Wisps x={360} y={1080} h={420} w={360} n={5} amount={heat} color="#FFFFFF" speed={0.6} />
+      <Thermometer x={700} y={1060} h={520} value={0.15 + 0.8 * heat} text={`${Math.round(20 + 70 * heat)}°`} />
+      <Pill text="RAGAD!" x={80} y={440} color="#FF7A3D" start={0.4} />
+      <Title words={["RAGAD", "SE"]} y={140} size={110} start={0} />
+      <Title words={["GARMI!"]} y={265} size={110} highlight={[0]} start={0.15} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: 1.6, pose: "cheer", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Payoff: 1945 lab. A radar magnetron hums next to a shirt pocket; the chocolate bar inside melts.
+// Then the first microwave oven pops up.
+const MwChoco: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const melt = prog(t, 0.8, Math.max(1.5, total * 0.35), EASE_SOFT);
+  const ovenAt = Math.max(3.0, total * 0.6);
+  const oven = prog(t, ovenAt, STD, EASE_POP);
+  return (
+    <Shake at={[ovenAt]}>
+      <Kitchen seed={88} top="#2E2A1A" bottom="#120F08" />
+      <Magnetron x={150} y={560} s={0.8} />
+      <Arcs x={240} y={560} dir={20} spread={40} color="#FFD60A" count={4} speed={1.1} maxR={300} start={0.2} width={10} />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, opacity: 1 - oven }}>
+        <rect x={330} y={470} width={380} height={460} rx={30} fill="#3E6FB8" stroke="#1C2F55" strokeWidth={8} />
+        <path d="M 330 600 L 710 600" stroke="#1C2F55" strokeWidth={8} />
+      </svg>
+      <div style={{ position: "absolute", inset: 0, opacity: 1 - oven }}><ChocolateBar x={520} y={640} s={0.8} melt={melt} rot={-6} /></div>
+      <Badge x={190} y={420} text="1945" color={HIGHLIGHT} at={0.2} r={80} textScale={0.36} />
+      {t < ovenAt && <Pill text="PIGHAL GAYI!" x={360} y={960} color="#C68B59" start={1.4} from="right" />}
+      <div style={{ position: "absolute", inset: 0, opacity: oven, transform: `translateY(${(1 - oven) * 200}px)` }}>
+        <MicrowaveOven id="mwc" x={90} y={760} w={560} h={340} glow={1} spin={t * 80} text="1:00" />
+      </div>
+      {t > ovenAt && <Pill text="PEHLA MICROWAVE!" x={70} y={1120} color={HIGHLIGHT} start={ovenAt + 0.3} />}
+      <Title words={["1945"]} y={140} size={110} highlight={[0]} start={0} />
+      <Title words={["CHOCOLATE", "PIGHLI!"]} y={265} size={88} start={0.15} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.6, pose: "pointLeft", face: "laugh" }, { at: ovenAt, pose: "cheer", face: "laugh" }]} />
+    </Shake>
+  );
+};
+
+// ================= Short 022: pyaaz kaatne par aansu kyun =================
+// Hook: a big watering eye above an onion being chopped; green gas curls up between them.
+const PyHook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const chop = Math.abs(Math.sin(t * 5));
+  const cam = interpolate(t, [0, 3], [1.1, 1], { ...clamp, easing: EASE_SOFT });
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ transform: `scale(${cam})` }}>
+        <Kitchen seed={91} top="#1F3A2E" bottom="#08140F" />
+        <Wisps x={380} y={1000} h={420} w={260} n={6} amount={1} color="#C6F27A" speed={0.7} />
+        <Eye id="pyh" x={400} y={560} s={0.9} red={0.6} tear={1} squint={0.3} />
+        <Onion x={380} y={1050} s={0.75} cut={1} />
+        <Knife x={330} y={880 + chop * 110} s={0.8} rot={-8} />
+      </AbsoluteFill>
+      <Title words={["PYAAZ", "=", "AANSU"]} y={140} size={96} highlight={[2]} start={0} />
+      <Title words={["PAR", "GAS", "NAHI?"]} y={265} size={96} highlight={[1]} start={0.1} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 2.0, pose: "think", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Cells: zoom into onion cells; yellow sulfur dots and green enzyme dots sit in separate compartments.
+const PyCells: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const z = interpolate(t, [0, 1], [0.6, 1], { ...clamp, easing: EASE_POP });
+  return (
+    <AbsoluteFill>
+      <Kitchen seed={92} top="#3A1F3A" />
+      <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "400px 760px" }}>
+        <CellGrid x={100} y={460} cols={3} rows={3} size={200} broken={0} />
+      </AbsoluteFill>
+      <Pill text="SULFUR" x={90} y={1080} color="#FFD60A" start={0.6} />
+      <Pill text="ENZYME" x={420} y={1080} color="#34F5C5" start={1.2} from="right" />
+      <Title words={["ALAG-ALAG"]} y={140} size={110} highlight={[0]} start={0} />
+      <Title words={["BAND!"]} y={265} size={110} start={0.15} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: 1.8, pose: "think", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Cut: a knife sweeps through the cells; walls crack and the dots mix.
+const PyCut: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const sweep = prog(t, 0.3, 0.7, EASE_SOFT);
+  const broken = prog(t, 0.7, 1.0, EASE_SOFT);
+  return (
+    <Shake at={[0.8]}>
+      <Kitchen seed={93} top="#3A1F3A" />
+      <CellGrid x={100} y={460} cols={3} rows={3} size={200} broken={broken} />
+      <Knife x={-200 + sweep * 900} y={760} s={0.9} rot={0} />
+      <Burst x={400} y={760} r={240} at={0.8} colors={["#FFD60A", "#34F5C5"]} />
+      <Pill text="MIX!" x={300} y={1080} color={HIGHLIGHT} start={1.3} />
+      <Title words={["CHAAKU", "CHALA..."]} y={140} size={96} start={0} />
+      <Title words={["SAB", "MIX!"]} y={265} size={110} highlight={[1]} start={0.15} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.4, pose: "pointLeft", face: "laugh" }]} />
+    </Shake>
+  );
+};
+
+// Gas: mixed cells at the bottom; green gas rises out and becomes a label.
+const PyGas: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const gas = prog(t, 0.6, Math.max(1, total * 0.4), EASE_SOFT);
+  return (
+    <AbsoluteFill>
+      <Kitchen seed={94} top="#1F3A2E" bottom="#08140F" />
+      <CellGrid x={160} y={880} cols={3} rows={1} size={170} broken={1} />
+      <Wisps x={415} y={900} h={420} w={420} n={7} amount={gas} color="#C6F27A" speed={0.6} />
+      <GasRipples x={415} y={560} r={150 * gas + 1} id="pyg" color="#9BE564" speed={0.6} strength={gas} />
+      <Pill text="ENZYMES" x={80} y={1080} color="#34F5C5" start={0.3} />
+      <Pill text="NAYI GAS!" x={290} y={530} color="#C6F27A" start={Math.max(1.4, total * 0.45)} />
+      <Title words={["NAYI"]} y={140} size={116} start={0} />
+      <Title words={["GAS", "BANI!"]} y={265} size={110} highlight={[0]} start={0.15} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: 1.8, pose: "lookUp", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Re-hook: a whole onion spins and wobbles; "?" pops.
+const PyRehook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const z = interpolate(t, [0, 2.4], [1, 1.25], { ...clamp, easing: EASE_SOFT });
+  return (
+    <Shake at={[0.4]}>
+      <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "400px 760px" }}>
+        <Kitchen seed={95} top="#4A1F3F" />
+        <Onion x={400} y={780} s={1.3} rot={Math.sin(t * 4) * 14} />
+      </AbsoluteFill>
+      <Badge x={640} y={1030} text="?" color={HIGHLIGHT} at={0.5} r={85 + 8 * Math.sin(t * 6)} textScale={1} />
+      <Title words={["ASLI", "TWIST"]} y={140} size={110} highlight={[1]} start={0} />
+      <Title words={["ABHI", "BAAKI!"]} y={265} size={104} start={0.2} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "wave", face: "laugh" }, { at: 1.0, pose: "think", face: "think" }]} />
+    </Shake>
+  );
+};
+
+// Rise: gas climbs from the cut onion straight up into the eye, which starts to sting.
+const PyRise: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const reach = prog(t, 0.3, Math.max(1.2, total * 0.55), EASE_SOFT);
+  return (
+    <AbsoluteFill>
+      <Kitchen seed={96} top="#1F3A2E" bottom="#08140F" />
+      <Wisps x={400} y={1060} h={200 + 420 * reach} w={220} n={6} amount={1} color="#C6F27A" speed={0.8} />
+      <Eye id="pyr" x={400} y={520} s={0.75} red={reach * 0.5} squint={reach * 0.4} look={0} />
+      <Onion x={400} y={1090} s={0.6} cut={1} />
+      <Arrow x1={640} y1={1000} x2={640} y2={640} color="#C6F27A" start={0.5} />
+      <Pill text="SEEDHI UPAR!" x={420} y={760} color="#C6F27A" start={0.9} from="right" />
+      <Title words={["SEEDHI"]} y={140} size={116} start={0} />
+      <Title words={["AANKHON", "TAK!"]} y={265} size={104} highlight={[0]} start={0.15} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "lookUp", face: "smile" }, { at: 1.6, pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Tears: close-up eye goes red, nerves spark, then tears well up and wash the gas away.
+const PyTears: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const mid = Math.max(1.4, total * 0.45);
+  const red = prog(t, 0.2, 1.0, EASE_SOFT);
+  const tear = prog(t, mid, 1.2, EASE_SOFT);
+  return (
+    <AbsoluteFill>
+      <Kitchen seed={97} top="#3A1F2A" />
+      <Wisps x={400} y={760} h={260} w={320} n={5} amount={1 - tear} color="#C6F27A" speed={0.9} />
+      <Eye id="pyt" x={410} y={680} s={1.25} red={red} tear={tear} squint={red * 0.5} />
+      <Pill text="NERVES: JALAN!" x={70} y={430} color="#FF6B6B" start={0.4} />
+      <Pill text="AANSU = DHULAI" x={170} y={1080} color="#7CC8FF" start={mid} from="right" />
+      <Title words={["JALAN!"]} y={140} size={116} highlight={[0]} start={0} />
+      <Title words={["AANSU", "AAYE"]} y={265} size={104} start={mid} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "shock", face: "shock" }, { at: mid, pose: "point", face: "smile" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Payoff: the enzyme is found, a tearless onion is made, and a gold Ig Nobel trophy pops up.
+const PyNobel: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const b = Math.max(2.4, total * 0.35), c = Math.max(4.2, total * 0.68);
+  return (
+    <Shake at={[c]}>
+      <Kitchen seed={98} top="#2A1E6A" bottom="#0B0F33" />
+      <Onion x={250} y={790} s={0.85} rot={Math.sin(t * 2) * 6} />
+      <Pill text="ENZYME MILA!" x={70} y={430} color="#34F5C5" start={0.4} />
+      <Badge x={250} y={1060} text="NO AANSU" color="#34F5C5" at={b} r={95} textScale={0.24} />
+      <Trophy x={590} y={720} s={0.9} at={c} label="IG NOBEL 2013" />
+      <Burst x={590} y={720} r={300} at={c} />
+      <Title words={["BINA", "AANSU"]} y={140} size={110} highlight={[1]} start={0} />
+      <Title words={["WALA", "PYAAZ!"]} y={265} size={104} start={0.15} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "think", face: "think" }, { at: b, pose: "pointLeft", face: "laugh" }, { at: c, pose: "cheer", face: "laugh" }]} />
+    </Shake>
+  );
+};
+
 export const SCENES: Record<string, React.FC<SceneProps>> = {
+  mwHook: MwHook,
+  mwMagnetron: MwMagnetron,
+  mwBounce: MwBounce,
+  mwWater: MwWater,
+  mwRehook: MwRehook,
+  mwFlip: MwFlip,
+  mwHeat: MwHeat,
+  mwChoco: MwChoco,
+  outro021: makeChoiceOutro(["Pyaaz se aansu kyun?", "Heeron ki baarish?"], [1.0, 3.6]),
+  pyHook: PyHook,
+  pyCells: PyCells,
+  pyCut: PyCut,
+  pyGas: PyGas,
+  pyRehook: PyRehook,
+  pyRise: PyRise,
+  pyTears: PyTears,
+  pyNobel: PyNobel,
+  outro022: makeChoiceOutro(["Heeron ki baarish?", "Dinosaur ka chhota din?"], [1.0, 3.6]),
   suHook: SuHook,
   suLight: SuLight,
   suOld: SuOld,

@@ -1,0 +1,67 @@
+{
+  "id": "021-microwave-garam",
+  "title": "Microwave bina aag khaana garam kaise karta hai? #shorts",
+  "category": "how",
+  "description": "Microwave mein na aag hai, na garam coil. Phir khaana garam kaise hota hai? Paani ke molecules, dhai arab baar palatna, aur ek pighli hui chocolate ki kahani. 40 second mein.\n\n#microwave #science #howitworks #facts #hinglish",
+  "tags": [
+    "microwave kaise kaam karta hai",
+    "how microwave works hindi",
+    "microwave science hinglish",
+    "microwave invention chocolate",
+    "science shorts hindi",
+    "kitchen science",
+    "how it works hindi"
+  ],
+  "sources": [
+    "A microwave oven's magnetron (electron tube) produces microwaves; they reflect off the oven's metal interior, pass through glass/paper/plastic and are absorbed by food, mainly its water molecules, which vibrate and produce heat; there is no flame or hot element - U.S. FDA, 'Microwave Ovens' (fda.gov); U.S. EPA RadTown, 'Non-Ionizing Radiation Used in Microwave Ovens' (epa.gov)",
+    "Ovens run at about 2.45 GHz, so the field makes water molecules flip back and forth about 2.45 billion times a second; the jostling/friction between molecules is the heat - McGill University Office for Science and Society, 'This device causes water molecules to flip back and forth some 2.45 billion times a second' (mcgill.ca/oss)",
+    "Around 1945 Raytheon engineer Percy Spencer noticed a candy bar in his pocket had melted while he worked near an active radar magnetron; this led to the first microwave oven (patent filed 1945) - Lemelson-MIT, 'Percy Spencer' (lemelson.mit.edu); IEEE Spectrum, 'A History of the Microwave Oven' (spectrum.ieee.org); APS News, 'This Month in Physics History' (aps.org)"
+  ],
+  "scenes": [
+    {
+      "visual": "mwHook",
+      "tts": "माइक्रोवेव में न आग है, न गरम कॉइल। फिर खाना गरम कैसे?",
+      "caption": "Microwave mein na AAG hai, na garam coil. Phir khaana GARAM kaise?"
+    },
+    {
+      "visual": "mwMagnetron",
+      "tts": "अंदर एक मैग्नेट्रॉन है, जो इनविज़िबल माइक्रोवेव्स छोड़ता है।",
+      "caption": "Andar ek MAGNETRON hai, jo invisible MICROWAVES chhodta hai."
+    },
+    {
+      "visual": "mwBounce",
+      "tts": "ये वेव्स मेटल की दीवारों से टकरा-टकरा कर खाने में घुसती हैं।",
+      "caption": "Ye waves metal ki DEEWARON se takra-takra kar khaane mein ghusti hain."
+    },
+    {
+      "visual": "mwWater",
+      "tts": "हर खाने में होते हैं छोटे-छोटे पानी के मॉलिक्यूल्स। यही असली खिलाड़ी हैं!",
+      "caption": "Har khaane mein hote hain chhote-chhote PAANI ke molecules. Yahi asli KHILADI hain!"
+    },
+    {
+      "visual": "mwRehook",
+      "tts": "रुको, एंड में एक मज़ेदार ट्विस्ट है!",
+      "caption": "Ruko, end mein ek mazedaar TWIST hai!"
+    },
+    {
+      "visual": "mwFlip",
+      "tts": "वेव्स इन्हें एक सेकंड में लगभग ढाई अरब बार पलटती हैं!",
+      "caption": "Waves inhe ek second mein lagbhag DHAI ARAB baar palatti hain!"
+    },
+    {
+      "visual": "mwHeat",
+      "tts": "इस हलचल की रगड़ से खाना गरम हो जाता है।",
+      "caption": "Is halchal ki RAGAD se khaana GARAM ho jaata hai."
+    },
+    {
+      "visual": "mwChoco",
+      "tts": "और ट्विस्ट? उन्नीस सौ पैंतालीस में एक इंजीनियर की जेब में चॉकलेट पिघल गई! रडार के मैग्नेट्रॉन से! और यहीं से बना पहला माइक्रोवेव।",
+      "caption": "Aur twist? 1945 mein ek engineer ki jeb mein CHOCOLATE pighal gayi! Radar ke magnetron se! Aur yahin se bana pehla MICROWAVE."
+    },
+    {
+      "visual": "outro021",
+      "tts": "अगला शॉर्ट: नंबर एक, प्याज़ से आँसू क्यों? या नंबर दो, हीरों की बारिश कहाँ होती है? कमेंट में एक या दो!",
+      "caption": "Agla Short: 1) PYAAZ se aansu kyun? Ya 2) HEERON ki baarish kahan hoti hai? Comment mein 1 ya 2!"
+    }
+  ]
+}

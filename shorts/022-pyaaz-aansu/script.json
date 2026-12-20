@@ -1,0 +1,67 @@
+{
+  "id": "022-pyaaz-aansu",
+  "title": "Pyaaz kaatne par aansu kyun aate hain? 🧅 #shorts",
+  "category": "body",
+  "description": "Pyaaz ke andar aansu wali gas hoti hi nahi! Chaaku chalte hi cells tootte hain, enzymes ek nayi gas banate hain, aur wo seedhi aankhon tak. Aur end mein ek inaam wala twist. 40 second mein.\n\n#onion #science #kitchenscience #facts #hinglish",
+  "tags": [
+    "pyaaz kaatne par aansu kyun",
+    "why onions make you cry hindi",
+    "onion tears science",
+    "tearless onion",
+    "kitchen science hinglish",
+    "science shorts hindi",
+    "ig nobel onion"
+  ],
+  "sources": [
+    "An intact onion does not contain the tear gas; cutting breaks cells so sulfur compounds and enzymes kept apart in the cell mix, and enzymes (alliinase, then lachrymatory factor synthase) turn them into the volatile gas syn-propanethial-S-oxide - Royal Society of Chemistry, 'Propanethial S-oxide: why chopping onions can turn on the waterworks' (edu.rsc.org); Library of Congress, Everyday Mysteries, 'Why does chopping an onion make you cry?' (loc.gov)",
+    "The gas drifts up to the eyes, stimulates sensory nerves there, and the eyes make tears to flush the irritant away - Library of Congress (same article); NPR, 'The Science Of Why Onions Make Us Cry' (npr.org, 2016)",
+    "Japanese researchers (House Foods) identified the tear-making enzyme (lachrymatory factor synthase, Nature 2002), won the 2013 Ig Nobel Prize in Chemistry for it, and went on to develop a tearless onion - Nature 419:685 (2002, nature.com/articles/419685a); Improbable Research, 'Interview with the tearless-onion inventors' (improbable.com, 2015); Scientific American blog, 'IgNobels 2013: The Tearless Onion'"
+  ],
+  "scenes": [
+    {
+      "visual": "pyHook",
+      "tts": "प्याज़ काटो, आँसू आते हैं! पर अंदर वो गैस है ही नहीं!",
+      "caption": "Pyaaz kaato, AANSU aate hain! Par andar wo GAS hai hi nahi!"
+    },
+    {
+      "visual": "pyCells",
+      "tts": "प्याज़ की सेल्स में दो चीज़ें अलग-अलग बंद रहती हैं।",
+      "caption": "Pyaaz ki CELLS mein do cheezein ALAG-ALAG band rehti hain."
+    },
+    {
+      "visual": "pyCut",
+      "tts": "चाकू चलते ही सेल्स टूटती हैं, और दोनों मिल जाती हैं।",
+      "caption": "Chaaku chalte hi cells TOOTTI hain, aur dono MIL jaati hain."
+    },
+    {
+      "visual": "pyGas",
+      "tts": "एंज़ाइम्स मिलकर सल्फर वाले केमिकल को एक नई गैस बना देते हैं।",
+      "caption": "ENZYMES milkar sulfur wale chemical ko ek nayi GAS bana dete hain."
+    },
+    {
+      "visual": "pyRehook",
+      "tts": "पर असली ट्विस्ट तो अभी बाकी है!",
+      "caption": "Par asli TWIST toh abhi baaki hai!"
+    },
+    {
+      "visual": "pyRise",
+      "tts": "ये गैस हवा में उड़कर सीधी तुम्हारी आँखों तक पहुँचती है।",
+      "caption": "Ye gas hawa mein udkar seedhi tumhari AANKHON tak pahunchti hai."
+    },
+    {
+      "visual": "pyTears",
+      "tts": "नर्व्स जलन महसूस करती हैं, तो आँसू गैस को धोने आते हैं।",
+      "caption": "NERVES jalan mehsoos karti hain, toh AANSU gas ko dhone aate hain."
+    },
+    {
+      "visual": "pyNobel",
+      "tts": "ट्विस्ट? साइंटिस्ट्स ने ये आँसू वाला एंज़ाइम ढूँढ निकाला। फिर बना दिया बिना आँसू वाला प्याज़! और मिला मज़ेदार इग नोबेल प्राइज़!",
+      "caption": "Twist? Scientists ne ye aansu wala ENZYME dhoondh nikala. Phir bana diya BINA AANSU wala pyaaz! Aur mila mazedaar IG NOBEL prize!"
+    },
+    {
+      "visual": "outro022",
+      "tts": "अगला शॉर्ट: नंबर एक, हीरों की बारिश कहाँ होती है? या नंबर दो, डायनासोर के टाइम दिन छोटा क्यों था? कमेंट में एक या दो!",
+      "caption": "Agla Short: 1) HEERON ki baarish kahan hoti hai? Ya 2) DINOSAUR ke time din chhota kyun tha? Comment mein 1 ya 2!"
+    }
+  ]
+}
