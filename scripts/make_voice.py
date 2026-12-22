@@ -1,33 +1,30 @@
-"""Make the voiceover for one Short, scene by scene, and write its timeline.
+"""Make the voiceover for one Short with Google AI Studio's voice, and write its timeline.
 
 Usage: python scripts/make_voice.py <short_id>
-Reads  shorts/<id>/script.json
+Reads  shorts/<id>/script.json and voice.json
 Writes remotion/public/<id>/voice.wav and remotion/public/<id>/timeline.json
+
+Google limits requests per day, so scenes are recorded together in sections of about a minute
+(a Short is one section) and then cut apart at the pauses, using Whisper to find each line.
 """
+import difflib
 import json
 import os
+import re
 import sys
 import time
 
 import numpy as np
 import soundfile as sf
-import torch
-from omnivoice import OmniVoice
 
-SR = 24000
+from gemini_tts import SR, TTSError, load_settings, speak, strip_tags
+
 GAP = 0.30  # seconds of silence between scenes
-NUM_STEP = int(os.environ.get("NUM_STEP", "32"))
-
-short_id = sys.argv[1]
-with open(f"shorts/{short_id}/script.json", encoding="utf-8") as f:
-    script = json.load(f)
-with open("voice_ref/cricwizz_voice.txt", encoding="utf-8") as f:
-    ref_text = f.read().strip()
-
-out_dir = f"remotion/public/{short_id}"
-os.makedirs(out_dir, exist_ok=True)
-torch.set_num_threads(os.cpu_count() or 4)
-model = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map="cpu", dtype=torch.float32)
+TAIL = 0.8
+SECTION_CHARS = int(os.environ.get("SECTION_CHARS", "900"))  # about a minute of Hindi
+MAX_TAKES = int(os.environ.get("MAX_TAKES", "2"))
+GOOD_SCORE = 0.6
+HOP = 0.01
 
 
 def trim(a, thresh=0.01):
@@ -52,66 +49,175 @@ def chunks(caption, max_words=4):
     return out
 
 
-import difflib
-import re
+def norm(s):
+    return re.sub(r"[\s\.,!?।'\"\-:;]", "", strip_tags(s).lower())
+
+
+def sections(lines, limit=SECTION_CHARS):
+    """Group consecutive lines so that each group stays under the limit."""
+    out, size = [], 0
+    for i, line in enumerate(lines):
+        if not out or size + len(line) > limit:
+            out.append([])
+            size = 0
+        out[-1].append(i)
+        size += len(line)
+    return out
+
 
 _asr = None
 
 
-def heard_score(audio, text):
-    """Transcribe a take with Whisper and score it against the script line (0-1)."""
+def heard_words(audio):
+    """Transcribe with Whisper: [(text, start, end), ...]"""
     global _asr
-    try:
-        from faster_whisper import WhisperModel
-        from scipy.signal import resample_poly
-    except ImportError:
-        return 1.0
+    from faster_whisper import WhisperModel
+    from scipy.signal import resample_poly
     if _asr is None:
         _asr = WhisperModel("small", device="cpu", compute_type="int8")
-    segs, _ = _asr.transcribe(resample_poly(audio, 16000, SR).astype(np.float32), language="hi", beam_size=1)
-    heard = " ".join(x.text for x in segs)
-    n = lambda x: re.sub(r"[\s\.,!?।'\"\-:;]", "", x.lower())
-    return difflib.SequenceMatcher(None, n(text), n(heard)).ratio()
+    segs, _ = _asr.transcribe(resample_poly(audio, 2, 3).astype(np.float32), language="hi",
+                              beam_size=1, word_timestamps=True)
+    return [(w.word, w.start, w.end) for s in segs for w in s.words]
 
 
-MAX_TAKES = int(os.environ.get("MAX_TAKES", "3"))
-pieces, scenes, t = [], [], 0.0
-for i, sc in enumerate(script["scenes"]):
-    t0 = time.time()
-    best, best_score = None, -1.0
-    for take in range(MAX_TAKES):
-        a = model.generate(text=sc["tts"], ref_audio="voice_ref/cricwizz_voice.wav",
-                           ref_text=ref_text, num_step=NUM_STEP)[0]
-        a = trim(np.asarray(a, dtype=np.float32))
-        score = heard_score(a, sc["tts"])
-        if score > best_score:
-            best, best_score = a, score
-        if score >= 0.6:
-            break
-        print(f"scene {i}: take {take + 1} scored {score:.2f}, retrying", flush=True)
-    audio = best
+def expected_cuts(lines, words, dur):
+    """Estimate when each line but the last one ends, by matching the transcript to the script."""
+    texts = [norm(x) for x in lines]
+    chars, times = "", []
+    for w, a, b in words:
+        w = norm(w)
+        chars += w
+        times += [a + (b - a) * k / len(w) for k in range(len(w))]
+    script = "".join(texts)
+    xs, ys = [0], [words[0][1] if words else 0.0]
+    for m in difflib.SequenceMatcher(None, script, chars, autojunk=False).get_matching_blocks():
+        if m.size >= 2:
+            for k in range(m.size):
+                if m.a + k > xs[-1]:
+                    xs.append(m.a + k)
+                    ys.append(times[m.b + k])
+    if len(script) > xs[-1]:
+        xs.append(len(script))
+        ys.append(words[-1][2] if words else dur)
+    return np.interp(np.cumsum([len(x) for x in texts])[:-1], xs, ys)
+
+
+def find_cuts(audio, expected, min_len=0.4):
+    """Pick one quiet moment near each expected cut, keeping the cuts in order."""
+    if len(expected) == 0:
+        return []
+    hop = int(HOP * SR)
+    power = np.add.reduceat(audio.astype(np.float64) ** 2, np.arange(0, len(audio), hop)) / hop
+    rms = np.sqrt(np.convolve(power, np.ones(25) / 25, mode="same"))  # 0.25 s window favours real pauses
+    loud = rms / (np.sqrt(np.mean(power)) or 1)
+    n, gap = len(loud), int(min_len / HOP)
+    t = np.arange(n) * HOP
+    best, back = None, []
+    for e in expected:
+        cost = loud + 0.5 * np.abs(t - e)
+        prev = np.full(n, np.inf)
+        frm = np.zeros(n, dtype=int)
+        if best is None:
+            prev[gap:] = 0
+        elif n > gap:
+            low = np.minimum.accumulate(best)
+            at = np.maximum.accumulate(np.where(best <= low, np.arange(n), 0))
+            prev[gap:], frm[gap:] = low[:-gap], at[:-gap]
+        best = cost + prev
+        back.append(frm)
+    best[max(n - gap, 0):] = np.inf
+    if not np.isfinite(best).any():
+        raise TTSError("the recording is too short for its script")
+    k = int(np.argmin(best))
+    cuts = [k]
+    for frm in reversed(back[1:]):
+        k = int(frm[k])
+        cuts.append(k)
+    return [c * HOP for c in reversed(cuts)]
+
+
+def split(audio, lines):
+    """Cut a recording into one piece per line. Returns the pieces and how well each matches (0-1)."""
     dur = len(audio) / SR
-    cs = chunks(sc["caption"])
-    total_chars = sum(len(c) for c in cs)
-    ct, caps = t, []
-    for c in cs:
-        d = dur * len(c) / total_chars
-        caps.append({"text": c, "start": round(ct, 3), "end": round(ct + d, 3)})
-        ct += d
-    scenes.append({"visual": sc["visual"], "start": round(t, 3), "speech": round(dur, 3),
-                   "end": round(t + dur + GAP, 3), "captions": caps})
-    pieces += [audio, np.zeros(int(GAP * SR), dtype=np.float32)]
-    t += dur + GAP
-    print(f"scene {i} ({sc['visual']}): {dur:.1f}s, voice match {best_score:.2f}, {time.time() - t0:.0f}s", flush=True)
+    words = heard_words(audio)
+    edges = [0.0, *find_cuts(audio, expected_cuts(lines, words, dur)), dur]
+    pieces, scores = [], []
+    for line, a, b in zip(lines, edges, edges[1:]):
+        pieces.append(trim(audio[int(a * SR): int(b * SR)]))
+        heard = "".join(norm(w) for w, s, e in words if a <= (s + e) / 2 < b)
+        scores.append(difflib.SequenceMatcher(None, norm(line), heard, autojunk=False).ratio())
+    return pieces, scores
 
-tail = 0.8
-pieces.append(np.zeros(int(tail * SR), dtype=np.float32))
-voice = np.concatenate(pieces)
-peak = np.max(np.abs(voice)) or 1.0
-voice = voice / peak * 0.9
-sf.write(f"{out_dir}/voice.wav", voice, SR)
-total = len(voice) / SR
-with open(f"{out_dir}/timeline.json", "w", encoding="utf-8") as f:
-    json.dump({"id": short_id, "category": script["category"], "duration": round(total, 3),
-               "scenes": scenes}, f, ensure_ascii=False, indent=1)
-print(f"total {total:.1f}s")
+
+def record(lines, settings):
+    """Record one section, retaking it when a line comes out garbled."""
+    best, best_scores = None, None
+    for take in range(MAX_TAKES):
+        try:
+            audio = speak("\n\n".join(lines), settings, take)
+            # same loudness for every section, so joins are not audible
+            audio = audio * (0.1 / (np.sqrt(np.mean(audio ** 2)) or 1))
+            pieces, scores = split(audio, lines)
+        except TTSError as e:
+            if best is None:
+                raise
+            print(f"  retake failed, keeping the earlier take: {e}", flush=True)
+            break
+        if best is None or min(scores) > min(best_scores):
+            best, best_scores = pieces, scores
+        if min(scores) >= GOOD_SCORE:
+            break
+        print(f"  take {take + 1}: weakest line scored {min(scores):.2f}", flush=True)
+    return best, best_scores
+
+
+def main(short_id):
+    with open(f"shorts/{short_id}/script.json", encoding="utf-8") as f:
+        script = json.load(f)
+    settings = load_settings(script)
+    lines = [sc["tts"] for sc in script["scenes"]]
+    out_dir = f"remotion/public/{short_id}"
+    os.makedirs(out_dir, exist_ok=True)
+
+    audio, scores = [], []
+    groups = sections(lines)
+    for n, group in enumerate(groups):
+        t0 = time.time()
+        print(f"section {n + 1} of {len(groups)}: {len(group)} scenes, voice {settings['voice']}", flush=True)
+        pieces, sc = record([lines[i] for i in group], settings)
+        audio += pieces
+        scores += sc
+        print(f"  done in {time.time() - t0:.0f}s", flush=True)
+
+    pieces, scenes, t = [], [], 0.0
+    for i, (sc, a) in enumerate(zip(script["scenes"], audio)):
+        dur = len(a) / SR
+        cs = chunks(sc["caption"])
+        total_chars = sum(len(c) for c in cs)
+        ct, caps = t, []
+        for c in cs:
+            d = dur * len(c) / total_chars
+            caps.append({"text": c, "start": round(ct, 3), "end": round(ct + d, 3)})
+            ct += d
+        scenes.append({"visual": sc["visual"], "start": round(t, 3), "speech": round(dur, 3),
+                       "end": round(t + dur + GAP, 3), "captions": caps})
+        pieces += [a, np.zeros(int(GAP * SR), dtype=np.float32)]
+        t += dur + GAP
+        print(f"scene {i} ({sc['visual']}): {dur:.1f}s, voice match {scores[i]:.2f}", flush=True)
+
+    pieces.append(np.zeros(int(TAIL * SR), dtype=np.float32))
+    voice = np.concatenate(pieces)
+    voice = voice / (np.max(np.abs(voice)) or 1.0) * 0.9
+    sf.write(f"{out_dir}/voice.wav", voice, SR)
+    total = len(voice) / SR
+    with open(f"{out_dir}/timeline.json", "w", encoding="utf-8") as f:
+        json.dump({"id": short_id, "category": script["category"], "duration": round(total, 3),
+                   "scenes": scenes}, f, ensure_ascii=False, indent=1)
+    print(f"total {total:.1f}s")
+
+
+if __name__ == "__main__":
+    try:
+        main(sys.argv[1])
+    except TTSError as e:
+        sys.exit(f"Voiceover failed: {e}")

@@ -10,13 +10,20 @@ reviewed by the channel owner before upload.
    - `visual`: the scene component in `remotion/src/scenes.tsx` (add a new one per new idea)
    - `sources`: one entry per factual claim
 2. Push. GitHub Actions (`.github/workflows/make-short.yml`) then:
-   voice (OmniVoice, cloned Cricwizz voice, retakes until Whisper matches the script) →
+   voice (Google AI Studio's Gemini TTS, settings in `voice.json`, retaken once if Whisper finds a garbled line) →
    music + sound effects → Remotion render → loudness normalise → `scripts/qc.py`.
 3. Outputs land in `output/shorts/<id>/`: `final.mp4`, `qc.json`, `scene_<n>.jpg`.
 4. Do the first-level review in `REVIEW.md`. Only then send the Short to the owner.
 5. Upload to YouTube only after the owner says OK (through vidIQ, scheduled).
 
 Touch `shorts/<id>/rerender` to re-render a video without regenerating its voice.
+
+## Voice
+- `voice.json` sets the model, voice and speaking style for every Short. To change one Short only, add a `"voice"`
+  object with the same keys to its `script.json`. `"take": 1` there forces a new recording of unchanged text.
+- `tts` lines may use delivery tags in English, such as `<short pause>`, `<laugh>` or `<gasp>`. Never put them in `caption`.
+- The key is the `GEMINI_API_KEY` Actions secret. The free tier allows only about 10 requests a day; a Short uses
+  one, or two if it is retaken, so don't re-voice for small tweaks.
 
 ## Style rules
 - Host: **Sid** (`remotion/src/Sid.tsx`), purple hoodie, full hair, trimmed beard. Never speaks on

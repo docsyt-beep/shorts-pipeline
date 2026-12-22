@@ -19,6 +19,8 @@ import sys
 import numpy as np
 import soundfile as sf
 
+from gemini_tts import strip_tags
+
 short_id = sys.argv[1]
 script = json.load(open(f"shorts/{short_id}/script.json", encoding="utf-8"))
 tl = json.load(open(f"remotion/public/{short_id}/timeline.json", encoding="utf-8"))
@@ -27,7 +29,7 @@ out_dir = f"output/shorts/{short_id}"
 
 
 def norm(s: str) -> str:
-    return re.sub(r"[\s\.,!?।'\"\-:;]", "", s.lower())
+    return re.sub(r"[\s\.,!?।'\"\-:;]", "", strip_tags(s).lower())
 
 
 def similarity(a: str, b: str) -> float:
