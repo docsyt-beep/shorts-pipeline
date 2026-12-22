@@ -13,7 +13,7 @@ import numpy as np
 import soundfile as sf
 
 from gemini_tts import SR, TTSError, load_settings, speak
-from make_voice import split
+from make_voice import heard_words, split
 
 VOICES = ["Puck", "Achird", "Sadachbia"]
 TEXT = (
@@ -24,7 +24,7 @@ TEXT = (
 
 def cuts():
     worst = 0.0
-    for short_id in ["020-taare-timtimaate", "021-microwave-garam", "022-pyaaz-aansu"]:
+    for short_id in sorted(os.listdir("remotion/public"))[-10:]:
         with open(f"shorts/{short_id}/script.json", encoding="utf-8") as f:
             lines = [s["tts"] for s in json.load(f)["scenes"]]
         with open(f"remotion/public/{short_id}/timeline.json", encoding="utf-8") as f:
@@ -33,6 +33,8 @@ def cuts():
         pieces, scores = split(voice, lines)
         errors = [abs(len(p) / SR - s) for p, s in zip(pieces, true)]
         worst = max(worst, *errors)
+        if max(errors) > 0.25:
+            print("heard:", [(w, round(float(a), 1)) for w, a, _ in heard_words(voice)])
         print(f"{short_id}: scene length errors {np.round(errors, 2).tolist()}, match {np.round(scores, 2).tolist()}")
     if worst > 0.25:
         sys.exit(f"A cut is off by {worst:.2f}s")

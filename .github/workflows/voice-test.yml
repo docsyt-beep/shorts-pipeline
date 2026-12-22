@@ -41,15 +41,33 @@ jobs:
       - name: Check that recordings are cut at the right places
         run: python scripts/voice_test.py cuts
 
+      # Finished samples, so a re-run does not record them again
+      - name: Restore saved recordings
+        if: always()
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/gemini-tts
+          key: gemini-tts-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: gemini-tts-
+
       - name: Make sample voices
+        if: always()
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/voice_test.py samples
 
+      - name: Keep recordings for re-runs
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/gemini-tts
+          key: gemini-tts-${{ github.run_id }}-${{ github.run_attempt }}
+
       - name: Save samples to the repo
+        if: always()
         run: |
           git config user.name "shorts-bot"
           git config user.email "shorts-bot@users.noreply.github.com"
-          git add output/voice_test
+          git add output/voice_test || true
           git commit -m "Voice test samples" || exit 0
           git pull --rebase && git push

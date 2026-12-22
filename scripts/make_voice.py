@@ -76,7 +76,7 @@ def heard_words(audio):
     if _asr is None:
         _asr = WhisperModel("small", device="cpu", compute_type="int8")
     segs, _ = _asr.transcribe(resample_poly(audio, 2, 3).astype(np.float32), language="hi",
-                              beam_size=1, word_timestamps=True)
+                              beam_size=1, word_timestamps=True, condition_on_previous_text=False)
     return [(w.word, w.start, w.end) for s in segs for w in s.words]
 
 
@@ -89,16 +89,17 @@ def expected_cuts(lines, words, dur):
         chars += w
         times += [a + (b - a) * k / len(w) for k in range(len(w))]
     script = "".join(texts)
-    xs, ys = [0], [words[0][1] if words else 0.0]
+    # Whisper can skip a stretch, so the ends are tied to the recording and gaps are filled in evenly
+    xs, ys = [0], [0.0]
     for m in difflib.SequenceMatcher(None, script, chars, autojunk=False).get_matching_blocks():
-        if m.size >= 2:
+        if m.size >= 3:
             for k in range(m.size):
                 if m.a + k > xs[-1]:
                     xs.append(m.a + k)
                     ys.append(times[m.b + k])
     if len(script) > xs[-1]:
         xs.append(len(script))
-        ys.append(words[-1][2] if words else dur)
+        ys.append(dur)
     return np.interp(np.cumsum([len(x) for x in texts])[:-1], xs, ys)
 
 
@@ -144,7 +145,8 @@ def split(audio, lines):
     pieces, scores = [], []
     for line, a, b in zip(lines, edges, edges[1:]):
         pieces.append(trim(audio[int(a * SR): int(b * SR)]))
-        heard = "".join(norm(w) for w, s, e in words if a <= (s + e) / 2 < b)
+        # listen to the piece on its own: this catches a wrong cut as well as a garbled line
+        heard = "".join(norm(w) for w, _, _ in heard_words(pieces[-1]))
         scores.append(difflib.SequenceMatcher(None, norm(line), heard, autojunk=False).ratio())
     return pieces, scores
 
