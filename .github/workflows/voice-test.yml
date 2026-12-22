@@ -56,6 +56,14 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/voice_test.py samples
 
+      - name: Record one whole Short in the default voice
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python scripts/make_voice.py 022-pyaaz-aansu
+          ffmpeg -loglevel error -y -i remotion/public/022-pyaaz-aansu/voice.wav -b:a 128k output/voice_test/whole_short.mp3
+          git checkout remotion/public  # the published Short keeps its own voice
+
       - name: Keep recordings for re-runs
         if: always()
         uses: actions/cache/save@v4

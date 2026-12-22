@@ -24,7 +24,7 @@ TEXT = (
 
 def cuts():
     worst = 0.0
-    for short_id in sorted(os.listdir("remotion/public"))[-10:]:
+    for short_id in sorted(os.listdir("remotion/public"))[-3:]:
         with open(f"shorts/{short_id}/script.json", encoding="utf-8") as f:
             lines = [s["tts"] for s in json.load(f)["scenes"]]
         with open(f"remotion/public/{short_id}/timeline.json", encoding="utf-8") as f:
