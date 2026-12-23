@@ -1,0 +1,16 @@
+narrator section 1 of 2: 19 lines, voice Puck
+  gemini-3.1-flash-tts-preview: no complete audio (finishReason SAFETY), attempt 1 of 3
+  done in 249s
+narrator section 2 of 2: 15 lines, voice Puck
+  gemini-3.1-flash-tts-preview: no complete audio (finishReason SAFETY), attempt 1 of 3
+  take 1: weakest line scored 0.06
+  gemini-3.1-flash-tts-preview: no complete audio (finishReason SAFETY), attempt 1 of 3
+  done in 597s
+bunty section 1 of 1: 5 lines, voice Fenrir
+  take 1: weakest line scored 0.06
+  done in 134s
+karthik section 1 of 1: 2 lines, voice Achird
+  done in 17s
+murugan section 1 of 1: 1 lines, voice Algieba
+  done in 10s
+bapi section 1 of 1: 1 lines, voice Gacrux
