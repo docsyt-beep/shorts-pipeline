@@ -1,314 +1,318 @@
 {
- "id": "001-gravity-10-second",
- "format": "long",
- "category": "space",
- "title": "Agar Gravity 10 Second Ke Liye Gayab Ho Jaaye? | Mumbai, Delhi, Bengaluru, Kolkata, Chennai, Meghalaya",
- "description": "Dopahar 12 baje, poore India se gravity 10 second ke liye gayab. Mumbai ki local, Delhi ka smog, Bengaluru ka Silk Board, Howrah Bridge, Marina beach aur Meghalaya ki baarish ka kya hoga? What if gravity disappeared for 10 seconds, in Hindi.\n\n#science #whatif #gravity #hindi",
- "tags": [
-  "agar gravity na ho to kya hoga",
-  "what if gravity disappeared for 10 seconds",
-  "what if gravity disappeared",
-  "gravity khatam ho jaye to kya hoga",
-  "science in hindi",
-  "what if hindi"
- ],
- "sources": [
-  "Mumbai's spin speed: 1,670 km/h at the equator x cos 19 deg = about 1,580 km/h (worked out)",
-  "Loose objects drift about 1.5 m in 10 s without gravity: 0.5 x (0.030 to 0.033 m/s2) x 10^2 (worked out)",
-  "No weight means no friction, so brakes and turns stop working (basic physics)",
-  "Air and water hold up the weight above them; without gravity that push lifts them (basic physics, described qualitatively)",
-  "Qutub Minar construction began 1199 (more than 800 years old)",
-  "Howrah Bridge: about 26,500 tonnes of steel, riveted",
-  "Living root bridges are grown from rubber fig roots by Khasi villages in Meghalaya",
-  "A train going straight on a 500 m curve at 60 km/h ends up about 28 m off the line after 10 s (worked out)"
- ],
- "speakers": {
-  "bunty": {
-   "voice": "Fenrir",
-   "style": "A loud, rough Delhi auto-rickshaw driver with a Haryanvi accent, shouting in panic and anger, fast."
+  "id": "001-gravity-10-second",
+  "format": "long",
+  "category": "space",
+  "title": "Agar Gravity 10 Second Ke Liye Gayab Ho Jaaye? | Mumbai, Delhi, Bengaluru, Kolkata, Chennai, Meghalaya",
+  "description": "Dopahar 12 baje, poore India se gravity 10 second ke liye gayab. Mumbai ki local, Delhi ka smog, Bengaluru ka Silk Board, Howrah Bridge, Marina beach aur Meghalaya ki baarish ka kya hoga? What if gravity disappeared for 10 seconds, in Hindi.\n\n#science #whatif #gravity #hindi",
+  "tags": [
+    "agar gravity na ho to kya hoga",
+    "what if gravity disappeared for 10 seconds",
+    "what if gravity disappeared",
+    "gravity khatam ho jaye to kya hoga",
+    "science in hindi",
+    "what if hindi"
+  ],
+  "sources": [
+    "Mumbai's spin speed: 1,670 km/h at the equator x cos 19 deg = about 1,580 km/h (worked out)",
+    "Loose objects drift about 1.5 m in 10 s without gravity: 0.5 x (0.030 to 0.033 m/s2) x 10^2 (worked out)",
+    "No weight means no friction, so brakes and turns stop working (basic physics)",
+    "Air and water hold up the weight above them; without gravity that push lifts them (basic physics, described qualitatively)",
+    "Qutub Minar construction began 1199 (more than 800 years old)",
+    "Howrah Bridge: about 26,500 tonnes of steel, riveted",
+    "Living root bridges are grown from rubber fig roots by Khasi villages in Meghalaya",
+    "A train going straight on a 500 m curve at 60 km/h ends up about 28 m off the line after 10 s (worked out)"
+  ],
+  "speakers": {
+    "bunty": {
+      "voice": "Fenrir",
+      "style": "A loud, rough Delhi auto-rickshaw driver with a Haryanvi accent, shouting in panic and anger, fast."
+    },
+    "karthik": {
+      "voice": "Achird",
+      "style": "A tired young Bengaluru software engineer speaking Hindi with a Kannada accent, exasperated but funny."
+    },
+    "murugan": {
+      "voice": "Algieba",
+      "style": "A middle-aged Chennai fisherman speaking Hindi with a strong Tamil accent, shocked."
+    },
+    "bapi": {
+      "voice": "Gacrux",
+      "style": "An older Kolkata rickshaw puller speaking Hindi with a Bengali accent, startled."
+    },
+    "wanbok": {
+      "voice": "Iapetus",
+      "style": "A calm, friendly Khasi tour guide from Meghalaya, unbothered and reassuring."
+    },
+    "dabbawala": {
+      "voice": "Sadachbia",
+      "style": "An energetic Mumbai dabbawala speaking Bambaiya Hindi, alarmed but determined."
+    },
+    "shinde": {
+      "voice": "Alnilam",
+      "style": "A Marathi Mumbai local-train motorman in his fifties, panicking, speaking Hindi with a Marathi accent."
+    }
   },
-  "karthik": {
-   "voice": "Achird",
-   "style": "A tired young Bengaluru software engineer speaking Hindi with a Kannada accent, exasperated but funny."
-  },
-  "murugan": {
-   "voice": "Algieba",
-   "style": "A middle-aged Chennai fisherman speaking Hindi with a strong Tamil accent, shocked."
-  },
-  "bapi": {
-   "voice": "Gacrux",
-   "style": "An older Kolkata rickshaw puller speaking Hindi with a Bengali accent, startled."
-  },
-  "wanbok": {
-   "voice": "Iapetus",
-   "style": "A calm, friendly Khasi tour guide from Meghalaya, unbothered and reassuring."
-  },
-  "dabbawala": {
-   "voice": "Sadachbia",
-   "style": "An energetic Mumbai dabbawala speaking Bambaiya Hindi, alarmed but determined."
-  },
-  "shinde": {
-   "voice": "Alnilam",
-   "style": "A Marathi Mumbai local-train motorman in his fifties, panicking, speaking Hindi with a Marathi accent."
-  }
- },
- "scenes": [
-  {
-   "visual": "hook-panels",
-   "tts": "आज दोपहर बारह बजे, पूरे इंडिया से ग्रैविटी सिर्फ़ दस सेकंड के लिए गायब हो जाएगी।",
-   "caption": "Aaj dopahar 12 baje, poore India se GRAVITY sirf 10 second ke liye gayab ho jaayegi."
-  },
-  {
-   "visual": "hook-panels",
-   "tts": "दस सेकंड। मुंबई में लोकल ट्रेन ब्रेक नहीं लगा पाएगी। दिल्ली का स्मॉग आसमान की तरफ़ भागेगा।",
-   "caption": "10 second. Mumbai mein local train BRAKE nahi laga paayegi. Delhi ka SMOG aasmaan ki taraf bhaagega."
-  },
-  {
-   "visual": "hook-panels",
-   "tts": "और जब ग्रैविटी वापस आएगी, असली प्रॉब्लम तब शुरू होगी।",
-   "caption": "Aur jab gravity WAPAS aayegi, asli problem tab shuru hogi."
-  },
-  {
-   "visual": "rule-hover",
-   "tts": "एक बात समझ लो, फिर शहर घूमते हैं। ग्रैविटी गई, तो चीज़ें रॉकेट की तरह नहीं उड़ेंगी।",
-   "caption": "Ek baat samajh lo, phir shehar ghoomte hain. Gravity gayi, toh cheezein ROCKET ki tarah nahi udengi."
-  },
-  {
-   "visual": "rule-spin",
-   "tts": "वो बस ऊपर सरकने लगेंगी, क्योंकि धरती घूम रही है, और ग्रैविटी ही हमें उससे चिपकाए रखती थी।",
-   "caption": "Woh bas upar sarakne lagengi, kyunki dharti GHOOM rahi hai, aur gravity hi humein us se chipkaaye rakhti thi."
-  },
-  {
-   "visual": "rule-spin",
-   "tts": "दस सेकंड में, लगभग डेढ़ मीटर।",
-   "caption": "10 second mein, lagbhag DEDH METRE."
-  },
-  {
-   "visual": "rule-grip",
-   "tts": "और एक चीज़ और गायब होगी, जिस पे कोई ध्यान नहीं देता। ग्रिप। पकड़ तभी बनती है जब वज़न नीचे दबाए। वज़न गया, तो पकड़ गई।",
-   "caption": "Aur ek cheez aur gayab hogi jis pe koi dhyaan nahi deta. GRIP. Pakad tabhi banti hai jab wazan neeche dabaaye. Wazan gaya, toh pakad gayi."
-  },
-  {
-   "visual": "delhi-ito",
-   "tts": "दिल्ली, आई टी ओ चौराहा। बंटी भाई ने रेड लाइट पे ब्रेक मारा। ऑटो रुका ही नहीं।",
-   "caption": "Delhi, ITO chauraha. Bunty bhai ne red light pe BRAKE maara. Auto ruka hi nahi."
-  },
-  {
-   "visual": "delhi-bunty",
-   "speaker": "bunty",
-   "tts": "ओए! अबे रुक जा... रुक जा ना,",
-   "caption": "Oye! Abe ruk ja... ruk ja na,"
-  },
-  {
-   "visual": "delhi-bunty",
-   "beep": 0.45,
-   "caption": "[BEEP]"
-  },
-  {
-   "visual": "delhi-bunty",
-   "speaker": "bunty",
-   "tts": "क्या हो रहा है ये?",
-   "caption": "Kya ho raha hai ye?"
-  },
-  {
-   "visual": "delhi-traffic",
-   "tts": "ब्रेक पहिया रोक देता है, लेकिन पहिया सड़क को पकड़ ही नहीं पा रहा। पूरा ट्रैफ़िक एक साथ, धीरे धीरे, आगे तैरता जा रहा है।",
-   "caption": "Brake pahiya rok deta hai, lekin pahiya sadak ko PAKAD hi nahi pa raha. Poora traffic ek saath, dheere dheere, aage TAIRTA ja raha hai."
-  },
-  {
-   "visual": "delhi-fortuner",
-   "speaker": "bunty",
-   "tts": "अबे देख के चला ना! तेरे",
-   "caption": "Abe dekh ke chala na! Tere"
-  },
-  {
-   "visual": "delhi-fortuner",
-   "beep": 0.45,
-   "caption": "[BEEP]"
-  },
-  {
-   "visual": "delhi-fortuner",
-   "speaker": "bunty",
-   "tts": "बाप का रोड है क्या? अरे... मैं भी नहीं चला रहा, साला!",
-   "caption": "baap ka road hai kya? Arre... main bhi nahi chala raha, saala!"
-  },
-  {
-   "visual": "delhi-smog",
-   "tts": "और फिर कुछ अजीब हुआ। दिल्ली का स्मॉग ऊपर उठने लगा।",
-   "caption": "Aur phir kuch ajeeb hua. Delhi ka SMOG upar uthne laga."
-  },
-  {
-   "visual": "delhi-smog",
-   "tts": "हवा का हर हिस्सा अपने ऊपर वाली हवा का वज़न उठाए हुए है। ग्रैविटी गई, तो वो वज़न भी गया, और हवा ऊपर की तरफ़ फैलने लगी। स्मॉग साथ ले के।",
-   "caption": "Hawa ka har hissa apne upar wali hawa ka WAZAN uthaye hue hai. Gravity gayi, toh woh wazan bhi gaya, aur hawa upar ki taraf phailne lagi. Smog saath le ke."
-  },
-  {
-   "visual": "delhi-qutub",
-   "tts": "आठ सौ साल से ज़्यादा पुराना क़ुतुब मीनार? वो ठीक है। पत्थर चूने के मसाले से जुड़े हैं। लेकिन बालकनी पे पड़ी हर ढीली चीज़, और हर कबूतर, हवा में।",
-   "caption": "800 saal se zyada purana QUTUB MINAR? Woh theek hai. Pathar chune ke masaale se jude hain. Lekin balcony pe padi har dheeli cheez, aur har KABOOTAR, hawa mein."
-  },
-  {
-   "visual": "blr-silkboard",
-   "tts": "बेंगलुरु, सिल्क बोर्ड। कार्तिक की कैब चालीस मिनट से एक ही जगह खड़ी है। और अब ग्रैविटी भी चली गई।",
-   "caption": "Bengaluru, SILK BOARD. Karthik ki cab 40 minute se ek hi jagah khadi hai. Aur ab gravity bhi chali gayi."
-  },
-  {
-   "visual": "blr-karthik",
-   "speaker": "karthik",
-   "tts": "गुरु, येन गुरु इदु? कैब तो वैसे भी नहीं चल रही थी। अब कॉफ़ी भी उड़ रही है!",
-   "caption": "Guru, yen guru idu? Cab toh waise bhi nahi chal rahi thi. Ab coffee bhi udd rahi hai!"
-  },
-  {
-   "visual": "blr-foam",
-   "tts": "पानी के अंदर भी हर बूँद अपने ऊपर वाले पानी का वज़न उठाए हुए है। वज़न गया, तो सतह ऊपर उभरने लगती है, और सबसे हल्का झाग सबसे पहले।",
-   "caption": "Paani ke andar bhi har boond apne upar wale paani ka WAZAN uthaye hue hai. Wazan gaya, toh satah upar ubharne lagti hai, aur sabse halka JHAAG sabse pehle."
-  },
-  {
-   "visual": "blr-foam",
-   "tts": "बेलंदूर का मशहूर झाग, आसमान की तरफ़।",
-   "caption": "Bellandur ka mashhoor jhaag, AASMAAN ki taraf."
-  },
-  {
-   "visual": "blr-tanks",
-   "speaker": "karthik",
-   "tts": "अण्णा, स्वल्प अड्जस्ट माडि... टंकी का पानी गाड़ी पे आ रहा है!",
-   "caption": "Anna, swalpa adjust maadi... TANKI ka paani gaadi pe aa raha hai!"
-  },
-  {
-   "visual": "chennai-marina",
-   "tts": "चेन्नई, मरीना बीच। मुरुगन अण्णा अपनी नाव खींच रहे थे, कि रेत पैरों के नीचे से उठने लगी।",
-   "caption": "Chennai, MARINA beach. Murugan anna apni naav kheench rahe the, ki RET pairon ke neeche se uthne lagi."
-  },
-  {
-   "visual": "chennai-murugan",
-   "speaker": "murugan",
-   "tts": "अय्यो! एन्न डा इदु? रेत भी उड़ रही है, कापी भी!",
-   "caption": "Aiyyo! Enna da idhu? Ret bhi udd rahi hai, kaapi bhi!"
-  },
-  {
-   "visual": "chennai-sand",
-   "tts": "रेत के दाने बस एक दूसरे पे पड़े हैं, किसी मसाले से जुड़े नहीं। वज़न गया, तो पूरा बीच एक हल्की धूल की चादर बन के ऊपर उठने लगा।",
-   "caption": "Ret ke daane bas ek doosre pe pade hain, kisi masaale se jude nahi. Wazan gaya, toh poora beach ek halki DHOOL ki chaadar ban ke upar uthne laga."
-  },
-  {
-   "visual": "chennai-sea",
-   "tts": "समुंदर की सतह भी एक काँच जैसे टीले की तरह उभरने लगी, और नाव उसके साथ ऊपर।",
-   "caption": "Samundar ki satah bhi ek kaanch jaise TEELE ki tarah ubharne lagi, aur naav uske saath upar."
-  },
-  {
-   "visual": "midq-panels",
-   "tts": "एक सेकंड। ग्रैविटी को गए छह सेकंड हुए हैं। आपके शहर में उस वक़्त क्या हो रहा होता? कमेंट में शहर का नाम लिखो। सबसे ज़्यादा नाम वाले शहर पे पार्ट टू बनेगा।",
-   "caption": "Ek second. Gravity ko gaye 6 second hue hain. Aapke shehar mein us waqt kya ho raha hota? COMMENT mein shehar ka naam likho. Sabse zyada naam wale shehar pe PART 2 banega."
-  },
-  {
-   "visual": "kol-howrah",
-   "tts": "कोलकाता, हावड़ा ब्रिज। बापी दा का रिक्शा ज़मीन से छूट गया, और साथ में पीली एंबेसडर टैक्सियाँ, बसें, और एक गाय।",
-   "caption": "Kolkata, HOWRAH BRIDGE. Bapi da ka rickshaw zameen se chhoot gaya, aur saath mein peeli Ambassador taxiyaan, busein, aur ek GAAY."
-  },
-  {
-   "visual": "kol-bapi",
-   "speaker": "bapi",
-   "tts": "बाबा गो! की होलो? एटा की होच्छे?",
-   "caption": "Baba go! Ki holo? Eta ki hochche?"
-  },
-  {
-   "visual": "kol-bridge",
-   "tts": "ब्रिज ख़ुद बिल्कुल ठीक है। छब्बीस हज़ार पाँच सौ टन स्टील, रिवेट से कसा हुआ। प्रॉब्लम ब्रिज नहीं, उसपे पड़ी हर चीज़ है।",
-   "caption": "Bridge khud bilkul theek hai. 26,500 TONNE steel, rivet se kasa hua. Problem bridge nahi, uspe padi har cheez hai."
-  },
-  {
-   "visual": "kol-adda",
-   "tts": "और फ़ुटबॉल की बहस? वो ग्रैविटी के बिना भी नहीं रुकती।",
-   "caption": "Aur FOOTBALL ki behes? Woh gravity ke bina bhi nahi rukti."
-  },
-  {
-   "visual": "megh-rain",
-   "tts": "और नॉर्थ ईस्ट में, मेघालय। दुनिया की सबसे गीली जगहों में से एक। यहाँ बारिश कभी रुकती नहीं। आज रुकी।",
-   "caption": "Aur North East mein, MEGHALAYA. Duniya ki sabse geeli jagahon mein se ek. Yahan baarish kabhi rukti nahi. Aaj RUKI."
-  },
-  {
-   "visual": "megh-drops",
-   "tts": "बूँदें हवा में ही थम गईं। हवा की रुकावट ने उनकी स्पीड सेकंड्स में ख़त्म कर दी, और अब नीचे खींचने वाला कोई नहीं।",
-   "caption": "Boondein HAWA MEIN hi tham gayi. Hawa ki rukawat ne unki speed seconds mein khatam kar di, aur ab neeche kheenchne wala koi nahi."
-  },
-  {
-   "visual": "megh-bridge",
-   "tts": "और ये पुल? किसी ने बनाया नहीं, उगाया है। पेड़ की ज़िंदा जड़ों से, सालों में। वो लचीला है, इसलिए बिना वज़न के बस हल्का सा झूलता है।",
-   "caption": "Aur ye pul? Kisi ne banaya nahi, UGAYA hai. Ped ki zinda JADON se, saalon mein. Woh lachila hai, isliye bina wazan ke bas halka sa jhoolta hai."
-  },
-  {
-   "visual": "megh-wanbok",
-   "speaker": "wanbok",
-   "tts": "घबराओ मत। पुल ठीक है। बस अम्ब्रेला मत छोड़ना।",
-   "caption": "Ghabrao mat. Pul theek hai. Bas UMBRELLA mat chhodna."
-  },
-  {
-   "visual": "mum-local",
-   "tts": "और मुंबई। दादर के पास लोकल ट्रेन मोड़ पे आ रही है। अंदर एक डब्बावाला, तीस टिफ़िन के साथ।",
-   "caption": "Aur MUMBAI. Dadar ke paas local train mod pe aa rahi hai. Andar ek DABBAWALA, 30 tiffin ke saath."
-  },
-  {
-   "visual": "mum-dabba",
-   "speaker": "dabbawala",
-   "tts": "अरे बाप रे! एक भी डब्बा लेट नहीं होना चाहिए, भिडु!",
-   "caption": "Arre baap re! Ek bhi dabba LATE nahi hona chahiye, bhidu!"
-  },
-  {
-   "visual": "mum-cab",
-   "speaker": "shinde",
-   "tts": "आई शपथ, ब्रेक ही नहीं लग रहा!",
-   "caption": "Aai shapath, BRAKE hi nahi lag raha!"
-  },
-  {
-   "visual": "mum-curve",
-   "tts": "ट्रेन मोड़ पे तभी मुड़ती है जब पहिये पटरी को पकड़ के रखें। पकड़ गई, तो ट्रेन सीधी चलती रहती है, और पटरी मुड़ जाती है।",
-   "caption": "Train mod pe tabhi mudti hai jab pahiye PATRI ko pakad ke rakhein. Pakad gayi, toh train SEEDHI chalti rehti hai, aur patri mud jaati hai."
-  },
-  {
-   "visual": "return-silence",
-   "tts": "और दस सेकंड पूरे।",
-   "caption": "Aur 10 second POORE."
-  },
-  {
-   "visual": "return-montage",
-   "tts": "जो भी डेढ़ मीटर ऊपर था, वो डेढ़ मीटर गिरा। इंसानों के लिए मतलब मोच और खरोंचें।",
-   "caption": "Jo bhi dedh metre upar tha, woh dedh metre GIRA. Insaano ke liye matlab moch aur kharonche."
-  },
-  {
-   "visual": "return-montage",
-   "tts": "लेकिन पानी और हवा की कहानी अलग है। जो समुंदर ऊपर उठ गया था, वो लहरें बन के किनारे पे आया। और जो स्मॉग ऊपर गया था, वापस वहीं।",
-   "caption": "Lekin paani aur hawa ki kahani alag hai. Jo samundar upar uth gaya tha, woh LEHREIN ban ke kinaare pe aaya. Aur jo smog upar gaya tha, wapas wahin."
-  },
-  {
-   "visual": "rank-board",
-   "tts": "तो सबसे बुरा हाल किसका? दिल्ली को दस सेकंड का साफ़ आसमान मिला, फिर वापस स्मॉग। बेंगलुरु में ट्रैफ़िक पाँच मिनट और बढ़ गया। कोलकाता का ब्रिज जीत गया।",
-   "caption": "Toh sabse bura haal kiska? Delhi ko 10 second ka saaf aasmaan mila, phir wapas smog. Bengaluru mein traffic 5 minute aur badh gaya. Kolkata ka BRIDGE jeet gaya."
-  },
-  {
-   "visual": "rank-board",
-   "tts": "मेघालय में बारिश एक साथ गिरी। चेन्नई में समुंदर बीच पे आ गया। और मुंबई? ट्रेन पटरी से कई मीटर दूर गिरी। सबसे बड़ा नुक़सान यहीं। लेकिन डब्बावाला का एक भी डब्बा लेट नहीं हुआ।",
-   "caption": "Meghalaya mein baarish ek saath giri. Chennai mein samundar beach pe aa gaya. Aur Mumbai? Train patri se kai metre door giri. Sabse bada NUKSAAN yahin. Lekin dabbawala ka ek bhi dabba late nahi hua."
-  },
-  {
-   "visual": "end-bunty",
-   "tts": "दस सेकंड। बस दस सेकंड, और पूरा देश हिल गया। ग्रैविटी वो चीज़ है जिसे हम कभी नोटिस नहीं करते, क्योंकि वो कभी छुट्टी नहीं लेती।",
-   "caption": "10 second. Bas 10 second, aur poora desh hil gaya. Gravity woh cheez hai jise hum kabhi NOTICE nahi karte, kyunki woh kabhi chhutti nahi leti."
-  },
-  {
-   "visual": "end-bunty",
-   "speaker": "bunty",
-   "tts": "आ गया वापस,",
-   "caption": "Aa gaya wapas,"
-  },
-  {
-   "visual": "end-bunty",
-   "beep": 0.45,
-   "caption": "[BEEP]"
-  },
-  {
-   "visual": "end-loop",
-   "tts": "अगर दस सेकंड की जगह दस मिनट होता, तो क्या होता? वो अगले वीडियो में। और अपने शहर का नाम कमेंट में डालना मत भूलना।",
-   "caption": "Agar 10 second ki jagah 10 MINUTE hota, toh kya hota? Woh agle video mein. Aur apne shehar ka naam COMMENT mein daalna mat bhoolna."
-  }
- ]
+  "scenes": [
+    {
+      "visual": "hook-panels",
+      "tts": "आज दोपहर बारह बजे, पूरे इंडिया से ग्रैविटी सिर्फ़ दस सेकंड के लिए गायब हो जाएगी।",
+      "caption": "Aaj dopahar 12 baje, poore India se GRAVITY sirf 10 second ke liye gayab ho jaayegi."
+    },
+    {
+      "visual": "hook-panels",
+      "tts": "दस सेकंड। मुंबई में लोकल ट्रेन ब्रेक नहीं लगा पाएगी। दिल्ली का स्मॉग आसमान की तरफ़ भागेगा।",
+      "caption": "10 second. Mumbai mein local train BRAKE nahi laga paayegi. Delhi ka SMOG aasmaan ki taraf bhaagega."
+    },
+    {
+      "visual": "hook-panels",
+      "tts": "और जब ग्रैविटी वापस आएगी, असली प्रॉब्लम तब शुरू होगी।",
+      "caption": "Aur jab gravity WAPAS aayegi, asli problem tab shuru hogi."
+    },
+    {
+      "visual": "rule-hover",
+      "tts": "एक बात समझ लो, फिर शहर घूमते हैं। ग्रैविटी गई, तो चीज़ें रॉकेट की तरह नहीं उड़ेंगी।",
+      "caption": "Ek baat samajh lo, phir shehar ghoomte hain. Gravity gayi, toh cheezein ROCKET ki tarah nahi udengi."
+    },
+    {
+      "visual": "rule-spin",
+      "tts": "वो बस ऊपर सरकने लगेंगी, क्योंकि धरती घूम रही है, और ग्रैविटी ही हमें उससे चिपकाए रखती थी।",
+      "caption": "Woh bas upar sarakne lagengi, kyunki dharti GHOOM rahi hai, aur gravity hi humein us se chipkaaye rakhti thi."
+    },
+    {
+      "visual": "rule-spin",
+      "tts": "दस सेकंड में, लगभग डेढ़ मीटर।",
+      "caption": "10 second mein, lagbhag DEDH METRE."
+    },
+    {
+      "visual": "rule-grip",
+      "tts": "और एक चीज़ और गायब होगी, जिस पे कोई ध्यान नहीं देता। ग्रिप। पकड़ तभी बनती है जब वज़न नीचे दबाए। वज़न गया, तो पकड़ गई।",
+      "caption": "Aur ek cheez aur gayab hogi jis pe koi dhyaan nahi deta. GRIP. Pakad tabhi banti hai jab wazan neeche dabaaye. Wazan gaya, toh pakad gayi."
+    },
+    {
+      "visual": "delhi-ito",
+      "tts": "दिल्ली, आई टी ओ चौराहा। बंटी भाई ने रेड लाइट पे ब्रेक मारा। ऑटो रुका ही नहीं।",
+      "caption": "Delhi, ITO chauraha. Bunty bhai ne red light pe BRAKE maara. Auto ruka hi nahi."
+    },
+    {
+      "visual": "delhi-bunty",
+      "speaker": "bunty",
+      "tts": "ओए! अबे रुक जा... रुक जा ना,",
+      "caption": "Oye! Abe ruk ja... ruk ja na,"
+    },
+    {
+      "visual": "delhi-bunty",
+      "beep": 0.45,
+      "caption": "[BEEP]"
+    },
+    {
+      "visual": "delhi-bunty",
+      "speaker": "bunty",
+      "tts": "क्या हो रहा है ये?",
+      "caption": "Kya ho raha hai ye?"
+    },
+    {
+      "visual": "delhi-traffic",
+      "tts": "ब्रेक पहिया रोक देता है, लेकिन पहिया सड़क को पकड़ ही नहीं पा रहा। पूरा ट्रैफ़िक एक साथ, धीरे धीरे, आगे तैरता जा रहा है।",
+      "caption": "Brake pahiya rok deta hai, lekin pahiya sadak ko PAKAD hi nahi pa raha. Poora traffic ek saath, dheere dheere, aage TAIRTA ja raha hai."
+    },
+    {
+      "visual": "delhi-fortuner",
+      "speaker": "bunty",
+      "tts": "अबे देख के चला ना! तेरे",
+      "caption": "Abe dekh ke chala na! Tere"
+    },
+    {
+      "visual": "delhi-fortuner",
+      "beep": 0.45,
+      "caption": "[BEEP]"
+    },
+    {
+      "visual": "delhi-fortuner",
+      "speaker": "bunty",
+      "tts": "बाप का रोड है क्या? अरे... मैं भी नहीं चला रहा, साला!",
+      "caption": "baap ka road hai kya? Arre... main bhi nahi chala raha, saala!"
+    },
+    {
+      "visual": "delhi-smog",
+      "tts": "और फिर कुछ अजीब हुआ। दिल्ली का स्मॉग ऊपर उठने लगा।",
+      "caption": "Aur phir kuch ajeeb hua. Delhi ka SMOG upar uthne laga."
+    },
+    {
+      "visual": "delhi-smog",
+      "tts": "हवा का हर हिस्सा अपने ऊपर वाली हवा का वज़न उठाए हुए है। ग्रैविटी गई, तो वो वज़न भी गया, और हवा ऊपर की तरफ़ फैलने लगी। स्मॉग साथ ले के।",
+      "caption": "Hawa ka har hissa apne upar wali hawa ka WAZAN uthaye hue hai. Gravity gayi, toh woh wazan bhi gaya, aur hawa upar ki taraf phailne lagi. Smog saath le ke."
+    },
+    {
+      "visual": "delhi-qutub",
+      "tts": "आठ सौ साल से ज़्यादा पुराना क़ुतुब मीनार? वो ठीक है। पत्थर चूने के मसाले से जुड़े हैं। लेकिन बालकनी पे पड़ी हर ढीली चीज़, और हर कबूतर, हवा में।",
+      "caption": "800 saal se zyada purana QUTUB MINAR? Woh theek hai. Pathar chune ke masaale se jude hain. Lekin balcony pe padi har dheeli cheez, aur har KABOOTAR, hawa mein."
+    },
+    {
+      "visual": "blr-silkboard",
+      "tts": "बेंगलुरु, सिल्क बोर्ड। कार्तिक की कैब चालीस मिनट से एक ही जगह खड़ी है। और अब ग्रैविटी भी चली गई।",
+      "caption": "Bengaluru, SILK BOARD. Karthik ki cab 40 minute se ek hi jagah khadi hai. Aur ab gravity bhi chali gayi."
+    },
+    {
+      "visual": "blr-karthik",
+      "speaker": "karthik",
+      "tts": "गुरु, येन गुरु इदु? कैब तो वैसे भी नहीं चल रही थी। अब कॉफ़ी भी उड़ रही है!",
+      "caption": "Guru, yen guru idu? Cab toh waise bhi nahi chal rahi thi. Ab coffee bhi udd rahi hai!"
+    },
+    {
+      "visual": "blr-foam",
+      "tts": "पानी के अंदर भी हर बूँद अपने ऊपर वाले पानी का वज़न उठाए हुए है। वज़न गया, तो सतह ऊपर उभरने लगती है, और सबसे हल्का झाग सबसे पहले।",
+      "caption": "Paani ke andar bhi har boond apne upar wale paani ka WAZAN uthaye hue hai. Wazan gaya, toh satah upar ubharne lagti hai, aur sabse halka JHAAG sabse pehle.",
+      "redo": true
+    },
+    {
+      "visual": "blr-foam",
+      "tts": "बेलंदूर का मशहूर झाग, आसमान की तरफ़।",
+      "caption": "Bellandur ka mashhoor jhaag, AASMAAN ki taraf.",
+      "redo": true
+    },
+    {
+      "visual": "blr-tanks",
+      "speaker": "karthik",
+      "tts": "अण्णा, स्वल्प अड्जस्ट माडि... टंकी का पानी गाड़ी पे आ रहा है!",
+      "caption": "Anna, swalpa adjust maadi... TANKI ka paani gaadi pe aa raha hai!"
+    },
+    {
+      "visual": "chennai-marina",
+      "tts": "चेन्नई, मरीना बीच। मुरुगन अण्णा अपनी नाव खींच रहे थे, कि रेत पैरों के नीचे से उठने लगी।",
+      "caption": "Chennai, MARINA beach. Murugan anna apni naav kheench rahe the, ki RET pairon ke neeche se uthne lagi.",
+      "redo": true
+    },
+    {
+      "visual": "chennai-murugan",
+      "speaker": "murugan",
+      "tts": "अय्यो! एन्न डा इदु? रेत भी उड़ रही है, कापी भी!",
+      "caption": "Aiyyo! Enna da idhu? Ret bhi udd rahi hai, kaapi bhi!"
+    },
+    {
+      "visual": "chennai-sand",
+      "tts": "रेत के दाने बस एक दूसरे पे पड़े हैं, किसी मसाले से जुड़े नहीं। वज़न गया, तो पूरा बीच एक हल्की धूल की चादर बन के ऊपर उठने लगा।",
+      "caption": "Ret ke daane bas ek doosre pe pade hain, kisi masaale se jude nahi. Wazan gaya, toh poora beach ek halki DHOOL ki chaadar ban ke upar uthne laga.",
+      "redo": true
+    },
+    {
+      "visual": "chennai-sea",
+      "tts": "समुंदर की सतह भी एक काँच जैसे टीले की तरह उभरने लगी, और नाव उसके साथ ऊपर।",
+      "caption": "Samundar ki satah bhi ek kaanch jaise TEELE ki tarah ubharne lagi, aur naav uske saath upar."
+    },
+    {
+      "visual": "midq-panels",
+      "tts": "एक सेकंड। ग्रैविटी को गए छह सेकंड हुए हैं। आपके शहर में उस वक़्त क्या हो रहा होता? कमेंट में शहर का नाम लिखो। सबसे ज़्यादा नाम वाले शहर पे पार्ट टू बनेगा।",
+      "caption": "Ek second. Gravity ko gaye 6 second hue hain. Aapke shehar mein us waqt kya ho raha hota? COMMENT mein shehar ka naam likho. Sabse zyada naam wale shehar pe PART 2 banega."
+    },
+    {
+      "visual": "kol-howrah",
+      "tts": "कोलकाता, हावड़ा ब्रिज। बापी दा का रिक्शा ज़मीन से छूट गया, और साथ में पीली एंबेसडर टैक्सियाँ, बसें, और एक गाय।",
+      "caption": "Kolkata, HOWRAH BRIDGE. Bapi da ka rickshaw zameen se chhoot gaya, aur saath mein peeli Ambassador taxiyaan, busein, aur ek GAAY."
+    },
+    {
+      "visual": "kol-bapi",
+      "speaker": "bapi",
+      "tts": "बाबा गो! की होलो? एटा की होच्छे?",
+      "caption": "Baba go! Ki holo? Eta ki hochche?"
+    },
+    {
+      "visual": "kol-bridge",
+      "tts": "ब्रिज ख़ुद बिल्कुल ठीक है। छब्बीस हज़ार पाँच सौ टन स्टील, रिवेट से कसा हुआ। प्रॉब्लम ब्रिज नहीं, उसपे पड़ी हर चीज़ है।",
+      "caption": "Bridge khud bilkul theek hai. 26,500 TONNE steel, rivet se kasa hua. Problem bridge nahi, uspe padi har cheez hai."
+    },
+    {
+      "visual": "kol-adda",
+      "tts": "और फ़ुटबॉल की बहस? वो ग्रैविटी के बिना भी नहीं रुकती।",
+      "caption": "Aur FOOTBALL ki behes? Woh gravity ke bina bhi nahi rukti."
+    },
+    {
+      "visual": "megh-rain",
+      "tts": "और नॉर्थ ईस्ट में, मेघालय। दुनिया की सबसे गीली जगहों में से एक। यहाँ बारिश कभी रुकती नहीं। आज रुकी।",
+      "caption": "Aur North East mein, MEGHALAYA. Duniya ki sabse geeli jagahon mein se ek. Yahan baarish kabhi rukti nahi. Aaj RUKI."
+    },
+    {
+      "visual": "megh-drops",
+      "tts": "बूँदें हवा में ही थम गईं। हवा की रुकावट ने उनकी स्पीड सेकंड्स में ख़त्म कर दी, और अब नीचे खींचने वाला कोई नहीं।",
+      "caption": "Boondein HAWA MEIN hi tham gayi. Hawa ki rukawat ne unki speed seconds mein khatam kar di, aur ab neeche kheenchne wala koi nahi."
+    },
+    {
+      "visual": "megh-bridge",
+      "tts": "और ये पुल? किसी ने बनाया नहीं, उगाया है। पेड़ की ज़िंदा जड़ों से, सालों में। वो लचीला है, इसलिए बिना वज़न के बस हल्का सा झूलता है।",
+      "caption": "Aur ye pul? Kisi ne banaya nahi, UGAYA hai. Ped ki zinda JADON se, saalon mein. Woh lachila hai, isliye bina wazan ke bas halka sa jhoolta hai."
+    },
+    {
+      "visual": "megh-wanbok",
+      "speaker": "wanbok",
+      "tts": "घबराओ मत। पुल ठीक है। बस अम्ब्रेला मत छोड़ना।",
+      "caption": "Ghabrao mat. Pul theek hai. Bas UMBRELLA mat chhodna."
+    },
+    {
+      "visual": "mum-local",
+      "tts": "और मुंबई। दादर के पास लोकल ट्रेन मोड़ पे आ रही है। अंदर एक डब्बावाला, तीस टिफ़िन के साथ।",
+      "caption": "Aur MUMBAI. Dadar ke paas local train mod pe aa rahi hai. Andar ek DABBAWALA, 30 tiffin ke saath."
+    },
+    {
+      "visual": "mum-dabba",
+      "speaker": "dabbawala",
+      "tts": "अरे बाप रे! एक भी डब्बा लेट नहीं होना चाहिए, भिडु!",
+      "caption": "Arre baap re! Ek bhi dabba LATE nahi hona chahiye, bhidu!"
+    },
+    {
+      "visual": "mum-cab",
+      "speaker": "shinde",
+      "tts": "आई शपथ, ब्रेक ही नहीं लग रहा!",
+      "caption": "Aai shapath, BRAKE hi nahi lag raha!"
+    },
+    {
+      "visual": "mum-curve",
+      "tts": "ट्रेन मोड़ पे तभी मुड़ती है जब पहिये पटरी को पकड़ के रखें। पकड़ गई, तो ट्रेन सीधी चलती रहती है, और पटरी मुड़ जाती है।",
+      "caption": "Train mod pe tabhi mudti hai jab pahiye PATRI ko pakad ke rakhein. Pakad gayi, toh train SEEDHI chalti rehti hai, aur patri mud jaati hai."
+    },
+    {
+      "visual": "return-silence",
+      "tts": "और दस सेकंड पूरे।",
+      "caption": "Aur 10 second POORE."
+    },
+    {
+      "visual": "return-montage",
+      "tts": "जो भी डेढ़ मीटर ऊपर था, वो डेढ़ मीटर गिरा। इंसानों के लिए मतलब मोच और खरोंचें।",
+      "caption": "Jo bhi dedh metre upar tha, woh dedh metre GIRA. Insaano ke liye matlab moch aur kharonche."
+    },
+    {
+      "visual": "return-montage",
+      "tts": "लेकिन पानी और हवा की कहानी अलग है। जो समुंदर ऊपर उठ गया था, वो लहरें बन के किनारे पे आया। और जो स्मॉग ऊपर गया था, वापस वहीं।",
+      "caption": "Lekin paani aur hawa ki kahani alag hai. Jo samundar upar uth gaya tha, woh LEHREIN ban ke kinaare pe aaya. Aur jo smog upar gaya tha, wapas wahin."
+    },
+    {
+      "visual": "rank-board",
+      "tts": "तो सबसे बुरा हाल किसका? दिल्ली को दस सेकंड का साफ़ आसमान मिला, फिर वापस स्मॉग। बेंगलुरु में ट्रैफ़िक पाँच मिनट और बढ़ गया। कोलकाता का ब्रिज जीत गया।",
+      "caption": "Toh sabse bura haal kiska? Delhi ko 10 second ka saaf aasmaan mila, phir wapas smog. Bengaluru mein traffic 5 minute aur badh gaya. Kolkata ka BRIDGE jeet gaya."
+    },
+    {
+      "visual": "rank-board",
+      "tts": "मेघालय में बारिश एक साथ गिरी। चेन्नई में समुंदर बीच पे आ गया। और मुंबई? ट्रेन पटरी से कई मीटर दूर गिरी। सबसे बड़ा नुक़सान यहीं। लेकिन डब्बावाला का एक भी डब्बा लेट नहीं हुआ।",
+      "caption": "Meghalaya mein baarish ek saath giri. Chennai mein samundar beach pe aa gaya. Aur Mumbai? Train patri se kai metre door giri. Sabse bada NUKSAAN yahin. Lekin dabbawala ka ek bhi dabba late nahi hua."
+    },
+    {
+      "visual": "end-bunty",
+      "tts": "दस सेकंड। बस दस सेकंड, और पूरा देश हिल गया। ग्रैविटी वो चीज़ है जिसे हम कभी नोटिस नहीं करते, क्योंकि वो कभी छुट्टी नहीं लेती।",
+      "caption": "10 second. Bas 10 second, aur poora desh hil gaya. Gravity woh cheez hai jise hum kabhi NOTICE nahi karte, kyunki woh kabhi chhutti nahi leti."
+    },
+    {
+      "visual": "end-bunty",
+      "speaker": "bunty",
+      "tts": "आ गया वापस,",
+      "caption": "Aa gaya wapas,"
+    },
+    {
+      "visual": "end-bunty",
+      "beep": 0.45,
+      "caption": "[BEEP]"
+    },
+    {
+      "visual": "end-loop",
+      "tts": "अगर दस सेकंड की जगह दस मिनट होता, तो क्या होता? वो अगले वीडियो में। और अपने शहर का नाम कमेंट में डालना मत भूलना।",
+      "caption": "Agar 10 second ki jagah 10 MINUTE hota, toh kya hota? Woh agle video mein. Aur apne shehar ka naam COMMENT mein daalna mat bhoolna."
+    }
+  ]
 }

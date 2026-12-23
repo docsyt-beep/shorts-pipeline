@@ -216,6 +216,13 @@ def main(short_id):
             for g, a, s_ in zip(group, pieces, sc):
                 audio[idx[g]], scores[idx[g]] = a, s_
             print(f"  done in {time.time() - t0:.0f}s", flush=True)
+        # "redo": true re-records just those lines together, keeping the saved sections as they are
+        redo = [i for i in idx if scenes_in[i].get("redo")]
+        if redo:
+            print(f"{who or 'narrator'} redo: {len(redo)} lines", flush=True)
+            pieces, sc = record([scenes_in[i]["tts"] for i in redo], settings)
+            for i, a, s_ in zip(redo, pieces, sc):
+                audio[i], scores[i] = a, s_
 
     pieces, scenes, t = [], [], 0.0
     for i, (sc, a) in enumerate(zip(script["scenes"], audio)):
