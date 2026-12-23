@@ -1,11 +1,15 @@
-"""Make the voiceover for one Short with Google AI Studio's voice, and write its timeline.
+"""Make the voiceover for one Short or long video with Google AI Studio's voice, and write its timeline.
 
-Usage: python scripts/make_voice.py <short_id>
-Reads  shorts/<id>/script.json and voice.json
+Usage: python scripts/make_voice.py <id>
+Reads  shorts/<id>/script.json (or longform/<id>/script.json) and voice.json
 Writes remotion/public/<id>/voice.wav and remotion/public/<id>/timeline.json
 
 Google limits requests per day, so scenes are recorded together in sections of about a minute
 (a Short is one section) and then cut apart at the pauses, using Whisper to find each line.
+
+Long videos can have characters: a scene with "speaker": "<name>" is read in the voice that
+script.json's "speakers" gives that name, and all of one speaker's lines are recorded together.
+A scene with "beep": <seconds> and no "tts" becomes a censor beep of that length.
 """
 import difflib
 import json
@@ -173,23 +177,45 @@ def record(lines, settings):
     return best, best_scores
 
 
+def beep(seconds, freq=1000):
+    t = np.arange(int(seconds * SR)) / SR
+    env = np.minimum(1, np.minimum(t, seconds - t) / 0.01)  # 10 ms fades, no clicks
+    return (0.3 * np.sin(2 * np.pi * freq * t) * env).astype(np.float32)
+
+
+def script_path(vid):
+    for folder in ("shorts", "longform"):
+        if os.path.exists(f"{folder}/{vid}/script.json"):
+            return f"{folder}/{vid}/script.json"
+    sys.exit(f"No script.json for {vid} in shorts/ or longform/")
+
+
 def main(short_id):
-    with open(f"shorts/{short_id}/script.json", encoding="utf-8") as f:
+    with open(script_path(short_id), encoding="utf-8") as f:
         script = json.load(f)
-    settings = load_settings(script)
-    lines = [sc["tts"] for sc in script["scenes"]]
+    narrator = load_settings(script)
+    limit = SECTION_CHARS if script.get("format") != "long" else int(os.environ.get("LONG_SECTION_CHARS", "1800"))
     out_dir = f"remotion/public/{short_id}"
     os.makedirs(out_dir, exist_ok=True)
 
-    audio, scores = [], []
-    groups = sections(lines)
-    for n, group in enumerate(groups):
-        t0 = time.time()
-        print(f"section {n + 1} of {len(groups)}: {len(group)} scenes, voice {settings['voice']}", flush=True)
-        pieces, sc = record([lines[i] for i in group], settings)
-        audio += pieces
-        scores += sc
-        print(f"  done in {time.time() - t0:.0f}s", flush=True)
+    scenes_in = script["scenes"]
+    audio, scores = [None] * len(scenes_in), [1.0] * len(scenes_in)
+    by_speaker = {}
+    for i, sc in enumerate(scenes_in):
+        if "tts" in sc:
+            by_speaker.setdefault(sc.get("speaker"), []).append(i)
+        else:
+            audio[i] = beep(sc.get("beep", 0.4))
+    for who, idx in by_speaker.items():
+        settings = dict(narrator, **script.get("speakers", {}).get(who, {})) if who else narrator
+        groups = sections([scenes_in[i]["tts"] for i in idx], limit)
+        for n, group in enumerate(groups):
+            t0 = time.time()
+            print(f"{who or 'narrator'} section {n + 1} of {len(groups)}: {len(group)} lines, voice {settings['voice']}", flush=True)
+            pieces, sc = record([scenes_in[idx[g]]["tts"] for g in group], settings)
+            for g, a, s_ in zip(group, pieces, sc):
+                audio[idx[g]], scores[idx[g]] = a, s_
+            print(f"  done in {time.time() - t0:.0f}s", flush=True)
 
     pieces, scenes, t = [], [], 0.0
     for i, (sc, a) in enumerate(zip(script["scenes"], audio)):
@@ -201,10 +227,11 @@ def main(short_id):
             d = dur * len(c) / total_chars
             caps.append({"text": c, "start": round(ct, 3), "end": round(ct + d, 3)})
             ct += d
-        scenes.append({"visual": sc["visual"], "start": round(t, 3), "speech": round(dur, 3),
-                       "end": round(t + dur + GAP, 3), "captions": caps})
-        pieces += [a, np.zeros(int(GAP * SR), dtype=np.float32)]
-        t += dur + GAP
+        gap = GAP if not (sc.get("speaker") or "beep" in sc) else 0.12  # outbursts run together
+        scenes.append({"visual": sc["visual"], "speaker": sc.get("speaker"), "start": round(t, 3),
+                       "speech": round(dur, 3), "end": round(t + dur + gap, 3), "captions": caps})
+        pieces += [a, np.zeros(int(gap * SR), dtype=np.float32)]
+        t += dur + gap
         print(f"scene {i} ({sc['visual']}): {dur:.1f}s, voice match {scores[i]:.2f}", flush=True)
 
     pieces.append(np.zeros(int(TAIL * SR), dtype=np.float32))
@@ -213,7 +240,8 @@ def main(short_id):
     sf.write(f"{out_dir}/voice.wav", voice, SR)
     total = len(voice) / SR
     with open(f"{out_dir}/timeline.json", "w", encoding="utf-8") as f:
-        json.dump({"id": short_id, "category": script["category"], "duration": round(total, 3),
+        json.dump({"id": short_id, "category": script["category"], "format": script.get("format", "short"),
+                   "duration": round(total, 3),
                    "scenes": scenes}, f, ensure_ascii=False, indent=1)
     print(f"total {total:.1f}s")
 
