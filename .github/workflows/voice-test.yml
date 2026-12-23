@@ -1,10 +1,16 @@
 name: Voice test
 
+# Each run records one sample per voice, which uses Google's daily request limit,
+# so it runs by hand or from a working branch, never on main.
 on:
   workflow_dispatch:
   push:
+    branches-ignore: [main]
     paths:
       - "scripts/voice_test.py"
+      - "scripts/gemini_tts.py"
+      - "scripts/make_voice.py"
+      - "voice.json"
       - ".github/workflows/voice-test.yml"
 
 permissions:
@@ -13,7 +19,7 @@ permissions:
 jobs:
   voice:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -25,25 +31,51 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: hf-omnivoice-v1
+          key: hf-whisper-small-v1
 
-      - name: Install OmniVoice (CPU)
+      - name: Install Python tools
         run: |
-          pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install omnivoice soundfile
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install soundfile scipy numpy faster-whisper
+
+      - name: Check that recordings are cut at the right places
+        run: python scripts/voice_test.py cuts
+
+      # Finished samples, so a re-run does not record them again
+      - name: Restore saved recordings
+        if: always()
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/gemini-tts
+          key: gemini-tts-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: gemini-tts-
 
       - name: Make sample voices
-        shell: bash
+        if: always()
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/voice_test.py samples
+
+      - name: Record one whole Short in the default voice
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          set -o pipefail
-          mkdir -p output
-          python scripts/voice_test.py 2>&1 | tee output/voice_test_log.txt
+          python scripts/make_voice.py 022-pyaaz-aansu
+          ffmpeg -loglevel error -y -i remotion/public/022-pyaaz-aansu/voice.wav -b:a 128k output/voice_test/whole_short.mp3
+          git checkout remotion/public  # the published Short keeps its own voice
+
+      - name: Keep recordings for re-runs
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/gemini-tts
+          key: gemini-tts-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Save samples to the repo
         if: always()
         run: |
           git config user.name "shorts-bot"
           git config user.email "shorts-bot@users.noreply.github.com"
-          git add output/ || true
-          git commit -m "Voice test samples" || echo "nothing to commit"
-          git push
+          git add output/voice_test || true
+          git commit -m "Voice test samples" || exit 0
+          git pull --rebase && git push

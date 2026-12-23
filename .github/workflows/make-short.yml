@@ -53,28 +53,44 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: hf-omnivoice-v1
+          key: hf-whisper-small-v1
 
       - name: Cache Python packages
         uses: actions/cache@v4
         with:
           path: ~/.cache/pip
-          key: pip-omnivoice-v1
+          key: pip-whisper-v1
 
       - name: Install Python tools
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install omnivoice soundfile scipy numpy faster-whisper
+          pip install soundfile scipy numpy faster-whisper
+
+      # Finished recordings, so a re-run does not spend Google's daily request limit again
+      - name: Restore saved recordings
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/gemini-tts
+          key: gemini-tts-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: gemini-tts-
 
       - name: Make voiceovers
         if: steps.ids.outputs.voice != ''
         shell: bash
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           set -eo pipefail
           for id in ${{ steps.ids.outputs.voice }}; do
             python scripts/make_voice.py "$id"
           done
+
+      - name: Keep recordings for re-runs
+        if: always() && steps.ids.outputs.voice != ''
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/gemini-tts
+          key: gemini-tts-${{ github.run_id }}-${{ github.run_attempt }}
 
       - uses: actions/setup-node@v4
         with:

@@ -1,0 +1,6 @@
+{
+  "model": "gemini-3.1-flash-tts-preview",
+  "model_if_retired": "gemini-3.8-flash-tts",
+  "voice": "Puck",
+  "style": "Lively, curious Hindi-English explainer host. Quick, natural pace, playful and clear, with a smile in the voice."
+}
