@@ -1,16 +1,81 @@
 narrator section 1 of 2: 19 lines, voice Puck
+  using the saved recording
+  take 1: weakest line scored 0.08
   gemini-3.1-flash-tts-preview: no complete audio (finishReason SAFETY), attempt 1 of 3
-  done in 249s
+  take 2: weakest line scored 0.12
+  done in 378s
 narrator section 2 of 2: 15 lines, voice Puck
-  gemini-3.1-flash-tts-preview: no complete audio (finishReason SAFETY), attempt 1 of 3
-  take 1: weakest line scored 0.06
-  gemini-3.1-flash-tts-preview: no complete audio (finishReason SAFETY), attempt 1 of 3
-  done in 597s
+  using the saved recording
+  take 1: weakest line scored 0.25
+  using the saved recording
+  done in 262s
 bunty section 1 of 1: 5 lines, voice Fenrir
-  take 1: weakest line scored 0.06
-  done in 134s
+  using the saved recording
+  take 1: weakest line scored 0.50
+  using the saved recording
+  take 2: weakest line scored 0.59
+  done in 44s
 karthik section 1 of 1: 2 lines, voice Achird
-  done in 17s
+  using the saved recording
+  done in 6s
 murugan section 1 of 1: 1 lines, voice Algieba
-  done in 10s
+  using the saved recording
+  done in 3s
 bapi section 1 of 1: 1 lines, voice Gacrux
+  done in 5s
+wanbok section 1 of 1: 1 lines, voice Iapetus
+  done in 7s
+dabbawala section 1 of 1: 1 lines, voice Sadachbia
+  done in 6s
+shinde section 1 of 1: 1 lines, voice Alnilam
+  done in 6s
+scene 0 (hook-panels): 5.3s, voice match 0.67
+scene 1 (hook-panels): 5.9s, voice match 0.76
+scene 2 (hook-panels): 4.4s, voice match 0.88
+scene 3 (rule-hover): 5.1s, voice match 0.80
+scene 4 (rule-spin): 5.8s, voice match 0.80
+scene 5 (rule-spin): 2.3s, voice match 0.77
+scene 6 (rule-grip): 8.2s, voice match 0.83
+scene 7 (delhi-ito): 5.5s, voice match 0.79
+scene 8 (delhi-bunty): 1.9s, voice match 0.59
+scene 9 (delhi-bunty): 0.5s, voice match 1.00
+scene 10 (delhi-bunty): 0.7s, voice match 0.67
+scene 11 (delhi-traffic): 7.3s, voice match 0.86
+scene 12 (delhi-fortuner): 1.0s, voice match 0.83
+scene 13 (delhi-fortuner): 0.5s, voice match 1.00
+scene 14 (delhi-fortuner): 3.3s, voice match 0.71
+scene 15 (delhi-smog): 4.2s, voice match 0.72
+scene 16 (delhi-smog): 8.6s, voice match 0.81
+scene 17 (delhi-qutub): 9.5s, voice match 0.89
+scene 18 (blr-silkboard): 6.0s, voice match 0.85
+scene 19 (blr-karthik): 6.0s, voice match 0.80
+scene 20 (blr-foam): 21.3s, voice match 0.48
+scene 21 (blr-foam): 0.7s, voice match 0.12
+scene 22 (blr-tanks): 4.1s, voice match 0.80
+scene 23 (chennai-marina): 1.0s, voice match 0.13
+scene 24 (chennai-murugan): 5.5s, voice match 0.67
+scene 25 (chennai-sand): 2.5s, voice match 0.41
+scene 26 (chennai-sea): 4.9s, voice match 0.82
+scene 27 (midq-panels): 8.9s, voice match 0.74
+scene 28 (kol-howrah): 8.3s, voice match 0.80
+scene 29 (kol-bapi): 3.0s, voice match 0.77
+scene 30 (kol-bridge): 8.4s, voice match 0.80
+scene 31 (kol-adda): 3.1s, voice match 0.72
+scene 32 (megh-rain): 8.9s, voice match 0.86
+scene 33 (megh-drops): 7.2s, voice match 0.81
+scene 34 (megh-bridge): 10.1s, voice match 0.95
+scene 35 (megh-wanbok): 4.5s, voice match 0.78
+scene 36 (mum-local): 6.2s, voice match 0.79
+scene 37 (mum-dabba): 4.0s, voice match 0.75
+scene 38 (mum-cab): 3.6s, voice match 0.75
+scene 39 (mum-curve): 7.6s, voice match 0.86
+scene 40 (return-silence): 1.8s, voice match 0.85
+scene 41 (return-montage): 5.6s, voice match 0.72
+scene 42 (return-montage): 8.4s, voice match 0.79
+scene 43 (rank-board): 10.6s, voice match 0.82
+scene 44 (rank-board): 12.9s, voice match 0.75
+scene 45 (end-bunty): 9.1s, voice match 0.81
+scene 46 (end-bunty): 0.7s, voice match 0.80
+scene 47 (end-bunty): 0.5s, voice match 1.00
+scene 48 (end-loop): 7.7s, voice match 0.81
+total 285.9s
