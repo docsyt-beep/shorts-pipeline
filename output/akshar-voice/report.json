@@ -1,0 +1,608 @@
+{
+ "voice": "Sulafat",
+ "model": "gemini-3.1-flash-tts-preview",
+ "clips": {
+  "l_a": {
+   "text": "अ",
+   "seconds": 1.02
+  },
+  "l_aa": {
+   "text": "आ",
+   "seconds": 1.24
+  },
+  "l_i": {
+   "text": "इ",
+   "seconds": 0.84
+  },
+  "l_ii": {
+   "text": "ई",
+   "seconds": 0.95
+  },
+  "l_u": {
+   "text": "उ",
+   "seconds": 1.21
+  },
+  "l_uu": {
+   "text": "ऊ",
+   "seconds": 1.4
+  },
+  "l_ru": {
+   "text": "ऋ",
+   "seconds": 1.32
+  },
+  "l_e": {
+   "text": "ए",
+   "seconds": 0.81
+  },
+  "l_ai": {
+   "text": "ऐ",
+   "seconds": 0.85
+  },
+  "l_o": {
+   "text": "ओ",
+   "seconds": 1.07
+  },
+  "l_au": {
+   "text": "औ",
+   "seconds": 1.14
+  },
+  "l_am": {
+   "text": "अं",
+   "seconds": 1.04
+  },
+  "l_ka": {
+   "text": "क",
+   "seconds": 0.8
+  },
+  "l_kha": {
+   "text": "ख",
+   "seconds": 1.1
+  },
+  "l_ga": {
+   "text": "ग",
+   "seconds": 1.13
+  },
+  "l_gha": {
+   "text": "घ",
+   "seconds": 1.32
+  },
+  "l_cha": {
+   "text": "च",
+   "seconds": 1.01
+  },
+  "l_chha": {
+   "text": "छ",
+   "seconds": 1.15
+  },
+  "l_ja": {
+   "text": "ज",
+   "seconds": 1.19
+  },
+  "l_jha": {
+   "text": "झ",
+   "seconds": 1.32
+  },
+  "l_tta": {
+   "text": "ट",
+   "seconds": 0.95
+  },
+  "l_ttha": {
+   "text": "ठ",
+   "seconds": 1.06
+  },
+  "l_dda": {
+   "text": "ड",
+   "seconds": 1.18
+  },
+  "l_ddha": {
+   "text": "ढ",
+   "seconds": 1.22
+  },
+  "l_nna": {
+   "text": "ण",
+   "seconds": 0.87
+  },
+  "l_ta": {
+   "text": "त",
+   "seconds": 1.11
+  },
+  "l_tha": {
+   "text": "थ",
+   "seconds": 0.77
+  },
+  "l_da": {
+   "text": "द",
+   "seconds": 1.4
+  },
+  "l_dha": {
+   "text": "ध",
+   "seconds": 0.96
+  },
+  "l_na": {
+   "text": "न",
+   "seconds": 1.31
+  },
+  "l_pa": {
+   "text": "प",
+   "seconds": 1.3
+  },
+  "l_pha": {
+   "text": "फ",
+   "seconds": 1.25
+  },
+  "l_ba": {
+   "text": "ब",
+   "seconds": 1.43
+  },
+  "l_bha": {
+   "text": "भ",
+   "seconds": 1.54
+  },
+  "l_ma": {
+   "text": "म",
+   "seconds": 0.9
+  },
+  "l_ya": {
+   "text": "य",
+   "seconds": 1.47
+  },
+  "l_ra": {
+   "text": "र",
+   "seconds": 1.55
+  },
+  "l_la": {
+   "text": "ल",
+   "seconds": 0.87
+  },
+  "l_va": {
+   "text": "व",
+   "seconds": 1.53
+  },
+  "l_sha": {
+   "text": "श",
+   "seconds": 1.63
+  },
+  "l_ssa": {
+   "text": "ष",
+   "seconds": 0.91
+  },
+  "l_sa": {
+   "text": "स",
+   "seconds": 1.62
+  },
+  "l_ha": {
+   "text": "ह",
+   "seconds": 1.59
+  },
+  "l_lla": {
+   "text": "ळ",
+   "seconds": 0.77
+  },
+  "l_ksha": {
+   "text": "क्ष",
+   "seconds": 1.68
+  },
+  "l_dnya": {
+   "text": "ज्ञ",
+   "seconds": 0.86
+  },
+  "a": {
+   "text": "अ, अननस",
+   "seconds": 2.42,
+   "heard": "अ आना आस",
+   "score": 0.6
+  },
+  "aa": {
+   "text": "आ, आंबा",
+   "seconds": 2.47,
+   "heard": "आ, आंभा",
+   "score": 0.67
+  },
+  "i": {
+   "text": "इ, इमारत",
+   "seconds": 2.22,
+   "heard": "इएँवारोद",
+   "score": 0.46
+  },
+  "ii": {
+   "text": "ई, ईडलिंबू",
+   "seconds": 2.73,
+   "heard": "इडलिम्बु",
+   "score": 0.53
+  },
+  "u": {
+   "text": "उ, उंदीर",
+   "seconds": 2.26,
+   "heard": "उ उन्दीर",
+   "score": 0.67
+  },
+  "uu": {
+   "text": "ऊ, ऊस",
+   "seconds": 2.29,
+   "heard": "उ उूस",
+   "score": 0.33
+  },
+  "ru": {
+   "text": "ऋ, ऋषी",
+   "seconds": 2.31,
+   "heard": "रू रूशी",
+   "score": 0.22
+  },
+  "e": {
+   "text": "ए, एडका",
+   "seconds": 2.67,
+   "heard": "इ इडिका",
+   "score": 0.6
+  },
+  "ai": {
+   "text": "ऐ, ऐरण",
+   "seconds": 2.44,
+   "heard": "आई, आई रोन",
+   "score": 0.2
+  },
+  "o": {
+   "text": "ओ, ओठ",
+   "seconds": 2.38,
+   "heard": "ओूट",
+   "score": 0.4
+  },
+  "au": {
+   "text": "औ, औषध",
+   "seconds": 2.42,
+   "heard": "अव, अव शोद",
+   "score": 0.0
+  },
+  "am": {
+   "text": "अं, अंगठी",
+   "seconds": 2.36,
+   "heard": "अंगुटी",
+   "score": 0.73
+  },
+  "ka": {
+   "text": "क, कबूतर",
+   "seconds": 2.38,
+   "heard": "को कबूटोर",
+   "score": 0.62
+  },
+  "kha": {
+   "text": "ख, खार",
+   "seconds": 2.38,
+   "heard": "को कार",
+   "score": 0.5
+  },
+  "ga": {
+   "text": "ग, गाय",
+   "seconds": 2.55,
+   "heard": "गो गाई",
+   "score": 0.5
+  },
+  "gha": {
+   "text": "घ, घर",
+   "seconds": 2.63,
+   "heard": "को, कोर",
+   "score": 0.29
+  },
+  "cha": {
+   "text": "च, चमचा",
+   "seconds": 2.4,
+   "heard": "जो जम्जा",
+   "score": 0.36
+  },
+  "chha": {
+   "text": "छ, छत्री",
+   "seconds": 2.29,
+   "heard": "चो चोट्ट्री",
+   "score": 0.4
+  },
+  "ja": {
+   "text": "ज, जहाज",
+   "seconds": 2.68,
+   "heard": "जो जाहाद",
+   "score": 0.55
+  },
+  "jha": {
+   "text": "झ, झाड",
+   "seconds": 2.58,
+   "heard": "तो तार्द",
+   "score": 0.2
+  },
+  "tta": {
+   "text": "ट, टरबूज",
+   "seconds": 2.54,
+   "heard": "तो तर्वूज",
+   "score": 0.46
+  },
+  "ttha": {
+   "text": "ठ, ठसा",
+   "seconds": 2.25,
+   "heard": "तो तो सा",
+   "score": 0.44
+  },
+  "dda": {
+   "text": "ड, डोळा",
+   "seconds": 2.36,
+   "heard": "दो डोला",
+   "score": 0.6
+  },
+  "ddha": {
+   "text": "ढ, ढग",
+   "seconds": 2.03,
+   "heard": "दूग?  दूग!",
+   "score": 0.25
+  },
+  "nna": {
+   "text": "ण, बाण",
+   "seconds": 2.02,
+   "heard": "लो बाँड",
+   "score": 0.44
+  },
+  "ta": {
+   "text": "त, तारा",
+   "seconds": 1.94,
+   "heard": "तो तारा",
+   "score": 0.8
+  },
+  "tha": {
+   "text": "थ, थेंब",
+   "seconds": 1.88,
+   "heard": "तो तेंब",
+   "score": 0.6
+  },
+  "da": {
+   "text": "द, दप्तर",
+   "seconds": 2.08,
+   "heard": "दो दब्टर",
+   "score": 0.5
+  },
+  "dha": {
+   "text": "ध, धागा",
+   "seconds": 2.06,
+   "heard": "दो दागा",
+   "score": 0.6
+  },
+  "na": {
+   "text": "न, नळ",
+   "seconds": 1.95,
+   "heard": "नूड?  नूड",
+   "score": 0.25
+  },
+  "pa": {
+   "text": "प, पतंग",
+   "seconds": 1.81,
+   "heard": "पो पटंग",
+   "score": 0.6
+  },
+  "pha": {
+   "text": "फ, फूल",
+   "seconds": 1.74,
+   "heard": "पो पूल",
+   "score": 0.5
+  },
+  "ba": {
+   "text": "ब, बदक",
+   "seconds": 2.0,
+   "heard": "बो बद़ख",
+   "score": 0.44
+  },
+  "bha": {
+   "text": "भ, भोपळा",
+   "seconds": 2.21,
+   "heard": "भो?  भो प्रा!",
+   "score": 0.62
+  },
+  "ma": {
+   "text": "म, मासा",
+   "seconds": 1.91,
+   "heard": "मो, मासा",
+   "score": 0.8
+  },
+  "ya": {
+   "text": "य, यंत्र",
+   "seconds": 1.97,
+   "heard": "यो येंट्रो",
+   "score": 0.57
+  },
+  "ra": {
+   "text": "र, रिक्षा",
+   "seconds": 1.95,
+   "heard": "रो रिख्शा",
+   "score": 0.57
+  },
+  "la": {
+   "text": "ल, लसूण",
+   "seconds": 2.02,
+   "heard": "लो लज़्ून",
+   "score": 0.33
+  },
+  "va": {
+   "text": "व, वाघ",
+   "seconds": 1.9,
+   "heard": "वो वाग",
+   "score": 0.5
+  },
+  "sha": {
+   "text": "श, शंख",
+   "seconds": 2.0,
+   "heard": "शो शंखो",
+   "score": 0.67
+  },
+  "ssa": {
+   "text": "ष, षटकोन",
+   "seconds": 2.1,
+   "heard": "शो शटकोल",
+   "score": 0.5
+  },
+  "sa": {
+   "text": "स, ससा",
+   "seconds": 1.86,
+   "heard": "सो, सा, सा.",
+   "score": 0.67
+  },
+  "ha": {
+   "text": "ह, हत्ती",
+   "seconds": 1.8,
+   "heard": "ಸ ರೂಗಿಂಲ್಍ಸು",
+   "score": 0.0
+  },
+  "lla": {
+   "text": "ळ, बाळ",
+   "seconds": 1.87,
+   "heard": "लो बार",
+   "score": 0.5
+  },
+  "ksha": {
+   "text": "क्ष, क्षितिज",
+   "seconds": 1.95,
+   "heard": "शो च्शिटीज",
+   "score": 0.38
+  },
+  "dnya": {
+   "text": "ज्ञ, ज्ञान",
+   "seconds": 2.04,
+   "heard": "निल, न्यान",
+   "score": 0.46
+  },
+  "p_shabbas": {
+   "text": "शाब्बास!",
+   "seconds": 1.59,
+   "heard": "शाभास",
+   "score": 0.67
+  },
+  "p_chhan": {
+   "text": "छान!",
+   "seconds": 1.01,
+   "heard": "चान",
+   "score": 0.67
+  },
+  "p_khupChhan": {
+   "text": "खूप छान!",
+   "seconds": 1.28,
+   "heard": "कोप्चान",
+   "score": 0.46
+  },
+  "p_punha": {
+   "text": "पुन्हा प्रयत्न कर.",
+   "seconds": 1.32,
+   "heard": "पूँन्हा प्रएटन कर",
+   "score": 0.73
+  },
+  "p_olakha": {
+   "text": "चित्र ओळखा.",
+   "seconds": 1.12,
+   "heard": "चित्र उल्का",
+   "score": 0.63
+  },
+  "p_greet": {
+   "text": "चल, शिकूया!",
+   "seconds": 1.4,
+   "heard": "त्सल्चिकुया",
+   "score": 0.53
+  },
+  "p_sticker": {
+   "text": "नवीन स्टिकर मिळाला!",
+   "seconds": 1.74,
+   "heard": "नवीन श्टिकर मिलाला",
+   "score": 0.88
+  },
+  "p_shodha": {
+   "text": "या अक्षराचे चित्र शोध.",
+   "seconds": 2.13,
+   "heard": "या अख्शरा जेचिट्र शोद",
+   "score": 0.72
+  },
+  "p_aika": {
+   "text": "हे ऐक!",
+   "seconds": 0.76,
+   "heard": "हे अएक",
+   "score": 0.67
+  },
+  "p_locked": {
+   "text": "आधी आधीचे अक्षर शिक.",
+   "seconds": 2.1,
+   "heard": "आदी आदी ते अख्षर शीक",
+   "score": 0.69
+  },
+  "p_likha": {
+   "text": "बोटाने अक्षर गिरव!",
+   "seconds": 1.9,
+   "heard": "बोटाने अख्शर गिरव",
+   "score": 0.87
+  },
+  "p_mastLihilas": {
+   "text": "मस्त लिहिलंस!",
+   "seconds": 1.31,
+   "heard": "मस्तलिहिलस",
+   "score": 0.95
+  }
+ },
+ "problems": [
+  {
+   "id": "uu",
+   "why": "Whisper heard 'उ उूस'"
+  },
+  {
+   "id": "ru",
+   "why": "Whisper heard 'रू रूशी'"
+  },
+  {
+   "id": "ai",
+   "why": "Whisper heard 'आई, आई रोन'"
+  },
+  {
+   "id": "o",
+   "why": "Whisper heard 'ओूट'"
+  },
+  {
+   "id": "au",
+   "why": "Whisper heard 'अव, अव शोद'"
+  },
+  {
+   "id": "gha",
+   "why": "Whisper heard 'को, कोर'"
+  },
+  {
+   "id": "cha",
+   "why": "Whisper heard 'जो जम्जा'"
+  },
+  {
+   "id": "chha",
+   "why": "Whisper heard 'चो चोट्ट्री'"
+  },
+  {
+   "id": "jha",
+   "why": "Whisper heard 'तो तार्द'"
+  },
+  {
+   "id": "ttha",
+   "why": "Whisper heard 'तो तो सा'"
+  },
+  {
+   "id": "ddha",
+   "why": "Whisper heard 'दूग?  दूग!'"
+  },
+  {
+   "id": "nna",
+   "why": "Whisper heard 'लो बाँड'"
+  },
+  {
+   "id": "na",
+   "why": "Whisper heard 'नूड?  नूड'"
+  },
+  {
+   "id": "ba",
+   "why": "Whisper heard 'बो बद़ख'"
+  },
+  {
+   "id": "la",
+   "why": "Whisper heard 'लो लज़्ून'"
+  },
+  {
+   "id": "ha",
+   "why": "Whisper heard 'ಸ ರೂಗಿಂಲ್಍ಸು'"
+  },
+  {
+   "id": "ksha",
+   "why": "Whisper heard 'शो च्शिटीज'"
+  }
+ ]
+}
