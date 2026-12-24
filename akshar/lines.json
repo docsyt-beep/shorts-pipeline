@@ -1,0 +1,580 @@
+[
+ {
+  "id": "l_a",
+  "text": "अ",
+  "kind": "letter"
+ },
+ {
+  "id": "l_aa",
+  "text": "आ",
+  "kind": "letter"
+ },
+ {
+  "id": "l_i",
+  "text": "इ",
+  "kind": "letter"
+ },
+ {
+  "id": "l_ii",
+  "text": "ई",
+  "kind": "letter"
+ },
+ {
+  "id": "l_u",
+  "text": "उ",
+  "kind": "letter"
+ },
+ {
+  "id": "l_uu",
+  "text": "ऊ",
+  "kind": "letter"
+ },
+ {
+  "id": "l_ru",
+  "text": "ऋ",
+  "kind": "letter"
+ },
+ {
+  "id": "l_e",
+  "text": "ए",
+  "kind": "letter"
+ },
+ {
+  "id": "l_ai",
+  "text": "ऐ",
+  "kind": "letter"
+ },
+ {
+  "id": "l_o",
+  "text": "ओ",
+  "kind": "letter"
+ },
+ {
+  "id": "l_au",
+  "text": "औ",
+  "kind": "letter"
+ },
+ {
+  "id": "l_am",
+  "text": "अं",
+  "kind": "letter"
+ },
+ {
+  "id": "l_ka",
+  "text": "क",
+  "kind": "letter"
+ },
+ {
+  "id": "l_kha",
+  "text": "ख",
+  "kind": "letter"
+ },
+ {
+  "id": "l_ga",
+  "text": "ग",
+  "kind": "letter"
+ },
+ {
+  "id": "l_gha",
+  "text": "घ",
+  "kind": "letter"
+ },
+ {
+  "id": "l_cha",
+  "text": "च",
+  "kind": "letter"
+ },
+ {
+  "id": "l_chha",
+  "text": "छ",
+  "kind": "letter"
+ },
+ {
+  "id": "l_ja",
+  "text": "ज",
+  "kind": "letter"
+ },
+ {
+  "id": "l_jha",
+  "text": "झ",
+  "kind": "letter"
+ },
+ {
+  "id": "l_tta",
+  "text": "ट",
+  "kind": "letter"
+ },
+ {
+  "id": "l_ttha",
+  "text": "ठ",
+  "kind": "letter"
+ },
+ {
+  "id": "l_dda",
+  "text": "ड",
+  "kind": "letter"
+ },
+ {
+  "id": "l_ddha",
+  "text": "ढ",
+  "kind": "letter"
+ },
+ {
+  "id": "l_nna",
+  "text": "ण",
+  "kind": "letter"
+ },
+ {
+  "id": "l_ta",
+  "text": "त",
+  "kind": "letter"
+ },
+ {
+  "id": "l_tha",
+  "text": "थ",
+  "kind": "letter"
+ },
+ {
+  "id": "l_da",
+  "text": "द",
+  "kind": "letter"
+ },
+ {
+  "id": "l_dha",
+  "text": "ध",
+  "kind": "letter"
+ },
+ {
+  "id": "l_na",
+  "text": "न",
+  "kind": "letter"
+ },
+ {
+  "id": "l_pa",
+  "text": "प",
+  "kind": "letter"
+ },
+ {
+  "id": "l_pha",
+  "text": "फ",
+  "kind": "letter"
+ },
+ {
+  "id": "l_ba",
+  "text": "ब",
+  "kind": "letter"
+ },
+ {
+  "id": "l_bha",
+  "text": "भ",
+  "kind": "letter"
+ },
+ {
+  "id": "l_ma",
+  "text": "म",
+  "kind": "letter"
+ },
+ {
+  "id": "l_ya",
+  "text": "य",
+  "kind": "letter"
+ },
+ {
+  "id": "l_ra",
+  "text": "र",
+  "kind": "letter"
+ },
+ {
+  "id": "l_la",
+  "text": "ल",
+  "kind": "letter"
+ },
+ {
+  "id": "l_va",
+  "text": "व",
+  "kind": "letter"
+ },
+ {
+  "id": "l_sha",
+  "text": "श",
+  "kind": "letter"
+ },
+ {
+  "id": "l_ssa",
+  "text": "ष",
+  "kind": "letter"
+ },
+ {
+  "id": "l_sa",
+  "text": "स",
+  "kind": "letter"
+ },
+ {
+  "id": "l_ha",
+  "text": "ह",
+  "kind": "letter"
+ },
+ {
+  "id": "l_lla",
+  "text": "ळ",
+  "kind": "letter"
+ },
+ {
+  "id": "l_ksha",
+  "text": "क्ष",
+  "kind": "letter"
+ },
+ {
+  "id": "l_dnya",
+  "text": "ज्ञ",
+  "kind": "letter"
+ },
+ {
+  "id": "a",
+  "text": "अ, अननस",
+  "kind": "word",
+  "check": "अननस"
+ },
+ {
+  "id": "aa",
+  "text": "आ, आंबा",
+  "kind": "word",
+  "check": "आंबा"
+ },
+ {
+  "id": "i",
+  "text": "इ, इमारत",
+  "kind": "word",
+  "check": "इमारत"
+ },
+ {
+  "id": "ii",
+  "text": "ई, ईडलिंबू",
+  "kind": "word",
+  "check": "ईडलिंबू"
+ },
+ {
+  "id": "u",
+  "text": "उ, उंदीर",
+  "kind": "word",
+  "check": "उंदीर"
+ },
+ {
+  "id": "uu",
+  "text": "ऊ, ऊस",
+  "kind": "word",
+  "check": "ऊस"
+ },
+ {
+  "id": "ru",
+  "text": "ऋ, ऋषी",
+  "kind": "word",
+  "check": "ऋषी"
+ },
+ {
+  "id": "e",
+  "text": "ए, एडका",
+  "kind": "word",
+  "check": "एडका"
+ },
+ {
+  "id": "ai",
+  "text": "ऐ, ऐरण",
+  "kind": "word",
+  "check": "ऐरण"
+ },
+ {
+  "id": "o",
+  "text": "ओ, ओठ",
+  "kind": "word",
+  "check": "ओठ"
+ },
+ {
+  "id": "au",
+  "text": "औ, औषध",
+  "kind": "word",
+  "check": "औषध"
+ },
+ {
+  "id": "am",
+  "text": "अं, अंगठी",
+  "kind": "word",
+  "check": "अंगठी"
+ },
+ {
+  "id": "ka",
+  "text": "क, कबूतर",
+  "kind": "word",
+  "check": "कबूतर"
+ },
+ {
+  "id": "kha",
+  "text": "ख, खार",
+  "kind": "word",
+  "check": "खार"
+ },
+ {
+  "id": "ga",
+  "text": "ग, गाय",
+  "kind": "word",
+  "check": "गाय"
+ },
+ {
+  "id": "gha",
+  "text": "घ, घर",
+  "kind": "word",
+  "check": "घर"
+ },
+ {
+  "id": "cha",
+  "text": "च, चमचा",
+  "kind": "word",
+  "check": "चमचा"
+ },
+ {
+  "id": "chha",
+  "text": "छ, छत्री",
+  "kind": "word",
+  "check": "छत्री"
+ },
+ {
+  "id": "ja",
+  "text": "ज, जहाज",
+  "kind": "word",
+  "check": "जहाज"
+ },
+ {
+  "id": "jha",
+  "text": "झ, झाड",
+  "kind": "word",
+  "check": "झाड"
+ },
+ {
+  "id": "tta",
+  "text": "ट, टरबूज",
+  "kind": "word",
+  "check": "टरबूज"
+ },
+ {
+  "id": "ttha",
+  "text": "ठ, ठसा",
+  "kind": "word",
+  "check": "ठसा"
+ },
+ {
+  "id": "dda",
+  "text": "ड, डोळा",
+  "kind": "word",
+  "check": "डोळा"
+ },
+ {
+  "id": "ddha",
+  "text": "ढ, ढग",
+  "kind": "word",
+  "check": "ढग"
+ },
+ {
+  "id": "nna",
+  "text": "ण, बाण",
+  "kind": "word",
+  "check": "बाण"
+ },
+ {
+  "id": "ta",
+  "text": "त, तारा",
+  "kind": "word",
+  "check": "तारा"
+ },
+ {
+  "id": "tha",
+  "text": "थ, थेंब",
+  "kind": "word",
+  "check": "थेंब"
+ },
+ {
+  "id": "da",
+  "text": "द, दप्तर",
+  "kind": "word",
+  "check": "दप्तर"
+ },
+ {
+  "id": "dha",
+  "text": "ध, धागा",
+  "kind": "word",
+  "check": "धागा"
+ },
+ {
+  "id": "na",
+  "text": "न, नळ",
+  "kind": "word",
+  "check": "नळ"
+ },
+ {
+  "id": "pa",
+  "text": "प, पतंग",
+  "kind": "word",
+  "check": "पतंग"
+ },
+ {
+  "id": "pha",
+  "text": "फ, फूल",
+  "kind": "word",
+  "check": "फूल"
+ },
+ {
+  "id": "ba",
+  "text": "ब, बदक",
+  "kind": "word",
+  "check": "बदक"
+ },
+ {
+  "id": "bha",
+  "text": "भ, भोपळा",
+  "kind": "word",
+  "check": "भोपळा"
+ },
+ {
+  "id": "ma",
+  "text": "म, मासा",
+  "kind": "word",
+  "check": "मासा"
+ },
+ {
+  "id": "ya",
+  "text": "य, यंत्र",
+  "kind": "word",
+  "check": "यंत्र"
+ },
+ {
+  "id": "ra",
+  "text": "र, रिक्षा",
+  "kind": "word",
+  "check": "रिक्षा"
+ },
+ {
+  "id": "la",
+  "text": "ल, लसूण",
+  "kind": "word",
+  "check": "लसूण"
+ },
+ {
+  "id": "va",
+  "text": "व, वाघ",
+  "kind": "word",
+  "check": "वाघ"
+ },
+ {
+  "id": "sha",
+  "text": "श, शंख",
+  "kind": "word",
+  "check": "शंख"
+ },
+ {
+  "id": "ssa",
+  "text": "ष, षटकोन",
+  "kind": "word",
+  "check": "षटकोन"
+ },
+ {
+  "id": "sa",
+  "text": "स, ससा",
+  "kind": "word",
+  "check": "ससा"
+ },
+ {
+  "id": "ha",
+  "text": "ह, हत्ती",
+  "kind": "word",
+  "check": "हत्ती"
+ },
+ {
+  "id": "lla",
+  "text": "ळ, बाळ",
+  "kind": "word",
+  "check": "बाळ"
+ },
+ {
+  "id": "ksha",
+  "text": "क्ष, क्षितिज",
+  "kind": "word",
+  "check": "क्षितिज"
+ },
+ {
+  "id": "dnya",
+  "text": "ज्ञ, ज्ञान",
+  "kind": "word",
+  "check": "ज्ञान"
+ },
+ {
+  "id": "p_shabbas",
+  "text": "शाब्बास!",
+  "kind": "phrase",
+  "check": "शाब्बास!"
+ },
+ {
+  "id": "p_chhan",
+  "text": "छान!",
+  "kind": "phrase",
+  "check": "छान!"
+ },
+ {
+  "id": "p_khupChhan",
+  "text": "खूप छान!",
+  "kind": "phrase",
+  "check": "खूप छान!"
+ },
+ {
+  "id": "p_punha",
+  "text": "पुन्हा प्रयत्न कर.",
+  "kind": "phrase",
+  "check": "पुन्हा प्रयत्न कर."
+ },
+ {
+  "id": "p_olakha",
+  "text": "चित्र ओळखा.",
+  "kind": "phrase",
+  "check": "चित्र ओळखा."
+ },
+ {
+  "id": "p_greet",
+  "text": "चल, शिकूया!",
+  "kind": "phrase",
+  "check": "चल, शिकूया!"
+ },
+ {
+  "id": "p_sticker",
+  "text": "नवीन स्टिकर मिळाला!",
+  "kind": "phrase",
+  "check": "नवीन स्टिकर मिळाला!"
+ },
+ {
+  "id": "p_shodha",
+  "text": "या अक्षराचे चित्र शोध.",
+  "kind": "phrase",
+  "check": "या अक्षराचे चित्र शोध."
+ },
+ {
+  "id": "p_aika",
+  "text": "हे ऐक!",
+  "kind": "phrase",
+  "check": "हे ऐक!"
+ },
+ {
+  "id": "p_locked",
+  "text": "आधी आधीचे अक्षर शिक.",
+  "kind": "phrase",
+  "check": "आधी आधीचे अक्षर शिक."
+ },
+ {
+  "id": "p_likha",
+  "text": "बोटाने अक्षर गिरव!",
+  "kind": "phrase",
+  "check": "बोटाने अक्षर गिरव!"
+ },
+ {
+  "id": "p_mastLihilas",
+  "text": "मस्त लिहिलंस!",
+  "kind": "phrase",
+  "check": "मस्त लिहिलंस!"
+ }
+]
