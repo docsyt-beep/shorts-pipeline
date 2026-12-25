@@ -8,6 +8,10 @@ Writes output/akshar-voice/<id>.wav  and  output/akshar-voice/report.json
 The free tier allows only about 10 requests a day, so lines are recorded in a few batches with a
 long pause between items, then cut apart at the longest pauses. Word and phrase clips are checked
 with Whisper; anything that doesn't match is listed in the report as needing a retake.
+
+Lines that already have a clip in output/akshar-voice are skipped. Each run makes at most
+AKSHAR_MAX_REQUESTS new requests (default 7, leaving room for the daily Short); run it again the
+next day to continue. Hitting Google's daily limit saves what was recorded and stops cleanly.
 """
 import difflib
 import json
@@ -22,7 +26,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 from gemini_tts import SR, DailyLimit, load_settings, speak  # noqa: E402
 
 OUT = "output/akshar-voice"
-BATCH = {"letter": 23, "word": 23, "phrase": 12}   # 46 + 46 + 12 lines → 5 requests
+BATCH = {"letter": 23, "word": 23, "phrase": 12, "syllable": 36}
+MAX_REQUESTS = int(os.environ.get("AKSHAR_MAX_REQUESTS", "7"))
 SEP = " <long pause> "
 HOP = int(0.01 * SR)
 
@@ -85,14 +90,26 @@ def main():
     settings = load_settings({"voice": json.load(open("akshar/voice.json", encoding="utf-8"))})
     os.makedirs(OUT, exist_ok=True)
     report = {"voice": settings["voice"], "model": settings["model"], "clips": {}, "problems": []}
+    if os.path.exists(f"{OUT}/report.json"):
+        old = json.load(open(f"{OUT}/report.json", encoding="utf-8"))
+        report["clips"] = old.get("clips", {})
+        report["problems"] = old.get("problems", [])
 
+    todo = [l for l in lines if not os.path.exists(f"{OUT}/{l['id']}.wav")]
     batches = []
     for kind, size in BATCH.items():
-        items = [l for l in lines if l["kind"] == kind]
+        items = [l for l in todo if l["kind"] == kind]
         batches += [items[i: i + size] for i in range(0, len(items), size)]
-    print(f"{len(lines)} lines in {len(batches)} requests, voice {settings['voice']}", flush=True)
+    print(f"{len(todo)} of {len(lines)} lines still to record, in {len(batches)} requests; "
+          f"this run does up to {MAX_REQUESTS}. Voice {settings['voice']}", flush=True)
+
+    def save():
+        json.dump(report, open(f"{OUT}/report.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     for n, batch in enumerate(batches, 1):
+        if n > MAX_REQUESTS:
+            print(f"stopping after {MAX_REQUESTS} requests; {len(batches) - MAX_REQUESTS} left for the next run", flush=True)
+            break
         text = SEP.join(l["text"] for l in batch)
         print(f"batch {n}/{len(batches)}: {len(batch)} lines", flush=True)
         clips = None
@@ -102,17 +119,21 @@ def main():
                 clips = split(audio, len(batch))
                 break
             except DailyLimit:
-                raise
+                save()
+                print("Google's daily limit reached: saved what was recorded; run again tomorrow", flush=True)
+                return
             except ValueError as e:
                 print(f"  could not split ({e}); recording again", flush=True)
         if clips is None:
             report["problems"] += [{"id": l["id"], "why": "batch could not be split"} for l in batch]
             continue
+        ids = {l["id"] for l in batch}
+        report["problems"] = [p for p in report["problems"] if p["id"] not in ids]
         for line, clip in zip(batch, clips):
             clip = trim(clip)
             sf.write(f"{OUT}/{line['id']}.wav", clip, SR)
             entry = {"text": line["text"], "seconds": round(len(clip) / SR, 2)}
-            if not 0.2 < entry["seconds"] < 6:
+            if not (0.12 if line["kind"] == "syllable" else 0.2) < entry["seconds"] < 6:
                 report["problems"].append({"id": line["id"], "why": f"odd length {entry['seconds']}s"})
             if line.get("check"):
                 got = heard(clip)
@@ -122,8 +143,10 @@ def main():
                     report["problems"].append({"id": line["id"], "why": f"Whisper heard '{got}'"})
             report["clips"][line["id"]] = entry
 
-    json.dump(report, open(f"{OUT}/report.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(f"done: {len(report['clips'])} clips, {len(report['problems'])} to check", flush=True)
+        save()
+    save()
+    left = len([l for l in lines if not os.path.exists(f"{OUT}/{l['id']}.wav")])
+    print(f"done: {len(report['clips'])} clips, {len(report['problems'])} to check, {left} still to record", flush=True)
 
 
 if __name__ == "__main__":

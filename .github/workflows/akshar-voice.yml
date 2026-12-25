@@ -1,7 +1,7 @@
 name: Akshar app voice
 
 # Records the voice clips for the मराठी अक्षरे kids app (akshar/lines.json) with Google AI Studio's
-# voice, in ~5 requests. Runs on pushes to the akshar-voice branch that change akshar/ or this script.
+# voice, a few requests per run (resumes where it left off). Runs on pushes to the akshar-voice branch that change akshar/ or this script.
 on:
   push:
     branches: [akshar-voice]

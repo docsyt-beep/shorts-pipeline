@@ -576,5 +576,2423 @@
   "text": "मस्त लिहिलंस!",
   "kind": "phrase",
   "check": "मस्त लिहिलंस!"
+ },
+ {
+  "id": "w_jag",
+  "text": "जग",
+  "kind": "word",
+  "check": "जग"
+ },
+ {
+  "id": "w_dhag",
+  "text": "ढग",
+  "kind": "word",
+  "check": "ढग"
+ },
+ {
+  "id": "w_dagad",
+  "text": "दगड",
+  "kind": "word",
+  "check": "दगड"
+ },
+ {
+  "id": "w_badak",
+  "text": "बदक",
+  "kind": "word",
+  "check": "बदक"
+ },
+ {
+  "id": "w_kap",
+  "text": "कप",
+  "kind": "word",
+  "check": "कप"
+ },
+ {
+  "id": "w_ghar",
+  "text": "घर",
+  "kind": "word",
+  "check": "घर"
+ },
+ {
+  "id": "w_magar",
+  "text": "मगर",
+  "kind": "word",
+  "check": "मगर"
+ },
+ {
+  "id": "w_gavat",
+  "text": "गवत",
+  "kind": "word",
+  "check": "गवत"
+ },
+ {
+  "id": "w_vad",
+  "text": "वड",
+  "kind": "word",
+  "check": "वड"
+ },
+ {
+  "id": "w_bas",
+  "text": "बस",
+  "kind": "word",
+  "check": "बस"
+ },
+ {
+  "id": "w_haran",
+  "text": "हरण",
+  "kind": "word",
+  "check": "हरण"
+ },
+ {
+  "id": "w_shahar",
+  "text": "शहर",
+  "kind": "word",
+  "check": "शहर"
+ },
+ {
+  "id": "w_nal",
+  "text": "नळ",
+  "kind": "word",
+  "check": "नळ"
+ },
+ {
+  "id": "w_phal",
+  "text": "फळ",
+  "kind": "word",
+  "check": "फळ"
+ },
+ {
+  "id": "w_kamal",
+  "text": "कमळ",
+  "kind": "word",
+  "check": "कमळ"
+ },
+ {
+  "id": "w_ananas",
+  "text": "अननस",
+  "kind": "word",
+  "check": "अननस"
+ },
+ {
+  "id": "w_ajagar",
+  "text": "अजगर",
+  "kind": "word",
+  "check": "अजगर"
+ },
+ {
+  "id": "num_1",
+  "text": "एक",
+  "kind": "word",
+  "check": "एक"
+ },
+ {
+  "id": "num_2",
+  "text": "दोन",
+  "kind": "word",
+  "check": "दोन"
+ },
+ {
+  "id": "num_3",
+  "text": "तीन",
+  "kind": "word",
+  "check": "तीन"
+ },
+ {
+  "id": "num_4",
+  "text": "चार",
+  "kind": "word",
+  "check": "चार"
+ },
+ {
+  "id": "num_5",
+  "text": "पाच",
+  "kind": "word",
+  "check": "पाच"
+ },
+ {
+  "id": "num_6",
+  "text": "सहा",
+  "kind": "word",
+  "check": "सहा"
+ },
+ {
+  "id": "num_7",
+  "text": "सात",
+  "kind": "word",
+  "check": "सात"
+ },
+ {
+  "id": "num_8",
+  "text": "आठ",
+  "kind": "word",
+  "check": "आठ"
+ },
+ {
+  "id": "num_9",
+  "text": "नऊ",
+  "kind": "word",
+  "check": "नऊ"
+ },
+ {
+  "id": "num_10",
+  "text": "दहा",
+  "kind": "word",
+  "check": "दहा"
+ },
+ {
+  "id": "p_ujalni",
+  "text": "चल, उजळणी करूया!",
+  "kind": "phrase",
+  "check": "चल, उजळणी करूया!"
+ },
+ {
+  "id": "p_ujalniZali",
+  "text": "शाब्बास! उजळणी झाली!",
+  "kind": "phrase",
+  "check": "शाब्बास! उजळणी झाली!"
+ },
+ {
+  "id": "ka_bk",
+  "text": "क ची बाराखडी",
+  "kind": "phrase",
+  "check": "क ची बाराखडी"
+ },
+ {
+  "id": "kha_bk",
+  "text": "ख ची बाराखडी",
+  "kind": "phrase",
+  "check": "ख ची बाराखडी"
+ },
+ {
+  "id": "ga_bk",
+  "text": "ग ची बाराखडी",
+  "kind": "phrase",
+  "check": "ग ची बाराखडी"
+ },
+ {
+  "id": "gha_bk",
+  "text": "घ ची बाराखडी",
+  "kind": "phrase",
+  "check": "घ ची बाराखडी"
+ },
+ {
+  "id": "cha_bk",
+  "text": "च ची बाराखडी",
+  "kind": "phrase",
+  "check": "च ची बाराखडी"
+ },
+ {
+  "id": "chha_bk",
+  "text": "छ ची बाराखडी",
+  "kind": "phrase",
+  "check": "छ ची बाराखडी"
+ },
+ {
+  "id": "ja_bk",
+  "text": "ज ची बाराखडी",
+  "kind": "phrase",
+  "check": "ज ची बाराखडी"
+ },
+ {
+  "id": "jha_bk",
+  "text": "झ ची बाराखडी",
+  "kind": "phrase",
+  "check": "झ ची बाराखडी"
+ },
+ {
+  "id": "tta_bk",
+  "text": "ट ची बाराखडी",
+  "kind": "phrase",
+  "check": "ट ची बाराखडी"
+ },
+ {
+  "id": "ttha_bk",
+  "text": "ठ ची बाराखडी",
+  "kind": "phrase",
+  "check": "ठ ची बाराखडी"
+ },
+ {
+  "id": "dda_bk",
+  "text": "ड ची बाराखडी",
+  "kind": "phrase",
+  "check": "ड ची बाराखडी"
+ },
+ {
+  "id": "ddha_bk",
+  "text": "ढ ची बाराखडी",
+  "kind": "phrase",
+  "check": "ढ ची बाराखडी"
+ },
+ {
+  "id": "nna_bk",
+  "text": "ण ची बाराखडी",
+  "kind": "phrase",
+  "check": "ण ची बाराखडी"
+ },
+ {
+  "id": "ta_bk",
+  "text": "त ची बाराखडी",
+  "kind": "phrase",
+  "check": "त ची बाराखडी"
+ },
+ {
+  "id": "tha_bk",
+  "text": "थ ची बाराखडी",
+  "kind": "phrase",
+  "check": "थ ची बाराखडी"
+ },
+ {
+  "id": "da_bk",
+  "text": "द ची बाराखडी",
+  "kind": "phrase",
+  "check": "द ची बाराखडी"
+ },
+ {
+  "id": "dha_bk",
+  "text": "ध ची बाराखडी",
+  "kind": "phrase",
+  "check": "ध ची बाराखडी"
+ },
+ {
+  "id": "na_bk",
+  "text": "न ची बाराखडी",
+  "kind": "phrase",
+  "check": "न ची बाराखडी"
+ },
+ {
+  "id": "pa_bk",
+  "text": "प ची बाराखडी",
+  "kind": "phrase",
+  "check": "प ची बाराखडी"
+ },
+ {
+  "id": "pha_bk",
+  "text": "फ ची बाराखडी",
+  "kind": "phrase",
+  "check": "फ ची बाराखडी"
+ },
+ {
+  "id": "ba_bk",
+  "text": "ब ची बाराखडी",
+  "kind": "phrase",
+  "check": "ब ची बाराखडी"
+ },
+ {
+  "id": "bha_bk",
+  "text": "भ ची बाराखडी",
+  "kind": "phrase",
+  "check": "भ ची बाराखडी"
+ },
+ {
+  "id": "ma_bk",
+  "text": "म ची बाराखडी",
+  "kind": "phrase",
+  "check": "म ची बाराखडी"
+ },
+ {
+  "id": "ya_bk",
+  "text": "य ची बाराखडी",
+  "kind": "phrase",
+  "check": "य ची बाराखडी"
+ },
+ {
+  "id": "ra_bk",
+  "text": "र ची बाराखडी",
+  "kind": "phrase",
+  "check": "र ची बाराखडी"
+ },
+ {
+  "id": "la_bk",
+  "text": "ल ची बाराखडी",
+  "kind": "phrase",
+  "check": "ल ची बाराखडी"
+ },
+ {
+  "id": "va_bk",
+  "text": "व ची बाराखडी",
+  "kind": "phrase",
+  "check": "व ची बाराखडी"
+ },
+ {
+  "id": "sha_bk",
+  "text": "श ची बाराखडी",
+  "kind": "phrase",
+  "check": "श ची बाराखडी"
+ },
+ {
+  "id": "ssa_bk",
+  "text": "ष ची बाराखडी",
+  "kind": "phrase",
+  "check": "ष ची बाराखडी"
+ },
+ {
+  "id": "sa_bk",
+  "text": "स ची बाराखडी",
+  "kind": "phrase",
+  "check": "स ची बाराखडी"
+ },
+ {
+  "id": "ha_bk",
+  "text": "ह ची बाराखडी",
+  "kind": "phrase",
+  "check": "ह ची बाराखडी"
+ },
+ {
+  "id": "lla_bk",
+  "text": "ळ ची बाराखडी",
+  "kind": "phrase",
+  "check": "ळ ची बाराखडी"
+ },
+ {
+  "id": "ksha_bk",
+  "text": "क्ष ची बाराखडी",
+  "kind": "phrase",
+  "check": "क्ष ची बाराखडी"
+ },
+ {
+  "id": "dnya_bk",
+  "text": "ज्ञ ची बाराखडी",
+  "kind": "phrase",
+  "check": "ज्ञ ची बाराखडी"
+ },
+ {
+  "id": "bk_ka_0",
+  "text": "क",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ka_1",
+  "text": "का",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ka_2",
+  "text": "कि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ka_3",
+  "text": "की",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ka_4",
+  "text": "कु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ka_5",
+  "text": "कू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ka_6",
+  "text": "के",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ka_7",
+  "text": "कै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ka_8",
+  "text": "को",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ka_9",
+  "text": "कौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ka_10",
+  "text": "कं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ka_11",
+  "text": "कः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_kha_0",
+  "text": "ख",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_kha_1",
+  "text": "खा",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_kha_2",
+  "text": "खि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_kha_3",
+  "text": "खी",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_kha_4",
+  "text": "खु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_kha_5",
+  "text": "खू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_kha_6",
+  "text": "खे",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_kha_7",
+  "text": "खै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_kha_8",
+  "text": "खो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_kha_9",
+  "text": "खौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_kha_10",
+  "text": "खं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_kha_11",
+  "text": "खः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ga_0",
+  "text": "ग",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ga_1",
+  "text": "गा",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ga_2",
+  "text": "गि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ga_3",
+  "text": "गी",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ga_4",
+  "text": "गु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ga_5",
+  "text": "गू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ga_6",
+  "text": "गे",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ga_7",
+  "text": "गै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ga_8",
+  "text": "गो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ga_9",
+  "text": "गौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ga_10",
+  "text": "गं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ga_11",
+  "text": "गः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_gha_0",
+  "text": "घ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_gha_1",
+  "text": "घा",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_gha_2",
+  "text": "घि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_gha_3",
+  "text": "घी",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_gha_4",
+  "text": "घु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_gha_5",
+  "text": "घू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_gha_6",
+  "text": "घे",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_gha_7",
+  "text": "घै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_gha_8",
+  "text": "घो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_gha_9",
+  "text": "घौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_gha_10",
+  "text": "घं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_gha_11",
+  "text": "घः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_cha_0",
+  "text": "च",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_cha_1",
+  "text": "चा",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_cha_2",
+  "text": "चि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_cha_3",
+  "text": "ची",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_cha_4",
+  "text": "चु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_cha_5",
+  "text": "चू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_cha_6",
+  "text": "चे",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_cha_7",
+  "text": "चै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_cha_8",
+  "text": "चो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_cha_9",
+  "text": "चौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_cha_10",
+  "text": "चं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_cha_11",
+  "text": "चः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_chha_0",
+  "text": "छ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_chha_1",
+  "text": "छा",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_chha_2",
+  "text": "छि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_chha_3",
+  "text": "छी",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_chha_4",
+  "text": "छु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_chha_5",
+  "text": "छू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_chha_6",
+  "text": "छे",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_chha_7",
+  "text": "छै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_chha_8",
+  "text": "छो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_chha_9",
+  "text": "छौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_chha_10",
+  "text": "छं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_chha_11",
+  "text": "छः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ja_0",
+  "text": "ज",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ja_1",
+  "text": "जा",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ja_2",
+  "text": "जि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ja_3",
+  "text": "जी",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ja_4",
+  "text": "जु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ja_5",
+  "text": "जू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ja_6",
+  "text": "जे",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ja_7",
+  "text": "जै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ja_8",
+  "text": "जो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ja_9",
+  "text": "जौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ja_10",
+  "text": "जं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ja_11",
+  "text": "जः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_jha_0",
+  "text": "झ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_jha_1",
+  "text": "झा",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_jha_2",
+  "text": "झि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_jha_3",
+  "text": "झी",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_jha_4",
+  "text": "झु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_jha_5",
+  "text": "झू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_jha_6",
+  "text": "झे",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_jha_7",
+  "text": "झै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_jha_8",
+  "text": "झो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_jha_9",
+  "text": "झौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_jha_10",
+  "text": "झं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_jha_11",
+  "text": "झः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_tta_0",
+  "text": "ट",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_tta_1",
+  "text": "टा",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_tta_2",
+  "text": "टि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_tta_3",
+  "text": "टी",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_tta_4",
+  "text": "टु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_tta_5",
+  "text": "टू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_tta_6",
+  "text": "टे",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_tta_7",
+  "text": "टै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_tta_8",
+  "text": "टो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_tta_9",
+  "text": "टौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_tta_10",
+  "text": "टं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_tta_11",
+  "text": "टः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ttha_0",
+  "text": "ठ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ttha_1",
+  "text": "ठा",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ttha_2",
+  "text": "ठि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ttha_3",
+  "text": "ठी",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ttha_4",
+  "text": "ठु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ttha_5",
+  "text": "ठू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ttha_6",
+  "text": "ठे",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ttha_7",
+  "text": "ठै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ttha_8",
+  "text": "ठो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ttha_9",
+  "text": "ठौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ttha_10",
+  "text": "ठं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ttha_11",
+  "text": "ठः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dda_0",
+  "text": "ड",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dda_1",
+  "text": "डा",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dda_2",
+  "text": "डि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dda_3",
+  "text": "डी",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dda_4",
+  "text": "डु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dda_5",
+  "text": "डू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dda_6",
+  "text": "डे",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dda_7",
+  "text": "डै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dda_8",
+  "text": "डो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dda_9",
+  "text": "डौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dda_10",
+  "text": "डं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dda_11",
+  "text": "डः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ddha_0",
+  "text": "ढ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ddha_1",
+  "text": "ढा",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ddha_2",
+  "text": "ढि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ddha_3",
+  "text": "ढी",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ddha_4",
+  "text": "ढु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ddha_5",
+  "text": "ढू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ddha_6",
+  "text": "ढे",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ddha_7",
+  "text": "ढै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ddha_8",
+  "text": "ढो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ddha_9",
+  "text": "ढौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ddha_10",
+  "text": "ढं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ddha_11",
+  "text": "ढः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_nna_0",
+  "text": "ण",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_nna_1",
+  "text": "णा",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_nna_2",
+  "text": "णि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_nna_3",
+  "text": "णी",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_nna_4",
+  "text": "णु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_nna_5",
+  "text": "णू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_nna_6",
+  "text": "णे",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_nna_7",
+  "text": "णै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_nna_8",
+  "text": "णो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_nna_9",
+  "text": "णौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_nna_10",
+  "text": "णं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_nna_11",
+  "text": "णः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ta_0",
+  "text": "त",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ta_1",
+  "text": "ता",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ta_2",
+  "text": "ति",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ta_3",
+  "text": "ती",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ta_4",
+  "text": "तु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ta_5",
+  "text": "तू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ta_6",
+  "text": "ते",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ta_7",
+  "text": "तै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ta_8",
+  "text": "तो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ta_9",
+  "text": "तौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ta_10",
+  "text": "तं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ta_11",
+  "text": "तः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_tha_0",
+  "text": "थ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_tha_1",
+  "text": "था",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_tha_2",
+  "text": "थि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_tha_3",
+  "text": "थी",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_tha_4",
+  "text": "थु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_tha_5",
+  "text": "थू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_tha_6",
+  "text": "थे",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_tha_7",
+  "text": "थै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_tha_8",
+  "text": "थो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_tha_9",
+  "text": "थौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_tha_10",
+  "text": "थं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_tha_11",
+  "text": "थः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_da_0",
+  "text": "द",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_da_1",
+  "text": "दा",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_da_2",
+  "text": "दि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_da_3",
+  "text": "दी",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_da_4",
+  "text": "दु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_da_5",
+  "text": "दू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_da_6",
+  "text": "दे",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_da_7",
+  "text": "दै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_da_8",
+  "text": "दो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_da_9",
+  "text": "दौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_da_10",
+  "text": "दं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_da_11",
+  "text": "दः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dha_0",
+  "text": "ध",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dha_1",
+  "text": "धा",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dha_2",
+  "text": "धि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dha_3",
+  "text": "धी",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dha_4",
+  "text": "धु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dha_5",
+  "text": "धू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dha_6",
+  "text": "धे",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dha_7",
+  "text": "धै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dha_8",
+  "text": "धो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dha_9",
+  "text": "धौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dha_10",
+  "text": "धं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dha_11",
+  "text": "धः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_na_0",
+  "text": "न",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_na_1",
+  "text": "ना",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_na_2",
+  "text": "नि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_na_3",
+  "text": "नी",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_na_4",
+  "text": "नु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_na_5",
+  "text": "नू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_na_6",
+  "text": "ने",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_na_7",
+  "text": "नै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_na_8",
+  "text": "नो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_na_9",
+  "text": "नौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_na_10",
+  "text": "नं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_na_11",
+  "text": "नः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_pa_0",
+  "text": "प",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_pa_1",
+  "text": "पा",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_pa_2",
+  "text": "पि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_pa_3",
+  "text": "पी",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_pa_4",
+  "text": "पु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_pa_5",
+  "text": "पू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_pa_6",
+  "text": "पे",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_pa_7",
+  "text": "पै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_pa_8",
+  "text": "पो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_pa_9",
+  "text": "पौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_pa_10",
+  "text": "पं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_pa_11",
+  "text": "पः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_pha_0",
+  "text": "फ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_pha_1",
+  "text": "फा",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_pha_2",
+  "text": "फि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_pha_3",
+  "text": "फी",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_pha_4",
+  "text": "फु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_pha_5",
+  "text": "फू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_pha_6",
+  "text": "फे",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_pha_7",
+  "text": "फै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_pha_8",
+  "text": "फो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_pha_9",
+  "text": "फौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_pha_10",
+  "text": "फं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_pha_11",
+  "text": "फः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ba_0",
+  "text": "ब",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ba_1",
+  "text": "बा",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ba_2",
+  "text": "बि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ba_3",
+  "text": "बी",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ba_4",
+  "text": "बु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ba_5",
+  "text": "बू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ba_6",
+  "text": "बे",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ba_7",
+  "text": "बै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ba_8",
+  "text": "बो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ba_9",
+  "text": "बौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ba_10",
+  "text": "बं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ba_11",
+  "text": "बः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_bha_0",
+  "text": "भ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_bha_1",
+  "text": "भा",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_bha_2",
+  "text": "भि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_bha_3",
+  "text": "भी",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_bha_4",
+  "text": "भु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_bha_5",
+  "text": "भू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_bha_6",
+  "text": "भे",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_bha_7",
+  "text": "भै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_bha_8",
+  "text": "भो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_bha_9",
+  "text": "भौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_bha_10",
+  "text": "भं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_bha_11",
+  "text": "भः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ma_0",
+  "text": "म",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ma_1",
+  "text": "मा",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ma_2",
+  "text": "मि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ma_3",
+  "text": "मी",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ma_4",
+  "text": "मु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ma_5",
+  "text": "मू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ma_6",
+  "text": "मे",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ma_7",
+  "text": "मै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ma_8",
+  "text": "मो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ma_9",
+  "text": "मौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ma_10",
+  "text": "मं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ma_11",
+  "text": "मः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ya_0",
+  "text": "य",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ya_1",
+  "text": "या",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ya_2",
+  "text": "यि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ya_3",
+  "text": "यी",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ya_4",
+  "text": "यु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ya_5",
+  "text": "यू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ya_6",
+  "text": "ये",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ya_7",
+  "text": "यै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ya_8",
+  "text": "यो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ya_9",
+  "text": "यौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ya_10",
+  "text": "यं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ya_11",
+  "text": "यः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ra_0",
+  "text": "र",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ra_1",
+  "text": "रा",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ra_2",
+  "text": "रि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ra_3",
+  "text": "री",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ra_4",
+  "text": "रु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ra_5",
+  "text": "रू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ra_6",
+  "text": "रे",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ra_7",
+  "text": "रै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ra_8",
+  "text": "रो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ra_9",
+  "text": "रौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ra_10",
+  "text": "रं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ra_11",
+  "text": "रः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_la_0",
+  "text": "ल",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_la_1",
+  "text": "ला",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_la_2",
+  "text": "लि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_la_3",
+  "text": "ली",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_la_4",
+  "text": "लु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_la_5",
+  "text": "लू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_la_6",
+  "text": "ले",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_la_7",
+  "text": "लै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_la_8",
+  "text": "लो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_la_9",
+  "text": "लौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_la_10",
+  "text": "लं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_la_11",
+  "text": "लः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_va_0",
+  "text": "व",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_va_1",
+  "text": "वा",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_va_2",
+  "text": "वि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_va_3",
+  "text": "वी",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_va_4",
+  "text": "वु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_va_5",
+  "text": "वू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_va_6",
+  "text": "वे",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_va_7",
+  "text": "वै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_va_8",
+  "text": "वो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_va_9",
+  "text": "वौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_va_10",
+  "text": "वं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_va_11",
+  "text": "वः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_sha_0",
+  "text": "श",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_sha_1",
+  "text": "शा",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_sha_2",
+  "text": "शि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_sha_3",
+  "text": "शी",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_sha_4",
+  "text": "शु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_sha_5",
+  "text": "शू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_sha_6",
+  "text": "शे",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_sha_7",
+  "text": "शै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_sha_8",
+  "text": "शो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_sha_9",
+  "text": "शौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_sha_10",
+  "text": "शं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_sha_11",
+  "text": "शः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ssa_0",
+  "text": "ष",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ssa_1",
+  "text": "षा",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ssa_2",
+  "text": "षि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ssa_3",
+  "text": "षी",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ssa_4",
+  "text": "षु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ssa_5",
+  "text": "षू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ssa_6",
+  "text": "षे",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ssa_7",
+  "text": "षै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ssa_8",
+  "text": "षो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ssa_9",
+  "text": "षौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ssa_10",
+  "text": "षं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ssa_11",
+  "text": "षः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_sa_0",
+  "text": "स",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_sa_1",
+  "text": "सा",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_sa_2",
+  "text": "सि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_sa_3",
+  "text": "सी",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_sa_4",
+  "text": "सु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_sa_5",
+  "text": "सू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_sa_6",
+  "text": "से",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_sa_7",
+  "text": "सै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_sa_8",
+  "text": "सो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_sa_9",
+  "text": "सौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_sa_10",
+  "text": "सं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_sa_11",
+  "text": "सः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ha_0",
+  "text": "ह",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ha_1",
+  "text": "हा",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ha_2",
+  "text": "हि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ha_3",
+  "text": "ही",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ha_4",
+  "text": "हु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ha_5",
+  "text": "हू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ha_6",
+  "text": "हे",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ha_7",
+  "text": "है",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ha_8",
+  "text": "हो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ha_9",
+  "text": "हौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ha_10",
+  "text": "हं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ha_11",
+  "text": "हः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_lla_0",
+  "text": "ळ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_lla_1",
+  "text": "ळा",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_lla_2",
+  "text": "ळि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_lla_3",
+  "text": "ळी",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_lla_4",
+  "text": "ळु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_lla_5",
+  "text": "ळू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_lla_6",
+  "text": "ळे",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_lla_7",
+  "text": "ळै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_lla_8",
+  "text": "ळो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_lla_9",
+  "text": "ळौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_lla_10",
+  "text": "ळं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_lla_11",
+  "text": "ळः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ksha_0",
+  "text": "क्ष",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ksha_1",
+  "text": "क्षा",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ksha_2",
+  "text": "क्षि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ksha_3",
+  "text": "क्षी",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ksha_4",
+  "text": "क्षु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ksha_5",
+  "text": "क्षू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ksha_6",
+  "text": "क्षे",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ksha_7",
+  "text": "क्षै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ksha_8",
+  "text": "क्षो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ksha_9",
+  "text": "क्षौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ksha_10",
+  "text": "क्षं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_ksha_11",
+  "text": "क्षः",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dnya_0",
+  "text": "ज्ञ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dnya_1",
+  "text": "ज्ञा",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dnya_2",
+  "text": "ज्ञि",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dnya_3",
+  "text": "ज्ञी",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dnya_4",
+  "text": "ज्ञु",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dnya_5",
+  "text": "ज्ञू",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dnya_6",
+  "text": "ज्ञे",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dnya_7",
+  "text": "ज्ञै",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dnya_8",
+  "text": "ज्ञो",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dnya_9",
+  "text": "ज्ञौ",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dnya_10",
+  "text": "ज्ञं",
+  "kind": "syllable"
+ },
+ {
+  "id": "bk_dnya_11",
+  "text": "ज्ञः",
+  "kind": "syllable"
  }
 ]
