@@ -533,6 +533,672 @@
    "seconds": 1.31,
    "heard": "मस्तलिहिलस",
    "score": 0.95
+  },
+  "w_jag": {
+   "text": "जग",
+   "seconds": 1.08,
+   "heard": "जॅग",
+   "score": 0.8
+  },
+  "w_dhag": {
+   "text": "ढग",
+   "seconds": 0.98,
+   "heard": "डोग",
+   "score": 0.4
+  },
+  "w_dagad": {
+   "text": "दगड",
+   "seconds": 1.02,
+   "heard": "दो गोर",
+   "score": 0.5
+  },
+  "w_badak": {
+   "text": "बदक",
+   "seconds": 1.08,
+   "heard": "बदोग",
+   "score": 0.57
+  },
+  "w_kap": {
+   "text": "कप",
+   "seconds": 0.83,
+   "heard": "कोप",
+   "score": 0.8
+  },
+  "w_ghar": {
+   "text": "घर",
+   "seconds": 0.96,
+   "heard": "गोर",
+   "score": 0.4
+  },
+  "w_magar": {
+   "text": "मगर",
+   "seconds": 1.02,
+   "heard": "मगोर",
+   "score": 0.86
+  },
+  "w_gavat": {
+   "text": "गवत",
+   "seconds": 1.1,
+   "heard": "गवोड",
+   "score": 0.57
+  },
+  "w_vad": {
+   "text": "वड",
+   "seconds": 0.9,
+   "heard": "वोर",
+   "score": 0.4
+  },
+  "w_bas": {
+   "text": "बस",
+   "seconds": 1.05,
+   "heard": "बोस",
+   "score": 0.8
+  },
+  "w_haran": {
+   "text": "हरण",
+   "seconds": 0.93,
+   "heard": "हरोर",
+   "score": 0.57
+  },
+  "w_shahar": {
+   "text": "शहर",
+   "seconds": 0.99,
+   "heard": "श़ोर",
+   "score": 0.57
+  },
+  "w_nal": {
+   "text": "नळ",
+   "seconds": 0.89,
+   "heard": "नोर",
+   "score": 0.4
+  },
+  "w_phal": {
+   "text": "फळ",
+   "seconds": 0.83,
+   "heard": "पोल",
+   "score": 0.0
+  },
+  "w_kamal": {
+   "text": "कमळ",
+   "seconds": 0.94,
+   "heard": "को मोर",
+   "score": 0.5
+  },
+  "w_ananas": {
+   "text": "अननस",
+   "seconds": 1.2,
+   "heard": "अन्ना नोस?",
+   "score": 0.67
+  },
+  "w_ajagar": {
+   "text": "अजगर",
+   "seconds": 1.0,
+   "heard": "अद्स गोर",
+   "score": 0.55
+  },
+  "num_1": {
+   "text": "एक",
+   "seconds": 0.85,
+   "heard": "Maxwell  weet  Organisation Parade   Majesty  round                                  ,    Y      ,  ,   ,   ,  ,  ,  ,   ,  ,    , . ,   ,   The",
+   "score": 0.0
+  },
+  "num_2": {
+   "text": "दोन",
+   "seconds": 0.91,
+   "heard": "तो लग.",
+   "score": 0.29
+  },
+  "num_3": {
+   "text": "तीन",
+   "seconds": 0.75,
+   "heard": "तीन",
+   "score": 1.0
+  },
+  "num_4": {
+   "text": "चार",
+   "seconds": 0.81,
+   "heard": "चाड",
+   "score": 0.67
+  },
+  "num_5": {
+   "text": "पाच",
+   "seconds": 0.92,
+   "heard": "बाद",
+   "score": 0.33
+  },
+  "num_6": {
+   "text": "सहा",
+   "seconds": 0.77,
+   "heard": "साहा",
+   "score": 0.86
+  },
+  "num_7": {
+   "text": "सात",
+   "seconds": 2.27,
+   "heard": "साद",
+   "score": 0.67
+  },
+  "num_8": {
+   "text": "आठ",
+   "seconds": 2.26,
+   "heard": "आद",
+   "score": 0.5
+  },
+  "num_9": {
+   "text": "नऊ",
+   "seconds": 2.21,
+   "heard": "नूूूूूू",
+   "score": 0.22
+  },
+  "num_10": {
+   "text": "दहा",
+   "seconds": 2.14,
+   "heard": "दधा",
+   "score": 0.67
+  },
+  "p_ujalni": {
+   "text": "चल, उजळणी करूया!",
+   "seconds": 2.28,
+   "heard": "चल, उजरनी करूया",
+   "score": 0.83
+  },
+  "p_ujalniZali": {
+   "text": "शाब्बास! उजळणी झाली!",
+   "seconds": 2.95,
+   "heard": "शाब बास उजरनी चाली",
+   "score": 0.77
+  },
+  "ka_bk": {
+   "text": "क ची बाराखडी",
+   "seconds": 1.46,
+   "heard": "को ची बारा कडी",
+   "score": 0.86
+  },
+  "kha_bk": {
+   "text": "ख ची बाराखडी",
+   "seconds": 1.51,
+   "heard": "खर्ची बारा करी",
+   "score": 0.73
+  },
+  "ga_bk": {
+   "text": "ग ची बाराखडी",
+   "seconds": 1.58,
+   "heard": "गोची बारा कडी",
+   "score": 0.86
+  },
+  "gha_bk": {
+   "text": "घ ची बाराखडी",
+   "seconds": 1.58,
+   "heard": "गजी बारा कडी",
+   "score": 0.7
+  },
+  "cha_bk": {
+   "text": "च ची बाराखडी",
+   "seconds": 1.5,
+   "heard": "त्रूद्ची बारा कडी",
+   "score": 0.64
+  },
+  "chha_bk": {
+   "text": "छ ची बाराखडी",
+   "seconds": 1.52,
+   "heard": "चोची बारा कडी",
+   "score": 0.76
+  },
+  "ja_bk": {
+   "text": "ज ची बाराखडी",
+   "seconds": 1.55,
+   "heard": "जोची बारा कहडी",
+   "score": 0.82
+  },
+  "jha_bk": {
+   "text": "झ ची बाराखडी",
+   "seconds": 1.57,
+   "heard": "जोची बारा कडी",
+   "score": 0.76
+  },
+  "tta_bk": {
+   "text": "ट ची बाराखडी",
+   "seconds": 1.37,
+   "heard": "तो ची बारा कडी",
+   "score": 0.76
+  },
+  "ttha_bk": {
+   "text": "ठ ची बाराखडी",
+   "seconds": 1.3,
+   "heard": "तो ची बारा कडी",
+   "score": 0.76
+  },
+  "dda_bk": {
+   "text": "ड ची बाराखडी",
+   "seconds": 1.9,
+   "heard": "दो ची बारा कडी",
+   "score": 0.76
+  },
+  "ddha_bk": {
+   "text": "ढ ची बाराखडी",
+   "seconds": 2.05,
+   "heard": "दो ची बारा कडी",
+   "score": 0.76
+  },
+  "nna_bk": {
+   "text": "ण ची बाराखडी",
+   "seconds": 1.89,
+   "heard": "नोची बारा कडी",
+   "score": 0.76
+  },
+  "ta_bk": {
+   "text": "त ची बाराखडी",
+   "seconds": 1.75,
+   "heard": "तो ची बारा कडी",
+   "score": 0.86
+  },
+  "tha_bk": {
+   "text": "थ ची बाराखडी",
+   "seconds": 1.81,
+   "heard": "तो ची बारा कहडी",
+   "score": 0.73
+  },
+  "da_bk": {
+   "text": "द ची बाराखडी",
+   "seconds": 1.9,
+   "heard": "तो जी बारा कडी",
+   "score": 0.67
+  },
+  "dha_bk": {
+   "text": "ध ची बाराखडी",
+   "seconds": 1.97,
+   "heard": "दो ची बारा कडी",
+   "score": 0.76
+  },
+  "na_bk": {
+   "text": "न ची बाराखडी",
+   "seconds": 1.89,
+   "heard": "ना ची बारा कडी",
+   "score": 0.86
+  },
+  "pa_bk": {
+   "text": "प ची बाराखडी",
+   "seconds": 1.71,
+   "heard": "पोची बारा कडी",
+   "score": 0.86
+  },
+  "pha_bk": {
+   "text": "फ ची बाराखडी",
+   "seconds": 1.76,
+   "heard": "पोची बारा कडी",
+   "score": 0.76
+  },
+  "ba_bk": {
+   "text": "ब ची बाराखडी",
+   "seconds": 1.87,
+   "heard": "बोची बारा कडी",
+   "score": 0.86
+  },
+  "bha_bk": {
+   "text": "भ ची बाराखडी",
+   "seconds": 1.89,
+   "heard": "भो ची बारा कडी",
+   "score": 0.86
+  },
+  "ma_bk": {
+   "text": "म ची बाराखडी",
+   "seconds": 1.73,
+   "heard": "माची बारा कडी",
+   "score": 0.86
+  },
+  "ya_bk": {
+   "text": "य ची बाराखडी",
+   "seconds": 1.68,
+   "heard": "यो चीबारा कडी",
+   "score": 0.86
+  },
+  "ra_bk": {
+   "text": "र ची बाराखडी",
+   "seconds": 1.77,
+   "heard": "रो ची बारा कहडी",
+   "score": 0.82
+  },
+  "la_bk": {
+   "text": "ल ची बाराखडी",
+   "seconds": 1.57,
+   "heard": "लो ची बारा कहडी",
+   "score": 0.82
+  },
+  "va_bk": {
+   "text": "व ची बाराखडी",
+   "seconds": 1.74,
+   "heard": "वो चीबारा कडी",
+   "score": 0.86
+  },
+  "sha_bk": {
+   "text": "श ची बाराखडी",
+   "seconds": 1.58,
+   "heard": "श्वची बारा कडी",
+   "score": 0.82
+  },
+  "ssa_bk": {
+   "text": "ष ची बाराखडी",
+   "seconds": 1.72,
+   "heard": "शो ची बारा कहडी",
+   "score": 0.73
+  },
+  "sa_bk": {
+   "text": "स ची बाराखडी",
+   "seconds": 1.55,
+   "heard": "सर चिबारा कहडी",
+   "score": 0.73
+  },
+  "ha_bk": {
+   "text": "ह ची बाराखडी",
+   "seconds": 1.64,
+   "heard": "और चीबारा करी",
+   "score": 0.67
+  },
+  "lla_bk": {
+   "text": "ळ ची बाराखडी",
+   "seconds": 1.48,
+   "heard": "रो चीबारा कडी",
+   "score": 0.76
+  },
+  "ksha_bk": {
+   "text": "क्ष ची बाराखडी",
+   "seconds": 1.67,
+   "heard": "शो चीबारा कहडी",
+   "score": 0.67
+  },
+  "dnya_bk": {
+   "text": "ज्ञ ची बाराखडी",
+   "seconds": 1.64,
+   "heard": "न्यो चिबारा कडी",
+   "score": 0.64
+  },
+  "bk_ka_0": {
+   "text": "क",
+   "seconds": 0.8
+  },
+  "bk_ka_1": {
+   "text": "का",
+   "seconds": 0.88
+  },
+  "bk_ka_2": {
+   "text": "कि",
+   "seconds": 0.69
+  },
+  "bk_ka_3": {
+   "text": "की",
+   "seconds": 1.02
+  },
+  "bk_ka_4": {
+   "text": "कु",
+   "seconds": 0.58
+  },
+  "bk_ka_5": {
+   "text": "कू",
+   "seconds": 1.04
+  },
+  "bk_ka_6": {
+   "text": "के",
+   "seconds": 0.7
+  },
+  "bk_ka_7": {
+   "text": "कै",
+   "seconds": 0.82
+  },
+  "bk_ka_8": {
+   "text": "को",
+   "seconds": 0.86
+  },
+  "bk_ka_9": {
+   "text": "कौ",
+   "seconds": 0.88
+  },
+  "bk_ka_10": {
+   "text": "कं",
+   "seconds": 0.7
+  },
+  "bk_ka_11": {
+   "text": "कः",
+   "seconds": 0.64
+  },
+  "bk_kha_0": {
+   "text": "ख",
+   "seconds": 0.83
+  },
+  "bk_kha_1": {
+   "text": "खा",
+   "seconds": 0.78
+  },
+  "bk_kha_2": {
+   "text": "खि",
+   "seconds": 0.7
+  },
+  "bk_kha_3": {
+   "text": "खी",
+   "seconds": 1.09
+  },
+  "bk_kha_4": {
+   "text": "खु",
+   "seconds": 0.73
+  },
+  "bk_kha_5": {
+   "text": "खू",
+   "seconds": 0.99
+  },
+  "bk_kha_6": {
+   "text": "खे",
+   "seconds": 0.85
+  },
+  "bk_kha_7": {
+   "text": "खै",
+   "seconds": 0.79
+  },
+  "bk_kha_8": {
+   "text": "खो",
+   "seconds": 0.87
+  },
+  "bk_kha_9": {
+   "text": "खौ",
+   "seconds": 0.76
+  },
+  "bk_kha_10": {
+   "text": "खं",
+   "seconds": 0.88
+  },
+  "bk_kha_11": {
+   "text": "खः",
+   "seconds": 0.67
+  },
+  "bk_ga_0": {
+   "text": "ग",
+   "seconds": 0.84
+  },
+  "bk_ga_1": {
+   "text": "गा",
+   "seconds": 0.83
+  },
+  "bk_ga_2": {
+   "text": "गि",
+   "seconds": 0.81
+  },
+  "bk_ga_3": {
+   "text": "गी",
+   "seconds": 0.81
+  },
+  "bk_ga_4": {
+   "text": "गु",
+   "seconds": 0.78
+  },
+  "bk_ga_5": {
+   "text": "गू",
+   "seconds": 0.81
+  },
+  "bk_ga_6": {
+   "text": "गे",
+   "seconds": 0.85
+  },
+  "bk_ga_7": {
+   "text": "गै",
+   "seconds": 0.68
+  },
+  "bk_ga_8": {
+   "text": "गो",
+   "seconds": 0.71
+  },
+  "bk_ga_9": {
+   "text": "गौ",
+   "seconds": 0.67
+  },
+  "bk_ga_10": {
+   "text": "गं",
+   "seconds": 0.8
+  },
+  "bk_ga_11": {
+   "text": "गः",
+   "seconds": 0.58
+  },
+  "bk_gha_0": {
+   "text": "घ",
+   "seconds": 1.17
+  },
+  "bk_gha_1": {
+   "text": "घा",
+   "seconds": 1.18
+  },
+  "bk_gha_2": {
+   "text": "घि",
+   "seconds": 0.99
+  },
+  "bk_gha_3": {
+   "text": "घी",
+   "seconds": 1.08
+  },
+  "bk_gha_4": {
+   "text": "घु",
+   "seconds": 0.85
+  },
+  "bk_gha_5": {
+   "text": "घू",
+   "seconds": 0.98
+  },
+  "bk_gha_6": {
+   "text": "घे",
+   "seconds": 1.02
+  },
+  "bk_gha_7": {
+   "text": "घै",
+   "seconds": 0.85
+  },
+  "bk_gha_8": {
+   "text": "घो",
+   "seconds": 0.94
+  },
+  "bk_gha_9": {
+   "text": "घौ",
+   "seconds": 0.92
+  },
+  "bk_gha_10": {
+   "text": "घं",
+   "seconds": 0.81
+  },
+  "bk_gha_11": {
+   "text": "घः",
+   "seconds": 0.83
+  },
+  "bk_cha_0": {
+   "text": "च",
+   "seconds": 0.83
+  },
+  "bk_cha_1": {
+   "text": "चा",
+   "seconds": 0.82
+  },
+  "bk_cha_2": {
+   "text": "चि",
+   "seconds": 0.73
+  },
+  "bk_cha_3": {
+   "text": "ची",
+   "seconds": 0.78
+  },
+  "bk_cha_4": {
+   "text": "चु",
+   "seconds": 0.79
+  },
+  "bk_cha_5": {
+   "text": "चू",
+   "seconds": 0.84
+  },
+  "bk_cha_6": {
+   "text": "चे",
+   "seconds": 0.82
+  },
+  "bk_cha_7": {
+   "text": "चै",
+   "seconds": 0.68
+  },
+  "bk_cha_8": {
+   "text": "चो",
+   "seconds": 0.78
+  },
+  "bk_cha_9": {
+   "text": "चौ",
+   "seconds": 0.74
+  },
+  "bk_cha_10": {
+   "text": "चं",
+   "seconds": 0.68
+  },
+  "bk_cha_11": {
+   "text": "चः",
+   "seconds": 0.71
+  },
+  "bk_chha_0": {
+   "text": "छ",
+   "seconds": 0.86
+  },
+  "bk_chha_1": {
+   "text": "छा",
+   "seconds": 0.85
+  },
+  "bk_chha_2": {
+   "text": "छि",
+   "seconds": 0.76
+  },
+  "bk_chha_3": {
+   "text": "छी",
+   "seconds": 0.8
+  },
+  "bk_chha_4": {
+   "text": "छु",
+   "seconds": 0.75
+  },
+  "bk_chha_5": {
+   "text": "छू",
+   "seconds": 0.83
+  },
+  "bk_chha_6": {
+   "text": "छे",
+   "seconds": 0.83
+  },
+  "bk_chha_7": {
+   "text": "छै",
+   "seconds": 0.73
+  },
+  "bk_chha_8": {
+   "text": "छो",
+   "seconds": 0.75
+  },
+  "bk_chha_9": {
+   "text": "छौ",
+   "seconds": 0.69
+  },
+  "bk_chha_10": {
+   "text": "छं",
+   "seconds": 0.62
+  },
+  "bk_chha_11": {
+   "text": "छः",
+   "seconds": 0.57
   }
  },
  "problems": [
@@ -603,6 +1269,42 @@
   {
    "id": "ksha",
    "why": "Whisper heard 'शो च्शिटीज'"
+  },
+  {
+   "id": "w_dhag",
+   "why": "Whisper heard 'डोग'"
+  },
+  {
+   "id": "w_ghar",
+   "why": "Whisper heard 'गोर'"
+  },
+  {
+   "id": "w_vad",
+   "why": "Whisper heard 'वोर'"
+  },
+  {
+   "id": "w_nal",
+   "why": "Whisper heard 'नोर'"
+  },
+  {
+   "id": "w_phal",
+   "why": "Whisper heard 'पोल'"
+  },
+  {
+   "id": "num_1",
+   "why": "Whisper heard 'Maxwell  weet  Organisation Parade   Majesty  round                                  ,    Y      ,  ,   ,   ,  ,  ,  ,   ,  ,    , . ,   ,   The'"
+  },
+  {
+   "id": "num_2",
+   "why": "Whisper heard 'तो लग.'"
+  },
+  {
+   "id": "num_5",
+   "why": "Whisper heard 'बाद'"
+  },
+  {
+   "id": "num_9",
+   "why": "Whisper heard 'नूूूूूू'"
   }
  ]
 }
