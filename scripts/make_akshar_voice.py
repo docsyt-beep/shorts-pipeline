@@ -23,7 +23,7 @@ import numpy as np
 import soundfile as sf
 
 sys.path.insert(0, os.path.dirname(__file__))
-from gemini_tts import SR, DailyLimit, load_settings, speak  # noqa: E402
+from gemini_tts import TTSError, SR, DailyLimit, load_settings, speak  # noqa: E402
 
 OUT = "output/akshar-voice"
 BATCH = {"letter": 23, "word": 23, "phrase": 12, "syllable": 36}
@@ -122,8 +122,22 @@ def main():
                 save()
                 print("Google's daily limit reached: saved what was recorded; run again tomorrow", flush=True)
                 return
+            except TTSError as e:
+                # e.g. a SAFETY block on a long list of bare syllables: split the batch and try the
+                # halves later in this run; a single line that still fails is skipped and flagged
+                if len(batch) > 1:
+                    half = len(batch) // 2
+                    batches[n:n] = [batch[:half], batch[half:]]
+                    print(f"  refused ({e}); splitting into {half} + {len(batch) - half}", flush=True)
+                else:
+                    report["problems"].append({"id": batch[0]["id"], "why": f"refused by TTS: {e}"})
+                    print(f"  refused for {batch[0]['id']}; skipped", flush=True)
+                clips = "skip"
+                break
             except ValueError as e:
                 print(f"  could not split ({e}); recording again", flush=True)
+        if clips == "skip":
+            continue
         if clips is None:
             report["problems"] += [{"id": l["id"], "why": "batch could not be split"} for l in batch]
             continue
