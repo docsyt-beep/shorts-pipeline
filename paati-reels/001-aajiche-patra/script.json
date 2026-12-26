@@ -1,0 +1,22 @@
+{
+  "title": "आजीचं पत्र",
+  "cast": {
+    "minu": {"voice": "Leda", "style": "A cheerful, curious 7-year-old Marathi girl from a Konkan family. Natural, childlike Marathi, bright and expressive; shy and a little sad when she can't read, bursting with joy when she can."},
+    "aai": {"voice": "Aoede", "style": "A warm, gentle Marathi mother in her thirties, encouraging her daughter. Soft, loving, natural Marathi."},
+    "baba": {"voice": "Achird", "style": "A kind Marathi father in his late thirties, reading his mother's letter aloud with affection. Calm, warm, natural Marathi."},
+    "aaji": {"voice": "Gacrux", "style": "A loving Marathi grandmother in her seventies from a Konkan village, on a phone call with her granddaughter. Slow, warm, slightly emotional, natural village Marathi."},
+    "paati": {"voice": "Sulafat", "style": "Warm, friendly narrator for a Marathi learning app called पाटी. Gentle, proud and clear, with a smile."}
+  },
+  "lines": [
+    {"id": "l01", "who": "minu", "text": "आई! आजीचं पत्र आलं!"},
+    {"id": "l02", "who": "minu", "text": "बाबा, हे काय लिहिलंय? मला वाचताच येत नाही."},
+    {"id": "l03", "who": "baba", "text": "प्रिय मिनू, तुझी खूप आठवण येते. कधी येतेस गावाला?"},
+    {"id": "l04", "who": "minu", "text": "आजीला उत्तर द्यायचंय, पण कसं?"},
+    {"id": "l05", "who": "aai", "text": "रोज थोडं थोडं शिकूया. बघ, नक्की जमेल!"},
+    {"id": "l06", "who": "minu", "text": "क, म, ळ. कमळ!"},
+    {"id": "l07", "who": "aaji", "text": "मिनू, माझं नवीन पत्र मिळालं का गं?"},
+    {"id": "l08", "who": "minu", "text": "प्रिय मिनू. आजी, मी स्वतः वाचलं!"},
+    {"id": "l09", "who": "aaji", "text": "अगं, माझी गुणी बाळ!"},
+    {"id": "l10", "who": "paati", "text": "आपली भाषा, आपली माणसं. रोज पाच मिनिटं, पाटीसोबत."}
+  ]
+}
