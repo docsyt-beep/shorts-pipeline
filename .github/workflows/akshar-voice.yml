@@ -50,7 +50,7 @@ jobs:
 
       - name: Record clips
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_AKSHAR || secrets.GEMINI_API_KEY }}
         run: python scripts/make_akshar_voice.py
 
       - name: Keep recordings for re-runs
