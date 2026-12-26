@@ -956,6 +956,138 @@
   "check": "ज्ञ ची बाराखडी"
  },
  {
+  "id": "p_aadhiHe",
+  "text": "आधी हे अक्षर शिकूया!",
+  "kind": "phrase",
+  "check": "आधी हे अक्षर शिकूया!"
+ },
+ {
+  "id": "p_aadhiHi",
+  "text": "आधी ही अक्षरे शिकूया!",
+  "kind": "phrase",
+  "check": "आधी ही अक्षरे शिकूया!"
+ },
+ {
+  "id": "p_aadhiHaAnk",
+  "text": "आधी हा अंक शिकूया!",
+  "kind": "phrase",
+  "check": "आधी हा अंक शिकूया!"
+ },
+ {
+  "id": "p_ankShikuya",
+  "text": "चल, अंक शिकूया!",
+  "kind": "phrase",
+  "check": "चल, अंक शिकूया!"
+ },
+ {
+  "id": "p_bkShikuya",
+  "text": "चल, बाराखडी शिकूया!",
+  "kind": "phrase",
+  "check": "चल, बाराखडी शिकूया!"
+ },
+ {
+  "id": "p_shabdVachuya",
+  "text": "चल, शब्द वाचूया!",
+  "kind": "phrase",
+  "check": "चल, शब्द वाचूया!"
+ },
+ {
+  "id": "p_ekekTap",
+  "text": "एकेक अक्षरावर टॅप कर!",
+  "kind": "phrase",
+  "check": "एकेक अक्षरावर टॅप कर!"
+ },
+ {
+  "id": "p_davikadun",
+  "text": "डावीकडून वाचूया!",
+  "kind": "phrase",
+  "check": "डावीकडून वाचूया!"
+ },
+ {
+  "id": "p_mojuya",
+  "text": "चल, मोजूया!",
+  "kind": "phrase",
+  "check": "चल, मोजूया!"
+ },
+ {
+  "id": "p_ankGirav",
+  "text": "बोटाने अंक गिरव!",
+  "kind": "phrase",
+  "check": "बोटाने अंक गिरव!"
+ },
+ {
+  "id": "p_ankavarach",
+  "text": "अंकावरच गिरव!",
+  "kind": "phrase",
+  "check": "अंकावरच गिरव!"
+ },
+ {
+  "id": "p_kontaAikla",
+  "text": "कोणतं ऐकलं?",
+  "kind": "phrase",
+  "check": "कोणतं ऐकलं?"
+ },
+ {
+  "id": "p_aataKheluya",
+  "text": "शाब्बास! आता खेळूया!",
+  "kind": "phrase",
+  "check": "शाब्बास! आता खेळूया!"
+ },
+ {
+  "id": "p_barobar",
+  "text": "बरोबर!",
+  "kind": "phrase",
+  "check": "बरोबर!"
+ },
+ {
+  "id": "p_punhaAik",
+  "text": "पुन्हा ऐक!",
+  "kind": "phrase",
+  "check": "पुन्हा ऐक!"
+ },
+ {
+  "id": "p_bkZali",
+  "text": "शाब्बास! बाराखडी झाली!",
+  "kind": "phrase",
+  "check": "शाब्बास! बाराखडी झाली!"
+ },
+ {
+  "id": "p_sajvuya",
+  "text": "मला सजवूया!",
+  "kind": "phrase",
+  "check": "मला सजवूया!"
+ },
+ {
+  "id": "p_chhanDista",
+  "text": "छान दिसतंय!",
+  "kind": "phrase",
+  "check": "छान दिसतंय!"
+ },
+ {
+  "id": "p_navinSajavat",
+  "text": "वा! नवीन सजावट!",
+  "kind": "phrase",
+  "check": "वा! नवीन सजावट!"
+ },
+ {
+  "id": "p_ajunTare",
+  "text": "अजून तारे हवेत!",
+  "kind": "phrase",
+  "check": "अजून तारे हवेत!"
+ },
+ {
+  "id": "p_sagliZali",
+  "text": "सगळी अक्षरे झाली!",
+  "kind": "phrase",
+  "check": "सगळी अक्षरे झाली!"
+ },
+ {
+  "id": "p_freeDone",
+  "text": "बावीस अक्षरे झाली!",
+  "kind": "phrase",
+  "check": "बावीस अक्षरे झाली!"
+ },
+ {
   "id": "bk_ka_0",
   "text": "क",
   "kind": "syllable"
