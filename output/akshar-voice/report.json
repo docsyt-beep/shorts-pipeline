@@ -2195,6 +2195,516 @@
   "bk_ya_11": {
    "text": "यः",
    "seconds": 0.62
+  },
+  "p_akasharavarach": {
+   "text": "अक्षरावरच गिरव!",
+   "seconds": 1.69,
+   "heard": "अख्षरा वरेट्स गीरों",
+   "score": 0.6
+  },
+  "p_ubhiRekha": {
+   "text": "आता उभी रेषा, वरून खाली!",
+   "seconds": 4.05,
+   "heard": "अदा उभी रेशा  वरून, खाली",
+   "score": 0.83
+  },
+  "p_shiroRekha": {
+   "text": "आता डोक्यावरची रेषा, डावीकडून!",
+   "seconds": 3.24,
+   "heard": "आता दो क्या वर्ची रेशा डावी कडून",
+   "score": 0.9
+  },
+  "p_varChinha": {
+   "text": "आता वरचं चिन्ह!",
+   "seconds": 1.59,
+   "heard": "आता वर्च चिन्न",
+   "score": 0.83
+  },
+  "p_kontaAkshar": {
+   "text": "हे कोणतं अक्षर?",
+   "seconds": 1.25,
+   "heard": "एक उन्ता अख्श्यर?",
+   "score": 0.38
+  },
+  "bk_ra_0": {
+   "text": "र",
+   "seconds": 0.66
+  },
+  "bk_ra_1": {
+   "text": "रा",
+   "seconds": 1.07
+  },
+  "bk_ra_2": {
+   "text": "रि",
+   "seconds": 0.57
+  },
+  "bk_ra_3": {
+   "text": "री",
+   "seconds": 0.92
+  },
+  "bk_ra_4": {
+   "text": "रु",
+   "seconds": 0.59
+  },
+  "bk_ra_5": {
+   "text": "रू",
+   "seconds": 1.11
+  },
+  "bk_ra_6": {
+   "text": "रे",
+   "seconds": 0.66
+  },
+  "bk_ra_7": {
+   "text": "रै",
+   "seconds": 0.66
+  },
+  "bk_ra_8": {
+   "text": "रो",
+   "seconds": 0.62
+  },
+  "bk_ra_9": {
+   "text": "रौ",
+   "seconds": 0.7
+  },
+  "bk_ra_10": {
+   "text": "रं",
+   "seconds": 0.63
+  },
+  "bk_ra_11": {
+   "text": "रः",
+   "seconds": 0.66
+  },
+  "bk_la_0": {
+   "text": "ल",
+   "seconds": 1.09
+  },
+  "bk_la_1": {
+   "text": "ला",
+   "seconds": 0.97
+  },
+  "bk_la_2": {
+   "text": "लि",
+   "seconds": 0.46
+  },
+  "bk_la_3": {
+   "text": "ली",
+   "seconds": 1.17
+  },
+  "bk_la_4": {
+   "text": "लु",
+   "seconds": 0.4
+  },
+  "bk_la_5": {
+   "text": "लू",
+   "seconds": 1.06
+  },
+  "bk_la_6": {
+   "text": "ले",
+   "seconds": 0.62
+  },
+  "bk_la_7": {
+   "text": "लै",
+   "seconds": 0.57
+  },
+  "bk_la_8": {
+   "text": "लो",
+   "seconds": 0.53
+  },
+  "bk_la_9": {
+   "text": "लौ",
+   "seconds": 0.57
+  },
+  "bk_la_10": {
+   "text": "लं",
+   "seconds": 0.57
+  },
+  "bk_la_11": {
+   "text": "लः",
+   "seconds": 0.63
+  },
+  "bk_va_0": {
+   "text": "व",
+   "seconds": 0.52
+  },
+  "bk_va_1": {
+   "text": "वा",
+   "seconds": 1.03
+  },
+  "bk_va_2": {
+   "text": "वि",
+   "seconds": 0.43
+  },
+  "bk_va_3": {
+   "text": "वी",
+   "seconds": 1.09
+  },
+  "bk_va_4": {
+   "text": "वु",
+   "seconds": 0.47
+  },
+  "bk_va_5": {
+   "text": "वू",
+   "seconds": 1.07
+  },
+  "bk_va_6": {
+   "text": "वे",
+   "seconds": 0.58
+  },
+  "bk_va_7": {
+   "text": "वै",
+   "seconds": 0.53
+  },
+  "bk_va_8": {
+   "text": "वो",
+   "seconds": 0.51
+  },
+  "bk_va_9": {
+   "text": "वौ",
+   "seconds": 0.59
+  },
+  "bk_va_10": {
+   "text": "वं",
+   "seconds": 0.56
+  },
+  "bk_va_11": {
+   "text": "वः",
+   "seconds": 0.59
+  },
+  "bk_sha_0": {
+   "text": "श",
+   "seconds": 1.06
+  },
+  "bk_sha_1": {
+   "text": "शा",
+   "seconds": 1.28
+  },
+  "bk_sha_2": {
+   "text": "शि",
+   "seconds": 0.54
+  },
+  "bk_sha_3": {
+   "text": "शी",
+   "seconds": 1.56
+  },
+  "bk_sha_4": {
+   "text": "शु",
+   "seconds": 0.47
+  },
+  "bk_sha_5": {
+   "text": "शू",
+   "seconds": 1.4
+  },
+  "bk_sha_6": {
+   "text": "शे",
+   "seconds": 0.49
+  },
+  "bk_sha_7": {
+   "text": "शै",
+   "seconds": 0.98
+  },
+  "bk_sha_8": {
+   "text": "शो",
+   "seconds": 0.93
+  },
+  "bk_sha_9": {
+   "text": "शौ",
+   "seconds": 0.81
+  },
+  "bk_sha_10": {
+   "text": "शं",
+   "seconds": 0.84
+  },
+  "bk_sha_11": {
+   "text": "शः",
+   "seconds": 0.72
+  },
+  "bk_ssa_0": {
+   "text": "ष",
+   "seconds": 1.03
+  },
+  "bk_ssa_1": {
+   "text": "षा",
+   "seconds": 1.13
+  },
+  "bk_ssa_2": {
+   "text": "षि",
+   "seconds": 0.45
+  },
+  "bk_ssa_3": {
+   "text": "षी",
+   "seconds": 1.27
+  },
+  "bk_ssa_4": {
+   "text": "षु",
+   "seconds": 0.44
+  },
+  "bk_ssa_5": {
+   "text": "षू",
+   "seconds": 1.2
+  },
+  "bk_ssa_6": {
+   "text": "षे",
+   "seconds": 0.62
+  },
+  "bk_ssa_7": {
+   "text": "षै",
+   "seconds": 0.62
+  },
+  "bk_ssa_8": {
+   "text": "षो",
+   "seconds": 0.91
+  },
+  "bk_ssa_9": {
+   "text": "षौ",
+   "seconds": 0.6
+  },
+  "bk_ssa_10": {
+   "text": "षं",
+   "seconds": 0.78
+  },
+  "bk_ssa_11": {
+   "text": "षः",
+   "seconds": 0.68
+  },
+  "bk_sa_0": {
+   "text": "स",
+   "seconds": 0.83
+  },
+  "bk_sa_1": {
+   "text": "सा",
+   "seconds": 1.06
+  },
+  "bk_sa_2": {
+   "text": "सि",
+   "seconds": 0.47
+  },
+  "bk_sa_3": {
+   "text": "सी",
+   "seconds": 1.13
+  },
+  "bk_sa_4": {
+   "text": "सु",
+   "seconds": 0.43
+  },
+  "bk_sa_5": {
+   "text": "सू",
+   "seconds": 1.1
+  },
+  "bk_sa_6": {
+   "text": "से",
+   "seconds": 0.56
+  },
+  "bk_sa_7": {
+   "text": "सै",
+   "seconds": 0.58
+  },
+  "bk_sa_8": {
+   "text": "सो",
+   "seconds": 0.82
+  },
+  "bk_sa_9": {
+   "text": "सौ",
+   "seconds": 0.53
+  },
+  "bk_sa_10": {
+   "text": "सं",
+   "seconds": 0.75
+  },
+  "bk_sa_11": {
+   "text": "सः",
+   "seconds": 0.68
+  },
+  "bk_ha_0": {
+   "text": "ह",
+   "seconds": 0.98
+  },
+  "bk_ha_1": {
+   "text": "हा",
+   "seconds": 0.94
+  },
+  "bk_ha_2": {
+   "text": "हि",
+   "seconds": 0.96
+  },
+  "bk_ha_3": {
+   "text": "ही",
+   "seconds": 0.85
+  },
+  "bk_ha_4": {
+   "text": "हु",
+   "seconds": 0.95
+  },
+  "bk_ha_5": {
+   "text": "हू",
+   "seconds": 0.91
+  },
+  "bk_ha_6": {
+   "text": "हे",
+   "seconds": 0.93
+  },
+  "bk_ha_7": {
+   "text": "है",
+   "seconds": 0.7
+  },
+  "bk_ha_8": {
+   "text": "हो",
+   "seconds": 0.96
+  },
+  "bk_ha_9": {
+   "text": "हौ",
+   "seconds": 0.62
+  },
+  "bk_ha_10": {
+   "text": "हं",
+   "seconds": 0.89
+  },
+  "bk_ha_11": {
+   "text": "हः",
+   "seconds": 0.65
+  },
+  "bk_lla_0": {
+   "text": "ळ",
+   "seconds": 0.89
+  },
+  "bk_lla_1": {
+   "text": "ळा",
+   "seconds": 0.75
+  },
+  "bk_lla_2": {
+   "text": "ळि",
+   "seconds": 0.86
+  },
+  "bk_lla_3": {
+   "text": "ळी",
+   "seconds": 0.79
+  },
+  "bk_lla_4": {
+   "text": "ळु",
+   "seconds": 0.83
+  },
+  "bk_lla_5": {
+   "text": "ळू",
+   "seconds": 0.79
+  },
+  "bk_lla_6": {
+   "text": "ळे",
+   "seconds": 0.84
+  },
+  "bk_lla_7": {
+   "text": "ळै",
+   "seconds": 0.58
+  },
+  "bk_lla_8": {
+   "text": "ळो",
+   "seconds": 0.83
+  },
+  "bk_lla_9": {
+   "text": "ळौ",
+   "seconds": 0.61
+  },
+  "bk_lla_10": {
+   "text": "ळं",
+   "seconds": 0.83
+  },
+  "bk_lla_11": {
+   "text": "ळः",
+   "seconds": 0.61
+  },
+  "bk_ksha_0": {
+   "text": "क्ष",
+   "seconds": 0.95
+  },
+  "bk_ksha_1": {
+   "text": "क्षा",
+   "seconds": 0.77
+  },
+  "bk_ksha_2": {
+   "text": "क्षि",
+   "seconds": 0.94
+  },
+  "bk_ksha_3": {
+   "text": "क्षी",
+   "seconds": 0.89
+  },
+  "bk_ksha_4": {
+   "text": "क्षु",
+   "seconds": 0.91
+  },
+  "bk_ksha_5": {
+   "text": "क्षू",
+   "seconds": 0.86
+  },
+  "bk_ksha_6": {
+   "text": "क्षे",
+   "seconds": 0.93
+  },
+  "bk_ksha_7": {
+   "text": "क्षै",
+   "seconds": 0.68
+  },
+  "bk_ksha_8": {
+   "text": "क्षो",
+   "seconds": 0.93
+  },
+  "bk_ksha_9": {
+   "text": "क्षौ",
+   "seconds": 0.64
+  },
+  "bk_ksha_10": {
+   "text": "क्षं",
+   "seconds": 0.9
+  },
+  "bk_ksha_11": {
+   "text": "क्षः",
+   "seconds": 0.67
+  },
+  "bk_dnya_0": {
+   "text": "ज्ञ",
+   "seconds": 0.97
+  },
+  "bk_dnya_1": {
+   "text": "ज्ञा",
+   "seconds": 1.0
+  },
+  "bk_dnya_2": {
+   "text": "ज्ञि",
+   "seconds": 0.85
+  },
+  "bk_dnya_3": {
+   "text": "ज्ञी",
+   "seconds": 0.88
+  },
+  "bk_dnya_4": {
+   "text": "ज्ञु",
+   "seconds": 0.71
+  },
+  "bk_dnya_5": {
+   "text": "ज्ञू",
+   "seconds": 0.91
+  },
+  "bk_dnya_6": {
+   "text": "ज्ञे",
+   "seconds": 0.91
+  },
+  "bk_dnya_7": {
+   "text": "ज्ञै",
+   "seconds": 0.88
+  },
+  "bk_dnya_8": {
+   "text": "ज्ञो",
+   "seconds": 0.89
+  },
+  "bk_dnya_9": {
+   "text": "ज्ञौ",
+   "seconds": 0.87
+  },
+  "bk_dnya_10": {
+   "text": "ज्ञं",
+   "seconds": 0.8
+  },
+  "bk_dnya_11": {
+   "text": "ज्ञः",
+   "seconds": 0.87
   }
  },
  "problems": [
@@ -2313,6 +2823,10 @@
   {
    "id": "p_punhaAik",
    "why": "Whisper heard 'भूँँ आएग'"
+  },
+  {
+   "id": "p_kontaAkshar",
+   "why": "Whisper heard 'एक उन्ता अख्श्यर?'"
   }
  ]
 }
