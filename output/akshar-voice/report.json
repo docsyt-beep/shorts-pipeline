@@ -1487,6 +1487,438 @@
   "bk_ddha_11": {
    "text": "ढः",
    "seconds": 0.55
+  },
+  "bk_nna_0": {
+   "text": "ण",
+   "seconds": 0.74
+  },
+  "bk_nna_1": {
+   "text": "णा",
+   "seconds": 0.84
+  },
+  "bk_nna_2": {
+   "text": "णि",
+   "seconds": 0.59
+  },
+  "bk_nna_3": {
+   "text": "णी",
+   "seconds": 0.88
+  },
+  "bk_nna_4": {
+   "text": "णु",
+   "seconds": 0.53
+  },
+  "bk_nna_5": {
+   "text": "णू",
+   "seconds": 0.95
+  },
+  "bk_nna_6": {
+   "text": "णे",
+   "seconds": 0.78
+  },
+  "bk_nna_7": {
+   "text": "णै",
+   "seconds": 0.77
+  },
+  "bk_nna_8": {
+   "text": "णो",
+   "seconds": 0.78
+  },
+  "bk_nna_9": {
+   "text": "णौ",
+   "seconds": 0.82
+  },
+  "bk_nna_10": {
+   "text": "णं",
+   "seconds": 0.75
+  },
+  "bk_nna_11": {
+   "text": "णः",
+   "seconds": 0.69
+  },
+  "bk_ta_0": {
+   "text": "त",
+   "seconds": 0.72
+  },
+  "bk_ta_1": {
+   "text": "ता",
+   "seconds": 0.61
+  },
+  "bk_ta_2": {
+   "text": "ति",
+   "seconds": 0.74
+  },
+  "bk_ta_3": {
+   "text": "ती",
+   "seconds": 0.83
+  },
+  "bk_ta_4": {
+   "text": "तु",
+   "seconds": 0.33
+  },
+  "bk_ta_5": {
+   "text": "तू",
+   "seconds": 0.84
+  },
+  "bk_ta_6": {
+   "text": "ते",
+   "seconds": 0.78
+  },
+  "bk_ta_7": {
+   "text": "तै",
+   "seconds": 0.69
+  },
+  "bk_ta_8": {
+   "text": "तो",
+   "seconds": 0.7
+  },
+  "bk_ta_9": {
+   "text": "तौ",
+   "seconds": 0.72
+  },
+  "bk_ta_10": {
+   "text": "तं",
+   "seconds": 0.68
+  },
+  "bk_ta_11": {
+   "text": "तः",
+   "seconds": 0.51
+  },
+  "bk_tha_0": {
+   "text": "थ",
+   "seconds": 0.81
+  },
+  "bk_tha_1": {
+   "text": "था",
+   "seconds": 0.77
+  },
+  "bk_tha_2": {
+   "text": "थि",
+   "seconds": 0.67
+  },
+  "bk_tha_3": {
+   "text": "थी",
+   "seconds": 0.86
+  },
+  "bk_tha_4": {
+   "text": "थु",
+   "seconds": 0.35
+  },
+  "bk_tha_5": {
+   "text": "थू",
+   "seconds": 0.81
+  },
+  "bk_tha_6": {
+   "text": "थे",
+   "seconds": 0.74
+  },
+  "bk_tha_7": {
+   "text": "थै",
+   "seconds": 0.64
+  },
+  "bk_tha_8": {
+   "text": "थो",
+   "seconds": 0.69
+  },
+  "bk_tha_9": {
+   "text": "थौ",
+   "seconds": 0.68
+  },
+  "bk_tha_10": {
+   "text": "थं",
+   "seconds": 0.66
+  },
+  "bk_tha_11": {
+   "text": "थः",
+   "seconds": 0.54
+  },
+  "bk_da_0": {
+   "text": "द",
+   "seconds": 0.69
+  },
+  "bk_da_1": {
+   "text": "दा",
+   "seconds": 0.98
+  },
+  "bk_da_2": {
+   "text": "दि",
+   "seconds": 0.61
+  },
+  "bk_da_3": {
+   "text": "दी",
+   "seconds": 0.89
+  },
+  "bk_da_4": {
+   "text": "दु",
+   "seconds": 0.53
+  },
+  "bk_da_5": {
+   "text": "दू",
+   "seconds": 1.24
+  },
+  "bk_da_6": {
+   "text": "दे",
+   "seconds": 0.89
+  },
+  "bk_da_7": {
+   "text": "दै",
+   "seconds": 0.74
+  },
+  "bk_da_8": {
+   "text": "दो",
+   "seconds": 0.85
+  },
+  "bk_da_9": {
+   "text": "दौ",
+   "seconds": 0.95
+  },
+  "bk_da_10": {
+   "text": "दं",
+   "seconds": 0.77
+  },
+  "bk_da_11": {
+   "text": "दः",
+   "seconds": 0.71
+  },
+  "bk_dha_0": {
+   "text": "ध",
+   "seconds": 0.7
+  },
+  "bk_dha_1": {
+   "text": "धा",
+   "seconds": 0.9
+  },
+  "bk_dha_2": {
+   "text": "धि",
+   "seconds": 0.75
+  },
+  "bk_dha_3": {
+   "text": "धी",
+   "seconds": 1.11
+  },
+  "bk_dha_4": {
+   "text": "धु",
+   "seconds": 0.57
+  },
+  "bk_dha_5": {
+   "text": "धू",
+   "seconds": 1.18
+  },
+  "bk_dha_6": {
+   "text": "धे",
+   "seconds": 0.69
+  },
+  "bk_dha_7": {
+   "text": "धै",
+   "seconds": 0.64
+  },
+  "bk_dha_8": {
+   "text": "धो",
+   "seconds": 0.86
+  },
+  "bk_dha_9": {
+   "text": "धौ",
+   "seconds": 0.64
+  },
+  "bk_dha_10": {
+   "text": "धं",
+   "seconds": 0.65
+  },
+  "bk_dha_11": {
+   "text": "धः",
+   "seconds": 0.63
+  },
+  "bk_na_0": {
+   "text": "न",
+   "seconds": 0.54
+  },
+  "bk_na_1": {
+   "text": "ना",
+   "seconds": 0.85
+  },
+  "bk_na_2": {
+   "text": "नि",
+   "seconds": 0.51
+  },
+  "bk_na_3": {
+   "text": "नी",
+   "seconds": 0.82
+  },
+  "bk_na_4": {
+   "text": "नु",
+   "seconds": 0.5
+  },
+  "bk_na_5": {
+   "text": "नू",
+   "seconds": 0.79
+  },
+  "bk_na_6": {
+   "text": "ने",
+   "seconds": 0.79
+  },
+  "bk_na_7": {
+   "text": "नै",
+   "seconds": 0.62
+  },
+  "bk_na_8": {
+   "text": "नो",
+   "seconds": 0.73
+  },
+  "bk_na_9": {
+   "text": "नौ",
+   "seconds": 0.74
+  },
+  "bk_na_10": {
+   "text": "नं",
+   "seconds": 0.64
+  },
+  "bk_na_11": {
+   "text": "नः",
+   "seconds": 0.53
+  },
+  "bk_pa_0": {
+   "text": "प",
+   "seconds": 0.79
+  },
+  "bk_pa_1": {
+   "text": "पा",
+   "seconds": 0.7
+  },
+  "bk_pa_2": {
+   "text": "पि",
+   "seconds": 0.52
+  },
+  "bk_pa_3": {
+   "text": "पी",
+   "seconds": 0.77
+  },
+  "bk_pa_4": {
+   "text": "पु",
+   "seconds": 0.71
+  },
+  "bk_pa_5": {
+   "text": "पू",
+   "seconds": 0.7
+  },
+  "bk_pa_6": {
+   "text": "पे",
+   "seconds": 0.7
+  },
+  "bk_pa_7": {
+   "text": "पै",
+   "seconds": 0.47
+  },
+  "bk_pa_8": {
+   "text": "पो",
+   "seconds": 0.71
+  },
+  "bk_pa_9": {
+   "text": "पौ",
+   "seconds": 0.45
+  },
+  "bk_pa_10": {
+   "text": "पं",
+   "seconds": 0.58
+  },
+  "bk_pa_11": {
+   "text": "पः",
+   "seconds": 0.49
+  },
+  "bk_pha_0": {
+   "text": "फ",
+   "seconds": 0.76
+  },
+  "bk_pha_1": {
+   "text": "फा",
+   "seconds": 0.72
+  },
+  "bk_pha_2": {
+   "text": "फि",
+   "seconds": 0.69
+  },
+  "bk_pha_3": {
+   "text": "फी",
+   "seconds": 0.77
+  },
+  "bk_pha_4": {
+   "text": "फु",
+   "seconds": 0.7
+  },
+  "bk_pha_5": {
+   "text": "फू",
+   "seconds": 0.74
+  },
+  "bk_pha_6": {
+   "text": "फे",
+   "seconds": 0.72
+  },
+  "bk_pha_7": {
+   "text": "फै",
+   "seconds": 0.47
+  },
+  "bk_pha_8": {
+   "text": "फो",
+   "seconds": 0.7
+  },
+  "bk_pha_9": {
+   "text": "फौ",
+   "seconds": 0.45
+  },
+  "bk_pha_10": {
+   "text": "फं",
+   "seconds": 0.58
+  },
+  "bk_pha_11": {
+   "text": "फः",
+   "seconds": 0.53
+  },
+  "bk_ba_0": {
+   "text": "ब",
+   "seconds": 0.87
+  },
+  "bk_ba_1": {
+   "text": "बा",
+   "seconds": 0.81
+  },
+  "bk_ba_2": {
+   "text": "बि",
+   "seconds": 0.59
+  },
+  "bk_ba_3": {
+   "text": "बी",
+   "seconds": 0.8
+  },
+  "bk_ba_4": {
+   "text": "बु",
+   "seconds": 0.71
+  },
+  "bk_ba_5": {
+   "text": "बू",
+   "seconds": 0.76
+  },
+  "bk_ba_6": {
+   "text": "बे",
+   "seconds": 0.77
+  },
+  "bk_ba_7": {
+   "text": "बै",
+   "seconds": 0.52
+  },
+  "bk_ba_8": {
+   "text": "बो",
+   "seconds": 0.7
+  },
+  "bk_ba_9": {
+   "text": "बौ",
+   "seconds": 0.51
+  },
+  "bk_ba_10": {
+   "text": "बं",
+   "seconds": 0.63
+  },
+  "bk_ba_11": {
+   "text": "बः",
+   "seconds": 0.53
   }
  },
  "problems": [
