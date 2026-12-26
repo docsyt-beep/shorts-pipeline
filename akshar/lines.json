@@ -1088,6 +1088,36 @@
   "check": "बावीस अक्षरे झाली!"
  },
  {
+  "id": "p_akasharavarach",
+  "text": "अक्षरावरच गिरव!",
+  "kind": "phrase",
+  "check": "अक्षरावरच गिरव!"
+ },
+ {
+  "id": "p_ubhiRekha",
+  "text": "आता उभी रेषा, वरून खाली!",
+  "kind": "phrase",
+  "check": "आता उभी रेषा, वरून खाली!"
+ },
+ {
+  "id": "p_shiroRekha",
+  "text": "आता डोक्यावरची रेषा, डावीकडून!",
+  "kind": "phrase",
+  "check": "आता डोक्यावरची रेषा, डावीकडून!"
+ },
+ {
+  "id": "p_varChinha",
+  "text": "आता वरचं चिन्ह!",
+  "kind": "phrase",
+  "check": "आता वरचं चिन्ह!"
+ },
+ {
+  "id": "p_kontaAkshar",
+  "text": "हे कोणतं अक्षर?",
+  "kind": "phrase",
+  "check": "हे कोणतं अक्षर?"
+ },
+ {
   "id": "bk_ka_0",
   "text": "क",
   "kind": "syllable"
