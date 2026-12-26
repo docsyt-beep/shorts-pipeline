@@ -1919,6 +1919,282 @@
   "bk_ba_11": {
    "text": "बः",
    "seconds": 0.53
+  },
+  "p_aadhiHe": {
+   "text": "आधी हे अक्षर शिकूया!",
+   "seconds": 2.2,
+   "heard": "आदी हे अख्शर शिकुया",
+   "score": 0.75
+  },
+  "p_aadhiHi": {
+   "text": "आधी ही अक्षरे शिकूया!",
+   "seconds": 2.26,
+   "heard": "आदी रही अख्शरे शिकुया",
+   "score": 0.74
+  },
+  "p_aadhiHaAnk": {
+   "text": "आधी हा अंक शिकूया!",
+   "seconds": 2.42,
+   "heard": "अदी हा अंकशिकुया",
+   "score": 0.79
+  },
+  "p_ankShikuya": {
+   "text": "चल, अंक शिकूया!",
+   "seconds": 1.64,
+   "heard": "त्सल अंकशिकुया",
+   "score": 0.75
+  },
+  "p_bkShikuya": {
+   "text": "चल, बाराखडी शिकूया!",
+   "seconds": 1.95,
+   "heard": "च्छल, बारा कडी शिकुया",
+   "score": 0.81
+  },
+  "p_shabdVachuya": {
+   "text": "चल, शब्द वाचूया!",
+   "seconds": 1.72,
+   "heard": "ते प्च्जождения प्चत्टनाल, शब्धवाво tsūya",
+   "score": 0.29
+  },
+  "p_ekekTap": {
+   "text": "एकेक अक्षरावर टॅप कर!",
+   "seconds": 1.83,
+   "heard": "एक एक अख्शरावर तापकर",
+   "score": 0.71
+  },
+  "p_davikadun": {
+   "text": "डावीकडून वाचूया!",
+   "seconds": 1.28,
+   "heard": "तावि कडून वाच्व्या",
+   "score": 0.73
+  },
+  "p_mojuya": {
+   "text": "चल, मोजूया!",
+   "seconds": 1.42,
+   "heard": "त्सल, मूजुया",
+   "score": 0.56
+  },
+  "p_ankGirav": {
+   "text": "बोटाने अंक गिरव!",
+   "seconds": 1.69,
+   "heard": "बोटाने अंकगीरव",
+   "score": 0.92
+  },
+  "p_ankavarach": {
+   "text": "अंकावरच गिरव!",
+   "seconds": 1.22,
+   "heard": "अंका वरट्स गीरों",
+   "score": 0.64
+  },
+  "p_kontaAikla": {
+   "text": "कोणतं ऐकलं?",
+   "seconds": 1.04,
+   "heard": "",
+   "score": 0.0
+  },
+  "p_aataKheluya": {
+   "text": "शाब्बास! आता खेळूया!",
+   "seconds": 2.82,
+   "heard": "शाबास! आता खेलूया?",
+   "score": 0.87
+  },
+  "p_barobar": {
+   "text": "बरोबर!",
+   "seconds": 1.15,
+   "heard": "बरोपर",
+   "score": 0.8
+  },
+  "p_punhaAik": {
+   "text": "पुन्हा ऐक!",
+   "seconds": 0.76,
+   "heard": "भूँँ आएग",
+   "score": 0.0
+  },
+  "p_bkZali": {
+   "text": "शाब्बास! बाराखडी झाली!",
+   "seconds": 2.95,
+   "heard": "शाबास! बारा क्डी चाली",
+   "score": 0.8
+  },
+  "p_sajvuya": {
+   "text": "मला सजवूया!",
+   "seconds": 1.23,
+   "heard": "मला सजव्या",
+   "score": 0.89
+  },
+  "p_chhanDista": {
+   "text": "छान दिसतंय!",
+   "seconds": 1.19,
+   "heard": "चान दिस तेए",
+   "score": 0.67
+  },
+  "p_navinSajavat": {
+   "text": "वा! नवीन सजावट!",
+   "seconds": 2.25,
+   "heard": "वा! नवीं सजावोट",
+   "score": 0.87
+  },
+  "p_ajunTare": {
+   "text": "अजून तारे हवेत!",
+   "seconds": 1.37,
+   "heard": "अजून तारे हवेट",
+   "score": 0.92
+  },
+  "p_sagliZali": {
+   "text": "सगळी अक्षरे झाली!",
+   "seconds": 1.5,
+   "heard": "सग्री अख्शरीज हाली",
+   "score": 0.6
+  },
+  "p_freeDone": {
+   "text": "बावीस अक्षरे झाली!",
+   "seconds": 1.58,
+   "heard": "बावी सक्षरे जाली",
+   "score": 0.9
+  },
+  "bk_bha_0": {
+   "text": "भ",
+   "seconds": 0.83
+  },
+  "bk_bha_1": {
+   "text": "भा",
+   "seconds": 0.71
+  },
+  "bk_bha_2": {
+   "text": "भि",
+   "seconds": 0.56
+  },
+  "bk_bha_3": {
+   "text": "भी",
+   "seconds": 0.81
+  },
+  "bk_bha_4": {
+   "text": "भु",
+   "seconds": 0.51
+  },
+  "bk_bha_5": {
+   "text": "भू",
+   "seconds": 0.77
+  },
+  "bk_bha_6": {
+   "text": "भे",
+   "seconds": 0.78
+  },
+  "bk_bha_7": {
+   "text": "भै",
+   "seconds": 0.63
+  },
+  "bk_bha_8": {
+   "text": "भो",
+   "seconds": 0.73
+  },
+  "bk_bha_9": {
+   "text": "भौ",
+   "seconds": 0.72
+  },
+  "bk_bha_10": {
+   "text": "भं",
+   "seconds": 0.67
+  },
+  "bk_bha_11": {
+   "text": "भः",
+   "seconds": 0.66
+  },
+  "bk_ma_0": {
+   "text": "म",
+   "seconds": 0.62
+  },
+  "bk_ma_1": {
+   "text": "मा",
+   "seconds": 0.55
+  },
+  "bk_ma_2": {
+   "text": "मि",
+   "seconds": 0.41
+  },
+  "bk_ma_3": {
+   "text": "मी",
+   "seconds": 0.74
+  },
+  "bk_ma_4": {
+   "text": "मु",
+   "seconds": 0.44
+  },
+  "bk_ma_5": {
+   "text": "मू",
+   "seconds": 0.76
+  },
+  "bk_ma_6": {
+   "text": "मे",
+   "seconds": 0.73
+  },
+  "bk_ma_7": {
+   "text": "मै",
+   "seconds": 0.56
+  },
+  "bk_ma_8": {
+   "text": "मो",
+   "seconds": 0.66
+  },
+  "bk_ma_9": {
+   "text": "मौ",
+   "seconds": 0.71
+  },
+  "bk_ma_10": {
+   "text": "मं",
+   "seconds": 0.58
+  },
+  "bk_ma_11": {
+   "text": "मः",
+   "seconds": 0.63
+  },
+  "bk_ya_0": {
+   "text": "य",
+   "seconds": 0.67
+  },
+  "bk_ya_1": {
+   "text": "या",
+   "seconds": 0.61
+  },
+  "bk_ya_2": {
+   "text": "यि",
+   "seconds": 0.38
+  },
+  "bk_ya_3": {
+   "text": "यी",
+   "seconds": 0.73
+  },
+  "bk_ya_4": {
+   "text": "यु",
+   "seconds": 0.5
+  },
+  "bk_ya_5": {
+   "text": "यू",
+   "seconds": 0.7
+  },
+  "bk_ya_6": {
+   "text": "ये",
+   "seconds": 0.72
+  },
+  "bk_ya_7": {
+   "text": "यै",
+   "seconds": 0.55
+  },
+  "bk_ya_8": {
+   "text": "यो",
+   "seconds": 0.66
+  },
+  "bk_ya_9": {
+   "text": "यौ",
+   "seconds": 0.7
+  },
+  "bk_ya_10": {
+   "text": "यं",
+   "seconds": 0.59
+  },
+  "bk_ya_11": {
+   "text": "यः",
+   "seconds": 0.62
   }
  },
  "problems": [
@@ -2025,6 +2301,18 @@
   {
    "id": "num_9",
    "why": "Whisper heard 'नूूूूूू'"
+  },
+  {
+   "id": "p_shabdVachuya",
+   "why": "Whisper heard 'ते प्च्जождения प्चत्टनाल, शब्धवाво tsūya'"
+  },
+  {
+   "id": "p_kontaAikla",
+   "why": "Whisper heard ''"
+  },
+  {
+   "id": "p_punhaAik",
+   "why": "Whisper heard 'भूँँ आएग'"
   }
  ]
 }
