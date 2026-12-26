@@ -123,6 +123,10 @@ def main():
                 print("Google's daily limit reached: saved what was recorded; run again tomorrow", flush=True)
                 return
             except TTSError as e:
+                if any(k in str(e) for k in ("API_KEY_INVALID", "API key not valid", "PERMISSION_DENIED", "is not set")):
+                    save()
+                    print(f"The Gemini key was refused ({str(e)[:120]}); fix the secret and run again", flush=True)
+                    raise SystemExit(1)
                 # e.g. a SAFETY block on a long list of bare syllables: split the batch and try the
                 # halves later in this run; a single line that still fails is skipped and flagged
                 if len(batch) > 1:
