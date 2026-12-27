@@ -1,4 +1,4 @@
-# Upload queue — from 28 Dec 2026: 1 Short a day (18:00 IST, after the owner's OK), topics planned one week at a time
+# Upload queue — from 28 Dec 2026: 1 Short a day (17:00 IST, after the owner's OK), topics planned one week at a time
 
 Take the first line whose status is `todo`. Mark it `made` when sent to the owner, `published` after upload.
 Full 60-idea calendar: the owner's "Hinglish Curiosity Shorts – Channel Plan" doc.
@@ -36,7 +36,7 @@ Full 60-idea calendar: the owner's "Hinglish Curiosity Shorts – Channel Plan" 
 | 029 | 2027-01-03 | Space mein rote ho toh aansu kahan jaate hain? | space | todo (week 3) |
 
 ## Weekly topics rule (owner, 27 Dec)
-- 1 Short a day. Topics are planned one week (7 topics) at a time.
+- 1 Short a day at 5 pm (17:00 IST), voice from Google AI Studio (voice.json). Topics are planned one week (7 topics) at a time.
 - When 2 or fewer todo topics are left, the daily run proposes next week's 7 topics to the owner in its approval message, and adds them only after the owner's OK.
 
 ## Week 2 rule (owner OK 13 Dec)
