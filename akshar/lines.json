@@ -3459,10 +3459,10 @@
  },
  {
   "id": "e_thisIs",
-  "text": "This letter is",
+  "text": "Here is a new letter!",
   "kind": "en_phrase",
   "lang": "en",
-  "check": "This letter is"
+  "check": "Here is a new letter!"
  },
  {
   "id": "e_learnThis",
@@ -3599,10 +3599,10 @@
  },
  {
   "id": "m_ga",
-  "text": "cow",
+  "text": "a cow",
   "kind": "en_word",
   "lang": "en",
-  "check": "cow"
+  "check": "a cow"
  },
  {
   "id": "m_gha",
@@ -3655,10 +3655,10 @@
  },
  {
   "id": "m_dda",
-  "text": "eye",
+  "text": "an eye",
   "kind": "en_word",
   "lang": "en",
-  "check": "eye"
+  "check": "an eye"
  },
  {
   "id": "m_ddha",
@@ -3669,10 +3669,10 @@
  },
  {
   "id": "m_nna",
-  "text": "arrow",
+  "text": "an arrow",
   "kind": "en_word",
   "lang": "en",
-  "check": "arrow"
+  "check": "an arrow"
  },
  {
   "id": "m_ta",
@@ -3683,10 +3683,10 @@
  },
  {
   "id": "m_tha",
-  "text": "drop",
+  "text": "a drop of water",
   "kind": "en_word",
   "lang": "en",
-  "check": "drop"
+  "check": "a drop of water"
  },
  {
   "id": "m_da",
@@ -3704,17 +3704,17 @@
  },
  {
   "id": "m_na",
-  "text": "tap",
+  "text": "a water tap",
   "kind": "en_word",
   "lang": "en",
-  "check": "tap"
+  "check": "a water tap"
  },
  {
   "id": "m_pa",
-  "text": "kite",
+  "text": "a kite",
   "kind": "en_word",
   "lang": "en",
-  "check": "kite"
+  "check": "a kite"
  },
  {
   "id": "m_pha",
@@ -3767,10 +3767,10 @@
  },
  {
   "id": "m_va",
-  "text": "tiger",
+  "text": "a tiger",
   "kind": "en_word",
   "lang": "en",
-  "check": "tiger"
+  "check": "a tiger"
  },
  {
   "id": "m_sha",
@@ -3907,10 +3907,10 @@
  },
  {
   "id": "m_w_nal",
-  "text": "tap",
+  "text": "a water tap",
   "kind": "en_word",
   "lang": "en",
-  "check": "tap"
+  "check": "a water tap"
  },
  {
   "id": "m_w_phal",
