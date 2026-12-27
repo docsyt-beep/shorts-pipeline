@@ -1,4 +1,4 @@
-# Upload queue — week 2: 2 Shorts a day (12:00 and 18:00 IST, after the owner's OK)
+# Upload queue — from 28 Dec 2026: 1 Short a day (18:00 IST, after the owner's OK), topics planned one week at a time
 
 Take the first line whose status is `todo`. Mark it `made` when sent to the owner, `published` after upload.
 Full 60-idea calendar: the owner's "Hinglish Curiosity Shorts – Channel Plan" doc.
@@ -27,16 +27,25 @@ Full 60-idea calendar: the owner's "Hinglish Curiosity Shorts – Channel Plan" 
 | 020 | 2026-12-19 | Taare timtimaate kyun hain? | space | published (youtu.be/yaaBynbhhgs, 6 pm 19 Dec + Instagram scheduled; YouTube uploaded at ~1:45 pm after vidIQ's daily limit reset) |
 | 021 | 2026-12-20 | Microwave khaana kaise garam karta hai? (viewers ko 014 mein offer kiya tha) | how | published (youtu.be/-UAayZZW-do, 12 pm 20 Dec + Instagram scheduled 12 pm) |
 | 022 | 2026-12-20 | Pyaaz kaatne par aansu kyun aate hain? | body | published (youtu.be/xlMaTw5ZtYg, 6 pm 20 Dec + Instagram scheduled 6 pm) |
-| 023 | next | Heeron ki baarish kahan hoti hai? (Neptune/Uranus; scientists ki theory) | space | todo (added by Claude 20 Dec so 021/022 can offer real choices; owner to confirm) |
-| 024 | next | Dinosaur ke time din chhota kyun tha? (Earth ka spin dheema ho raha hai) | space | todo (added by Claude 20 Dec; owner to confirm) |
+| 023 | 2026-12-28 | Heeron ki baarish kahan hoti hai? (Neptune/Uranus; scientists ki theory) | space | todo (week 3; already offered as choice 1 in 022) |
+| 024 | 2026-12-29 | Dinosaur ke time din chhota kyun tha? (Earth ka spin dheema ho raha hai) | space | todo (week 3; already offered as choice 2 in 022) |
+| 025 | 2026-12-30 | Mars par sunset BLUE kyun hota hai? | space | todo (week 3) |
+| 026 | 2026-12-31 | Naya saal sabse pehle kahan aata hai? (Kiribati; New Year's Eve special) | geography | todo (week 3) |
+| 027 | 2027-01-01 | Agar duniya ke saare log ek saath kood jaayein toh kya hoga? | how | todo (week 3) |
+| 028 | 2027-01-02 | Pyramids kaise bane? (scientists ki theories) | history | todo (week 3) |
+| 029 | 2027-01-03 | Space mein rote ho toh aansu kahan jaate hain? | space | todo (week 3) |
+
+## Weekly topics rule (owner, 27 Dec)
+- 1 Short a day. Topics are planned one week (7 topics) at a time.
+- When 2 or fewer todo topics are left, the daily run proposes next week's 7 topics to the owner in its approval message, and adds them only after the owner's OK.
 
 ## Week 2 rule (owner OK 13 Dec)
 - Week 1 winners were what-if / space / mystery / surprising-number topics (~1,300 views each on YouTube and Instagram); everyday-feeling topics got ~150.
 - Each Short's closing two choices = the next two todo topics, so the comment vote is real.
 
 ## Backup topics (use if a topic above can't be sourced well)
-- Microwave khaana kaise garam karta hai? (how)
-- Pyaaz kaatne par aansu kyun aate hain? (body)
+- Universe mein taare zyada ya Earth par ret ke daane? (space)
+- Kya hum sab taaron ki dhool se bane hain? (space)
 
 ## Why these were chosen (owner asked for topics that draw more views)
 - Open-loop "what if" / myth / mystery questions people already wonder about (Earth stops, black hole, Bermuda Triangle).
