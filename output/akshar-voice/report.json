@@ -2711,6 +2711,672 @@
    "seconds": 4.1,
    "heard": "रा बाग रहिला चमकनारे टिपके गीरो",
    "score": 0.75
+  },
+  "e_shabbas": {
+   "text": "Well done!",
+   "seconds": 1.22,
+   "heard": "Well done!",
+   "score": 1.0
+  },
+  "e_chhan": {
+   "text": "Nice!",
+   "seconds": 1.48,
+   "heard": "Nice!",
+   "score": 1.0
+  },
+  "e_khupChhan": {
+   "text": "Very good!",
+   "seconds": 1.35,
+   "heard": "Very good!",
+   "score": 1.0
+  },
+  "e_punha": {
+   "text": "Try again.",
+   "seconds": 1.03,
+   "heard": "Try again.",
+   "score": 1.0
+  },
+  "e_olakha": {
+   "text": "Which picture is it?",
+   "seconds": 1.47,
+   "heard": "Which picture is it?",
+   "score": 1.0
+  },
+  "e_greet": {
+   "text": "Come on, let's learn!",
+   "seconds": 1.97,
+   "heard": "Come on, let's learn!",
+   "score": 1.0
+  },
+  "e_sticker": {
+   "text": "You got a new sticker!",
+   "seconds": 1.73,
+   "heard": "You got a new sticker!",
+   "score": 1.0
+  },
+  "e_shodha": {
+   "text": "Find the picture for this letter.",
+   "seconds": 1.86,
+   "heard": "Find a picture for this letter.",
+   "score": 0.92
+  },
+  "e_aika": {
+   "text": "Listen!",
+   "seconds": 0.71,
+   "heard": "Listen.",
+   "score": 1.0
+  },
+  "e_locked": {
+   "text": "First learn the letter before this one.",
+   "seconds": 2.72,
+   "heard": "First learn the letter before this one.",
+   "score": 1.0
+  },
+  "e_likha": {
+   "text": "Trace the letter with your finger!",
+   "seconds": 1.89,
+   "heard": "trace the letter with your finger.",
+   "score": 0.96
+  },
+  "e_mastLihilas": {
+   "text": "Great writing!",
+   "seconds": 1.35,
+   "heard": "Great writing!",
+   "score": 1.0
+  },
+  "e_akasharavarach": {
+   "text": "Stay on the letter!",
+   "seconds": 1.55,
+   "heard": "Stay on the letter.",
+   "score": 1.0
+  },
+  "e_bhagRahila": {
+   "text": "You missed a part! Trace the shining dots.",
+   "seconds": 3.91,
+   "heard": "You missed a part. Trace the shining dots.",
+   "score": 1.0
+  },
+  "e_ubhiRekha": {
+   "text": "Now the standing line, top to bottom!",
+   "seconds": 3.51,
+   "heard": "Now the standing line, top to bottom.",
+   "score": 1.0
+  },
+  "e_shiroRekha": {
+   "text": "Now the top line, from the left!",
+   "seconds": 2.9,
+   "heard": "Now the top line from the left.",
+   "score": 1.0
+  },
+  "e_varChinha": {
+   "text": "Now the mark on top!",
+   "seconds": 1.94,
+   "heard": "Now the mark on top.",
+   "score": 1.0
+  },
+  "e_ujalni": {
+   "text": "Let's revise!",
+   "seconds": 1.16,
+   "heard": "Let's revise.",
+   "score": 1.0
+  },
+  "e_kontaAkshar": {
+   "text": "Which letter is this?",
+   "seconds": 1.4,
+   "heard": "Which letter is this?",
+   "score": 1.0
+  },
+  "e_ujalniZali": {
+   "text": "Well done! Revision finished!",
+   "seconds": 2.41,
+   "heard": "Well done!  Revision finished.",
+   "score": 1.0
+  },
+  "e_aadhiHe": {
+   "text": "First, let's learn this letter!",
+   "seconds": 2.63,
+   "heard": "First, let's learn this letter.",
+   "score": 1.0
+  },
+  "e_aadhiHi": {
+   "text": "First, let's learn these letters!",
+   "seconds": 2.81,
+   "heard": "First, let's learn these letters.",
+   "score": 1.0
+  },
+  "e_aadhiHaAnk": {
+   "text": "First, let's learn this number!",
+   "seconds": 2.32,
+   "heard": "First let's learn this number.",
+   "score": 1.0
+  },
+  "e_ankShikuya": {
+   "text": "Come on, let's learn numbers!",
+   "seconds": 2.32,
+   "heard": "Come on, let's learn numbers.",
+   "score": 1.0
+  },
+  "e_bkShikuya": {
+   "text": "Come on, let's learn the barakhadi!",
+   "seconds": 2.88,
+   "heard": "Come on, let's learn the Barakhadi.",
+   "score": 0.96
+  },
+  "e_shabdVachuya": {
+   "text": "Come on, let's read words!",
+   "seconds": 2.56,
+   "heard": "Come on, let's read words.",
+   "score": 1.0
+  },
+  "e_ekekTap": {
+   "text": "Tap each letter, one by one!",
+   "seconds": 2.76,
+   "heard": "Tap each letter one by one.",
+   "score": 1.0
+  },
+  "e_davikadun": {
+   "text": "Let's read from the left!",
+   "seconds": 2.11,
+   "heard": "Let's read from the left.",
+   "score": 1.0
+  },
+  "e_mojuya": {
+   "text": "Let's count!",
+   "seconds": 1.33,
+   "heard": "Let's count!",
+   "score": 1.0
+  },
+  "e_ankGirav": {
+   "text": "Trace the number with your finger!",
+   "seconds": 2.16,
+   "heard": "Trace the number with your finger.",
+   "score": 1.0
+  },
+  "e_ankavarach": {
+   "text": "Stay on the number!",
+   "seconds": 1.41,
+   "heard": "Stay on the number.",
+   "score": 1.0
+  },
+  "e_kontaAikla": {
+   "text": "Which one did you hear?",
+   "seconds": 1.39,
+   "heard": "Which one did you hear?",
+   "score": 1.0
+  },
+  "e_aataKheluya": {
+   "text": "Well done! Now let's play!",
+   "seconds": 2.78,
+   "heard": "Well done! Now let's play!",
+   "score": 1.0
+  },
+  "e_barobar": {
+   "text": "Correct!",
+   "seconds": 0.94,
+   "heard": "Correct!",
+   "score": 1.0
+  },
+  "e_punhaAik": {
+   "text": "Listen again!",
+   "seconds": 1.04,
+   "heard": "Listen again.",
+   "score": 1.0
+  },
+  "e_bkZali": {
+   "text": "Well done! Barakhadi finished!",
+   "seconds": 3.07,
+   "heard": "Well done!  Barakari finished!",
+   "score": 0.94
+  },
+  "e_sajvuya": {
+   "text": "Let's dress me up!",
+   "seconds": 1.77,
+   "heard": "Let's dress me up!",
+   "score": 1.0
+  },
+  "e_chhanDista": {
+   "text": "Looks nice!",
+   "seconds": 1.57,
+   "heard": "Looks nice!",
+   "score": 1.0
+  },
+  "e_navinSajavat": {
+   "text": "Wow! Something new!",
+   "seconds": 2.8,
+   "heard": "Wow! Something new!",
+   "score": 1.0
+  },
+  "e_ajunTare": {
+   "text": "You need more stars!",
+   "seconds": 2.1,
+   "heard": "You need more stars!",
+   "score": 1.0
+  },
+  "e_sagliZali": {
+   "text": "You learned all the letters!",
+   "seconds": 2.41,
+   "heard": "You learned all the letters.",
+   "score": 1.0
+  },
+  "e_freeDone": {
+   "text": "You learned twenty-two letters!",
+   "seconds": 3.17,
+   "heard": "You learned 22 letters.",
+   "score": 0.76
+  },
+  "e_thisIs": {
+   "text": "This letter is",
+   "seconds": 1.79,
+   "heard": "This letter is...",
+   "score": 1.0
+  },
+  "e_learnThis": {
+   "text": "Come on, let's learn this letter!",
+   "seconds": 1.97,
+   "heard": "Come on, let's learn this letter.",
+   "score": 1.0
+  },
+  "e_first": {
+   "text": "First, let's learn this one!",
+   "seconds": 2.58,
+   "heard": "First let's learn this one.",
+   "score": 1.0
+  },
+  "e_bkOf": {
+   "text": "Let's learn this letter's barakhadi!",
+   "seconds": 2.43,
+   "heard": "Let's learn this letter's bara khodi.",
+   "score": 0.97
+  },
+  "e_wellDone": {
+   "text": "Well done! You finished it!",
+   "seconds": 2.44,
+   "heard": "Well done! You finished it!",
+   "score": 1.0
+  },
+  "e_allFree": {
+   "text": "Well done! You learned so many letters!",
+   "seconds": 3.66,
+   "heard": "Well done! You learnt so many letters.",
+   "score": 0.95
+  },
+  "m_a": {
+   "text": "pineapple",
+   "seconds": 1.21,
+   "heard": "Pineapple.",
+   "score": 0.89
+  },
+  "m_aa": {
+   "text": "mango",
+   "seconds": 1.05,
+   "heard": "Mangle.",
+   "score": 0.55
+  },
+  "m_i": {
+   "text": "building",
+   "seconds": 1.06,
+   "heard": "Building",
+   "score": 0.88
+  },
+  "m_ii": {
+   "text": "big lemon",
+   "seconds": 1.47,
+   "heard": "Big Lemon.",
+   "score": 0.75
+  },
+  "m_u": {
+   "text": "mouse",
+   "seconds": 0.74,
+   "heard": "mouse",
+   "score": 1.0
+  },
+  "m_uu": {
+   "text": "sugarcane",
+   "seconds": 1.16,
+   "heard": "sugar cane.",
+   "score": 1.0
+  },
+  "m_ru": {
+   "text": "sage",
+   "seconds": 1.06,
+   "heard": "Sage",
+   "score": 0.75
+  },
+  "m_e": {
+   "text": "ram",
+   "seconds": 0.85,
+   "heard": "Ram.",
+   "score": 0.67
+  },
+  "m_ai": {
+   "text": "anvil",
+   "seconds": 0.81,
+   "heard": "and will.",
+   "score": 0.67
+  },
+  "m_o": {
+   "text": "lips",
+   "seconds": 0.72,
+   "heard": "lips.",
+   "score": 1.0
+  },
+  "m_au": {
+   "text": "medicine",
+   "seconds": 0.88,
+   "heard": "Medicine.",
+   "score": 0.88
+  },
+  "m_am": {
+   "text": "ring",
+   "seconds": 0.69,
+   "heard": "ring.",
+   "score": 1.0
+  },
+  "m_ka": {
+   "text": "pigeon",
+   "seconds": 0.63,
+   "heard": "pigeon.",
+   "score": 1.0
+  },
+  "m_kha": {
+   "text": "squirrel",
+   "seconds": 0.88,
+   "heard": "Squiddle.",
+   "score": 0.5
+  },
+  "m_ga": {
+   "text": "cow",
+   "seconds": 0.55,
+   "heard": "Go!",
+   "score": 0.4
+  },
+  "m_gha": {
+   "text": "house",
+   "seconds": 0.75,
+   "heard": "House",
+   "score": 0.8
+  },
+  "m_cha": {
+   "text": "spoon",
+   "seconds": 0.89,
+   "heard": "Spoon",
+   "score": 0.8
+  },
+  "m_chha": {
+   "text": "umbrella",
+   "seconds": 0.9,
+   "heard": "Umbrella",
+   "score": 0.88
+  },
+  "m_ja": {
+   "text": "ship",
+   "seconds": 0.63,
+   "heard": "ship.",
+   "score": 1.0
+  },
+  "m_jha": {
+   "text": "tree",
+   "seconds": 0.51,
+   "heard": "tree.",
+   "score": 1.0
+  },
+  "m_tta": {
+   "text": "watermelon",
+   "seconds": 0.96,
+   "heard": "Watermelon",
+   "score": 0.9
+  },
+  "m_ttha": {
+   "text": "stamp",
+   "seconds": 0.84,
+   "heard": "Stamp.",
+   "score": 0.8
+  },
+  "m_dda": {
+   "text": "eye",
+   "seconds": 0.59,
+   "heard": "I.",
+   "score": 0.0
+  },
+  "m_ddha": {
+   "text": "cloud",
+   "seconds": 0.81,
+   "heard": "cloud.",
+   "score": 1.0
+  },
+  "m_nna": {
+   "text": "arrow",
+   "seconds": 0.85,
+   "heard": "ARO!",
+   "score": 0.0
+  },
+  "m_ta": {
+   "text": "star",
+   "seconds": 1.2,
+   "heard": "Star!",
+   "score": 0.75
+  },
+  "m_tha": {
+   "text": "drop",
+   "seconds": 0.88,
+   "heard": "It's shop!",
+   "score": 0.36
+  },
+  "m_da": {
+   "text": "school bag",
+   "seconds": 1.35,
+   "heard": "school bag",
+   "score": 1.0
+  },
+  "m_dha": {
+   "text": "thread",
+   "seconds": 0.75,
+   "heard": "thread.",
+   "score": 1.0
+  },
+  "m_na": {
+   "text": "tap",
+   "seconds": 0.63,
+   "heard": "DAP!",
+   "score": 0.0
+  },
+  "m_pa": {
+   "text": "kite",
+   "seconds": 0.67,
+   "heard": "GITE!",
+   "score": 0.0
+  },
+  "m_pha": {
+   "text": "flower",
+   "seconds": 0.96,
+   "heard": "flower",
+   "score": 1.0
+  },
+  "m_ba": {
+   "text": "duck",
+   "seconds": 0.8,
+   "heard": "Duck!",
+   "score": 0.75
+  },
+  "m_bha": {
+   "text": "pumpkin",
+   "seconds": 1.05,
+   "heard": "Pumpkin",
+   "score": 0.86
+  },
+  "m_ma": {
+   "text": "fish",
+   "seconds": 0.78,
+   "heard": "Fish!",
+   "score": 0.75
+  },
+  "m_ya": {
+   "text": "machine",
+   "seconds": 1.1,
+   "heard": "Machine!",
+   "score": 0.86
+  },
+  "m_ra": {
+   "text": "rickshaw",
+   "seconds": 0.95,
+   "heard": "Rickshaw",
+   "score": 0.88
+  },
+  "m_la": {
+   "text": "garlic",
+   "seconds": 1.04,
+   "heard": "garlic",
+   "score": 1.0
+  },
+  "m_va": {
+   "text": "tiger",
+   "seconds": 0.89,
+   "heard": "Tygo!",
+   "score": 0.22
+  },
+  "m_sha": {
+   "text": "conch shell",
+   "seconds": 0.97,
+   "heard": "conch shell.",
+   "score": 1.0
+  },
+  "m_ssa": {
+   "text": "hexagon",
+   "seconds": 1.06,
+   "heard": "Hexagon.",
+   "score": 0.86
+  },
+  "m_sa": {
+   "text": "rabbit",
+   "seconds": 0.9,
+   "heard": "Rabbit!",
+   "score": 0.83
+  },
+  "m_ha": {
+   "text": "elephant",
+   "seconds": 1.59,
+   "heard": "Elephant",
+   "score": 0.88
+  },
+  "m_lla": {
+   "text": "baby",
+   "seconds": 0.82,
+   "heard": "baby",
+   "score": 1.0
+  },
+  "m_ksha": {
+   "text": "horizon",
+   "seconds": 1.2,
+   "heard": "Horizon",
+   "score": 0.86
+  },
+  "m_dnya": {
+   "text": "knowledge",
+   "seconds": 1.01,
+   "heard": "knowledge",
+   "score": 1.0
+  },
+  "m_w_jag": {
+   "text": "world",
+   "seconds": 1.04,
+   "heard": "world",
+   "score": 1.0
+  },
+  "m_w_dhag": {
+   "text": "cloud",
+   "seconds": 0.93,
+   "heard": "Cloud!",
+   "score": 0.8
+  },
+  "m_w_dagad": {
+   "text": "stone",
+   "seconds": 1.08,
+   "heard": "STONE",
+   "score": 0.0
+  },
+  "m_w_badak": {
+   "text": "duck",
+   "seconds": 0.74,
+   "heard": "duck",
+   "score": 1.0
+  },
+  "m_w_kap": {
+   "text": "cup",
+   "seconds": 0.57,
+   "heard": "cup.",
+   "score": 1.0
+  },
+  "m_w_ghar": {
+   "text": "house",
+   "seconds": 1.09,
+   "heard": "House",
+   "score": 0.8
+  },
+  "m_w_magar": {
+   "text": "crocodile",
+   "seconds": 1.19,
+   "heard": "Crocodile.",
+   "score": 0.89
+  },
+  "m_w_gavat": {
+   "text": "grass",
+   "seconds": 1.22,
+   "heard": "Grass.",
+   "score": 0.8
+  },
+  "m_w_vad": {
+   "text": "banyan tree",
+   "seconds": 1.38,
+   "heard": "Banyan tree.",
+   "score": 0.9
+  },
+  "m_w_bas": {
+   "text": "bus",
+   "seconds": 0.84,
+   "heard": "bus.",
+   "score": 1.0
+  },
+  "m_w_haran": {
+   "text": "deer",
+   "seconds": 0.84,
+   "heard": "Dear",
+   "score": 0.5
+  },
+  "m_w_shahar": {
+   "text": "city",
+   "seconds": 0.61,
+   "heard": "City",
+   "score": 0.75
+  },
+  "m_w_nal": {
+   "text": "tap",
+   "seconds": 0.64,
+   "heard": "DAP.",
+   "score": 0.0
+  },
+  "m_w_phal": {
+   "text": "fruit",
+   "seconds": 0.8,
+   "heard": "fruit.",
+   "score": 1.0
+  },
+  "m_w_kamal": {
+   "text": "lotus",
+   "seconds": 0.95,
+   "heard": "Lotus",
+   "score": 0.8
+  },
+  "m_w_ananas": {
+   "text": "pineapple",
+   "seconds": 0.93,
+   "heard": "Pineapple.",
+   "score": 0.89
+  },
+  "m_w_ajagar": {
+   "text": "python",
+   "seconds": 0.7,
+   "heard": "Byton.",
+   "score": 0.73
   }
  },
  "problems": [
@@ -2833,6 +3499,42 @@
   {
    "id": "p_kontaAkshar",
    "why": "Whisper heard 'एक उन्ता अख्श्यर?'"
+  },
+  {
+   "id": "m_ga",
+   "why": "Whisper heard 'Go!'"
+  },
+  {
+   "id": "m_dda",
+   "why": "Whisper heard 'I.'"
+  },
+  {
+   "id": "m_nna",
+   "why": "Whisper heard 'ARO!'"
+  },
+  {
+   "id": "m_tha",
+   "why": "Whisper heard 'It's shop!'"
+  },
+  {
+   "id": "m_na",
+   "why": "Whisper heard 'DAP!'"
+  },
+  {
+   "id": "m_pa",
+   "why": "Whisper heard 'GITE!'"
+  },
+  {
+   "id": "m_va",
+   "why": "Whisper heard 'Tygo!'"
+  },
+  {
+   "id": "m_w_dagad",
+   "why": "Whisper heard 'STONE'"
+  },
+  {
+   "id": "m_w_nal",
+   "why": "Whisper heard 'DAP.'"
   }
  ]
 }
