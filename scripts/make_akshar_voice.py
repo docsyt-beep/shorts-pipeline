@@ -26,7 +26,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from gemini_tts import TTSError, SR, DailyLimit, load_settings, speak  # noqa: E402
 
 OUT = "output/akshar-voice"
-BATCH = {"letter": 23, "word": 23, "phrase": 12, "syllable": 36}
+BATCH = {"letter": 23, "word": 23, "phrase": 12, "syllable": 36, "en_phrase": 12, "en_word": 23}
 MAX_REQUESTS = int(os.environ.get("AKSHAR_MAX_REQUESTS", "7"))
 SEP = " <long pause> "
 HOP = int(0.01 * SR)
@@ -71,13 +71,13 @@ def trim(a, thresh=0.01):
 _asr = None
 
 
-def heard(audio):
+def heard(audio, lang="mr"):
     global _asr
     from faster_whisper import WhisperModel
     from scipy.signal import resample_poly
     if _asr is None:
         _asr = WhisperModel("small", device="cpu", compute_type="int8")
-    segs, _ = _asr.transcribe(resample_poly(audio, 2, 3).astype(np.float32), language="mr", beam_size=1)
+    segs, _ = _asr.transcribe(resample_poly(audio, 2, 3).astype(np.float32), language=lang, beam_size=1)
     return " ".join(s.text for s in segs).strip()
 
 
@@ -88,6 +88,8 @@ def norm(s):
 def main():
     lines = json.load(open("akshar/lines.json", encoding="utf-8"))
     settings = load_settings({"voice": json.load(open("akshar/voice.json", encoding="utf-8"))})
+    # English helper lines ("lang": "en") use the same voice with an English speaking style
+    settings_en = dict(settings, style=settings.get("style_en", settings.get("style", "")))
     os.makedirs(OUT, exist_ok=True)
     report = {"voice": settings["voice"], "model": settings["model"], "clips": {}, "problems": []}
     if os.path.exists(f"{OUT}/report.json"):
@@ -115,7 +117,7 @@ def main():
         clips = None
         for take in range(2):
             try:
-                audio = speak(text, settings, take)
+                audio = speak(text, settings_en if batch[0].get("lang") == "en" else settings, take)
                 clips = split(audio, len(batch))
                 break
             except DailyLimit:
@@ -151,10 +153,10 @@ def main():
             clip = trim(clip)
             sf.write(f"{OUT}/{line['id']}.wav", clip, SR)
             entry = {"text": line["text"], "seconds": round(len(clip) / SR, 2)}
-            if not (0.12 if line["kind"] == "syllable" else 0.2) < entry["seconds"] < 6:
+            if not (0.12 if line["kind"] in ("syllable", "en_word") else 0.2) < entry["seconds"] < 6:
                 report["problems"].append({"id": line["id"], "why": f"odd length {entry['seconds']}s"})
             if line.get("check"):
-                got = heard(clip)
+                got = heard(clip, line.get("lang", "mr"))
                 score = difflib.SequenceMatcher(None, norm(line["check"]), norm(got)).ratio()
                 entry.update(heard=got, score=round(score, 2))
                 if score < 0.45:

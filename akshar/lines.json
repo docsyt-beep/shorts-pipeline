@@ -3162,5 +3162,782 @@
   "id": "bk_dnya_11",
   "text": "ज्ञः",
   "kind": "syllable"
+ },
+ {
+  "id": "e_shabbas",
+  "text": "Well done!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Well done!"
+ },
+ {
+  "id": "e_chhan",
+  "text": "Nice!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Nice!"
+ },
+ {
+  "id": "e_khupChhan",
+  "text": "Very good!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Very good!"
+ },
+ {
+  "id": "e_punha",
+  "text": "Try again.",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Try again."
+ },
+ {
+  "id": "e_olakha",
+  "text": "Which picture is it?",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Which picture is it?"
+ },
+ {
+  "id": "e_greet",
+  "text": "Come on, let's learn!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Come on, let's learn!"
+ },
+ {
+  "id": "e_sticker",
+  "text": "You got a new sticker!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "You got a new sticker!"
+ },
+ {
+  "id": "e_shodha",
+  "text": "Find the picture for this letter.",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Find the picture for this letter."
+ },
+ {
+  "id": "e_aika",
+  "text": "Listen!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Listen!"
+ },
+ {
+  "id": "e_locked",
+  "text": "First learn the letter before this one.",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "First learn the letter before this one."
+ },
+ {
+  "id": "e_likha",
+  "text": "Trace the letter with your finger!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Trace the letter with your finger!"
+ },
+ {
+  "id": "e_mastLihilas",
+  "text": "Great writing!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Great writing!"
+ },
+ {
+  "id": "e_akasharavarach",
+  "text": "Stay on the letter!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Stay on the letter!"
+ },
+ {
+  "id": "e_bhagRahila",
+  "text": "You missed a part! Trace the shining dots.",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "You missed a part! Trace the shining dots."
+ },
+ {
+  "id": "e_ubhiRekha",
+  "text": "Now the standing line, top to bottom!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Now the standing line, top to bottom!"
+ },
+ {
+  "id": "e_shiroRekha",
+  "text": "Now the top line, from the left!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Now the top line, from the left!"
+ },
+ {
+  "id": "e_varChinha",
+  "text": "Now the mark on top!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Now the mark on top!"
+ },
+ {
+  "id": "e_ujalni",
+  "text": "Let's revise!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Let's revise!"
+ },
+ {
+  "id": "e_kontaAkshar",
+  "text": "Which letter is this?",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Which letter is this?"
+ },
+ {
+  "id": "e_ujalniZali",
+  "text": "Well done! Revision finished!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Well done! Revision finished!"
+ },
+ {
+  "id": "e_aadhiHe",
+  "text": "First, let's learn this letter!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "First, let's learn this letter!"
+ },
+ {
+  "id": "e_aadhiHi",
+  "text": "First, let's learn these letters!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "First, let's learn these letters!"
+ },
+ {
+  "id": "e_aadhiHaAnk",
+  "text": "First, let's learn this number!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "First, let's learn this number!"
+ },
+ {
+  "id": "e_ankShikuya",
+  "text": "Come on, let's learn numbers!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Come on, let's learn numbers!"
+ },
+ {
+  "id": "e_bkShikuya",
+  "text": "Come on, let's learn the barakhadi!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Come on, let's learn the barakhadi!"
+ },
+ {
+  "id": "e_shabdVachuya",
+  "text": "Come on, let's read words!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Come on, let's read words!"
+ },
+ {
+  "id": "e_ekekTap",
+  "text": "Tap each letter, one by one!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Tap each letter, one by one!"
+ },
+ {
+  "id": "e_davikadun",
+  "text": "Let's read from the left!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Let's read from the left!"
+ },
+ {
+  "id": "e_mojuya",
+  "text": "Let's count!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Let's count!"
+ },
+ {
+  "id": "e_ankGirav",
+  "text": "Trace the number with your finger!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Trace the number with your finger!"
+ },
+ {
+  "id": "e_ankavarach",
+  "text": "Stay on the number!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Stay on the number!"
+ },
+ {
+  "id": "e_kontaAikla",
+  "text": "Which one did you hear?",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Which one did you hear?"
+ },
+ {
+  "id": "e_aataKheluya",
+  "text": "Well done! Now let's play!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Well done! Now let's play!"
+ },
+ {
+  "id": "e_barobar",
+  "text": "Correct!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Correct!"
+ },
+ {
+  "id": "e_punhaAik",
+  "text": "Listen again!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Listen again!"
+ },
+ {
+  "id": "e_bkZali",
+  "text": "Well done! Barakhadi finished!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Well done! Barakhadi finished!"
+ },
+ {
+  "id": "e_sajvuya",
+  "text": "Let's dress me up!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Let's dress me up!"
+ },
+ {
+  "id": "e_chhanDista",
+  "text": "Looks nice!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Looks nice!"
+ },
+ {
+  "id": "e_navinSajavat",
+  "text": "Wow! Something new!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Wow! Something new!"
+ },
+ {
+  "id": "e_ajunTare",
+  "text": "You need more stars!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "You need more stars!"
+ },
+ {
+  "id": "e_sagliZali",
+  "text": "You learned all the letters!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "You learned all the letters!"
+ },
+ {
+  "id": "e_freeDone",
+  "text": "You learned twenty-two letters!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "You learned twenty-two letters!"
+ },
+ {
+  "id": "e_thisIs",
+  "text": "This letter is",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "This letter is"
+ },
+ {
+  "id": "e_learnThis",
+  "text": "Come on, let's learn this letter!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Come on, let's learn this letter!"
+ },
+ {
+  "id": "e_first",
+  "text": "First, let's learn this one!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "First, let's learn this one!"
+ },
+ {
+  "id": "e_bkOf",
+  "text": "Let's learn this letter's barakhadi!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Let's learn this letter's barakhadi!"
+ },
+ {
+  "id": "e_wellDone",
+  "text": "Well done! You finished it!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Well done! You finished it!"
+ },
+ {
+  "id": "e_allFree",
+  "text": "Well done! You learned so many letters!",
+  "kind": "en_phrase",
+  "lang": "en",
+  "check": "Well done! You learned so many letters!"
+ },
+ {
+  "id": "m_a",
+  "text": "pineapple",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "pineapple"
+ },
+ {
+  "id": "m_aa",
+  "text": "mango",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "mango"
+ },
+ {
+  "id": "m_i",
+  "text": "building",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "building"
+ },
+ {
+  "id": "m_ii",
+  "text": "big lemon",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "big lemon"
+ },
+ {
+  "id": "m_u",
+  "text": "mouse",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "mouse"
+ },
+ {
+  "id": "m_uu",
+  "text": "sugarcane",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "sugarcane"
+ },
+ {
+  "id": "m_ru",
+  "text": "sage",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "sage"
+ },
+ {
+  "id": "m_e",
+  "text": "ram",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "ram"
+ },
+ {
+  "id": "m_ai",
+  "text": "anvil",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "anvil"
+ },
+ {
+  "id": "m_o",
+  "text": "lips",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "lips"
+ },
+ {
+  "id": "m_au",
+  "text": "medicine",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "medicine"
+ },
+ {
+  "id": "m_am",
+  "text": "ring",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "ring"
+ },
+ {
+  "id": "m_ka",
+  "text": "pigeon",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "pigeon"
+ },
+ {
+  "id": "m_kha",
+  "text": "squirrel",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "squirrel"
+ },
+ {
+  "id": "m_ga",
+  "text": "cow",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "cow"
+ },
+ {
+  "id": "m_gha",
+  "text": "house",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "house"
+ },
+ {
+  "id": "m_cha",
+  "text": "spoon",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "spoon"
+ },
+ {
+  "id": "m_chha",
+  "text": "umbrella",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "umbrella"
+ },
+ {
+  "id": "m_ja",
+  "text": "ship",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "ship"
+ },
+ {
+  "id": "m_jha",
+  "text": "tree",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "tree"
+ },
+ {
+  "id": "m_tta",
+  "text": "watermelon",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "watermelon"
+ },
+ {
+  "id": "m_ttha",
+  "text": "stamp",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "stamp"
+ },
+ {
+  "id": "m_dda",
+  "text": "eye",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "eye"
+ },
+ {
+  "id": "m_ddha",
+  "text": "cloud",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "cloud"
+ },
+ {
+  "id": "m_nna",
+  "text": "arrow",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "arrow"
+ },
+ {
+  "id": "m_ta",
+  "text": "star",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "star"
+ },
+ {
+  "id": "m_tha",
+  "text": "drop",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "drop"
+ },
+ {
+  "id": "m_da",
+  "text": "school bag",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "school bag"
+ },
+ {
+  "id": "m_dha",
+  "text": "thread",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "thread"
+ },
+ {
+  "id": "m_na",
+  "text": "tap",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "tap"
+ },
+ {
+  "id": "m_pa",
+  "text": "kite",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "kite"
+ },
+ {
+  "id": "m_pha",
+  "text": "flower",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "flower"
+ },
+ {
+  "id": "m_ba",
+  "text": "duck",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "duck"
+ },
+ {
+  "id": "m_bha",
+  "text": "pumpkin",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "pumpkin"
+ },
+ {
+  "id": "m_ma",
+  "text": "fish",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "fish"
+ },
+ {
+  "id": "m_ya",
+  "text": "machine",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "machine"
+ },
+ {
+  "id": "m_ra",
+  "text": "rickshaw",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "rickshaw"
+ },
+ {
+  "id": "m_la",
+  "text": "garlic",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "garlic"
+ },
+ {
+  "id": "m_va",
+  "text": "tiger",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "tiger"
+ },
+ {
+  "id": "m_sha",
+  "text": "conch shell",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "conch shell"
+ },
+ {
+  "id": "m_ssa",
+  "text": "hexagon",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "hexagon"
+ },
+ {
+  "id": "m_sa",
+  "text": "rabbit",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "rabbit"
+ },
+ {
+  "id": "m_ha",
+  "text": "elephant",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "elephant"
+ },
+ {
+  "id": "m_lla",
+  "text": "baby",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "baby"
+ },
+ {
+  "id": "m_ksha",
+  "text": "horizon",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "horizon"
+ },
+ {
+  "id": "m_dnya",
+  "text": "knowledge",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "knowledge"
+ },
+ {
+  "id": "m_w_jag",
+  "text": "world",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "world"
+ },
+ {
+  "id": "m_w_dhag",
+  "text": "cloud",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "cloud"
+ },
+ {
+  "id": "m_w_dagad",
+  "text": "stone",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "stone"
+ },
+ {
+  "id": "m_w_badak",
+  "text": "duck",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "duck"
+ },
+ {
+  "id": "m_w_kap",
+  "text": "cup",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "cup"
+ },
+ {
+  "id": "m_w_ghar",
+  "text": "house",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "house"
+ },
+ {
+  "id": "m_w_magar",
+  "text": "crocodile",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "crocodile"
+ },
+ {
+  "id": "m_w_gavat",
+  "text": "grass",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "grass"
+ },
+ {
+  "id": "m_w_vad",
+  "text": "banyan tree",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "banyan tree"
+ },
+ {
+  "id": "m_w_bas",
+  "text": "bus",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "bus"
+ },
+ {
+  "id": "m_w_haran",
+  "text": "deer",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "deer"
+ },
+ {
+  "id": "m_w_shahar",
+  "text": "city",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "city"
+ },
+ {
+  "id": "m_w_nal",
+  "text": "tap",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "tap"
+ },
+ {
+  "id": "m_w_phal",
+  "text": "fruit",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "fruit"
+ },
+ {
+  "id": "m_w_kamal",
+  "text": "lotus",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "lotus"
+ },
+ {
+  "id": "m_w_ananas",
+  "text": "pineapple",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "pineapple"
+ },
+ {
+  "id": "m_w_ajagar",
+  "text": "python",
+  "kind": "en_word",
+  "lang": "en",
+  "check": "python"
  }
 ]
