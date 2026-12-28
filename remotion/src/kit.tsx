@@ -2042,7 +2042,7 @@ export const IceGiantCut: React.FC<{ x: number; y: number; r: number; id: string
       </g>
       {labels && reveal > 0.5 ? (
         <g fontFamily={FONT} fontWeight={800} fontSize={34} fill="#FFFFFF" opacity={prog(t, 0.6, 0.5)}>
-          <text x={x + r * 0.3} y={y - r * 0.62}>ICE</text>
+          <text x={x + r * 0.72} y={y - r * 0.78}>ICE</text>
           <text x={x - 44} y={y - r * 0.2}>CORE</text>
         </g>
       ) : null}

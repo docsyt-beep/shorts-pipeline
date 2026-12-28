@@ -4183,8 +4183,8 @@ const DrSplit: React.FC<SceneProps> = ({ dur, talking }) => {
   return (
     <Shake at={[b]}>
       <Sky top="#3A1240" bottom="#0A0418" />
-      <GasRipples x={400} y={760} r={260} id="drs" color="#FF8A3D" speed={0.6} strength={heat} />
-      <Methane x={400} y={760} s={1.5} rot={Math.sin(t * 9) * 6 * (1 - split) + split * 40} split={split} glow={heat} />
+      <GasRipples x={400} y={760} r={260} id="drs" color="#FF8A3D" speed={0.6} strength={heat * (1 - 0.7 * split)} />
+      <Methane x={400} y={760} s={1.5} rot={Math.sin(t * 9) * 6 * (1 - split) + split * 40} split={split} glow={heat * (1 - split)} />
       <Burst x={400} y={760} r={260} at={b} />
       <Flash at={[b]} color="#FFE9A8" strength={0.35} />
       <Pill text="8,000 KM NEECHE" x={70} y={440} color={HIGHLIGHT} start={0.2} />
