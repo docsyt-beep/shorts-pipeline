@@ -1,0 +1,67 @@
+{
+  "id": "023-heeron-ki-baarish",
+  "title": "Heeron ki baarish kahan hoti hai? 💎 #shorts",
+  "category": "space",
+  "description": "Ek planet jahan baarish mein heere girte hain! Neptune aur Uranus ke andar methane, gehra pressure aur garmi... aur scientists ki theory: carbon dabkar heera ban jaata hai. Aur end mein lab wala twist. 40 second mein.\n\n#neptune #uranus #diamondrain #space #science #hinglish",
+  "tags": [
+    "heeron ki baarish",
+    "diamond rain neptune hindi",
+    "neptune uranus facts hindi",
+    "ice giants",
+    "space facts hinglish",
+    "science shorts hindi",
+    "diamond rain lab experiment"
+  ],
+  "sources": [
+    "Neptune and Uranus are ice giants; their atmospheres are mostly hydrogen and helium with methane, and much of their interior is a hot dense fluid of 'icy' materials (water, methane, ammonia) - NASA Science, 'Neptune: Facts' and 'Uranus: Facts' (science.nasa.gov); NASA Gravity Assist podcast, 'It's Raining Diamonds on These Planets' (nasa.gov)",
+    "Methane (carbon + hydrogen) deep inside is thought to break down under extreme pressure and temperature; the carbon is squeezed into diamonds that slowly sink toward the core (a long-standing hypothesis, supported by lab experiments) - SLAC National Accelerator Laboratory, 'Scientists create diamond rain that forms in the interior of icy giant planets' (21 Aug 2017): 'more than 5,000 miles below the surface' (about 8,000 km); Kraus et al., Nature Astronomy (2017)",
+    "In the lab, scientists fired a powerful laser at plastic (polystyrene in 2017, PET bottle plastic in 2022) to create the shock pressure, and nanodiamonds formed; X-ray laser pulses (LCLS) confirmed it - SLAC news, 2017-08-21 and 2022-09-02 ('Diamond rain on giant icy planets could be more common than previously thought'); Eos, 'Diamonds really do rain on Neptune, experiments conclude' (eos.org)"
+  ],
+  "scenes": [
+    {
+      "visual": "drHook",
+      "tts": "एक प्लैनेट जहाँ बारिश में हीरे गिरते हैं! पर कैसे?",
+      "caption": "Ek planet jahan baarish mein HEERE girte hain! Par KAISE?"
+    },
+    {
+      "visual": "drGiants",
+      "tts": "ये है नेपच्यून, और इसका भाई यूरेनस। दोनों आइस जायंट्स हैं।",
+      "caption": "Ye hai NEPTUNE, aur iska bhai URANUS. Dono ICE GIANTS hain."
+    },
+    {
+      "visual": "drMethane",
+      "tts": "इनके अंदर बहुत सारी मीथेन है, जो कार्बन और हाइड्रोजन से बनी है।",
+      "caption": "Inke andar bahut saari METHANE hai, jo CARBON aur hydrogen se bani hai."
+    },
+    {
+      "visual": "drDeep",
+      "tts": "जितना गहरा जाओ, उतना प्रेशर और गर्मी बढ़ती जाती है।",
+      "caption": "Jitna gehra jaao, utna PRESSURE aur GARMI badhti jaati hai."
+    },
+    {
+      "visual": "drRehook",
+      "tts": "और एंड में एक बड़ा ट्विस्ट आने वाला है!",
+      "caption": "Aur end mein ek bada TWIST aane wala hai!"
+    },
+    {
+      "visual": "drSplit",
+      "tts": "लगभग आठ हज़ार किलोमीटर नीचे, मीथेन टूट जाती है और कार्बन अलग हो जाता है।",
+      "caption": "Lagbhag 8,000 KM neeche, methane TOOT jaati hai aur CARBON alag ho jaata hai."
+    },
+    {
+      "visual": "drRain",
+      "tts": "थ्योरी है: कार्बन दबकर हीरे बनते हैं, और कोर की तरफ़ बरसते हैं!",
+      "caption": "Theory hai: carbon dabkar HEERE bante hain, aur CORE ki taraf baraste hain!"
+    },
+    {
+      "visual": "drLab",
+      "tts": "ट्विस्ट? लैब में लेज़र से प्लास्टिक को दबाया, और सच में हीरे बन गए!",
+      "caption": "Twist? Lab mein LASER se PLASTIC ko dabaya, aur sach mein HEERE ban gaye!"
+    },
+    {
+      "visual": "outro023",
+      "tts": "अगला शॉर्ट: नंबर एक, डायनासोर के टाइम दिन छोटा क्यों था? या नंबर दो, मार्स पर सनसेट ब्लू क्यों होता है? कमेंट में एक या दो!",
+      "caption": "Agla Short: 1) DINOSAUR ke time din chhota kyun tha? Ya 2) MARS par sunset BLUE kyun hota hai? Comment mein 1 ya 2!"
+    }
+  ]
+}

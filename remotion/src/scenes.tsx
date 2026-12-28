@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, interpolate } from "remotion";
 import { clamp, Dust, EASE_IN, EASE_POP, EASE_SOFT, GlowSun, Pill, prog, STD, Title, useT } from "./fx";
 import { Sid } from "./Sid";
-import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Arrow, Astronaut, BlackHole, Brain, Flash, PeopleRow, Sleeper, Debris, Ocean, Ship, Plane, Hurricane, MapShape, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform, BodyOutline, GoldBar, Coin, DigitalScale, MoonGlobe, OrbitView, TideBulge, Birds, ParticleWave, Speaker, Burst, GasRipples, Notes, EarthCut, SunOrbit, DayClock, Seafloor, DepthRuler, Fish, PlasticBag, StormCloud, Bolt, Charges, Tree, Fulgurite, Pulsar, SugarCube, Skyline, RingedPlanet, WaterTank, Heart, Drop, Octopus, Timer, Twinkle, AirLayers, Ray, MicrowaveOven, WaterMolecule, ChocolateBar, Onion, Knife, Eye, CellGrid, Wisps, Trophy } from "./kit";
+import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Arrow, Astronaut, BlackHole, Brain, Flash, PeopleRow, Sleeper, Debris, Ocean, Ship, Plane, Hurricane, MapShape, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform, BodyOutline, GoldBar, Coin, DigitalScale, MoonGlobe, OrbitView, TideBulge, Birds, ParticleWave, Speaker, Burst, GasRipples, Notes, EarthCut, SunOrbit, DayClock, Seafloor, DepthRuler, Fish, PlasticBag, StormCloud, Bolt, Charges, Tree, Fulgurite, Pulsar, SugarCube, Skyline, RingedPlanet, WaterTank, Heart, Drop, Octopus, Timer, Twinkle, AirLayers, Ray, MicrowaveOven, WaterMolecule, ChocolateBar, Onion, Knife, Eye, CellGrid, Wisps, Trophy, Diamond, Methane, IceGiantCut, PlasticBottle } from "./kit";
 import { FONT, HIGHLIGHT } from "./theme";
 
 export type SceneProps = { dur: number; accent: string; talking: [number, number][] };
@@ -4034,7 +4034,230 @@ const PyNobel: React.FC<SceneProps> = ({ dur, talking }) => {
   );
 };
 
+// ================= Short 023: heeron ki baarish (Neptune / Uranus) =================
+const DR_TOP = "#0A1A4A", DR_BOT = "#020616";
+const NEP_BANDS = ["#3E7BFA", "#3168E0", "#4F8CFF", "#2C5CCF", "#4A86F5", "#2A55C0"];
+const URA_BANDS = ["#8FE3E8", "#7AD3DC", "#9DEBEF", "#6CC6D1", "#8ADCE3", "#66BCC8"];
+const DrSpace: React.FC<{ seed: number; top?: string }> = ({ seed, top = DR_TOP }) => (
+  <>
+    <Sky top={top} bottom={DR_BOT} />
+    <Stars seed={seed} drift={5} />
+  </>
+);
+// Diamonds falling across the frame (foreground rain); every diamond loops top to bottom.
+const DiamondRain: React.FC<{ n?: number; y0?: number; y1?: number; x0?: number; x1?: number; s?: number; speed?: number; amount?: number }> = ({ n = 10, y0 = 380, y1 = 1250, x0 = 60, x1 = 760, s = 0.45, speed = 0.45, amount = 1 }) => {
+  const t = useT();
+  return (
+    <>
+      {Array.from({ length: n }, (_, i) => {
+        const ph = (t * speed * (0.8 + (i % 4) * 0.15) + i * 0.137) % 1;
+        const x = x0 + (((i * 61) % 100) / 100) * (x1 - x0) + Math.sin(t * 2 + i) * 12;
+        const y = y0 + ph * (y1 - y0);
+        const o = Math.min(1, ph * 6) * Math.min(1, (1 - ph) * 6) * amount;
+        return <Diamond key={i} x={x} y={y} s={s * (0.7 + (i % 3) * 0.2)} rot={Math.sin(t * 3 + i) * 25} opacity={o} sparkle={i % 2} />;
+      })}
+    </>
+  );
+};
+
+// Hook: a big blue Neptune with diamonds raining past the camera.
+const DrHook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const cam = interpolate(t, [0, 3], [1.15, 1], { ...clamp, easing: EASE_SOFT });
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ transform: `scale(${cam})` }}>
+        <DrSpace seed={51} />
+        <RingedPlanet id="drh" x={400} y={760} r={270} rings={0} bands={NEP_BANDS} spin={0.8} tilt={-8} />
+        <DiamondRain n={12} s={0.5} speed={0.5} />
+      </AbsoluteFill>
+      <Diamond x={400} y={760} s={1.5} glow={1} pop={prog(t, 0.2, STD, EASE_POP)} rot={Math.sin(t * 2) * 8} />
+      <Title words={["HEERON", "KI"]} y={140} size={100} highlight={[0]} start={0} />
+      <Title words={["BAARISH?!"]} y={265} size={110} start={0.1} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.8, pose: "think", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Giants: Neptune slides in, then tilted Uranus; "ICE GIANTS" badge pops.
+const DrGiants: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const u = Math.max(1.2, total * 0.35), b = Math.max(2.4, total * 0.65);
+  const nIn = prog(t, 0, 0.7, EASE_POP), uIn = prog(t, u, 0.7, EASE_POP);
+  return (
+    <AbsoluteFill>
+      <DrSpace seed={52} />
+      <RingedPlanet id="drgn" x={280 - (1 - nIn) * 500} y={640} r={170} rings={0} bands={NEP_BANDS} spin={0.8} />
+      <RingedPlanet id="drgu" x={570 + (1 - uIn) * 600} y={970} r={130} rings={0.6} ringThin={0.5} tilt={82} bands={URA_BANDS} ringColor="#CFEFF5" spin={0.6} />
+      <Pill text="NEPTUNE" x={90} y={850} color="#4F8CFF" start={0.4} />
+      <Pill text="URANUS" x={420} y={1130} color="#8FE3E8" start={u + 0.2} from="right" />
+      <Badge x={630} y={560} text="ICE GIANTS" color={HIGHLIGHT} at={b} r={110} textScale={0.24} />
+      <Title words={["NEPTUNE"]} y={140} size={110} highlight={[0]} start={0} />
+      <Title words={["+", "URANUS"]} y={265} size={104} start={u} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: u, pose: "point", face: "laugh" }, { at: b, pose: "cheer", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Methane: zoom from the planet into one big CH4 molecule; carbon and hydrogen get labels; small molecules drift behind.
+const DrMethane: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const z = interpolate(t, [0, 0.9], [0.3, 1], { ...clamp, easing: EASE_POP });
+  const c = Math.max(1.4, total * 0.4), h = Math.max(2.4, total * 0.7);
+  return (
+    <AbsoluteFill>
+      <DrSpace seed={53} top="#0E2A6A" />
+      <RingedPlanet id="drmb" x={540} y={760} r={600} rings={0} bands={NEP_BANDS} spin={0.3} opacity={0.35} />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <Methane key={i} x={100 + ((i * 173) % 640) + Math.sin(t + i) * 20} y={480 + ((i * 251) % 700) - ((t * 30) % 60)} s={0.35} rot={t * 30 + i * 50} labels={false} opacity={0.45} />
+      ))}
+      <Methane x={400} y={770} s={1.6 * z} rot={Math.sin(t * 1.5) * 12} />
+      <Pill text="CARBON" x={70} y={1060} color="#9FB3C8" start={c} />
+      <Pill text="HYDROGEN" x={360} y={1060} color="#FFFFFF" start={h} from="right" />
+      <Title words={["METHANE"]} y={140} size={116} highlight={[0]} start={0} />
+      <Title words={["=", "C", "+", "H"]} y={265} size={104} start={c} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: h, pose: "think", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Deep: a probe sinks down a depth ruler; arrows squeeze it harder and the thermometer climbs.
+const DrDeep: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const d = prog(t, 0.2, Math.max(2, total * 0.85), EASE_SOFT);
+  const py = 470 + d * 600;
+  return (
+    <AbsoluteFill>
+      <Sky top={`rgb(${40 - d * 30}, ${90 - d * 60}, ${190 - d * 120})`} bottom="#05081C" />
+      <IceGiantCut id="drdc" x={540} y={1900} r={900} reveal={0} />
+      <DepthRuler x={110} y0={460} y1={1100} maxKm={8000} step={2000} at={d * 8000} />
+      <AirPress x0={260} x1={520} y={py - 20} density={d} color="#7CF3FF" len={260} />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        <g transform={`translate(390 ${py}) scale(${1 - d * 0.25} ${1 - d * 0.1})`}>
+          <rect x={-55} y={-35} width={110} height={70} rx={30} fill="#E8EEF8" stroke="#2A2F3A" strokeWidth={6} />
+          <circle cx={0} cy={0} r={18} fill="#3B82F6" />
+        </g>
+      </svg>
+      <Thermometer x={650} y={1000} h={420} value={0.1 + d * 0.85} color="#FF5A4E" />
+      <Pill text="PRESSURE ↑" x={250} y={1130} color="#7CF3FF" start={0.6} />
+      <Pill text="GARMI ↑" x={560} y={460} color="#FF6B6B" start={Math.max(1.4, total * 0.45)} from="right" />
+      <Title words={["AUR", "GEHRA..."]} y={140} size={104} start={0} />
+      <Title words={["AUR", "GARAM!"]} y={265} size={104} highlight={[1]} start={Math.max(1.4, total * 0.45)} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: total * 0.5, pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Re-hook: Neptune spins up close, glinting diamonds orbit it, a "?" badge bounces.
+const DrRehook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const z = interpolate(t, [0, 2.4], [1, 1.25], { ...clamp, easing: EASE_SOFT });
+  return (
+    <Shake at={[0.4]}>
+      <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "400px 760px" }}>
+        <DrSpace seed={54} top="#1A1060" />
+        <RingedPlanet id="drr" x={400} y={760} r={230} rings={0} bands={NEP_BANDS} spin={2} />
+        {[0, 1, 2].map((i) => {
+          const a = t * 1.6 + (i * 2 * Math.PI) / 3;
+          return <Diamond key={i} x={400 + Math.cos(a) * 320} y={760 + Math.sin(a) * 110} s={0.5} opacity={Math.sin(a) > -0.2 ? 1 : 0.35} />;
+        })}
+      </AbsoluteFill>
+      <Badge x={650} y={1040} text="?" color={HIGHLIGHT} at={0.5} r={85 + 8 * Math.sin(t * 6)} textScale={1} />
+      <Title words={["BADA"]} y={140} size={116} start={0} />
+      <Title words={["TWIST!"]} y={265} size={116} highlight={[0]} start={0.2} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "wave", face: "laugh" }, { at: 1.0, pose: "think", face: "think" }]} />
+    </Shake>
+  );
+};
+
+// Split: 8,000 km down, heat glows, the methane molecule bursts apart; the carbon stays.
+const DrSplit: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const b = Math.max(1.4, total * 0.4);
+  const split = prog(t, b, 0.6, EASE_IN);
+  const heat = prog(t, 0.2, b, EASE_SOFT);
+  return (
+    <Shake at={[b]}>
+      <Sky top="#3A1240" bottom="#0A0418" />
+      <GasRipples x={400} y={760} r={260} id="drs" color="#FF8A3D" speed={0.6} strength={heat} />
+      <Methane x={400} y={760} s={1.5} rot={Math.sin(t * 9) * 6 * (1 - split) + split * 40} split={split} glow={heat} />
+      <Burst x={400} y={760} r={260} at={b} />
+      <Flash at={[b]} color="#FFE9A8" strength={0.35} />
+      <Pill text="8,000 KM NEECHE" x={70} y={440} color={HIGHLIGHT} start={0.2} />
+      <Pill text="CARBON ALAG!" x={200} y={1080} color="#9FB3C8" start={b + 0.4} from="right" />
+      <Title words={["METHANE"]} y={140} size={110} start={0} />
+      <Title words={["TOOTI!"]} y={265} size={116} highlight={[0]} start={b} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: b, pose: "shock", face: "shock" }]} />
+    </Shake>
+  );
+};
+
+// Rain: the planet is cut open; diamonds rain through the icy layer toward the core; a big gem pops beside.
+const DrRain: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const open = prog(t, 0.1, 0.8, EASE_POP);
+  const c = Math.max(1.6, total * 0.5);
+  return (
+    <AbsoluteFill>
+      <DrSpace seed={55} />
+      <IceGiantCut id="drc" x={420} y={800} r={320} reveal={open} diamonds={prog(t, 0.5, 0.6)} heat={0.5} labels />
+      <Pill text="THEORY" x={70} y={430} color="#C084FC" start={0.1} />
+      <Diamond x={640} y={1090} s={0.9} glow={1} pop={prog(t, c, STD, EASE_POP)} />
+      <Pill text="CORE TAK!" x={90} y={1150} color={HIGHLIGHT} start={c} />
+      <Title words={["HEERON", "KI"]} y={140} size={100} highlight={[0]} start={0} />
+      <Title words={["BAARISH!"]} y={265} size={110} start={0.15} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: c, pose: "cheer", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Lab payoff: a laser hits a plastic bottle, it crushes in a flash, and tiny real diamonds sparkle out.
+const DrLab: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const b = Math.max(1.4, total * 0.3), c = Math.max(2.8, total * 0.6);
+  const sq = prog(t, b, 0.25, EASE_IN);
+  return (
+    <Shake at={[b]}>
+      <Sky top="#1B1F3A" bottom="#07091A" />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        {Array.from({ length: 9 }, (_, i) => <line key={i} x1={0} y1={420 + i * 90} x2={1080} y2={420 + i * 90} stroke="#FFFFFF" strokeWidth={2} opacity={0.05} />)}
+        <rect x={40} y={1040} width={780} height={40} rx={10} fill="#3A4466" />
+        <rect x={40} y={440} width={140} height={90} rx={16} fill="#5E5CE6" stroke="#2A2F3A" strokeWidth={6} />
+        <circle cx={180} cy={485} r={16} fill="#FF3B30" />
+      </svg>
+      <Ray x1={190} y1={485} x2={420} y2={880} color="#FF3B30" width={14} start={0.5} />
+      <PlasticBottle x={420} y={1040} s={1} squash={sq} glow={prog(t, b, 0.3) * (1 - prog(t, c, 0.8))} />
+      <Burst x={420} y={900} r={260} at={b} />
+      <Flash at={[b]} strength={0.5} />
+      {[[250, 870], [600, 850], [440, 700]].map(([x, y], i) => (
+        <Diamond key={i} x={x} y={y + Math.sin(t * 3 + i) * 10} s={0.55} glow={1} pop={prog(t, c + i * 0.2, STD, EASE_POP)} />
+      ))}
+      <Pill text="LASER" x={30} y={570} color="#FF3B30" start={0.4} />
+      <Pill text="PLASTIC" x={300} y={1100} color="#8FD3FF" start={0.9} from="right" />
+      <Badge x={660} y={980} text="SACH MEIN!" color={HIGHLIGHT} at={c + 0.4} r={100} textScale={0.24} />
+      <Title words={["LAB", "MEIN"]} y={140} size={104} start={0} />
+      <Title words={["HEERE", "BANE!"]} y={265} size={110} highlight={[0]} start={c} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "think", face: "think" }, { at: b, pose: "shock", face: "shock" }, { at: c, pose: "cheer", face: "laugh" }]} />
+    </Shake>
+  );
+};
+
 export const SCENES: Record<string, React.FC<SceneProps>> = {
+  drHook: DrHook,
+  drGiants: DrGiants,
+  drMethane: DrMethane,
+  drDeep: DrDeep,
+  drRehook: DrRehook,
+  drSplit: DrSplit,
+  drRain: DrRain,
+  drLab: DrLab,
+  outro023: makeChoiceOutro(["Dinosaur ka chhota din?", "Mars ka BLUE sunset?"], [1.0, 3.6]),
   mwHook: MwHook,
   mwMagnetron: MwMagnetron,
   mwBounce: MwBounce,

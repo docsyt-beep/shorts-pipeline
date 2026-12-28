@@ -1941,3 +1941,128 @@ export const Trophy: React.FC<{ x: number; y: number; s?: number; at?: number; l
     </svg>
   );
 };
+
+// ---------- Diamond: a faceted cut gem (top view from the side). s = scale (≈120 px wide at 1), rot in degrees,
+// glow 0..1 adds a halo, sparkle 0..1 adds a twinkling star on the top facet, pop = entrance scale 0..1. ----------
+export const Diamond: React.FC<{ x: number; y: number; s?: number; rot?: number; color?: string; glow?: number; sparkle?: number; pop?: number; opacity?: number }> = ({ x, y, s = 1, rot = 0, color = "#9FE8FF", glow = 0, sparkle = 1, pop = 1, opacity = 1 }) => {
+  const t = useT();
+  const tw = sparkle * (0.5 + 0.5 * Math.sin(t * 7 + x * 0.05));
+  return (
+    <svg width={1080} height={1920} style={{ ...svgFull, opacity }}>
+      <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s * pop})`}>
+        {glow > 0 && <circle r={95} fill={color} opacity={0.28 * glow} />}
+        <polygon points="-60,-20 -34,-46 34,-46 60,-20 0,58" fill={color} stroke="#E9FBFF" strokeWidth={4} strokeLinejoin="round" />
+        <polygon points="-60,-20 60,-20 0,58" fill="#5CC8F0" opacity={0.7} />
+        <polygon points="-34,-46 -14,-20 14,-20 34,-46" fill="#FFFFFF" opacity={0.55} />
+        <polyline points="-60,-20 -14,-20 0,58 14,-20 60,-20" fill="none" stroke="#E9FBFF" strokeWidth={3} opacity={0.8} />
+        <line x1={-34} y1={-46} x2={-14} y2={-20} stroke="#E9FBFF" strokeWidth={3} />
+        <line x1={34} y1={-46} x2={14} y2={-20} stroke="#E9FBFF" strokeWidth={3} />
+        {tw > 0.02 && (
+          <g transform={`translate(-22 -36) scale(${tw})`}>
+            <path d="M0 -26 L6 -6 L26 0 L6 6 L0 26 L-6 6 L-26 0 L-6 -6 Z" fill="#FFFFFF" />
+          </g>
+        )}
+      </g>
+    </svg>
+  );
+};
+
+// ---------- Methane: a CH4 molecule (black carbon, four white hydrogens). split 0..1 pulls the hydrogens away
+// and fades the bonds; rot in degrees; labels shows C / H letters; glow 0..1 heats the carbon. ----------
+export const Methane: React.FC<{ x: number; y: number; s?: number; rot?: number; split?: number; labels?: boolean; glow?: number; opacity?: number }> = ({ x, y, s = 1, rot = 0, split = 0, labels = true, glow = 0, opacity = 1 }) => {
+  const arms = [-90, 20, 160, 90];
+  const L = 74 + split * 170;
+  return (
+    <svg width={1080} height={1920} style={{ ...svgFull, opacity }}>
+      <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+        {glow > 0 && <circle r={90} fill="#FF7A3D" opacity={0.4 * glow} />}
+        {arms.map((a, i) => {
+          const r = (a * Math.PI) / 180;
+          const hx = Math.cos(r) * L, hy = Math.sin(r) * L;
+          return (
+            <g key={i}>
+              <line x1={0} y1={0} x2={hx} y2={hy} stroke="#FFFFFF" strokeWidth={10} opacity={1 - split} />
+              <circle cx={hx} cy={hy} r={26} fill="#F4F7FF" stroke="#2A2F3A" strokeWidth={5} />
+              {labels && <text x={hx} y={hy + 11} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={30} fill="#2A2F3A">H</text>}
+            </g>
+          );
+        })}
+        <circle r={44} fill="#2B2F3A" stroke="#9FB3C8" strokeWidth={6} />
+        <circle cx={-13} cy={-15} r={11} fill="#FFFFFF" opacity={0.35} />
+        {labels && <text x={0} y={14} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={40} fill="#FFFFFF">C</text>}
+      </g>
+    </svg>
+  );
+};
+
+// ---------- IceGiantCut: an ice giant cut open like a slice (blue atmosphere, icy mantle, rocky core).
+// reveal 0..1 opens the wedge; diamonds 0..1 starts diamonds raining from the mantle toward the core;
+// heat 0..1 adds an orange glow deep inside. ----------
+export const IceGiantCut: React.FC<{ x: number; y: number; r: number; id: string; reveal?: number; diamonds?: number; heat?: number; labels?: boolean; color?: string }> = ({ x, y, r, id, reveal = 1, diamonds = 0, heat = 0, labels = false, color = "#3E7BFA" }) => {
+  const t = useT();
+  const open = 52 * reveal; // wedge half-angle in degrees
+  const wedge = (rr: number) => {
+    const a0 = ((-90 - open) * Math.PI) / 180, a1 = ((-90 + open) * Math.PI) / 180;
+    return `M 0 0 L ${Math.cos(a0) * rr} ${Math.sin(a0) * rr} A ${rr} ${rr} 0 0 1 ${Math.cos(a1) * rr} ${Math.sin(a1) * rr} Z`;
+  };
+  const drops = Array.from({ length: 14 }, (_, i) => {
+    const lane = ((i * 37) % 100) / 100 - 0.5; // -0.5..0.5 across the wedge
+    const speed = 0.35 + ((i * 13) % 7) / 20;
+    const ph = (t * speed + i * 0.17) % 1;
+    const d = r * (0.88 - ph * 0.6);
+    const a = ((-90 + lane * open * 1.4) * Math.PI) / 180;
+    return { x: Math.cos(a) * d, y: Math.sin(a) * d, o: Math.min(1, ph * 6) * Math.min(1, (1 - ph) * 5), rot: ph * 360 + i * 40 };
+  });
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <defs>
+        <radialGradient id={`${id}a`}><stop offset="0.7" stopColor={color} /><stop offset="1" stopColor="#1E3C9A" /></radialGradient>
+        <radialGradient id={`${id}m`}><stop offset="0" stopColor="#2FD3E0" /><stop offset="1" stopColor="#1A7FB8" /></radialGradient>
+        <radialGradient id={`${id}h`}><stop offset="0.6" stopColor="#6FA8FF" stopOpacity="0.4" /><stop offset="1" stopColor="#6FA8FF" stopOpacity="0" /></radialGradient>
+        <filter id={`${id}b`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18" /></filter>
+        <clipPath id={`${id}w`}><path d={wedge(r * 1.01)} /></clipPath>
+      </defs>
+      <g transform={`translate(${x} ${y})`}>
+        <circle r={r * 1.2} fill={`url(#${id}h)`} />
+        <circle r={r} fill={`url(#${id}a)`} />
+        {[0.25, 0.5, 0.75].map((k, i) => <ellipse key={i} cx={0} cy={r * (k - 0.5) * 1.6} rx={r * Math.sqrt(1 - Math.pow((k - 0.5) * 1.6, 2))} ry={10} fill="#FFFFFF" opacity={0.08} />)}
+        {reveal > 0 && (
+          <g clipPath={`url(#${id}w)`}>
+            <circle r={r} fill="#6FA0FF" />
+            <circle r={r * 0.86} fill={`url(#${id}m)`} />
+            <circle r={r * 0.3} fill="#8A5A3C" stroke="#5A3A26" strokeWidth={6} />
+            {heat > 0 && <circle r={r * 0.55} fill="#FF8A3D" opacity={heat * (0.45 + 0.1 * Math.sin(t * 5))} filter={`url(#${id}b)`} />}
+            {diamonds > 0 && drops.map((p, i) => (
+              <g key={i} transform={`translate(${p.x} ${p.y}) rotate(${p.rot}) scale(${0.5 * diamonds})`} opacity={p.o}>
+                <polygon points="-40,-14 -22,-30 22,-30 40,-14 0,38" fill="#BFF3FF" stroke="#FFFFFF" strokeWidth={5} />
+              </g>
+            ))}
+          </g>
+        )}
+      </g>
+      {labels && reveal > 0.5 ? (
+        <g fontFamily={FONT} fontWeight={800} fontSize={34} fill="#FFFFFF" opacity={prog(t, 0.6, 0.5)}>
+          <text x={x + r * 0.3} y={y - r * 0.62}>ICE</text>
+          <text x={x - 44} y={y - r * 0.2}>CORE</text>
+        </g>
+      ) : null}
+    </svg>
+  );
+};
+
+// ---------- PlasticBottle: a plain (unbranded) clear plastic bottle. squash 0..1 crushes it (shock pressure),
+// glow 0..1 makes it glow hot. x,y = centre bottom. ----------
+export const PlasticBottle: React.FC<{ x: number; y: number; s?: number; squash?: number; glow?: number; color?: string }> = ({ x, y, s = 1, squash = 0, glow = 0, color = "#8FD3FF" }) => {
+  const h = 300 * (1 - squash * 0.55), w = 110 * (1 + squash * 0.35);
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <g transform={`translate(${x} ${y}) scale(${s})`}>
+        {glow > 0 && <ellipse cx={0} cy={-h / 2} rx={w} ry={h * 0.7} fill="#FF9A3D" opacity={0.45 * glow} />}
+        <path d={`M ${-w / 2} 0 L ${-w / 2} ${-h * 0.62} Q ${-w / 2} ${-h * 0.78} ${-w * 0.2} ${-h * 0.86} L ${-w * 0.2} ${-h} L ${w * 0.2} ${-h} L ${w * 0.2} ${-h * 0.86} Q ${w / 2} ${-h * 0.78} ${w / 2} ${-h * 0.62} L ${w / 2} 0 Z`} fill={color} fillOpacity={0.45} stroke="#E9F6FF" strokeWidth={6} strokeLinejoin="round" />
+        <rect x={-w * 0.24} y={-h - 30} width={w * 0.48} height={32} rx={8} fill="#3B82F6" />
+        <rect x={-w / 2 + 6} y={-h * 0.5} width={w - 12} height={h * 0.18} fill="#FFFFFF" opacity={0.35} />
+        <line x1={-w * 0.3} y1={-h * 0.15} x2={-w * 0.3} y2={-h * 0.45} stroke="#FFFFFF" strokeWidth={8} strokeLinecap="round" opacity={0.6} />
+      </g>
+    </svg>
+  );
+};
