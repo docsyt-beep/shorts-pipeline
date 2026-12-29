@@ -28,7 +28,7 @@ Full 60-idea calendar: the owner's "Hinglish Curiosity Shorts – Channel Plan" 
 | 021 | 2026-12-20 | Microwave khaana kaise garam karta hai? (viewers ko 014 mein offer kiya tha) | how | published (youtu.be/-UAayZZW-do, 12 pm 20 Dec + Instagram scheduled 12 pm) |
 | 022 | 2026-12-20 | Pyaaz kaatne par aansu kyun aate hain? | body | published (youtu.be/xlMaTw5ZtYg, 6 pm 20 Dec + Instagram scheduled 6 pm) |
 | 023 | 2026-12-28 | Heeron ki baarish kahan hoti hai? (Neptune/Uranus; scientists ki theory) | space | published (youtu.be/HtUnzwC0CI4, scheduled 5 pm 28 Dec + Instagram scheduled 5 pm; owner OK'd ~12:10) |
-| 024 | 2026-12-29 | Dinosaur ke time din chhota kyun tha? (Earth ka spin dheema ho raha hai) | space | todo (week 3; already offered as choice 2 in 022) |
+| 024 | 2026-12-29 | Dinosaur ke time din chhota kyun tha? (Earth ka spin dheema ho raha hai) | space | made (sent for OK 29 Dec, slot 5 pm) |
 | 025 | 2026-12-30 | Mars par sunset BLUE kyun hota hai? | space | todo (week 3) |
 | 026 | 2026-12-31 | Naya saal sabse pehle kahan aata hai? (Kiribati; New Year's Eve special) | geography | todo (week 3) |
 | 027 | 2027-01-01 | Agar duniya ke saare log ek saath kood jaayein toh kya hoga? | how | todo (week 3) |
