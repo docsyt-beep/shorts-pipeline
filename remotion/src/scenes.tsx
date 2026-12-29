@@ -4302,7 +4302,7 @@ const DnFossil: React.FC<SceneProps> = ({ dur, talking }) => {
       <FossilShell x={400} y={820 + (1 - rise) * 500} s={0.95} rot={Math.sin(t * 1.5) * 4} lines={10} glow={prog(t, b, 0.5)} />
       <Dust count={20} seed={62} color="#E9C27A" />
       <Badge x={680} y={540} text="FOSSIL!" color={HIGHLIGHT} at={b} r={110} textScale={0.3} />
-      <Pill text="SEEP = CLAM SHELL" x={90} y={1130} color="#D9B98A" start={Math.max(1.8, total * 0.55)} />
+      <Pill text="SEEP = CLAM SHELL" x={90} y={1130} color="#D9B98A" start={0.9} />
       <Title words={["7", "CRORE", "SAAL"]} y={140} size={100} highlight={[1]} start={0} />
       <Title words={["PURANI", "SEEP"]} y={265} size={104} start={b} />
       <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: b, pose: "think", face: "think" }]} />
@@ -4316,7 +4316,7 @@ const DnRings: React.FC<SceneProps> = ({ dur, talking }) => {
   const total = dur / 30;
   const n = interpolate(t, [0.3, total - 0.3], [0, 16], clamp);
   const day = Math.floor(n) % 2 === 0;
-  const r2 = Math.max(1.6, total * 0.55);
+  const r2 = Math.max(1.2, total * 0.4);
   const rg = prog(t, r2, 0.9, EASE_SOFT);
   return (
     <AbsoluteFill>
@@ -4330,7 +4330,7 @@ const DnRings: React.FC<SceneProps> = ({ dur, talking }) => {
         {Array.from({ length: Math.round(6 * rg) }, (_, i) => <circle key={i} cx={660} cy={1000} r={16 + i * 16} fill="none" stroke="#6B3E1E" strokeWidth={4} />)}
       </svg>
       <Pill text="1 LINE = 1 DIN" x={60} y={1150} color={HIGHLIGHT} start={0.6} />
-      <Pill text="PED KE RINGS" x={440} y={1150} color="#C98B4F" start={r2} from="right" />
+      <Pill text="PED KE RINGS" x={440} y={1150} color="#C98B4F" start={r2} />
       <Title words={["ROZ", "EK"]} y={140} size={110} start={0} />
       <Title words={["NAYI", "LINE!"]} y={265} size={110} highlight={[1]} start={0.3} />
       <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: r2, pose: "point", face: "laugh" }]} />
@@ -4444,10 +4444,10 @@ const DnTwist: React.FC<SceneProps> = ({ dur, talking }) => {
       <Planet id="dnt" x={330} y={900} r={230} rot={t * 150 * fast} />
       <MoonGlobe id="dntm" x={680} y={1060} r={70} />
       <Pill text="140 CRORE SAAL PEHLE" x={60} y={460} color="#C084FC" start={0.2} />
+      <Burst x={650} y={720} r={240} at={b} />
       <PopAt x={650} y={720} at={b}>
         <DayClock x={650} y={720} r={120} fill={18 / 24} text="18" sub="GHANTE!" color="#FF6B6B" />
       </PopAt>
-      <Burst x={650} y={720} r={240} at={b} />
       <Flash at={[b]} strength={0.4} />
       <Title words={["DIN", "SIRF"]} y={140} size={104} start={0} />
       <Title words={["18", "GHANTE!"]} y={265} size={116} highlight={[0]} start={b} />
