@@ -1,0 +1,67 @@
+{
+  "id": "024-dino-din-chhota",
+  "title": "Dinosaur ke time din chhota kyun tha? 🦕 #shorts",
+  "category": "space",
+  "description": "Dinosaurs ke zamaane mein ek din sirf 23.5 ghante ka tha! Ek 7 crore saal purani fossil seep ne ye raaz khola. Asli villain? Hamara chaand. Aur end mein 18 ghante wala twist. 40 second mein.\n\n#dinosaur #earth #moon #space #science #hinglish",
+  "tags": [
+    "dinosaur ke time din",
+    "earth ka din lamba kyun ho raha hai",
+    "moon tides earth rotation hindi",
+    "day length dinosaurs",
+    "space facts hinglish",
+    "science shorts hindi",
+    "chaand door ja raha hai"
+  ],
+  "sources": [
+    "About 70 million years ago (late Cretaceous, the time of dinosaurs) a day lasted about 23.5 hours and a year had 372 days; found by counting the daily growth layers in a fossil rudist clam (Torreites sanchezi) shell, like tree rings - AGU press release, 'Ancient shell shows days were half-hour shorter 70 million years ago' (news.agu.org, 9 Mar 2020); Winter et al., Paleoceanography and Paleoclimatology (2020)",
+    "The Moon's tides act as a brake (tidal friction) that slows Earth's spin, so days get longer, while the Moon moves away from Earth by about 3.8 cm a year (measured with laser ranging to mirrors left on the Moon) - University of Wisconsin-Madison news, 'Thank the moon for Earth's lengthening day' (4 Jun 2018); Space.com, 'The moon is getting slightly farther away from the Earth each year - a physicist explains why'",
+    "About 1.4 billion years ago a day lasted just over 18 hours - Meyers & Malinverno, PNAS (2018), via University of Wisconsin-Madison news (4 Jun 2018) and ScienceDaily (4 Jun 2018)"
+  ],
+  "scenes": [
+    {
+      "visual": "dnHook",
+      "tts": "डायनासोर के टाइम एक दिन सिर्फ़ साढ़े तेईस घंटे का था! पर क्यों?",
+      "caption": "Dinosaur ke time ek din sirf 23.5 GHANTE ka tha! Par KYUN?"
+    },
+    {
+      "visual": "dnFossil",
+      "tts": "ये राज़ खोला एक सात करोड़ साल पुरानी फ़ॉसिल सीप ने।",
+      "caption": "Ye raaz khola ek 7 CRORE saal purani FOSSIL seep ne."
+    },
+    {
+      "visual": "dnRings",
+      "tts": "सीप में रोज़ एक नई लाइन बनती थी, पेड़ के रिंग्स जैसी।",
+      "caption": "Seep mein ROZ ek nayi LINE banti thi, ped ke RINGS jaisi."
+    },
+    {
+      "visual": "dnCount",
+      "tts": "लाइन्स गिनीं तो साल में तीन सौ बहत्तर दिन निकले! यानी हर दिन आधा घंटा छोटा।",
+      "caption": "Lines gini toh saal mein 372 DIN nikle! Yaani har din AADHA GHANTA chhota."
+    },
+    {
+      "visual": "dnRehook",
+      "tts": "पर दिन लंबा किसने किया? रुको, एंड में बड़ा ट्विस्ट है!",
+      "caption": "Par din lamba KISNE kiya? Ruko, end mein bada TWIST hai!"
+    },
+    {
+      "visual": "dnBrake",
+      "tts": "विलेन है चाँद! उसके टाइड्स अर्थ के स्पिन पर ब्रेक लगाते हैं।",
+      "caption": "Villain hai CHAAND! Uske TIDES Earth ke spin par BRAKE lagaate hain."
+    },
+    {
+      "visual": "dnAway",
+      "tts": "अर्थ धीमी, दिन लंबा। और चाँद हर साल लगभग चार सेंटीमीटर दूर जाता है!",
+      "caption": "Earth DHEEMI, din LAMBA. Aur chaand har saal lagbhag 4 CM door jaata hai!"
+    },
+    {
+      "visual": "dnTwist",
+      "tts": "ट्विस्ट? एक सौ चालीस करोड़ साल पहले तो दिन सिर्फ़ अठारह घंटे का था!",
+      "caption": "Twist? 140 CRORE saal pehle toh din sirf 18 GHANTE ka tha!"
+    },
+    {
+      "visual": "outro024",
+      "tts": "अगला शॉर्ट: नंबर एक, मार्स पर सनसेट ब्लू क्यों होता है? या नंबर दो, नया साल सबसे पहले कहाँ आता है? कमेंट में एक या दो!",
+      "caption": "Agla Short: 1) MARS par sunset BLUE kyun hota hai? Ya 2) NAYA SAAL sabse pehle kahan aata hai? Comment mein 1 ya 2!"
+    }
+  ]
+}

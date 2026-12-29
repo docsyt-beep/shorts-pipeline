@@ -2066,3 +2066,61 @@ export const PlasticBottle: React.FC<{ x: number; y: number; s?: number; squash?
     </svg>
   );
 };
+
+// ---------- Dinosaur: a friendly long-neck (sauropod) side view. (x, y) = ground point under the body.
+// walk 0..1 swings the legs; flip faces it left; bob nods the head. ----------
+export const Dinosaur: React.FC<{ x: number; y: number; s?: number; walk?: number; flip?: boolean; color?: string; belly?: string; bob?: number; opacity?: number }> = ({ x, y, s = 1, walk = 1, flip = false, color = "#4CC38A", belly = "#A6EBC4", bob = 1, opacity = 1 }) => {
+  const t = useT();
+  const sw = Math.sin(t * 6) * 14 * walk;
+  const nod = Math.sin(t * 2.2) * 6 * bob;
+  const tail = Math.sin(t * 3) * 8;
+  const leg = (lx: number, ph: number) => (
+    <g transform={`rotate(${ph * sw} ${lx} -110)`}>
+      <rect x={lx - 22} y={-120} width={44} height={120} rx={20} fill={color} stroke="#1F3A2C" strokeWidth={6} />
+    </g>
+  );
+  return (
+    <svg width={1080} height={1920} style={{ ...svgFull, opacity }}>
+      <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
+        <ellipse cx={0} cy={4} rx={190} ry={18} fill="#000" opacity={0.25} />
+        {leg(-95, -1)}{leg(70, 1)}
+        <path d={`M -150 -150 Q -260 -140 -330 ${-90 + tail} Q -250 -110 -150 -110 Z`} fill={color} stroke="#1F3A2C" strokeWidth={6} strokeLinejoin="round" />
+        <ellipse cx={-10} cy={-165} rx={175} ry={95} fill={color} stroke="#1F3A2C" strokeWidth={6} />
+        <ellipse cx={-10} cy={-125} rx={130} ry={40} fill={belly} opacity={0.6} />
+        <g transform={`rotate(${nod} 110 -200)`}>
+          <path d="M 100 -215 Q 170 -300 180 -420 L 235 -410 Q 220 -280 150 -160 Z" fill={color} stroke="#1F3A2C" strokeWidth={6} strokeLinejoin="round" />
+          <ellipse cx={225} cy={-430} rx={62} ry={38} fill={color} stroke="#1F3A2C" strokeWidth={6} />
+          <circle cx={240} cy={-442} r={9} fill="#1F3A2C" />
+          <path d="M 250 -418 Q 268 -414 280 -424" fill="none" stroke="#1F3A2C" strokeWidth={5} strokeLinecap="round" />
+        </g>
+        {leg(-55, 1)}{leg(110, -1)}
+        {[-90, -30, 30].map((sx, i) => <circle key={i} cx={sx} cy={-215 + (i % 2) * 10} r={14} fill={belly} opacity={0.7} />)}
+      </g>
+    </svg>
+  );
+};
+
+// ---------- FossilShell: a ridged fossil sea shell (cone shape) with daily growth lines.
+// lines = how many growth lines are drawn (0..max); the newest one glows. glow 0..1 lights the shell. ----------
+export const FossilShell: React.FC<{ x: number; y: number; s?: number; lines?: number; max?: number; glow?: number; rot?: number; color?: string; lineColor?: string }> = ({ x, y, s = 1, lines = 0, max = 18, glow = 0, rot = 0, color = "#D9B98A", lineColor = "#7A5634" }) => {
+  const shown = Math.max(0, Math.min(max, lines));
+  const whole = Math.floor(shown);
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+        {glow > 0 && <ellipse cx={0} cy={-40} rx={250} ry={300} fill="#FFD60A" opacity={0.2 * glow} />}
+        <path d="M -150 -260 Q 0 -310 150 -260 Q 120 0 20 220 Q 0 250 -20 220 Q -120 0 -150 -260 Z" fill={color} stroke="#5A3E22" strokeWidth={8} strokeLinejoin="round" />
+        <ellipse cx={0} cy={-262} rx={150} ry={40} fill="#B8935F" stroke="#5A3E22" strokeWidth={8} />
+        <ellipse cx={0} cy={-262} rx={105} ry={24} fill="#6E4C2C" opacity={0.6} />
+        {Array.from({ length: whole + (shown > whole ? 1 : 0) }, (_, i) => {
+          const k = (i + 1) / (max + 1);
+          const yy = 220 - k * 470;
+          const half = 20 + (150 - 20) * Math.pow(k, 0.8);
+          const newest = i === whole - 1 || (shown > whole && i === whole);
+          const part = i < whole ? 1 : shown - whole;
+          return <path key={i} d={`M ${-half * part} ${yy} Q 0 ${yy + 22} ${half * part} ${yy}`} fill="none" stroke={newest ? "#FFD60A" : lineColor} strokeWidth={newest ? 9 : 5} strokeLinecap="round" opacity={newest ? 1 : 0.75} />;
+        })}
+      </g>
+    </svg>
+  );
+};

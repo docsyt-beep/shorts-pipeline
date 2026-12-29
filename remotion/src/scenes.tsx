@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, interpolate } from "remotion";
 import { clamp, Dust, EASE_IN, EASE_POP, EASE_SOFT, GlowSun, Pill, prog, STD, Title, useT } from "./fx";
 import { Sid } from "./Sid";
-import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Arrow, Astronaut, BlackHole, Brain, Flash, PeopleRow, Sleeper, Debris, Ocean, Ship, Plane, Hurricane, MapShape, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform, BodyOutline, GoldBar, Coin, DigitalScale, MoonGlobe, OrbitView, TideBulge, Birds, ParticleWave, Speaker, Burst, GasRipples, Notes, EarthCut, SunOrbit, DayClock, Seafloor, DepthRuler, Fish, PlasticBag, StormCloud, Bolt, Charges, Tree, Fulgurite, Pulsar, SugarCube, Skyline, RingedPlanet, WaterTank, Heart, Drop, Octopus, Timer, Twinkle, AirLayers, Ray, MicrowaveOven, WaterMolecule, ChocolateBar, Onion, Knife, Eye, CellGrid, Wisps, Trophy, Diamond, Methane, IceGiantCut, PlasticBottle } from "./kit";
+import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Arrow, Astronaut, BlackHole, Brain, Flash, PeopleRow, Sleeper, Debris, Ocean, Ship, Plane, Hurricane, MapShape, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform, BodyOutline, GoldBar, Coin, DigitalScale, MoonGlobe, OrbitView, TideBulge, Birds, ParticleWave, Speaker, Burst, GasRipples, Notes, EarthCut, SunOrbit, DayClock, Seafloor, DepthRuler, Fish, PlasticBag, StormCloud, Bolt, Charges, Tree, Fulgurite, Pulsar, SugarCube, Skyline, RingedPlanet, WaterTank, Heart, Drop, Octopus, Timer, Twinkle, AirLayers, Ray, MicrowaveOven, WaterMolecule, ChocolateBar, Onion, Knife, Eye, CellGrid, Wisps, Trophy, Diamond, Methane, IceGiantCut, PlasticBottle, Dinosaur, FossilShell } from "./kit";
 import { FONT, HIGHLIGHT } from "./theme";
 
 export type SceneProps = { dur: number; accent: string; talking: [number, number][] };
@@ -4248,7 +4248,224 @@ const DrLab: React.FC<SceneProps> = ({ dur, talking }) => {
   );
 };
 
+// ================= Short 024: dinosaur ke time din chhota =================
+const DN_TOP = "#2B1660", DN_BOT = "#07061A";
+const DnSpace: React.FC<{ seed: number; top?: string }> = ({ seed, top = DN_TOP }) => (
+  <>
+    <Sky top={top} bottom={DN_BOT} />
+    <Stars seed={seed} drift={5} />
+  </>
+);
+// A pop-in wrapper for full-frame svg parts (scales around a point).
+const PopAt: React.FC<{ x: number; y: number; at: number; children: React.ReactNode }> = ({ x, y, at, children }) => {
+  const t = useT();
+  const p = prog(t, at, STD, EASE_POP);
+  if (p <= 0) return null;
+  return <AbsoluteFill style={{ transform: `scale(${p})`, transformOrigin: `${x}px ${y}px`, opacity: Math.min(1, p * 2) }}>{children}</AbsoluteFill>;
+};
+
+// Hook: a dinosaur rides a fast-spinning Earth; the day clock whizzes round and lands on 23.5.
+const DnHook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const cam = interpolate(t, [0, 3], [1.15, 1], { ...clamp, easing: EASE_SOFT });
+  const spin = (t * 4) % 1;
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ transform: `scale(${cam})` }}>
+        <DnSpace seed={61} />
+        <SpeedLines y0={420} y1={1250} count={12} speed={1400} opacity={0.25} />
+        <Planet id="dnh" x={400} y={1060} r={300} rot={t * 160} />
+        <Dinosaur x={400} y={768} s={0.55} walk={1} />
+      </AbsoluteFill>
+      <DayClock x={690} y={560} r={105} fill={t < 1.2 ? spin : 23.5 / 24} text="23.5" sub="GHANTE" />
+      <Title words={["DINO", "KA", "DIN"]} y={140} size={100} highlight={[0]} start={0} />
+      <Title words={["CHHOTA?!"]} y={265} size={110} start={0.1} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 2.0, pose: "think", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Fossil: a dino walks past, a fossil shell rises out of the rock; "7 CRORE SAAL" badge pops.
+const DnFossil: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const rise = prog(t, 0.1, 0.8, EASE_POP);
+  const b = Math.max(1.0, total * 0.3);
+  return (
+    <AbsoluteFill>
+      <Sky top="#5A2E1E" bottom="#1A0C08" />
+      <Dinosaur x={-200 + t * 160} y={1180} s={0.35} opacity={0.3} color="#3A2418" belly="#3A2418" />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        <path d="M 0 1120 Q 300 1080 560 1110 T 1080 1100 L 1080 1920 L 0 1920 Z" fill="#3B2316" />
+        {[0, 1, 2, 3].map((i) => <path key={i} d={`M 0 ${1170 + i * 40} Q 400 ${1150 + i * 40} 1080 ${1165 + i * 40}`} stroke="#5A3A26" strokeWidth={4} fill="none" opacity={0.6} />)}
+      </svg>
+      <FossilShell x={400} y={820 + (1 - rise) * 500} s={0.95} rot={Math.sin(t * 1.5) * 4} lines={10} glow={prog(t, b, 0.5)} />
+      <Dust count={20} seed={62} color="#E9C27A" />
+      <Badge x={680} y={540} text="FOSSIL!" color={HIGHLIGHT} at={b} r={110} textScale={0.3} />
+      <Pill text="SEEP = CLAM SHELL" x={90} y={1130} color="#D9B98A" start={Math.max(1.8, total * 0.55)} />
+      <Title words={["7", "CRORE", "SAAL"]} y={140} size={100} highlight={[1]} start={0} />
+      <Title words={["PURANI", "SEEP"]} y={265} size={104} start={b} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: b, pose: "think", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Rings: close-up shell draws one growth line per day while a sun/moon icon flips day and night; tree rings grow beside.
+const DnRings: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const n = interpolate(t, [0.3, total - 0.3], [0, 16], clamp);
+  const day = Math.floor(n) % 2 === 0;
+  const r2 = Math.max(1.6, total * 0.55);
+  const rg = prog(t, r2, 0.9, EASE_SOFT);
+  return (
+    <AbsoluteFill>
+      <Sky top="#3A2A1A" bottom="#120A06" />
+      <FossilShell x={360} y={840} s={1.25} lines={n} max={18} />
+      {day
+        ? <GlowSun x={660} y={530} r={55} rays={false} />
+        : <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}><circle cx={660} cy={530} r={52} fill="#DDE6FF" /><circle cx={685} cy={515} r={46} fill="#3A2A1A" /></svg>}
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, opacity: prog(t, r2, 0.3) }}>
+        <circle cx={660} cy={1000} r={110} fill="#C98B4F" stroke="#6B3E1E" strokeWidth={6} />
+        {Array.from({ length: Math.round(6 * rg) }, (_, i) => <circle key={i} cx={660} cy={1000} r={16 + i * 16} fill="none" stroke="#6B3E1E" strokeWidth={4} />)}
+      </svg>
+      <Pill text="1 LINE = 1 DIN" x={60} y={1150} color={HIGHLIGHT} start={0.6} />
+      <Pill text="PED KE RINGS" x={440} y={1150} color="#C98B4F" start={r2} from="right" />
+      <Title words={["ROZ", "EK"]} y={140} size={110} start={0} />
+      <Title words={["NAYI", "LINE!"]} y={265} size={110} highlight={[1]} start={0.3} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: r2, pose: "point", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Count: two bars shoot up (today 365, dino time 372), then a -30 MIN clock pops.
+const DnCount: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const c = Math.max(2.2, total * 0.5);
+  return (
+    <Shake at={[c]}>
+      <DnSpace seed={63} top="#1E2A6A" />
+      <CompareBars x={70} y={1060} h={520} bw={200} gap={60} items={[{ label: "AAJ: 365", value: 0.82, color: "#3B82F6", at: 0.2 }, { label: "DINO: 372", value: 0.98, color: "#4CC38A", at: 0.8 }]} />
+      <Dinosaur x={430} y={1060 - 520 * 0.98 * prog(t, 0.8, 0.7, EASE_POP)} s={0.28} walk={0} />
+      <PopAt x={720} y={560} at={c}>
+        <DayClock x={720} y={560} r={100} fill={23.5 / 24} text="23.5" sub="GHANTE" color="#4CC38A" />
+      </PopAt>
+      <Badge x={720} y={830} text="-30 MIN" color="#FF6B6B" at={c + 0.4} r={95} textScale={0.34} />
+      <Title words={["372", "DIN!"]} y={140} size={116} highlight={[0]} start={0.8} />
+      <Title words={["DIN", "CHHOTA"]} y={265} size={104} start={c} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: c, pose: "shock", face: "shock" }]} />
+    </Shake>
+  );
+};
+
+// Re-hook: Earth spins up close, a shadowy moon peeks from behind with a "?" badge.
+const DnRehook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const z = interpolate(t, [0, 2.4], [1, 1.2], { ...clamp, easing: EASE_SOFT });
+  const reveal = prog(t, 0.4, 1.4, EASE_SOFT);
+  return (
+    <Shake at={[0.4]}>
+      <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "400px 800px" }}>
+        <DnSpace seed={64} top="#3A1060" />
+        <MoonGlobe id="dnrm" x={640 - reveal * 40} y={600} r={85} />
+        <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}><circle cx={640 - reveal * 40} cy={600} r={88} fill="#05030F" opacity={0.75 - 0.35 * reveal} /></svg>
+        <Planet id="dnr" x={380} y={860} r={260} rot={t * 120} />
+      </AbsoluteFill>
+      <Badge x={660} y={1060} text="?" color={HIGHLIGHT} at={0.5} r={85 + 8 * Math.sin(t * 6)} textScale={1} />
+      <Title words={["KISNE", "KIYA?"]} y={140} size={110} start={0} />
+      <Title words={["BADA", "TWIST!"]} y={265} size={110} highlight={[1]} start={Math.max(1.2, 0.9)} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "think", face: "think" }, { at: 1.3, pose: "wave", face: "laugh" }]} />
+    </Shake>
+  );
+};
+
+// Brake: the moon orbits, its tide bulge drags on Earth; "BRAKE!" pops and the spin slows down.
+const DnBrake: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const b = Math.max(1.6, total * 0.45);
+  const slow = prog(t, b, 1.5, EASE_SOFT);
+  const rot = t * 140 - slow * 70 * Math.max(0, t - b);
+  const ang = -15 + t * 6;
+  return (
+    <AbsoluteFill>
+      <DnSpace seed={65} />
+      <OrbitView cx={330} cy={820} R={370} angle={ang} moonR={50} showFace={false} />
+      <TideBulge x={330} y={820} r={180} angle={ang} stretch={prog(t, 0.6, 0.8)} />
+      <Planet id="dnb" x={330} y={820} r={180} rot={rot} />
+      <SpinArrow x={330} y={820} r={235} color={slow > 0.5 ? "#FF6B6B" : "#FFD60A"} start={0.2} />
+      <Pill text="TIDES" x={460} y={560} color="#3FA9FF" start={0.7} from="right" />
+      <Badge x={330} y={1150} text="BRAKE!" color="#FF3B30" at={b} r={100} textScale={0.36} />
+      <Title words={["VILLAIN", "="]} y={140} size={104} start={0} />
+      <Title words={["CHAAND!"]} y={265} size={116} highlight={[0]} start={0.2} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: b, pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Away: Earth slows and the day clock fills to 24; then the moon slides away with a "+4 CM / SAAL" tag.
+const DnAway: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const m = Math.max(1.8, total * 0.4);
+  const fill = interpolate(t, [0.2, m], [23.5 / 24, 1], { ...clamp, easing: EASE_SOFT });
+  const mv = prog(t, m, 1.6, EASE_SOFT);
+  const mx = 470 + mv * 230;
+  return (
+    <AbsoluteFill>
+      <DnSpace seed={66} />
+      <Planet id="dna" x={210} y={880} r={140} rot={t * 40} />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        <line x1={360} y1={880} x2={mx - 60} y2={880} stroke="#9DB4FF" strokeWidth={5} strokeDasharray="14 14" opacity={0.7} />
+      </svg>
+      <MoonGlobe id="dnam" x={mx} y={880} r={55} />
+      <Arrow x1={540} y1={1010} x2={540 + mv * 200} y2={1010} color={HIGHLIGHT} start={m} />
+      <Pill text="+4 CM / SAAL" x={400} y={1080} color={HIGHLIGHT} start={m + 0.3} from="right" />
+      <DayClock x={300} y={540} r={100} fill={fill} text={fill > 0.995 ? "24" : "23.5"} sub="GHANTE" />
+      <Pill text="EARTH DHEEMI" x={460} y={500} color="#3B82F6" start={0.3} from="right" />
+      <Title words={["DIN", "LAMBA,"]} y={140} size={104} start={0} />
+      <Title words={["CHAAND", "DOOR!"]} y={265} size={104} highlight={[1]} start={m} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "think", face: "think" }, { at: m, pose: "pointLeft", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Twist (payoff): back 1.4 billion years, Earth whirls, the clock slams to 18 GHANTE with a burst.
+const DnTwist: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const b = Math.max(1.8, total * 0.45);
+  const fast = 1 + prog(t, 0.2, b) * 3;
+  return (
+    <Shake at={[b]}>
+      <DnSpace seed={67} top="#5A1060" />
+      <SpeedLines y0={420} y1={1250} count={18} speed={1200 * fast} opacity={0.35} />
+      <Planet id="dnt" x={330} y={900} r={230} rot={t * 150 * fast} />
+      <MoonGlobe id="dntm" x={680} y={1060} r={70} />
+      <Pill text="140 CRORE SAAL PEHLE" x={60} y={460} color="#C084FC" start={0.2} />
+      <PopAt x={650} y={720} at={b}>
+        <DayClock x={650} y={720} r={120} fill={18 / 24} text="18" sub="GHANTE!" color="#FF6B6B" />
+      </PopAt>
+      <Burst x={650} y={720} r={240} at={b} />
+      <Flash at={[b]} strength={0.4} />
+      <Title words={["DIN", "SIRF"]} y={140} size={104} start={0} />
+      <Title words={["18", "GHANTE!"]} y={265} size={116} highlight={[0]} start={b} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "think", face: "think" }, { at: b, pose: "shock", face: "shock" }, { at: b + 1.2, pose: "cheer", face: "laugh" }]} />
+    </Shake>
+  );
+};
+
 export const SCENES: Record<string, React.FC<SceneProps>> = {
+  dnHook: DnHook,
+  dnFossil: DnFossil,
+  dnRings: DnRings,
+  dnCount: DnCount,
+  dnRehook: DnRehook,
+  dnBrake: DnBrake,
+  dnAway: DnAway,
+  dnTwist: DnTwist,
+  outro024: makeChoiceOutro(["Mars ka BLUE sunset?", "Naya saal pehle kahan?"], [1.0, 3.6]),
   drHook: DrHook,
   drGiants: DrGiants,
   drMethane: DrMethane,
