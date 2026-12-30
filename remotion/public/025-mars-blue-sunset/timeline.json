@@ -1,0 +1,269 @@
+{
+ "id": "025-mars-blue-sunset",
+ "category": "space",
+ "duration": 43.643,
+ "scenes": [
+  {
+   "visual": "mbHook",
+   "start": 0.0,
+   "speech": 3.666,
+   "end": 3.966,
+   "captions": [
+    {
+     "text": "Mars par sunset BLUE",
+     "start": 0.0,
+     "end": 1.358
+    },
+    {
+     "text": "hota hai!",
+     "start": 1.358,
+     "end": 1.969
+    },
+    {
+     "text": "Par Earth par ORANGE",
+     "start": 1.969,
+     "end": 3.326
+    },
+    {
+     "text": "kyun?",
+     "start": 3.326,
+     "end": 3.666
+    }
+   ]
+  },
+  {
+   "visual": "mbRover",
+   "start": 3.966,
+   "speech": 4.258,
+   "end": 8.523,
+   "captions": [
+    {
+     "text": "Ye NASA ke CURIOSITY",
+     "start": 3.966,
+     "end": 5.409
+    },
+    {
+     "text": "rover ne 2015 mein",
+     "start": 5.409,
+     "end": 6.708
+    },
+    {
+     "text": "sach mein CLICK kiya!",
+     "start": 6.708,
+     "end": 8.223
+    }
+   ]
+  },
+  {
+   "visual": "mbDay",
+   "start": 8.523,
+   "speech": 4.167,
+   "end": 12.99,
+   "captions": [
+    {
+     "text": "Pehle suno: Mars par",
+     "start": 8.523,
+     "end": 9.697
+    },
+    {
+     "text": "din mein aasmaan BUTTERSCOTCH",
+     "start": 9.697,
+     "end": 11.399
+    },
+    {
+     "text": "hota hai,",
+     "start": 11.399,
+     "end": 11.927
+    },
+    {
+     "text": "peela-bhoora.",
+     "start": 11.927,
+     "end": 12.69
+    }
+   ]
+  },
+  {
+   "visual": "mbThin",
+   "start": 12.99,
+   "speech": 3.758,
+   "end": 17.048,
+   "captions": [
+    {
+     "text": "Wahan hawa Earth se",
+     "start": 12.99,
+     "end": 14.265
+    },
+    {
+     "text": "100 GUNA patli hai,",
+     "start": 14.265,
+     "end": 15.54
+    },
+    {
+     "text": "par DUST bharpoor.",
+     "start": 15.54,
+     "end": 16.748
+    }
+   ]
+  },
+  {
+   "visual": "mbRehook",
+   "start": 17.048,
+   "speech": 3.696,
+   "end": 21.044,
+   "captions": [
+    {
+     "text": "Toh BLUE aata kahan",
+     "start": 17.048,
+     "end": 18.481
+    },
+    {
+     "text": "se?",
+     "start": 18.481,
+     "end": 18.708
+    },
+    {
+     "text": "Ruko,",
+     "start": 18.708,
+     "end": 19.085
+    },
+    {
+     "text": "end mein asli RAAZ",
+     "start": 19.085,
+     "end": 20.443
+    },
+    {
+     "text": "hai!",
+     "start": 20.443,
+     "end": 20.744
+    }
+   ]
+  },
+  {
+   "visual": "mbEarth",
+   "start": 21.044,
+   "speech": 3.742,
+   "end": 25.087,
+   "captions": [
+    {
+     "text": "Earth par hawa BLUE",
+     "start": 21.044,
+     "end": 22.106
+    },
+    {
+     "text": "ko har taraf bikherti",
+     "start": 22.106,
+     "end": 23.279
+    },
+    {
+     "text": "hai,",
+     "start": 23.279,
+     "end": 23.502
+    },
+    {
+     "text": "shaam ko bachta ORANGE.",
+     "start": 23.502,
+     "end": 24.787
+    }
+   ]
+  },
+  {
+   "visual": "mbDust",
+   "start": 25.087,
+   "speech": 4.303,
+   "end": 29.69,
+   "captions": [
+    {
+     "text": "Mars ki DUST ka",
+     "start": 25.087,
+     "end": 26.111
+    },
+    {
+     "text": "size PERFECT hai,",
+     "start": 26.111,
+     "end": 27.272
+    },
+    {
+     "text": "blue light AAGE nikal",
+     "start": 27.272,
+     "end": 28.707
+    },
+    {
+     "text": "jaati hai.",
+     "start": 28.707,
+     "end": 29.39
+    }
+   ]
+  },
+  {
+   "visual": "mbTwist",
+   "start": 29.69,
+   "speech": 4.59,
+   "end": 34.58,
+   "captions": [
+    {
+     "text": "Isliye BLUE roshni SOORAJ",
+     "start": 29.69,
+     "end": 31.403
+    },
+    {
+     "text": "ke paas chipki rehti,",
+     "start": 31.403,
+     "end": 32.841
+    },
+    {
+     "text": "baaki aasmaan ORANGE!",
+     "start": 32.841,
+     "end": 34.28
+    }
+   ]
+  },
+  {
+   "visual": "outro025",
+   "start": 34.58,
+   "speech": 7.963,
+   "end": 42.843,
+   "captions": [
+    {
+     "text": "Agla Short: 1) NAYA",
+     "start": 34.58,
+     "end": 35.943
+    },
+    {
+     "text": "SAAL sabse pehle kahan",
+     "start": 35.943,
+     "end": 37.521
+    },
+    {
+     "text": "aata hai?",
+     "start": 37.521,
+     "end": 38.167
+    },
+    {
+     "text": "Ya 2) SAB LOG",
+     "start": 38.167,
+     "end": 39.1
+    },
+    {
+     "text": "ek saath koodein toh",
+     "start": 39.1,
+     "end": 40.534
+    },
+    {
+     "text": "kya hoga?",
+     "start": 40.534,
+     "end": 41.18
+    },
+    {
+     "text": "Comment mein 1 ya",
+     "start": 41.18,
+     "end": 42.4
+    },
+    {
+     "text": "2!",
+     "start": 42.4,
+     "end": 42.543
+    }
+   ]
+  }
+ ]
+}
