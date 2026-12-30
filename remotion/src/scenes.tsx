@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, interpolate } from "remotion";
 import { clamp, Dust, EASE_IN, EASE_POP, EASE_SOFT, GlowSun, Pill, prog, STD, Title, useT } from "./fx";
 import { Sid } from "./Sid";
-import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Arrow, Astronaut, BlackHole, Brain, Flash, PeopleRow, Sleeper, Debris, Ocean, Ship, Plane, Hurricane, MapShape, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform, BodyOutline, GoldBar, Coin, DigitalScale, MoonGlobe, OrbitView, TideBulge, Birds, ParticleWave, Speaker, Burst, GasRipples, Notes, EarthCut, SunOrbit, DayClock, Seafloor, DepthRuler, Fish, PlasticBag, StormCloud, Bolt, Charges, Tree, Fulgurite, Pulsar, SugarCube, Skyline, RingedPlanet, WaterTank, Heart, Drop, Octopus, Timer, Twinkle, AirLayers, Ray, MicrowaveOven, WaterMolecule, ChocolateBar, Onion, Knife, Eye, CellGrid, Wisps, Trophy, Diamond, Methane, IceGiantCut, PlasticBottle, Dinosaur, FossilShell } from "./kit";
+import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Arrow, Astronaut, BlackHole, Brain, Flash, PeopleRow, Sleeper, Debris, Ocean, Ship, Plane, Hurricane, MapShape, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform, BodyOutline, GoldBar, Coin, DigitalScale, MoonGlobe, OrbitView, TideBulge, Birds, ParticleWave, Speaker, Burst, GasRipples, Notes, EarthCut, SunOrbit, DayClock, Seafloor, DepthRuler, Fish, PlasticBag, StormCloud, Bolt, Charges, Tree, Fulgurite, Pulsar, SugarCube, Skyline, RingedPlanet, WaterTank, Heart, Drop, Octopus, Timer, Twinkle, AirLayers, Ray, MicrowaveOven, WaterMolecule, ChocolateBar, Onion, Knife, Eye, CellGrid, Wisps, Trophy, Diamond, Methane, IceGiantCut, PlasticBottle, Dinosaur, FossilShell, MarsSky, Rover, LightScatter } from "./kit";
 import { FONT, HIGHLIGHT } from "./theme";
 
 export type SceneProps = { dur: number; accent: string; talking: [number, number][] };
@@ -4456,7 +4456,203 @@ const DnTwist: React.FC<SceneProps> = ({ dur, talking }) => {
   );
 };
 
+
+// ================= Short 025: Mars par sunset blue kyun =================
+const MB_GLOW = "#7CC4FF", MB_ORANGE = "#FF8A3D";
+const RAYS4 = ["#4DA3FF", "#FF8A3D", "#FF4D4D", "#FFD23F"];
+
+// Hook: frame 1 is a live Mars dusk, the sun sinking inside a pulsing blue halo; a rover silhouette rolls on the ridge.
+const MbHook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const cam = interpolate(t, [0, 3], [1.15, 1], { ...clamp, easing: EASE_SOFT });
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ transform: `scale(${cam})`, transformOrigin: "540px 760px" }}>
+        <MarsSky id="mbh" sunX={540} sunY={640 + t * 40} sunR={40} glow={0.9 + 0.1 * Math.sin(t * 3)} />
+        <Rover x={180 + t * 30} y={1120} s={0.5} wheel={t * 120} silhouette />
+        <Dust count={18} seed={71} color="#FFC9A0" />
+      </AbsoluteFill>
+      <Pill text="EARTH = ORANGE?" x={90} y={1000} color={MB_ORANGE} start={1.4} />
+      <Title words={["MARS", "PAR", "SUNSET"]} y={140} size={96} highlight={[0]} start={0} />
+      <Title words={["BLUE!"]} y={265} size={124} color={MB_GLOW} start={0.1} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.6, pose: "think", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Rover: Curiosity drives in, its mast camera flashes and a real-photo card pops with a 2015 badge.
+const MbRover: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const drive = prog(t, 0, 1.3, EASE_SOFT);
+  const b = Math.max(1.5, total * 0.4);
+  const fl = t > b && t < b + 0.5 ? (t - b) / 0.5 : 0;
+  return (
+    <AbsoluteFill>
+      <MarsSky id="mbr" sunX={820} sunY={760} sunR={26} glow={0.55} />
+      <Rover x={-160 + drive * 480} y={1150} s={0.9} wheel={drive * 360} flash={fl} />
+      <PopAt x={700} y={560} at={b + 0.2}>
+        <div style={{ position: "absolute", left: 500, top: 410, width: 400, height: 310, background: "#FFFFFF", borderRadius: 18, boxShadow: "0 20px 50px rgba(0,0,0,0.5)", transform: `rotate(${4 + Math.sin(t * 2) * 1.5}deg)` }}>
+          <MarsSky id="mbrp" x={14} y={14} w={372} h={282} sunX={186} sunY={150} sunR={12} glow={1} ground={0.72} radius={8} />
+        </div>
+      </PopAt>
+      <Badge x={860} y={410} text="2015" color={HIGHLIGHT} at={b + 0.6} r={72} textScale={0.36} />
+      <Flash at={[b]} strength={0.35} />
+      <Title words={["NASA", "KA"]} y={140} size={104} start={0} />
+      <Title words={["REAL", "PHOTO!"]} y={265} size={110} highlight={[1]} start={b} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: b, pose: "cheer", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Day: Mars at noon, butterscotch sky; a dust devil spins up and the colour labels slide in.
+const MbDay: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const b = Math.max(1.4, total * 0.45);
+  return (
+    <AbsoluteFill>
+      <MarsSky id="mbd" sunX={300 + t * 12} sunY={470} sunR={30} day={1} glow={0} />
+      <Wisps x={640} y={1150} h={420} w={150} n={6} amount={prog(t, 0.3, 1.2)} color="#F3D2A2" speed={0.9} lean={0.2} />
+      <Rover x={260} y={1160} s={0.45} wheel={0} />
+      <Dust count={24} seed={72} color="#FFE2B8" />
+      <Pill text="BUTTERSCOTCH" x={90} y={640} color="#E8B36A" start={0.5} />
+      <Pill text="PEELA-BHOORA" x={90} y={760} color="#C98B4F" start={b} />
+      <Title words={["DIN", "MEIN"]} y={140} size={104} start={0} />
+      <Title words={["PEELA", "AASMAAN"]} y={265} size={104} highlight={[0]} start={0.3} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "lookUp", face: "think" }, { at: b, pose: "pointLeft", face: "smile" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Thin air: Earth's air bar shoots up, Mars' barely moves (100x patli); then a dust swarm floods in.
+const MbThin: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const b1 = Math.max(1.2, total * 0.3);
+  const b2 = Math.max(2.2, total * 0.6);
+  return (
+    <AbsoluteFill>
+      <Sky top="#2A1830" bottom="#120A10" />
+      <Stars seed={73} drift={4} />
+      <CompareBars x={90} y={1060} h={480} bw={200} gap={80} items={[{ label: "EARTH", value: 1, color: "#3B82F6", at: 0.2 }, { label: "MARS", value: 0.03, color: MB_ORANGE, at: 0.7 }]} />
+      <Badge x={740} y={560} text="100x PATLI" color={HIGHLIGHT} at={b1} r={135} textScale={0.31} />
+      <div style={{ position: "absolute", inset: 0, opacity: prog(t, b2, 0.6) }}>
+        <Dust count={70} seed={74} color="#E39B5B" />
+      </div>
+      <Pill text="DUST BHARPOOR!" x={420} y={880} color={MB_ORANGE} start={b2} from="right" />
+      <Title words={["HAWA", "PATLI,"]} y={140} size={104} start={0} />
+      <Title words={["DUST", "FULL!"]} y={265} size={110} highlight={[0]} start={b2} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "think", face: "think" }, { at: b2, pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Re-hook: Mars spins in close with a pulsing blue ring; a big "?" badge wobbles.
+const MbRehook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const z = interpolate(t, [0, 2.4], [1, 1.18], { ...clamp, easing: EASE_SOFT });
+  const pulse = (t * 0.8) % 1;
+  return (
+    <Shake at={[0.3]}>
+      <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "420px 820px" }}>
+        <Sky top="#3A1060" bottom="#0B0618" />
+        <Stars seed={75} drift={5} />
+        <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+          <circle cx={420} cy={820} r={270 + pulse * 140} fill="none" stroke={MB_GLOW} strokeWidth={14} opacity={1 - pulse} />
+        </svg>
+        <Planet id="mbrh" x={420} y={820} r={260} rot={t * 50} ocean="#C1440E" land="#8E2F08" halo="#FF9A5A" />
+      </AbsoluteFill>
+      <Badge x={720} y={1060} text="?" color={MB_GLOW} at={0.4} r={85 + 8 * Math.sin(t * 6)} textScale={1} />
+      <Title words={["BLUE", "KAHAN", "SE?"]} y={140} size={100} highlight={[0]} start={0} />
+      <Title words={["ASLI", "RAAZ!"]} y={265} size={110} highlight={[1]} start={1.2} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "think", face: "think" }, { at: 1.3, pose: "wave", face: "laugh" }]} />
+    </Shake>
+  );
+};
+
+// Earth: sunlight beam crosses Earth's air; blue dots fly off in every direction, orange/red carry on; sky turns to dusk.
+const MbEarth: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const k = interpolate(t, [0.5, total - 0.4], [0, 1], { ...clamp, easing: EASE_SOFT });
+  const b = Math.max(1.8, total * 0.55);
+  return (
+    <AbsoluteFill>
+      <Sky top={mix("#2F7BFF", "#2A1E6E", k)} bottom={mix("#9FD0FF", "#FF7A2F", k)} />
+      <GlowSun x={130} y={760} r={70} rays={false} core="#FFFDF2" halo={mix("#FFE38A", "#FF6A2F", k)} />
+      <LightScatter x1={190} x2={940} y={760} colors={RAYS4} scatter={[0.95, 0.05, 0.05, 0.2]} cone={[180, 10, 10, 40]} n={48} seed={76} start={0.2} />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        <path d="M0 1100 Q 300 1050 640 1090 T 1080 1070 V1920 H0z" fill={mix("#244A8C", "#3A1C4A", k)} />
+      </svg>
+      <Pill text="HAWA = BLUE BIKHERE" x={80} y={960} color="#4DA3FF" start={0.6} />
+      <Badge x={760} y={560} text="ORANGE!" color={MB_ORANGE} at={b} r={120} textScale={0.36} />
+      <Title words={["EARTH", "PAR"]} y={140} size={104} start={0} />
+      <Title words={["BLUE", "BIKHRA!"]} y={265} size={108} highlight={[0]} start={0.4} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: b, pose: "think", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Dust: big Mars dust grains wobble in the beam; orange/red/yellow scatter off, blue goes straight through.
+const MbDust: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const b = Math.max(1.8, total * 0.5);
+  const grains = [[330, 690, 30], [470, 830, 24], [600, 700, 34], [730, 820, 26], [400, 900, 20], [680, 610, 22]];
+  return (
+    <AbsoluteFill>
+      <Sky top="#2B1830" bottom="#5A2A1A" />
+      <Stars seed={77} drift={3} />
+      <GlowSun x={110} y={760} r={60} rays={false} core="#FFFDF2" halo="#FFD9A0" />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        {grains.map(([gx, gy, r], i) => {
+          const p = prog(t, 0.1 + i * 0.12, 0.5, EASE_POP);
+          return <g key={i} transform={`translate(${gx + Math.sin(t * 1.3 + i) * 10} ${gy + Math.cos(t * 1.1 + i) * 10}) scale(${p})`}><circle r={r} fill="#B8612F" /><circle cx={-r * 0.3} cy={-r * 0.3} r={r * 0.35} fill="#E39B5B" /></g>;
+        })}
+      </svg>
+      <LightScatter x1={170} x2={950} y={760} colors={RAYS4} scatter={[0.1, 0.9, 0.9, 0.85]} cone={[8, 170, 170, 170]} n={52} seed={78} start={0.3} />
+      <Pill text="PERFECT SIZE" x={80} y={1000} color={MB_ORANGE} start={0.6} />
+      <Badge x={770} y={1000} text="BLUE AAGE!" color={MB_GLOW} at={b} r={130} textScale={0.3} />
+      <Title words={["MARS", "KI"]} y={140} size={104} start={0} />
+      <Title words={["DUST!"]} y={265} size={116} highlight={[0]} start={0.2} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: b, pose: "shock", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Twist (payoff): full Mars dusk; the blue halo swells around the sun with a burst; labels point at blue (near sun) vs orange (rest).
+const MbTwist: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const b = Math.max(1.6, total * 0.4);
+  const g = 0.35 + prog(t, 0.2, b, EASE_SOFT) * 0.75;
+  return (
+    <Shake at={[b]}>
+      <MarsSky id="mbt" sunX={500} sunY={780 + t * 15} sunR={42} glow={g} />
+      <Burst x={500} y={790} r={260} at={b} colors={["#E6F6FF", "#3D7FD6"]} />
+      <Rover x={220} y={1150} s={0.5} silhouette wheel={0} />
+      <Pill text="BLUE: SOORAJ KE PAAS" x={70} y={450} color={MB_GLOW} start={b} />
+      <Arrow x1={330} y1={540} x2={450} y2={700} color={MB_GLOW} start={b + 0.2} />
+      <Pill text="BAAKI: ORANGE" x={520} y={1000} color={MB_ORANGE} start={b + 0.7} from="right" />
+      <Flash at={[b]} strength={0.3} />
+      <Title words={["SOORAJ", "KE", "PAAS"]} y={140} size={96} start={0} />
+      <Title words={["SIRF", "BLUE!"]} y={265} size={116} highlight={[1]} start={b} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "point", face: "think" }, { at: b, pose: "shock", face: "shock" }, { at: b + 1.2, pose: "cheer", face: "laugh" }]} />
+    </Shake>
+  );
+};
+
 export const SCENES: Record<string, React.FC<SceneProps>> = {
+  mbHook: MbHook,
+  mbRover: MbRover,
+  mbDay: MbDay,
+  mbThin: MbThin,
+  mbRehook: MbRehook,
+  mbEarth: MbEarth,
+  mbDust: MbDust,
+  mbTwist: MbTwist,
+  outro025: makeChoiceOutro(["Naya saal pehle kahan?", "Sab ek saath koodein?"], [1.0, 3.8]),
   dnHook: DnHook,
   dnFossil: DnFossil,
   dnRings: DnRings,

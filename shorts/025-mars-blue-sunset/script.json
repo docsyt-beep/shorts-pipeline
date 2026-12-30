@@ -1,0 +1,69 @@
+{
+  "id": "025-mars-blue-sunset",
+  "title": "Mars par sunset BLUE kyun hota hai? 🔵 #shorts",
+  "category": "space",
+  "description": "Earth par sunset orange, par Mars par BLUE! NASA ke Curiosity rover ne 2015 mein ise sach mein click kiya. Raaz hai Mars ki dust. Aur end mein ek twist: blue sirf sooraj ke paas! 45 second mein.\n\n#mars #space #sunset #nasa #science #hinglish",
+  "tags": [
+    "mars par sunset blue kyun",
+    "mars blue sunset hindi",
+    "curiosity rover sunset",
+    "mars facts hinglish",
+    "space facts hindi",
+    "science shorts hindi",
+    "sunset orange kyun hota hai"
+  ],
+  "sources": [
+    "NASA's Curiosity rover photographed a sunset with a blue glow around the Sun from Gale Crater on Mars in April 2015 (sol 956) - NASA/JPL, 'Sunset at Mars' Gale Crater' (science.nasa.gov/resource/sunset-at-mars-gale-crater-curiosity); NASA SVS 'NASA's Curiosity Sees Blue Sunset On Mars' (svs.gsfc.nasa.gov/11875)",
+    "Mars' daytime sky is butterscotch / yellow-brown because of fine dust in the air - NASA/JPL Curiosity blue sunset release (2015)",
+    "Mars' atmosphere is very thin, about 1% the density of Earth's (so ~100 times thinner) - NASA Science, Mars facts (science.nasa.gov/mars/facts)",
+    "On Earth, air molecules scatter blue light in all directions (Rayleigh scattering); at sunset light crosses more air, blue is scattered away and orange/red remain - NASA Space Place, 'Why is the sky blue?'",
+    "Mars' very fine dust is the right size so blue light gets through the atmosphere slightly more efficiently; blue light scattered by the dust stays closer to the direction of the Sun, while yellow and red light scatter all over the sky (Mark Lemmon, Texas A&M) - NASA/JPL 2015 release; CBS News, 'NASA captures stunning image of blue sunset on Mars' (2015)"
+  ],
+  "scenes": [
+    {
+      "visual": "mbHook",
+      "tts": "मार्स पर सनसेट ब्लू होता है! पर अर्थ पर ऑरेंज क्यों?",
+      "caption": "Mars par sunset BLUE hota hai! Par Earth par ORANGE kyun?"
+    },
+    {
+      "visual": "mbRover",
+      "tts": "ये नासा के क्यूरियोसिटी रोवर ने दो हज़ार पंद्रह में सच में क्लिक किया!",
+      "caption": "Ye NASA ke CURIOSITY rover ne 2015 mein sach mein CLICK kiya!"
+    },
+    {
+      "visual": "mbDay",
+      "tts": "पहले सुनो: मार्स पर दिन में आसमान बटरस्कॉच होता है, पीला-भूरा।",
+      "caption": "Pehle suno: Mars par din mein aasmaan BUTTERSCOTCH hota hai, peela-bhoora."
+    },
+    {
+      "visual": "mbThin",
+      "tts": "वहाँ हवा अर्थ से सौ गुना पतली है, पर डस्ट भरपूर।",
+      "caption": "Wahan hawa Earth se 100 GUNA patli hai, par DUST bharpoor."
+    },
+    {
+      "visual": "mbRehook",
+      "tts": "तो ब्लू आता कहाँ से? रुको, एंड में असली राज़ है!",
+      "caption": "Toh BLUE aata kahan se? Ruko, end mein asli RAAZ hai!"
+    },
+    {
+      "visual": "mbEarth",
+      "tts": "अर्थ पर हवा ब्लू को हर तरफ़ बिखेरती है, शाम को बचता ऑरेंज।",
+      "caption": "Earth par hawa BLUE ko har taraf bikherti hai, shaam ko bachta ORANGE."
+    },
+    {
+      "visual": "mbDust",
+      "tts": "मार्स की डस्ट का साइज़ परफ़ेक्ट है, ब्लू लाइट आगे निकल जाती है।",
+      "caption": "Mars ki DUST ka size PERFECT hai, blue light AAGE nikal jaati hai."
+    },
+    {
+      "visual": "mbTwist",
+      "tts": "इसलिए ब्लू रोशनी सूरज के पास चिपकी रहती, बाकी आसमान ऑरेंज!",
+      "caption": "Isliye BLUE roshni SOORAJ ke paas chipki rehti, baaki aasmaan ORANGE!"
+    },
+    {
+      "visual": "outro025",
+      "tts": "अगला शॉर्ट: नंबर एक, नया साल सबसे पहले कहाँ आता है? या नंबर दो, सब लोग एक साथ कूदें तो क्या होगा? कमेंट में एक या दो!",
+      "caption": "Agla Short: 1) NAYA SAAL sabse pehle kahan aata hai? Ya 2) SAB LOG ek saath koodein toh kya hoga? Comment mein 1 ya 2!"
+    }
+  ]
+}

@@ -2124,3 +2124,90 @@ export const FossilShell: React.FC<{ x: number; y: number; s?: number; lines?: n
     </svg>
   );
 };
+
+// ---------- shared colour mixer for kit parts ----------
+const mixHex = (a: string, b: string, k: number) => {
+  const p = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const [r1, g1, b1] = p(a), [r2, g2, b2] = p(b);
+  const c = (x: number, y: number) => Math.round(x + (y - x) * Math.max(0, Math.min(1, k))).toString(16).padStart(2, "0");
+  return `#${c(r1, r2)}${c(g1, g2)}${c(b1, b2)}`;
+};
+
+// ---------- MarsSky: a Mars landscape in a box. day=1 butterscotch noon, day=0 dusk; glow = blue halo around the sun ----------
+export const MarsSky: React.FC<{ id: string; x?: number; y?: number; w?: number; h?: number; sunX: number; sunY: number; sunR?: number; day?: number; glow?: number; ground?: number; radius?: number }> = ({ id, x = 0, y = 0, w = 1080, h = 1920, sunX, sunY, sunR = 34, day = 0, glow = 1, ground = 0.6, radius = 0 }) => {
+  const t = useT();
+  const gy = h * ground;
+  const top = mixHex("#2B1830", "#C9945E", day), mid = mixHex("#8A4E34", "#DDB07A", day), low = mixHex("#C77B45", "#EBCB9A", day);
+  const g = glow * (1 - day * 0.8);
+  return (
+    <div style={{ position: "absolute", left: x, top: y, width: w, height: h, overflow: "hidden", borderRadius: radius }}>
+      <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} style={{ position: "absolute", inset: 0 }}>
+        <defs>
+          <linearGradient id={`${id}sky`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={top} /><stop offset="0.55" stopColor={mid} /><stop offset="1" stopColor={low} /></linearGradient>
+          <radialGradient id={`${id}glow`}><stop offset="0" stopColor="#E6F6FF" stopOpacity={0.95 * g} /><stop offset="0.25" stopColor="#7CC4FF" stopOpacity={0.8 * g} /><stop offset="0.6" stopColor="#3D7FD6" stopOpacity={0.35 * g} /><stop offset="1" stopColor="#3D7FD6" stopOpacity={0} /></radialGradient>
+        </defs>
+        <rect width={w} height={gy + 40} fill={`url(#${id}sky)`} />
+        <ellipse cx={sunX} cy={sunY} rx={sunR * (6 + 0.4 * Math.sin(t * 2.2))} ry={sunR * (4.4 + 0.3 * Math.sin(t * 2.2))} fill={`url(#${id}glow)`} />
+        <circle cx={sunX} cy={sunY} r={sunR} fill={mixHex("#F4FBFF", "#FFFDF0", day)} opacity={0.95} />
+        <path d={`M0 ${gy} Q ${w * 0.25} ${gy - h * 0.05} ${w * 0.5} ${gy - h * 0.01} T ${w} ${gy - h * 0.03} V ${h} H 0 Z`} fill={mixHex("#3E2016", "#A0603A", day)} />
+        <path d={`M0 ${gy + h * 0.05} Q ${w * 0.35} ${gy + h * 0.02} ${w} ${gy + h * 0.06} V ${h} H 0 Z`} fill={mixHex("#2A140C", "#7E4426", day)} />
+        {[0.12, 0.33, 0.58, 0.82].map((k, i) => <ellipse key={i} cx={w * k} cy={gy + h * (0.08 + (i % 2) * 0.03)} rx={w * 0.025 * (1 + (i % 3))} ry={w * 0.012 * (1 + (i % 3))} fill={mixHex("#1E0E08", "#5E3018", day)} />)}
+      </svg>
+    </div>
+  );
+};
+
+// ---------- Rover: a six-wheeled Mars rover side view. (x, y) = ground under the middle wheel ----------
+export const Rover: React.FC<{ x: number; y: number; s?: number; wheel?: number; flash?: number; flip?: boolean; color?: string; silhouette?: boolean }> = ({ x, y, s = 1, wheel = 0, flash = 0, flip = false, color = "#E6E9EF", silhouette = false }) => {
+  const body = silhouette ? "#1A0D08" : color, dark = silhouette ? "#1A0D08" : "#3A4150", acc = silhouette ? "#1A0D08" : "#C9A24A";
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
+        <path d="M -130 -70 L -40 -40 L 0 -70 L 40 -40 L 130 -70" stroke={dark} strokeWidth={10} fill="none" strokeLinecap="round" />
+        {[-130, 0, 130].map((wx) => (
+          <g key={wx} transform={`translate(${wx} -38) rotate(${wheel})`}>
+            <circle r={38} fill={dark} />
+            <circle r={24} fill={silhouette ? dark : "#6B7385"} />
+            {[0, 60, 120].map((a) => <rect key={a} x={-3} y={-36} width={6} height={72} fill={silhouette ? dark : "#2A2F3A"} transform={`rotate(${a})`} />)}
+          </g>
+        ))}
+        <rect x={-120} y={-150} width={230} height={70} rx={12} fill={body} />
+        <rect x={-150} y={-160} width={290} height={16} rx={6} fill={acc} />
+        <path d="M -150 -140 L -205 -95" stroke={dark} strokeWidth={14} strokeLinecap="round" />
+        <rect x={70} y={-330} width={14} height={175} fill={dark} />
+        <rect x={42} y={-372} width={74} height={46} rx={10} fill={body} />
+        <circle cx={100} cy={-349} r={11} fill={silhouette ? dark : "#1B2A4A"} />
+        {flash > 0 ? <circle cx={100} cy={-349} r={20 + 70 * flash} fill="#FFFFFF" opacity={0.9 * (1 - flash)} /> : null}
+      </g>
+    </svg>
+  );
+};
+
+// ---------- LightScatter: a beam of light dots from x1 to x2 at height y; each colour scatters off with its own chance and cone ----------
+// colors[i] scatters with probability scatter[i] (0..1) into a cone of cone[i] degrees around the beam (180 = every direction).
+export const LightScatter: React.FC<{ x1: number; x2: number; y: number; colors: string[]; scatter: number[]; cone: number[]; n?: number; speed?: number; seed?: number; size?: number; start?: number; beam?: string }> = ({ x1, x2, y, colors, scatter, cone, n = 42, speed = 0.45, seed = 3, size = 13, start = 0, beam = "#FFF6DA" }) => {
+  const t = useT();
+  if (t < start) return null;
+  const rnd = (i: number, k: number) => { const v = Math.sin(i * 127.1 + k * 311.7 + seed * 74.7) * 43758.5453; return v - Math.floor(v); };
+  const L = x2 - x1;
+  const on = prog(t, start, 0.5);
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <line x1={x1} y1={y} x2={x1 + L * on} y2={y} stroke={beam} strokeWidth={26} strokeLinecap="round" opacity={0.18} />
+      {Array.from({ length: n }, (_, i) => {
+        const ci = i % colors.length;
+        const q = ((t - start) * speed + rnd(i, 1)) % 1;
+        const scat = rnd(i, 2) < scatter[ci];
+        const qs = 0.15 + rnd(i, 3) * 0.55;
+        let px = x1 + L * q, py = y;
+        if (scat && q > qs) {
+          const ang = ((rnd(i, 4) * 2 - 1) * cone[ci] * Math.PI) / 180;
+          const d = (q - qs) * Math.abs(L) * 1.1;
+          px = x1 + L * qs + Math.sign(L) * Math.cos(ang) * d;
+          py = y + Math.sin(ang) * d;
+        }
+        return <circle key={i} cx={px} cy={py} r={size} fill={colors[ci]} opacity={Math.min(1, (1 - q) * 4) * on} />;
+      })}
+    </svg>
+  );
+};
