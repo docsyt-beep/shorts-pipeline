@@ -29,7 +29,7 @@ Full 60-idea calendar: the owner's "Hinglish Curiosity Shorts – Channel Plan" 
 | 022 | 2026-12-20 | Pyaaz kaatne par aansu kyun aate hain? | body | published (youtu.be/xlMaTw5ZtYg, 6 pm 20 Dec + Instagram scheduled 6 pm) |
 | 023 | 2026-12-28 | Heeron ki baarish kahan hoti hai? (Neptune/Uranus; scientists ki theory) | space | published (youtu.be/HtUnzwC0CI4, scheduled 5 pm 28 Dec + Instagram scheduled 5 pm; owner OK'd ~12:10) |
 | 024 | 2026-12-29 | Dinosaur ke time din chhota kyun tha? (Earth ka spin dheema ho raha hai) | space | published (youtu.be/1a-Z_SZgeKI, scheduled 5 pm 29 Dec + Instagram scheduled 5 pm; owner OK'd ~12:00) |
-| 025 | 2026-12-30 | Mars par sunset BLUE kyun hota hai? | space | todo (week 3) |
+| 025 | 2026-12-30 | Mars par sunset BLUE kyun hota hai? | space | made (waiting for owner OK, 5 pm 30 Dec) |
 | 026 | 2026-12-31 | Naya saal sabse pehle kahan aata hai? (Kiribati; New Year's Eve special) | geography | todo (week 3) |
 | 027 | 2027-01-01 | Agar duniya ke saare log ek saath kood jaayein toh kya hoga? | how | todo (week 3) |
 | 028 | 2027-01-02 | Pyramids kaise bane? (scientists ki theories) | history | todo (week 3) |
