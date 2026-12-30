@@ -4536,7 +4536,7 @@ const MbThin: React.FC<SceneProps> = ({ dur, talking }) => {
       <Sky top="#2A1830" bottom="#120A10" />
       <Stars seed={73} drift={4} />
       <CompareBars x={90} y={1060} h={480} bw={200} gap={80} items={[{ label: "EARTH", value: 1, color: "#3B82F6", at: 0.2 }, { label: "MARS", value: 0.03, color: MB_ORANGE, at: 0.7 }]} />
-      <Badge x={740} y={560} text="100x PATLI" color={HIGHLIGHT} at={b1} r={135} textScale={0.31} />
+      <Badge x={740} y={560} text="100x" color={HIGHLIGHT} at={b1} r={120} textScale={0.42} />
       <div style={{ position: "absolute", inset: 0, opacity: prog(t, b2, 0.6) }}>
         <Dust count={70} seed={74} color="#E39B5B" />
       </div>
@@ -4613,7 +4613,7 @@ const MbDust: React.FC<SceneProps> = ({ dur, talking }) => {
       </svg>
       <LightScatter x1={170} x2={950} y={760} colors={RAYS4} scatter={[0.1, 0.9, 0.9, 0.85]} cone={[8, 170, 170, 170]} n={52} seed={78} start={0.3} />
       <Pill text="PERFECT SIZE" x={80} y={1000} color={MB_ORANGE} start={0.6} />
-      <Badge x={770} y={1000} text="BLUE AAGE!" color={MB_GLOW} at={b} r={130} textScale={0.3} />
+      <Badge x={760} y={930} text="AAGE!" color={MB_GLOW} at={b} r={110} textScale={0.36} />
       <Title words={["MARS", "KI"]} y={140} size={104} start={0} />
       <Title words={["DUST!"]} y={265} size={116} highlight={[0]} start={0.2} />
       <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: b, pose: "shock", face: "laugh" }]} />
