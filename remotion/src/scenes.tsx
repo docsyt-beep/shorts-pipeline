@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, interpolate } from "remotion";
 import { clamp, Dust, EASE_IN, EASE_POP, EASE_SOFT, GlowSun, Pill, prog, STD, Title, useT } from "./fx";
 import { Sid } from "./Sid";
-import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Arrow, Astronaut, BlackHole, Brain, Flash, PeopleRow, Sleeper, Debris, Ocean, Ship, Plane, Hurricane, MapShape, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform, BodyOutline, GoldBar, Coin, DigitalScale, MoonGlobe, OrbitView, TideBulge, Birds, ParticleWave, Speaker, Burst, GasRipples, Notes, EarthCut, SunOrbit, DayClock, Seafloor, DepthRuler, Fish, PlasticBag, StormCloud, Bolt, Charges, Tree, Fulgurite, Pulsar, SugarCube, Skyline, RingedPlanet, WaterTank, Heart, Drop, Octopus, Timer, Twinkle, AirLayers, Ray, MicrowaveOven, WaterMolecule, ChocolateBar, Onion, Knife, Eye, CellGrid, Wisps, Trophy, Diamond, Methane, IceGiantCut, PlasticBottle, Dinosaur, FossilShell, MarsSky, Rover, LightScatter } from "./kit";
+import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Arrow, Astronaut, BlackHole, Brain, Flash, PeopleRow, Sleeper, Debris, Ocean, Ship, Plane, Hurricane, MapShape, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform, BodyOutline, GoldBar, Coin, DigitalScale, MoonGlobe, OrbitView, TideBulge, Birds, ParticleWave, Speaker, Burst, GasRipples, Notes, EarthCut, SunOrbit, DayClock, Seafloor, DepthRuler, Fish, PlasticBag, StormCloud, Bolt, Charges, Tree, Fulgurite, Pulsar, SugarCube, Skyline, RingedPlanet, WaterTank, Heart, Drop, Octopus, Timer, Twinkle, AirLayers, Ray, MicrowaveOven, WaterMolecule, ChocolateBar, Onion, Knife, Eye, CellGrid, Wisps, Trophy, Diamond, Methane, IceGiantCut, PlasticBottle, Dinosaur, FossilShell, MarsSky, Rover, LightScatter, Firework, CalendarPage, Island, ClockFace, DateLine } from "./kit";
 import { FONT, HIGHLIGHT } from "./theme";
 
 export type SceneProps = { dur: number; accent: string; talking: [number, number][] };
@@ -4643,7 +4643,220 @@ const MbTwist: React.FC<SceneProps> = ({ dur, talking }) => {
   );
 };
 
+
+// ================= Short 026: naya saal sabse pehle kahan =================
+const NY_NIGHT = "#0B0F3A", NY_SEA = "#0E3A6B", NY_PINK = "#FF4FD8", NY_RED = "#FF4D6D";
+const NyWater: React.FC<{ top?: number }> = ({ top = 1000 }) => <Ocean top={top} color="#1E5FA8" deep="#071D3A" speed={0.6} />;
+
+// Hook: frame 1 is fireworks already bursting over a tiny island at night; India's clock spins to 3:30.
+const NyHook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const cam = interpolate(t, [0, 3], [1.15, 1], { ...clamp, easing: EASE_SOFT });
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ transform: `scale(${cam})`, transformOrigin: "620px 800px" }}>
+        <Sky top="#120A4A" bottom="#1A1050" />
+        <Stars seed={81} drift={4} />
+        <Firework x={640} y={560} at={-0.3} r={190} />
+        <Firework x={420} y={470} at={0.5} r={150} color="#4DD2FF" color2="#FFD60A" />
+        <Firework x={760} y={660} at={1.2} r={170} color={NY_PINK} color2="#FFFFFF" />
+        <Firework x={540} y={500} at={2.0} r={200} color="#7CFF6B" color2="#FFD60A" />
+        <NyWater top={1060} />
+        <Island x={620} y={1070} s={0.6} lights={1} />
+      </AbsoluteFill>
+      <ClockFace x={230} y={690} r={110} hour={3} min={30} spin={6} start={0.1} label="INDIA" />
+      <Pill text="KAHAN??" x={90} y={930} color={NY_PINK} start={1.6} />
+      <Title words={["DOPAHAR", "3:30,"]} y={140} size={100} start={0} />
+      <Title words={["NAYA", "SAAL!"]} y={265} size={120} highlight={[0, 1]} start={0.1} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.7, pose: "think", face: "think" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Island: daylight Pacific, the camera drifts to Kiritimati; a "#1" badge pops and birds cross.
+const NyIsland: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const b = Math.max(1.4, total * 0.5);
+  const z = interpolate(t, [0, total], [1, 1.12], clamp);
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "460px 1000px" }}>
+        <Sky top="#2D8CFF" bottom="#9ED8FF" />
+        <GlowSun x={200} y={560} r={70} rays />
+        <Birds y={560} n={5} speed={140} s={0.8} />
+        <NyWater top={1000} />
+        <Island x={460} y={1010} s={0.85} />
+      </AbsoluteFill>
+      <Pill text="PACIFIC OCEAN" x={80} y={700} color="#4DA3FF" start={0.4} />
+      <Badge x={760} y={600} text="#1" color={HIGHLIGHT} at={b} r={110} textScale={0.5} />
+      <Title words={["KIRIBATI", "KA"]} y={140} size={100} start={0} />
+      <Title words={["KIRITIMATI!"]} y={265} size={108} highlight={[0]} start={0.3} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: b, pose: "cheer", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Clocks: London's clock shows 10:00 while Kiritimati's spins 14 hours ahead to midnight; +14 badge stamps.
+const NyClock: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const b = Math.max(1.6, total * 0.5);
+  return (
+    <AbsoluteFill>
+      <Sky top="#2A1E7A" bottom="#0B0F33" />
+      <Stars seed={82} drift={3} />
+      <ClockFace x={260} y={640} r={140} hour={10} start={0.1} color="#4DA3FF" label="LONDON" />
+      <ClockFace x={640} y={880} r={160} hour={12} spin={14} start={0.5} dur={Math.max(1.2, b - 0.6)} color={NY_PINK} label="KIRITIMATI" />
+      <Arrow x1={380} y1={720} x2={500} y2={800} color={HIGHLIGHT} start={0.7} />
+      <Badge x={260} y={1010} text="+14" color={HIGHLIGHT} at={b} r={110} textScale={0.45} />
+      <Title words={["GHADI", "SABSE"]} y={140} size={104} start={0} />
+      <Title words={["AAGE!"]} y={265} size={120} highlight={[0]} start={0.3} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: b, pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Shared Kiribati map: three island groups, the date line, and a calendar on each side.
+const NY_LINE: [number, number][] = [[360, 430], [360, 700], [360, 960], [360, 1130]];
+const NY_BENT: [number, number][] = [[360, 430], [935, 700], [935, 960], [360, 1130]];
+const NyMap: React.FC<{ bend: number; lineStart: number; flipAt?: number; calAt: number }> = ({ bend, lineStart, flipAt, calAt }) => (
+  <>
+    <Sky top="#0E4C8A" bottom="#0A2F5C" />
+    <Island x={200} y={930} s={0.3} sway={0.6} />
+    <Island x={560} y={990} s={0.3} sway={0.6} />
+    <Island x={810} y={900} s={0.3} sway={0.6} />
+    <Pill text="GILBERT" x={90} y={960} color="#4DA3FF" start={0.2} />
+    <Pill text="PHOENIX" x={440} y={1010} color="#4DA3FF" start={0.35} />
+    <Pill text="LINE" x={700} y={975} color="#4DA3FF" start={0.5} />
+    <DateLine pts={NY_LINE} bentPts={NY_BENT} bend={bend} start={lineStart} color={NY_RED} />
+    <CalendarPage x={190} y={580} w={210} day="MON" month="DIN 1" color={NY_RED} enter={calAt} tilt={-4} />
+    <CalendarPage x={680} y={560} w={210} day="SUN" month="DIN 2" nextDay="MON" nextMonth="DIN 1" flipAt={flipAt} color="#7A5CFF" enter={calAt + 0.3} tilt={4} />
+  </>
+);
+
+// Two days: before 1995 the date line cut Kiribati in two; the calendars disagree and a red X shakes.
+const NyTwoDays: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const b = Math.max(1.6, total * 0.55);
+  return (
+    <Shake at={[b]}>
+      <NyMap bend={0} lineStart={0.2} calAt={0.6} />
+      <XMark x={440} y={600} size={80} at={b} color={NY_RED} />
+      <Title words={["PEHLE:", "DO"]} y={140} size={104} start={0} />
+      <Title words={["ALAG", "DIN!"]} y={265} size={116} highlight={[1]} start={0.3} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "think" }, { at: b, pose: "shock", face: "shock" }]} />
+    </Shake>
+  );
+};
+
+// Re-hook: camera punches into a spinning globe with a pulsing ring; "?" badge wobbles; a firework teases the twist.
+const NyRehook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const z = interpolate(t, [0, 2.4], [1, 1.18], { ...clamp, easing: EASE_SOFT });
+  const pulse = (t * 0.8) % 1;
+  return (
+    <Shake at={[0.3]}>
+      <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "420px 820px" }}>
+        <Sky top="#3A1060" bottom="#0B0618" />
+        <Stars seed={83} drift={5} />
+        <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+          <circle cx={420} cy={820} r={270 + pulse * 140} fill="none" stroke={NY_PINK} strokeWidth={14} opacity={1 - pulse} />
+        </svg>
+        <Planet id="nyrh" x={420} y={820} r={260} rot={t * 60} />
+      </AbsoluteFill>
+      <Firework x={760} y={560} at={1.1} r={150} />
+      <Badge x={720} y={1060} text="?" color={NY_PINK} at={0.4} r={85 + 8 * Math.sin(t * 6)} textScale={1} />
+      <Title words={["HUA", "KYA?"]} y={140} size={104} start={0} />
+      <Title words={["CRAZY", "TWIST!"]} y={265} size={110} highlight={[0]} start={1.0} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "think", face: "think" }, { at: 1.1, pose: "wave", face: "laugh" }]} />
+    </Shake>
+  );
+};
+
+// Bend: the date line swings east around the whole country; the right calendar flips SUN -> MON; 1995 badge.
+const NyBend: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const b = Math.max(1.2, total * 0.35);
+  const bend = prog(t, b, 1.0, EASE_POP);
+  return (
+    <AbsoluteFill>
+      <NyMap bend={bend} lineStart={0} flipAt={b + 0.8} calAt={0} />
+      <Badge x={470} y={1170} text="1995" color={HIGHLIGHT} at={0.3} r={90} textScale={0.36} />
+      <Flash at={[b + 0.9]} strength={0.25} />
+      <Title words={["DATE", "LINE"]} y={140} size={104} start={0} />
+      <Title words={["MOD", "DI!"]} y={265} size={120} highlight={[0]} start={b} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "smile" }, { at: b + 0.9, pose: "cheer", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Last: a sun sweeps along a track from Kiritimati (first) to American Samoa (last) while a counter runs to 25 hours.
+const NyLast: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const k = prog(t, 0.4, Math.max(1.5, total - 1.2), EASE_SOFT);
+  const sx = 170 + k * 600;
+  return (
+    <AbsoluteFill>
+      <Sky top={mix("#2A1E7A", "#0B0F3A", k)} bottom={mix("#FF8A5B", "#1A1050", k)} />
+      <Stars seed={84} drift={2} />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        <path d="M 170 900 Q 470 560 770 900" stroke="#FFFFFF" strokeOpacity={0.4} strokeWidth={8} strokeDasharray="20 16" fill="none" />
+      </svg>
+      <GlowSun x={sx} y={900 - Math.sin(k * Math.PI) * 255} r={46} rays={false} />
+      <NyWater top={1000} />
+      <Island x={170} y={1000} s={0.3} lights={1} />
+      <Island x={770} y={1000} s={0.3} lights={prog(t, total - 0.8, 0.4)} />
+      <Pill text="PEHLA" x={80} y={760} color={NY_PINK} start={0.2} />
+      <Pill text="AAKHRI: SAMOA" x={430} y={640} color="#4DA3FF" start={0.8} from="right" />
+      <Counter x={470} y={420} to={25} start={0.4} dur={Math.max(1.5, total - 1.2)} suffix=" GHANTE" size={84} />
+      <Title words={["SABSE", "AAKHRI?"]} y={140} size={104} highlight={[1]} start={0} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "think", face: "think" }, { at: total * 0.6, pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Twist (payoff): Hawaii sits almost straight above Kiritimati, yet its calendar is a whole day behind; fireworks on 1 JAN.
+const NyTwist: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const b = Math.max(1.6, total * 0.45);
+  return (
+    <Shake at={[b]}>
+      <Sky top="#0E4C8A" bottom="#0A2F5C" />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        <line x1={560} y1={420} x2={560} y2={1150} stroke="#FFFFFF" strokeOpacity={0.25} strokeWidth={6} strokeDasharray="14 14" />
+      </svg>
+      <Island x={560} y={640} s={0.4} />
+      <Island x={560} y={1060} s={0.4} lights={prog(t, b, 0.4)} />
+      <Arrow x1={560} y1={700} x2={560} y2={900} color={HIGHLIGHT} start={0.6} />
+      <CalendarPage x={220} y={560} w={200} day="31" month="DEC" color="#4DA3FF" enter={0.3} tilt={-4} />
+      <Pill text="HAWAII" x={640} y={520} color="#4DA3FF" start={0.4} from="right" />
+      <CalendarPage x={220} y={950} w={200} day="1" month="JAN" color={NY_RED} enter={b - 0.2} tilt={4} />
+      <Pill text="KIRITIMATI" x={260} y={1110} color={NY_RED} start={b} />
+      <Firework x={680} y={820} at={b + 0.2} r={150} />
+      <Firework x={430} y={880} at={b + 0.8} r={130} color="#4DD2FF" color2={NY_PINK} />
+      <Flash at={[b]} strength={0.3} />
+      <Title words={["HAWAII", "KE", "NEECHE,"]} y={140} size={82} start={0} />
+      <Title words={["1", "DIN", "AAGE!"]} y={265} size={116} highlight={[1, 2]} start={b} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "pointLeft", face: "think" }, { at: b, pose: "shock", face: "shock" }, { at: b + 1.2, pose: "cheer", face: "laugh" }]} />
+    </Shake>
+  );
+};
+
 export const SCENES: Record<string, React.FC<SceneProps>> = {
+  nyHook: NyHook,
+  nyIsland: NyIsland,
+  nyClock: NyClock,
+  nyTwoDays: NyTwoDays,
+  nyRehook: NyRehook,
+  nyBend: NyBend,
+  nyLast: NyLast,
+  nyTwist: NyTwist,
+  outro026: makeChoiceOutro(["Sab ek saath koodein?", "Pyramids kaise bane?"], [1.0, 3.6]),
   mbHook: MbHook,
   mbRover: MbRover,
   mbDay: MbDay,

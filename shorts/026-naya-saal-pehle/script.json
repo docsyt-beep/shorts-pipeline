@@ -1,0 +1,67 @@
+{
+  "id": "026-naya-saal-pehle",
+  "title": "Naya saal sabse pehle kahan aata hai? 🎆 #shorts",
+  "category": "geography",
+  "description": "Jab India mein dopahar ke 3:30 bajte hain, ek island par NAYA SAAL aa chuka hota hai! Kiribati ka Kiritimati island, jisne 1995 mein date line hi mod di. Aur end mein ek twist: Hawaii ke neeche, par ek poora din aage! New Year's Eve special.\n\n#newyear #kiribati #dateline #geography #facts #hinglish",
+  "tags": [
+    "naya saal sabse pehle kahan aata hai",
+    "first country new year hindi",
+    "kiribati new year",
+    "international date line hindi",
+    "new year facts hinglish",
+    "geography facts hindi",
+    "science shorts hindi"
+  ],
+  "sources": [
+    "Kiritimati (Christmas Island) in Kiribati is the first inhabited place to reach the New Year; in 1995 Kiribati moved the International Date Line so all its islands share the same day; Kiritimati lies almost directly south of Hawaii yet celebrates New Year a full day earlier; Niue and American Samoa are the last inhabited places - National Geographic, 'This map shows where the New Year begins and ends' (nationalgeographic.com/culture/article/new-year-map-first-last-countries-international-date-line)",
+    "Kiritimati (Line Islands) uses UTC+14, 14 hours ahead of UTC/London (winter), so its midnight is 10:00 UTC = 3:30 pm IST (UTC+5:30) on 31 Dec; before the 31 Dec 1994 change the Line Islands used UTC-10 and the Phoenix Islands UTC-11, a different calendar day from the Gilbert Islands (UTC+12) - IANA Time Zone Database, zones Pacific/Kiritimati, Pacific/Kanton, Pacific/Tarawa",
+    "American Samoa uses UTC-11, so it reaches the New Year 25 hours after Kiritimati (UTC+14); Hawaii uses UTC-10 - IANA Time Zone Database, zones Pacific/Pago_Pago and Pacific/Honolulu; National Geographic (above)"
+  ],
+  "scenes": [
+    {
+      "visual": "nyHook",
+      "tts": "इंडिया में दोपहर के साढ़े तीन, और कहीं नया साल आ गया! कहाँ?",
+      "caption": "India mein dopahar ke 3:30, aur kahin NAYA SAAL aa gaya! Kahan?"
+    },
+    {
+      "visual": "nyIsland",
+      "tts": "पैसिफ़िक के बीच, किरिबास का किरिसमस आइलैंड. यहाँ सबसे पहले!",
+      "caption": "Pacific ke beech, KIRIBATI ka KIRITIMATI island. Yahan sabse PEHLE!"
+    },
+    {
+      "visual": "nyClock",
+      "tts": "वहाँ की घड़ी लंदन से भी चौदह घंटे आगे चलती है!",
+      "caption": "Wahan ki ghadi London se bhi 14 GHANTE aage chalti hai!"
+    },
+    {
+      "visual": "nyTwoDays",
+      "tts": "पर पहले किरिबास के आइलैंड्स दो अलग दिन पर जीते थे!",
+      "caption": "Par pehle Kiribati ke islands do ALAG DIN par jeete the!"
+    },
+    {
+      "visual": "nyRehook",
+      "tts": "तो फिर हुआ क्या? रुको, एंड में एक क्रेज़ी ट्विस्ट है!",
+      "caption": "Toh phir hua kya? Ruko, end mein ek CRAZY twist hai!"
+    },
+    {
+      "visual": "nyBend",
+      "tts": "उन्नीस सौ पचानवे में किरिबास ने डेट लाइन ही मोड़ दी! सब एक दिन पर।",
+      "caption": "1995 mein Kiribati ne DATE LINE hi MOD di! Sab EK din par."
+    },
+    {
+      "visual": "nyLast",
+      "tts": "और सबसे आख़िरी नया साल कहाँ? अमेरिकन समोआ में, पूरे पच्चीस घंटे बाद!",
+      "caption": "Aur sabse AAKHRI naya saal kahan? American SAMOA mein, poore 25 GHANTE baad!"
+    },
+    {
+      "visual": "nyTwist",
+      "tts": "ट्विस्ट: किरिसमस आइलैंड हवाई के लगभग नीचे है, पर एक पूरा दिन आगे!",
+      "caption": "Twist: Kiritimati HAWAII ke lagbhag neeche hai, par ek POORA DIN aage!"
+    },
+    {
+      "visual": "outro026",
+      "tts": "अगला शॉर्ट: नंबर एक, सब लोग एक साथ कूदें तो क्या होगा? या नंबर दो, पिरामिड्स कैसे बने? कमेंट में एक या दो!",
+      "caption": "Agla Short: 1) SAB LOG ek saath koodein toh kya hoga? Ya 2) PYRAMIDS kaise bane? Comment mein 1 ya 2!"
+    }
+  ]
+}

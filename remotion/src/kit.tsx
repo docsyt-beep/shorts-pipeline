@@ -2211,3 +2211,121 @@ export const LightScatter: React.FC<{ x1: number; x2: number; y: number; colors:
     </svg>
   );
 };
+
+const DARK_INK = "#1A1F3A";
+
+// ---------- Firework: a rocket climbs from (x, base) to (x, y) and bursts at `at` into a ring of falling sparks ----------
+export const Firework: React.FC<{ x: number; y: number; at: number; base?: number; r?: number; color?: string; color2?: string; n?: number; climb?: number }> = ({ x, y, at, base = 1300, r = 170, color = "#FFD60A", color2 = "#FF4FD8", n = 22, climb = 0.6 }) => {
+  const t = useT();
+  const t0 = at - climb;
+  if (t < t0) return null;
+  const up = prog(t, t0, climb, EASE_SOFT);
+  const p = (t - at) / 1.8;
+  if (p > 1) return null;
+  const e = p < 0 ? 0 : 1 - Math.pow(1 - p, 3);
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      {p < 0 ? (
+        <g>
+          <line x1={x} y1={base} x2={x} y2={base + (y - base) * up} stroke={color} strokeWidth={5} opacity={0.35} strokeLinecap="round" />
+          <circle cx={x} cy={base + (y - base) * up} r={9} fill="#FFFFFF" />
+        </g>
+      ) : (
+        Array.from({ length: n }, (_, i) => {
+          const a = (i / n) * Math.PI * 2;
+          const d = r * e;
+          const sx = x + Math.cos(a) * d;
+          const sy = y + Math.sin(a) * d + 120 * p * p;
+          return (
+            <g key={i} opacity={1 - p}>
+              <line x1={x + Math.cos(a) * d * 0.55} y1={y + Math.sin(a) * d * 0.55 + 60 * p * p} x2={sx} y2={sy} stroke={i % 2 ? color : color2} strokeWidth={6} strokeLinecap="round" />
+              <circle cx={sx} cy={sy} r={7} fill="#FFFFFF" />
+            </g>
+          );
+        })
+      )}
+      {p >= 0 && p < 0.25 ? <circle cx={x} cy={y} r={60 * (1 - p * 4) + 10} fill="#FFFFFF" opacity={0.8 * (1 - p * 4)} /> : null}
+    </svg>
+  );
+};
+
+// ---------- CalendarPage: a tear-off calendar showing `day` / `month`; at flipAt the page swings away and `nextDay` / `nextMonth` shows ----------
+export const CalendarPage: React.FC<{ x: number; y: number; w?: number; day: string; month: string; nextDay?: string; nextMonth?: string; flipAt?: number; color?: string; enter?: number; tilt?: number; label?: string }> = ({ x, y, w = 300, day, month, nextDay, nextMonth, flipAt = 1e9, color = "#FF4D6D", enter = 0, tilt = 0, label }) => {
+  const t = useT();
+  const pop = prog(t, enter, STD, EASE_POP);
+  if (pop <= 0) return null;
+  const h = w * 1.1;
+  const f = nextDay ? prog(t, flipAt, 0.7, EASE_SOFT) : 0;
+  const page = (d: string, m: string, style: React.CSSProperties) => (
+    <div style={{ position: "absolute", left: 0, top: h * 0.22, width: w, height: h * 0.78, background: "#FFFFFF", borderRadius: `0 0 ${w * 0.07}px ${w * 0.07}px`, textAlign: "center", fontFamily: FONT, color: DARK_INK, ...style }}>
+      <div style={{ fontWeight: 900, fontSize: w * 0.42, lineHeight: 1.15, marginTop: h * 0.04 }}>{d}</div>
+      <div style={{ fontWeight: 800, fontSize: w * 0.15, letterSpacing: 2 }}>{m}</div>
+    </div>
+  );
+  return (
+    <div style={{ position: "absolute", left: x - w / 2, top: y - h / 2, width: w, height: h, transform: `scale(${pop}) rotate(${tilt}deg)`, filter: "drop-shadow(0 18px 30px rgba(0,0,0,0.45))" }}>
+      <div style={{ position: "absolute", left: 0, top: 0, width: w, height: h * 0.24, background: color, borderRadius: `${w * 0.07}px ${w * 0.07}px 0 0`, textAlign: "center", fontFamily: FONT, fontWeight: 900, color: "#FFFFFF", fontSize: w * 0.12, lineHeight: `${h * 0.24}px` }}>{label ?? ""}</div>
+      {nextDay ? page(nextDay, nextMonth ?? month, {}) : null}
+      {f < 1 ? page(day, month, { transformOrigin: "50% 0%", transform: `perspective(900px) rotateX(${f * 110}deg) translateY(${f * f * 400}px)`, opacity: 1 - f * 0.6 }) : null}
+    </div>
+  );
+};
+
+// ---------- Island: a sandy islet with a swaying palm, sitting on the water line y ----------
+export const Island: React.FC<{ x: number; y: number; s?: number; sway?: number; sand?: string; leaf?: string; lights?: number }> = ({ x, y, s = 1, sway = 1, sand = "#F2D49B", leaf = "#2FBF71", lights = 0 }) => {
+  const t = useT();
+  const a = Math.sin(t * 1.6) * 5 * sway;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <g transform={`translate(${x} ${y}) scale(${s})`}>
+        <ellipse cx={0} cy={6} rx={260} ry={26} fill="#FFFFFF" opacity={0.25 + 0.1 * Math.sin(t * 3)} />
+        <path d="M -230 10 Q -120 -70 0 -78 Q 130 -70 230 10 Z" fill={sand} />
+        <g transform={`rotate(${a} 20 -70)`}>
+          <path d="M 20 -70 Q 0 -200 60 -330" stroke="#8B5A2B" strokeWidth={22} fill="none" strokeLinecap="round" />
+          {[-150, -100, -40, 20, 70].map((ang, i) => (
+            <path key={i} d={`M 60 -330 q ${Math.cos((ang * Math.PI) / 180) * 90} ${Math.sin((ang * Math.PI) / 180) * 50 - 40} ${Math.cos((ang * Math.PI) / 180) * 170} ${Math.sin((ang * Math.PI) / 180) * 90 + 30}`} stroke={leaf} strokeWidth={26} fill="none" strokeLinecap="round" />
+          ))}
+          <circle cx={52} cy={-318} r={14} fill="#6B4226" />
+          <circle cx={72} cy={-312} r={13} fill="#6B4226" />
+        </g>
+        {lights > 0 ? [-150, -90, -30, 40, 110, 170].map((lx, i) => <circle key={i} cx={lx} cy={-30 - Math.abs(lx) * -0.08 - 30} r={10} fill={["#FFD60A", "#FF4FD8", "#4DD2FF"][i % 3]} opacity={lights * (0.5 + 0.5 * Math.sin(t * 8 + i))} />) : null}
+      </g>
+    </svg>
+  );
+};
+
+// ---------- ClockFace: analog clock; hands show hour/min (fractional ok), spin turns the hands `spin` extra hours before settling ----------
+export const ClockFace: React.FC<{ x: number; y: number; r?: number; hour: number; min?: number; spin?: number; start?: number; dur?: number; color?: string; label?: string }> = ({ x, y, r = 150, hour, min = 0, spin = 0, start = 0, dur = 1.2, color = "#FFD60A", label }) => {
+  const t = useT();
+  const pop = prog(t, start, STD, EASE_POP);
+  if (pop <= 0) return null;
+  const hrs = hour + min / 60 - spin * (1 - prog(t, start, dur, EASE_SOFT));
+  const ha = (hrs / 12) * 360, ma = (hrs % 1) * 360;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <g transform={`translate(${x} ${y}) scale(${pop})`}>
+        <circle r={r} fill="#FFFFFF" stroke={color} strokeWidth={r * 0.1} />
+        {Array.from({ length: 12 }, (_, i) => <line key={i} x1={0} y1={-r * 0.8} x2={0} y2={-r * (i % 3 ? 0.72 : 0.64)} stroke={DARK_INK} strokeWidth={i % 3 ? 5 : 10} strokeLinecap="round" transform={`rotate(${i * 30})`} />)}
+        <line x1={0} y1={0} x2={0} y2={-r * 0.45} stroke={DARK_INK} strokeWidth={r * 0.08} strokeLinecap="round" transform={`rotate(${ha})`} />
+        <line x1={0} y1={0} x2={0} y2={-r * 0.68} stroke={color === "#FFFFFF" ? DARK_INK : color} strokeWidth={r * 0.05} strokeLinecap="round" transform={`rotate(${ma})`} />
+        <circle r={r * 0.07} fill={DARK_INK} />
+        {label ? <text y={r + 70} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={r * 0.36} fill="#FFFFFF" stroke="#000" strokeWidth={2}>{label}</text> : null}
+      </g>
+    </svg>
+  );
+};
+
+// ---------- DateLine: a dashed line through pts that draws in from `start`; bend (0..1) morphs it from pts to bentPts ----------
+export const DateLine: React.FC<{ pts: [number, number][]; bentPts?: [number, number][]; bend?: number; start?: number; color?: string; label?: string; labelAt?: [number, number] }> = ({ pts, bentPts, bend = 0, start = 0, color = "#FF4D6D", label, labelAt }) => {
+  const t = useT();
+  const draw = prog(t, start, 0.9, EASE_SOFT);
+  if (draw <= 0) return null;
+  const cur = pts.map(([px, py], i) => (bentPts ? [px + (bentPts[i][0] - px) * bend, py + (bentPts[i][1] - py) * bend] : [px, py]));
+  const d = cur.map(([px, py], i) => `${i ? "L" : "M"} ${px} ${py}`).join(" ");
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <path d={d} stroke={color} strokeWidth={10} fill="none" strokeDasharray="28 18" strokeDashoffset={-t * 60} strokeLinejoin="round" style={{ clipPath: `inset(0 0 ${(1 - draw) * 100}% 0)` }} />
+      {label && labelAt ? <text x={labelAt[0]} y={labelAt[1]} fontFamily={FONT} fontWeight={900} fontSize={44} fill={color} opacity={draw} stroke="#000" strokeWidth={1.5}>{label}</text> : null}
+    </svg>
+  );
+};
