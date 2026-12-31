@@ -1,0 +1,264 @@
+{
+ "id": "026-naya-saal-pehle",
+ "category": "geography",
+ "duration": 43.383,
+ "scenes": [
+  {
+   "visual": "nyHook",
+   "start": 0.0,
+   "speech": 4.392,
+   "end": 4.692,
+   "captions": [
+    {
+     "text": "India mein dopahar ke",
+     "start": 0.0,
+     "end": 1.563
+    },
+    {
+     "text": "3:30,",
+     "start": 1.563,
+     "end": 1.935
+    },
+    {
+     "text": "aur kahin NAYA SAAL",
+     "start": 1.935,
+     "end": 3.35
+    },
+    {
+     "text": "aa gaya!",
+     "start": 3.35,
+     "end": 3.945
+    },
+    {
+     "text": "Kahan?",
+     "start": 3.945,
+     "end": 4.392
+    }
+   ]
+  },
+  {
+   "visual": "nyIsland",
+   "start": 4.692,
+   "speech": 3.845,
+   "end": 8.837,
+   "captions": [
+    {
+     "text": "Pacific ke beech,",
+     "start": 4.692,
+     "end": 5.697
+    },
+    {
+     "text": "KIRIBATI ka KIRITIMATI island.",
+     "start": 5.697,
+     "end": 7.472
+    },
+    {
+     "text": "Yahan sabse PEHLE!",
+     "start": 7.472,
+     "end": 8.537
+    }
+   ]
+  },
+  {
+   "visual": "nyClock",
+   "start": 8.837,
+   "speech": 3.315,
+   "end": 12.451,
+   "captions": [
+    {
+     "text": "Wahan ki ghadi London",
+     "start": 8.837,
+     "end": 10.15
+    },
+    {
+     "text": "se bhi 14 GHANTE",
+     "start": 10.15,
+     "end": 11.151
+    },
+    {
+     "text": "aage chalti hai!",
+     "start": 11.151,
+     "end": 12.151
+    }
+   ]
+  },
+  {
+   "visual": "nyTwoDays",
+   "start": 12.451,
+   "speech": 3.209,
+   "end": 15.96,
+   "captions": [
+    {
+     "text": "Par pehle Kiribati ke",
+     "start": 12.451,
+     "end": 13.699
+    },
+    {
+     "text": "islands do ALAG DIN",
+     "start": 13.699,
+     "end": 14.828
+    },
+    {
+     "text": "par jeete the!",
+     "start": 14.828,
+     "end": 15.66
+    }
+   ]
+  },
+  {
+   "visual": "nyRehook",
+   "start": 15.96,
+   "speech": 3.377,
+   "end": 19.638,
+   "captions": [
+    {
+     "text": "Toh phir hua kya?",
+     "start": 15.96,
+     "end": 17.132
+    },
+    {
+     "text": "Ruko,",
+     "start": 17.132,
+     "end": 17.477
+    },
+    {
+     "text": "end mein ek CRAZY",
+     "start": 17.477,
+     "end": 18.648
+    },
+    {
+     "text": "twist hai!",
+     "start": 18.648,
+     "end": 19.338
+    }
+   ]
+  },
+  {
+   "visual": "nyBend",
+   "start": 19.638,
+   "speech": 4.609,
+   "end": 24.546,
+   "captions": [
+    {
+     "text": "1995 mein Kiribati ne",
+     "start": 19.638,
+     "end": 21.397
+    },
+    {
+     "text": "DATE LINE hi MOD",
+     "start": 21.397,
+     "end": 22.738
+    },
+    {
+     "text": "di!",
+     "start": 22.738,
+     "end": 22.989
+    },
+    {
+     "text": "Sab EK din par.",
+     "start": 22.989,
+     "end": 24.246
+    }
+   ]
+  },
+  {
+   "visual": "nyLast",
+   "start": 24.546,
+   "speech": 5.125,
+   "end": 29.972,
+   "captions": [
+    {
+     "text": "Aur sabse AAKHRI naya",
+     "start": 24.546,
+     "end": 26.021
+    },
+    {
+     "text": "saal kahan?",
+     "start": 26.021,
+     "end": 26.793
+    },
+    {
+     "text": "American SAMOA mein,",
+     "start": 26.793,
+     "end": 28.197
+    },
+    {
+     "text": "poore 25 GHANTE baad!",
+     "start": 28.197,
+     "end": 29.672
+    }
+   ]
+  },
+  {
+   "visual": "nyTwist",
+   "start": 29.972,
+   "speech": 4.429,
+   "end": 34.7,
+   "captions": [
+    {
+     "text": "Twist: Kiritimati HAWAII ke",
+     "start": 29.972,
+     "end": 31.756
+    },
+    {
+     "text": "lagbhag neeche hai,",
+     "start": 31.756,
+     "end": 33.012
+    },
+    {
+     "text": "par ek POORA DIN",
+     "start": 33.012,
+     "end": 34.07
+    },
+    {
+     "text": "aage!",
+     "start": 34.07,
+     "end": 34.4
+    }
+   ]
+  },
+  {
+   "visual": "outro026",
+   "start": 34.7,
+   "speech": 7.583,
+   "end": 42.583,
+   "captions": [
+    {
+     "text": "Agla Short: 1) SAB",
+     "start": 34.7,
+     "end": 36.137
+    },
+    {
+     "text": "LOG ek saath koodein",
+     "start": 36.137,
+     "end": 37.734
+    },
+    {
+     "text": "toh kya hoga?",
+     "start": 37.734,
+     "end": 38.771
+    },
+    {
+     "text": "Ya 2) PYRAMIDS kaise",
+     "start": 38.771,
+     "end": 40.368
+    },
+    {
+     "text": "bane?",
+     "start": 40.368,
+     "end": 40.767
+    },
+    {
+     "text": "Comment mein 1 ya",
+     "start": 40.767,
+     "end": 42.124
+    },
+    {
+     "text": "2!",
+     "start": 42.124,
+     "end": 42.283
+    }
+   ]
+  }
+ ]
+}
