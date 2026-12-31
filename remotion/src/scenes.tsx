@@ -4727,8 +4727,8 @@ const NyMap: React.FC<{ bend: number; lineStart: number; flipAt?: number; calAt:
     <Island x={560} y={990} s={0.3} sway={0.6} />
     <Island x={810} y={900} s={0.3} sway={0.6} />
     <Pill text="GILBERT" x={90} y={960} color="#4DA3FF" start={0.2} />
-    <Pill text="PHOENIX" x={440} y={1010} color="#4DA3FF" start={0.35} />
-    <Pill text="LINE" x={700} y={975} color="#4DA3FF" start={0.5} />
+    <Pill text="PHOENIX" x={370} y={1010} color="#4DA3FF" start={0.35} />
+    <Pill text="LINE" x={720} y={975} color="#4DA3FF" start={0.5} />
     <DateLine pts={NY_LINE} bentPts={NY_BENT} bend={bend} start={lineStart} color={NY_RED} />
     <CalendarPage x={190} y={580} w={210} day="MON" month="DIN 1" color={NY_RED} enter={calAt} tilt={-4} />
     <CalendarPage x={680} y={560} w={210} day="SUN" month="DIN 2" nextDay="MON" nextMonth="DIN 1" flipAt={flipAt} color="#7A5CFF" enter={calAt + 0.3} tilt={4} />
@@ -4840,7 +4840,7 @@ const NyTwist: React.FC<SceneProps> = ({ dur, talking }) => {
       <Firework x={680} y={820} at={b + 0.2} r={150} />
       <Firework x={430} y={880} at={b + 0.8} r={130} color="#4DD2FF" color2={NY_PINK} />
       <Flash at={[b]} strength={0.3} />
-      <Title words={["HAWAII", "KE", "NEECHE,"]} y={140} size={82} start={0} />
+      <Title words={["HAWAII", "KE", "NEECHE,"]} y={140} size={78} start={0} />
       <Title words={["1", "DIN", "AAGE!"]} y={265} size={116} highlight={[1, 2]} start={b} />
       <Sid x={852} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "pointLeft", face: "think" }, { at: b, pose: "shock", face: "shock" }, { at: b + 1.2, pose: "cheer", face: "laugh" }]} />
     </Shake>
