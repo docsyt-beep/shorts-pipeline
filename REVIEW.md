@@ -20,7 +20,7 @@ Engagement (stayed to watch: decided in the first 1–2 s)
 - [ ] Line 1 states the shocking number or the what-if in its first 3–5 words. No setup line, no question-only opener.
 - [ ] Line 1 is at most ~8 words (about 2 s of voice).
 - [ ] Topic is a what-if chain, a surprising number, space or a mystery, not an everyday "why" explainer (those got 31–38% watched).
-- [ ] The closing two choices are concrete and the same as the next two todo topics.
+- [ ] The two next-topic choices (on-screen cards in the last scene) are concrete and the same as the next two todo topics.
 
 Visuals (shot notes)
 - [ ] Shot 1 shows the payoff image or the boldest contrast, already moving on frame 1.
@@ -43,7 +43,7 @@ Any FAIL → fix script.json and run stage A again (up to 3 rounds) before writi
 ## 1. Automatic checks — read `output/shorts/<id>/qc.json`
 - [ ] `passed` is true. If not, fix each item in `problems`:
   - voice match below 0.45 → re-generate that scene's voice (edit or simplify the line, push script.json again)
-  - length outside 30–60 s → lengthen or cut the script (target 40–50 s, about 110–130 Hinglish words)
+  - length outside 20–45 s → lengthen or cut the script (target 24–30 s finished, about 70–85 Hinglish words)
   - loudness far from −14 LUFS → check mix.wav levels in scripts/make_music.py
   - health or claim words → rewrite the line; this channel explains how things work, never gives medical advice
 - [ ] Every scene's voice match is ≥ 0.6, or the lower ones were listened to by ear before sending.
@@ -61,7 +61,7 @@ Layer B (builder) and layer C (separate reviewer) each tick every box in section
 - [ ] Line 1 is an open loop teasing the payoff (not a slow setup).
 - [ ] scene_0 shows a striking moving visual, not a title on a plain background.
 - [ ] No line longer than ~12 words; something visibly changes every 2–3 s.
-- [ ] Closing line gives viewers two numbered choices to comment.
+- [ ] Last scene returns to the hook image (loop) and shows the two numbered choices as cards.
 
 ## 3. Facts and rules — read `shorts/<id>/script.json`
 - [ ] Every factual claim in the captions is backed by an entry in `sources`.

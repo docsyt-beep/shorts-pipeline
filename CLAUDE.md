@@ -33,11 +33,17 @@ Touch `shorts/<id>/rerender` to re-render a video without regenerating its voice
 - Motion (from `.claude/skills/motion-design`): playful personality, signature curves in `remotion/src/fx.tsx`,
   three motion layers in every scene (main action, supporting motion, background life), no linear spatial moves.
 - Remotion rules: `.claude/skills/remotion-best-practices`. Drive everything from `useCurrentFrame()`, no CSS animations.
-- Script: 110–130 words, payoff saved for the end, closing question.
+- Script (new format, owner OK 1 Jan 2027; first-24h data: viewers stay ~18 s whatever the length): 6–7 scenes, 70–85 words,
+  24–30 s finished (voice.json `playback_speed` 1.1 speeds the final video up). Payoff in the second-to-last scene.
+  Every line adds a new fact or question; no filler.
 - Hook (lessons from Short 001: 64% swiped away, average watch 11 s):
-  - The first line is an open loop that teases the surprising payoff, e.g. "Mars par sunset BLUE hota hai — par Earth par kyun nahi?". Never open with a slow setup line.
-  - Frame 1 already shows motion and the most striking visual of the Short (the payoff image or a bold contrast), not a title card on a plain background. Title words land within 0.5 s.
+  - The first line states the shocking number or the what-if in its first 3–5 words (max ~8 words, about 2 s) and opens a loop, e.g. "Mars par sunset BLUE hota hai — par Earth par kyun nahi?". Never open with a slow setup line.
+  - Frame 1 already shows motion and the most striking visual of the Short (the payoff image or a bold contrast), not a title card on a plain background.
+    The hook title is fully on screen on frame 1 (`start={-1}`), and Sid is big (size ~300) with a shock/excited pose. The audio opens on a thump + whoosh (make_music.py).
   - Keep every line under ~12 words. Something on screen changes every 2–3 s (new element, camera move, Sid pose, label pop), especially around 8–14 s where viewers dropped off.
-  - Around the midpoint, re-hook with a tease of what's coming ("aur end mein ek twist hai…").
-- Comments: the closing line offers two concrete choices ("Next: 1) ocean salty kyun? ya 2) taare timtimaate kyun? Comment mein 1 ya 2!"), and the owner gets the same text to pin.
+  - Around the midpoint, re-hook with a concrete question ("Par KITNI? Andaaza lagao!"), not empty filler like "end mein twist hai".
+- Ending: no spoken outro. The last scene (under ~4 s) returns to the hook image (`makeLoopEnd`) so the video loops, and its line runs into line 1
+  ("…Ab socho, agar…"). Its two numbered next-topic choices sit on screen as cards; the owner gets the same text to pin.
+- Topics: what-if chains with a number, space, mystery; series that worked ("Agar ___ gaayab ho jaaye", "Agar Earth ___"). Avoid everyday "why" explainers.
+- When viewers vote in comments, open the chosen Short with it ("Aapne kaha 1, toh dekho!").
 - No medical advice, no copyrighted characters or logos, no real people.

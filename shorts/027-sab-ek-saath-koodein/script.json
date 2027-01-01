@@ -1,6 +1,6 @@
 {
   "id": "027-sab-ek-saath-koodein",
-  "title": "Sab log ek saath koodein toh Earth hilegi? 🌍 #shorts",
+  "title": "820 crore log ek saath koodein toh Earth hilegi? 🌍 #shorts",
   "category": "how",
   "description": "Duniya ke 820 crore log ek saath JUMP karein, toh kya Earth hil jaayegi? Newton ka teesra niyam kehta hai: haan, thoda sa! Par kitna? End mein twist: ek second mein, ek atom se bhi kam!\n\n#whatif #physics #newton #earth #facts #hinglish",
   "tags": [
@@ -20,48 +20,45 @@
   "scenes": [
     {
       "visual": "jmHook",
-      "tts": "आठ सौ बीस करोड़ लोग एक साथ कूदें, तो क्या अर्थ हिल जाएगी?",
-      "caption": "820 CRORE log ek saath KOODEIN, toh kya Earth HIL jaayegi?"
-    },
-    {
-      "visual": "jmPush",
-      "tts": "जब तुम कूदते हो, तुम पैरों से ज़मीन को नीचे धक्का देते हो।",
-      "caption": "Jab tum koodte ho, tum pairon se zameen ko NEECHE dhakka dete ho."
+      "tts": "आठ सौ बीस करोड़ लोग एक साथ कूदे, अर्थ हिलेगी!",
+      "caption": "820 CRORE log ek saath koode, EARTH hilegi!",
+      "shot": "Frame 1: title '820 CRORE LOG / EK SAATH JUMP!' already fully on screen; a crowd mid-jump on a huge curved Earth, frame shakes on each landing; big shocked Sid in front; 'KITNI?' badge pops at ~1 s."
     },
     {
       "visual": "jmNewton",
-      "tts": "न्यूटन का तीसरा नियम: ज़मीन भी तुम्हें बराबर ऊपर धकेलती है!",
-      "caption": "Newton ka TEESRA niyam: zameen bhi tumhe barabar UPAR dhakelti hai!"
+      "tts": "न्यूटन का तीसरा नियम: तुम नीचे धकेलो, ज़मीन ऊपर!",
+      "caption": "Newton ka TEESRA niyam: tum NEECHE dhakelo, zameen UPAR!",
+      "shot": "A blue kid crouches and jumps; red arrow 'TUM' shoves down into the ground, then green arrow 'ZAMEEN' pushes up; 'BARABAR!' badge stamps with a shake; Sid points, then cheers."
     },
     {
       "visual": "jmEarth",
-      "tts": "मतलब हर जंप पर पूरी अर्थ भी ज़रा सी हिलती है!",
-      "caption": "Matlab har jump par poori EARTH bhi zara si HILTI hai!"
-    },
-    {
-      "visual": "jmRehook",
-      "tts": "तो सब एक साथ कूदें तो? रुको, एंड में क्रेज़ी ट्विस्ट है!",
-      "caption": "Toh sab ek saath koodein toh? Ruko, end mein CRAZY twist hai!"
+      "tts": "इसलिए हर जंप पर पूरी अर्थ भी ज़रा सी हिलती है!",
+      "caption": "Isliye har jump par poori EARTH bhi zara si HILTI hai!",
+      "shot": "Small kid jumping on top of a spinning Earth; Earth dips on every push; blue down-arrow and 'ZARA SI!' pill; camera slowly pushes in."
     },
     {
       "visual": "jmScale",
-      "tts": "पर सारे आठ सौ बीस करोड़ इंसान मिलके भी, अर्थ के सामने बहुत हल्के हैं।",
-      "caption": "Par saare 820 crore insaan milke bhi, Earth ke saamne BAHUT halke hain."
+      "tts": "पर सारे आठ सौ बीस करोड़ मिलके भी, अर्थ से बहुत हल्के!",
+      "caption": "Par saare 820 CRORE milke bhi, Earth se BAHUT halke!",
+      "shot": "Two bars: a tiny gold 'INSAAN' sliver with hopping people, then a giant blue 'EARTH' bar shoots up; 'BHAARI!' badge; Sid shocked."
     },
     {
       "visual": "jmBack",
-      "tts": "अर्थ बस थोड़ा उल्टी तरफ़ खिसकेगी, और लैंडिंग पर वापस अपनी जगह!",
-      "caption": "Earth bas thoda ULTI taraf khiskegi, aur landing par WAPAS apni jagah!"
+      "tts": "तो अर्थ बस थोड़ी उल्टी तरफ़ खिसकेगी। पर कितनी? अंदाज़ा लगाओ!",
+      "caption": "Toh Earth bas thodi ULTI taraf khiskegi. Par KITNI? Andaaza lagao!",
+      "shot": "Crowd on Earth jumps up (yellow arrow up) while Earth slides down (blue arrow 'ULTI TARAF'); everyone lands with a burst and 'WAPAS!'; Sid looks up, then cheers. Mid re-hook: 'KITNI?' asks viewer to guess."
     },
     {
       "visual": "jmTwist",
-      "tts": "ट्विस्ट: एक सेकंड में अर्थ, एक एटम के सौवें हिस्से से भी कम हिलेगी!",
-      "caption": "Twist: 1 second mein Earth, ek ATOM ke 100th hisse se bhi KAM hilegi!"
+      "tts": "एक सेकंड में, एक एटम के रेडियस का बस सौवाँ हिस्सा!",
+      "caption": "1 second mein, ek ATOM ke radius ka bas 100th hissa!",
+      "shot": "Payoff: camera dives from far into a glowing hydrogen atom; a tiny red slice of its radius flashes with a '1/100' badge, white flash and burst; title 'ATOM KA 1/100!'; Sid shock then cheer."
     },
     {
-      "visual": "outro027",
-      "tts": "अगला शॉर्ट: नंबर एक, पिरामिड्स कैसे बने? या नंबर दो, स्पेस में आँसू कहाँ जाते हैं? कमेंट में एक या दो!",
-      "caption": "Agla Short: 1) PYRAMIDS kaise bane? Ya 2) SPACE mein aansu kahan jaate hain? Comment mein 1 ya 2!"
+      "visual": "jmLoop",
+      "tts": "और लैंडिंग पर अर्थ वापस! अब सोचो, अगर…",
+      "caption": "Aur landing par Earth WAPAS! Ab socho, agar…",
+      "shot": "Loop: back to the hook image (crowd on the curved Earth) so the last frame flows into frame 1; two compact next-topic cards '1 Pyramids kaise bane? / 2 Space mein aansu?' and 'Comment: 1 ya 2' sit on screen; no extra spoken outro."
     }
   ]
 }

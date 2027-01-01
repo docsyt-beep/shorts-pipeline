@@ -79,6 +79,11 @@ def place(clip, at, gain):
 
 
 scenes = timeline["scenes"]
+# frame-1 impact so the Short never opens quietly: low thump + the whoosh
+tt = np.arange(int(0.35 * SR)) / SR
+thump = np.sin(2 * np.pi * (90 - 50 * tt) * tt) * np.exp(-tt * 12)
+place(thump, 0.0, 0.55)
+place(w, 0.0, 0.45)
 for k, sc in enumerate(scenes[1:], start=1):
     place(w, max(sc["start"] - 0.15, 0), 0.35)
 payoff = max(len(scenes) - 2, 0)  # the second-to-last scene holds the payoff

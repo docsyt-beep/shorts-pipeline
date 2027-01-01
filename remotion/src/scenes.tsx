@@ -1513,6 +1513,21 @@ const SgPayoff: React.FC<SceneProps> = ({ dur, talking }) => {
 };
 
 // Generic two-choice outro; options come from the factory so each Short can reuse it.
+// Loop ending (new format): replays a scene (usually the hook) so the last frame flows into frame 1,
+// with the two next-topic choices as compact cards and a "Comment: 1 ya 2" pill. No spoken outro.
+const makeLoopEnd = (Scene: React.FC<SceneProps>, options: [string, string]): React.FC<SceneProps> => (props) => {
+  const t = useT();
+  const k = prog(t, 0.15, 0.4);
+  return (
+    <AbsoluteFill>
+      <Scene {...props} />
+      <div style={{ position: "absolute", left: 50, right: 110, top: 415, height: 500, borderRadius: 36, background: "rgba(8,10,30,0.72)", opacity: k }} />
+      <ChoiceCards x={80} y={440} w={800} options={options} start={0.2} focus={[0.8, 1.6]} />
+      <Pill text="Comment: 1 ya 2" x={250} y={810} color={HIGHLIGHT} start={0.9} />
+    </AbsoluteFill>
+  );
+};
+
 const makeChoiceOutro = (options: [string, string], focus?: number[]): React.FC<SceneProps> => ({ talking }) => (
   <AbsoluteFill>
     <Sky top="#2A1E7A" bottom="#0B0F33" />
@@ -4870,10 +4885,10 @@ const JmHook: React.FC<SceneProps> = ({ dur, talking }) => {
         <Planet id="jmh" x={540} y={1620} r={720} rot={t * 12} />
         <JumpCrowd cx={540} cy={1620} R={720} a0={-128} a1={-52} n={16} s={0.62} period={0.9} delay={-0.35} height={150} />
       </AbsoluteFill>
-      <Badge x={770} y={560} text="HILEGI?" color={JM_RED} at={1.3} r={110} textScale={0.32} />
-      <Title words={["820", "CRORE", "LOG"]} y={140} size={100} highlight={[0, 1]} start={0} />
-      <Title words={["EK", "SAATH", "JUMP!"]} y={265} size={112} highlight={[2]} start={0.1} />
-      <Sid x={852} y={1195} size={170} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.6, pose: "think", face: "think" }]} />
+      <Badge x={200} y={560} text="KITNI?" color={JM_RED} at={1.0} r={110} textScale={0.34} />
+      <Title words={["820", "CRORE", "LOG"]} y={140} size={100} highlight={[0, 1]} start={-1} />
+      <Title words={["EK", "SAATH", "JUMP!"]} y={265} size={112} highlight={[2]} start={-1} />
+      <Sid x={760} y={1100} size={300} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.4, pose: "cheer", face: "laugh" }]} />
     </Shake>
   );
 };
@@ -5040,7 +5055,7 @@ const JmTwist: React.FC<SceneProps> = ({ dur, talking }) => {
       <Flash at={[b]} strength={0.3} />
       <Burst x={610} y={820} r={200} at={b} colors={["#FFE3EA", JM_RED]} />
       <Title words={["1", "SECOND", "MEIN"]} y={140} size={96} start={0} />
-      <Title words={["ATOM", "SE", "KAM!"]} y={265} size={100} highlight={[0, 2]} start={b} />
+      <Title words={["ATOM", "KA", "1/100!"]} y={265} size={100} highlight={[0, 2]} start={b} />
       <Sid x={852} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "point", face: "think" }, { at: b, pose: "shock", face: "shock" }, { at: b + 1.2, pose: "cheer", face: "laugh" }]} />
     </Shake>
   );
@@ -5055,7 +5070,7 @@ export const SCENES: Record<string, React.FC<SceneProps>> = {
   jmScale: JmScale,
   jmBack: JmBack,
   jmTwist: JmTwist,
-  outro027: makeChoiceOutro(["Pyramids kaise bane?", "Space mein aansu?"], [1.0, 3.6]),
+  jmLoop: makeLoopEnd(JmHook, ["Pyramids kaise bane?", "Space mein aansu?"]),
   nyHook: NyHook,
   nyIsland: NyIsland,
   nyClock: NyClock,

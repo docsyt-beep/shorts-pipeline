@@ -1,5 +1,7 @@
 # Review notes: 027-sab-ek-saath-koodein
 
+(Rounds 1-2 below were the old 44 s version, not published. The owner skipped it on 1 Jan and asked for the new 25-30 s format with script review + two-layer visual review; the remake starts at "Remake".)
+
 ## Round 1 (CI render d02a946)
 - qc.json: passed, 44.3 s, -14.8 LUFS, voice match 0.68-0.94 (lowest: scene 5 "bahut halke" 0.68 -> owner to listen).
 - Hook: line 1 is an open loop ("820 CRORE log ek saath KOODEIN, toh kya Earth HIL jaayegi?"); scene_0 opens on a crowd already mid-jump on a huge curved Earth, frame shakes on every landing.
@@ -14,3 +16,12 @@
 - Scene 1 title on 2 lines, clear of the jumper; scene 2 BARABAR! fits its badge; scene 7 title clear of the HYDROGEN ATOM label.
 - All other frames re-checked: captions clear of Sid, nothing in the bottom 320 px / right 140 px, each scene has a clear subject.
 - All boxes in REVIEW.md ticked. Result: Claude review passed.
+
+## Remake (new format, 1 Jan evening)
+### Script review (stage A, separate reviewer sub-agent)
+- Round 1: FAIL on 3 boxes. Line 1 was 9 words (~4 s spoken). Lines 2 and 4 were 13 words. Line 6 said "100th hisse se bhi KAM", but the source says *about* a hundredth of a hydrogen atom's radius.
+- Fixes: shorter lines 1, 2 and 4; line 6 now "ek ATOM ke radius ka bas 100th hissa"; payoff title "ATOM KA 1/100!"; Sid's pose "laughs" changed to "cheer".
+- Round 2: PASS on every engagement, visuals, retention and facts box. 68 words, estimated 25.6 s finished, estimated watched ~74%.
+### Visual layer 1 (builder, local stills before push)
+- Frame 1: hook title fully on screen, big Sid visible (Sid.tsx now skips the fade-in when enter="none"). Sid raised to y 1100 so the captions stay clear.
+- Loop scene: next-topic cards first overlapped the "Comment: 1 ya 2" pill; pill moved down and the backdrop made taller.

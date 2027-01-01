@@ -83,7 +83,7 @@ export const Sid: React.FC<{
   const hopY = enter === "hop" ? -Math.sin(Math.min(entT, 1) * Math.PI) * 60 * (1 - entT * 0.3) : 0;
   const slideX = enter === "slide" ? interpolate(entT, [0, 1], [flip ? 300 : -300, 0], { easing: Easing.bezier(0.16, 1, 0.3, 1) }) : 0;
   const land = interpolate(t, [0.4, 0.5, 0.65], [1, 0.9, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const appear = interpolate(t, [0, 0.12], [0, 1], { extrapolateRight: "clamp" });
+  const appear = enter === "none" ? 1 : interpolate(t, [0, 0.12], [0, 1], { extrapolateRight: "clamp" }); // enter="none": visible on frame 1 (hook rule)
   const breathe = 1 + Math.sin(t * 2.6) * 0.012;
 
   // blink every ~3.2 s

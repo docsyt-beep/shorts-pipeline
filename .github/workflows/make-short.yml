@@ -114,8 +114,10 @@ jobs:
             python scripts/make_music.py "$id"
             mkdir -p "output/shorts/$id"
             (cd remotion && npx remotion render src/index.ts Short "../output/shorts/$id/video.mp4" --props="{\"id\":\"$id\"}" --concurrency=4 --log=error)
+            speed=$(python -c "import json;print(json.load(open('voice.json')).get('playback_speed',1))")
             ffmpeg -loglevel error -y -i "output/shorts/$id/video.mp4" -i "remotion/public/$id/mix.wav" \
-              -map 0:v -map 1:a -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -shortest "output/shorts/$id/final.tmp.mp4"
+              -filter_complex "[0:v]setpts=PTS/$speed,fps=30[v];[1:a]atempo=$speed,loudnorm=I=-14:TP=-1.5:LRA=11[a]" \
+              -map "[v]" -map "[a]" -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -ar 48000 -c:a aac -b:a 192k -shortest "output/shorts/$id/final.tmp.mp4"
             mv "output/shorts/$id/final.tmp.mp4" "output/shorts/$id/final.mp4"
             rm "output/shorts/$id/video.mp4" "remotion/public/$id/mix.wav"
             rm -f output/shorts/$id/preview_*.jpg

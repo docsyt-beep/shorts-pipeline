@@ -6,7 +6,7 @@ Writes output/shorts/<id>/qc.json and one preview frame per scene (scene_<n>.jpg
 
 Checks:
   voice    - transcribes each scene with Whisper and compares it with the script line
-  length   - total duration in the 30-60 s range (target 40-50 s)
+  length   - finished duration (after the playback_speed in voice.json) in the 20-45 s range (target 24-30 s)
   loudness - integrated loudness near YouTube's -14 LUFS
   frames   - saves the middle frame of every scene for the visual review
 """
@@ -25,6 +25,7 @@ short_id = sys.argv[1]
 script = json.load(open(f"shorts/{short_id}/script.json", encoding="utf-8"))
 tl = json.load(open(f"remotion/public/{short_id}/timeline.json", encoding="utf-8"))
 final = f"output/shorts/{short_id}/final.mp4"
+SPEED = float(json.load(open("voice.json", encoding="utf-8")).get("playback_speed", 1))
 out_dir = f"output/shorts/{short_id}"
 
 
@@ -67,12 +68,14 @@ def main():
     report["checks"]["voice"] = scenes
 
     # length
-    dur = tl["duration"]
+    dur = round(tl["duration"] / SPEED, 3)
     report["checks"]["duration_s"] = dur
-    if not 30 <= dur <= 60:
-        report["problems"].append(f"length {dur:.1f}s is outside 30-60 s")
-    elif not 40 <= dur <= 50:
-        report["checks"]["length_note"] = f"{dur:.1f}s (target 40-50 s)"
+    report["checks"]["playback_speed"] = SPEED
+    report["checks"]["est_watched_pct"] = round(min(100, 19 / dur * 100))  # viewers stay ~19 s on average (Performance notes)
+    if not 20 <= dur <= 45:
+        report["problems"].append(f"length {dur:.1f}s is outside 20-45 s")
+    elif not 24 <= dur <= 30:
+        report["checks"]["length_note"] = f"{dur:.1f}s (target 24-30 s)"
 
     # loudness of the finished file
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", final, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True)
@@ -84,7 +87,7 @@ def main():
 
     # one frame from the middle of each scene, for the visual review
     for i, st in enumerate(tl["scenes"]):
-        mid = st["start"] + st["speech"] * 0.6
+        mid = (st["start"] + st["speech"] * 0.6) / SPEED
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{mid:.2f}", "-i", final, "-frames:v", "1", "-vf", "scale=540:-1", f"{out_dir}/scene_{i}.jpg"])
 
     # script rules
