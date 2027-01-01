@@ -33,3 +33,9 @@
 ### Round 2 (CI render 5e7ba2b, voice kept)
 - qc.json: passed, 25.4 s, est. watched 75%, voice match 0.70-0.90 (same audio).
 - Visual layer 1: FAIL. The smaller titles still end right at x 940 (hook "JUMP!", "HALKE!"). Centred titles can't clear the right 140 px, so the Title box now spans x 60-920 for every Short (fx.tsx). Re-render keeping the voice.
+
+### Round 3 (CI render 03ff0b3, voice kept)
+- qc.json: passed, 25.4 s finished, -14.7 LUFS, est. watched 75%, voice match 0.68-0.89. Scene 0 scored 0.68 (Whisper heard "Earth" as "aurat"); owner to listen.
+- Visual layer 1 (builder): PASS. All titles inside x 60-920, captions clear of Sid, loop cards readable, frame 1 = full title + big shocked Sid + crowd mid-jump.
+- Visual layer 2 (separate reviewer, did not see these notes): PASS on every box in sections 1, 2, 2b and 3. Nits, not failures: Sid cheers where shock might land better in the payoff; the "BARABAR!" badge sits right at the safe edge. It also noted leftover scene_7/8.jpg files from the old version (deleted).
+- Result: script review + visual layers 1 and 2 passed.

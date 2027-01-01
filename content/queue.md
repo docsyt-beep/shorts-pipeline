@@ -31,7 +31,7 @@ Full 60-idea calendar: the owner's "Hinglish Curiosity Shorts – Channel Plan" 
 | 024 | 2026-12-29 | Dinosaur ke time din chhota kyun tha? (Earth ka spin dheema ho raha hai) | space | published (youtu.be/1a-Z_SZgeKI, scheduled 5 pm 29 Dec + Instagram scheduled 5 pm; owner OK'd ~12:00) |
 | 025 | 2026-12-30 | Mars par sunset BLUE kyun hota hai? | space | published (youtu.be/FE1lCrsng74, scheduled 5 pm 30 Dec + Instagram scheduled 5 pm; owner OK'd ~14:45) |
 | 026 | 2026-12-31 | Naya saal sabse pehle kahan aata hai? (Kiribati; New Year's Eve special) | geography | published (youtu.be/8QTs99688wg, scheduled 5 pm 31 Dec + Instagram scheduled 5 pm; owner OK'd ~12:05) |
-| 027 | 2027-01-01 | Agar duniya ke saare log ek saath kood jaayein toh kya hoga? | how | being remade in the new 25-30 s format (owner, 1 Jan); old 44 s version and its vidIQ draft not published |
+| 027 | 2027-01-01 | Agar duniya ke saare log ek saath kood jaayein toh kya hoga? | how | made (new 25 s format, all 3 reviews passed; send for OK for 5 pm 2 Jan. Old 44 s version and its vidIQ draft 8ee6b176 not published) |
 | 028 | 2027-01-02 | Pyramids kaise bane? (scientists ki theories) | history | todo (week 3) |
 | 029 | 2027-01-03 | Space mein rote ho toh aansu kahan jaate hain? | space | todo (week 3) |
 
