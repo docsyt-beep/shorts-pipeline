@@ -24,7 +24,7 @@ export const prog = (t: number, start: number, dur: number, easing = EASE_IN) =>
 export const Title: React.FC<{ words: string[]; y: number; size?: number; color?: string; start?: number; highlight?: number[] }> = ({ words, y, size = 104, color = INK, start = 0.05, highlight = [] }) => {
   const t = useT();
   return (
-    <div style={{ position: "absolute", top: y, left: 40, right: 40, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: size, lineHeight: 1.04, letterSpacing: -1 }}>
+    <div style={{ position: "absolute", top: y, left: 60, right: 160, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: size, /* box x 60-920: clear of YouTube's right-side buttons */ lineHeight: 1.04, letterSpacing: -1 }}>
       {words.map((w, i) => {
         const p = prog(t, start + i * 0.08, STD, EASE_POP);
         return (

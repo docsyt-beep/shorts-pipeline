@@ -29,3 +29,7 @@
 ### Round 1 (CI render 147ee81, new voice)
 - qc.json: passed, 25.4 s finished (1.1x), -14.7 LUFS, est. watched 75%, voice match 0.78-0.90.
 - Visual layer 1: frame 1 shows full title + big Sid + crowd mid-jump; loop scene cards clear. FAIL: hook, Newton, "EARTH KE SAAMNE" and atom titles reach past x 940 into YouTube's right 140 px. Fix: smaller title sizes; re-render keeping the voice (layer 2 runs on that render).
+
+### Round 2 (CI render 5e7ba2b, voice kept)
+- qc.json: passed, 25.4 s, est. watched 75%, voice match 0.70-0.90 (same audio).
+- Visual layer 1: FAIL. The smaller titles still end right at x 940 (hook "JUMP!", "HALKE!"). Centred titles can't clear the right 140 px, so the Title box now spans x 60-920 for every Short (fx.tsx). Re-render keeping the voice.
