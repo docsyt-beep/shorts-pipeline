@@ -4886,8 +4886,8 @@ const JmHook: React.FC<SceneProps> = ({ dur, talking }) => {
         <JumpCrowd cx={540} cy={1620} R={720} a0={-128} a1={-52} n={16} s={0.62} period={0.9} delay={-0.35} height={150} />
       </AbsoluteFill>
       <Badge x={200} y={560} text="KITNI?" color={JM_RED} at={1.0} r={110} textScale={0.34} />
-      <Title words={["820", "CRORE", "LOG"]} y={140} size={100} highlight={[0, 1]} start={-1} />
-      <Title words={["EK", "SAATH", "JUMP!"]} y={265} size={112} highlight={[2]} start={-1} />
+      <Title words={["820", "CRORE", "LOG"]} y={140} size={90} highlight={[0, 1]} start={-1} />
+      <Title words={["EK", "SAATH", "JUMP!"]} y={255} size={94} highlight={[2]} start={-1} />
       <Sid x={760} y={1100} size={300} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.4, pose: "cheer", face: "laugh" }]} />
     </Shake>
   );
@@ -4934,7 +4934,7 @@ const JmNewton: React.FC<SceneProps> = ({ dur, talking }) => {
       <Pill text="ZAMEEN" x={560} y={680} color={JM_GREEN} start={1.0} from="right" />
       <Badge x={790} y={960} text="BARABAR!" color={JM_GOLD} at={b} r={130} textScale={0.24} />
       <Title words={["NEWTON", "KA"]} y={140} size={104} start={0} />
-      <Title words={["TEESRA", "NIYAM!"]} y={265} size={112} highlight={[0]} start={0.2} />
+      <Title words={["TEESRA", "NIYAM!"]} y={260} size={96} highlight={[0]} start={0.2} />
       <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "think" }, { at: b, pose: "shock", face: "laugh" }]} />
     </Shake>
   );
@@ -5003,7 +5003,7 @@ const JmScale: React.FC<SceneProps> = ({ dur, talking }) => {
       <JumpCrowd cx={275} cy={1700} R={680} a0={-98} a1={-82} n={5} s={0.3} period={0.8} sync={0.4} height={90} />
       <Pill text="820 CRORE" x={110} y={860} color={JM_GOLD} start={0.5} />
       <Badge x={700} y={540} text="BHAARI!" color={JM_RED} at={b + 0.5} r={110} textScale={0.34} />
-      <Title words={["EARTH", "KE", "SAAMNE"]} y={140} size={96} start={0} />
+      <Title words={["EARTH", "KE", "SAAMNE"]} y={140} size={84} start={0} />
       <Title words={["BAHUT", "HALKE!"]} y={265} size={112} highlight={[1]} start={0.3} />
       <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "think" }, { at: b, pose: "shock", face: "shock" }]} />
     </AbsoluteFill>
@@ -5054,8 +5054,8 @@ const JmTwist: React.FC<SceneProps> = ({ dur, talking }) => {
       <Badge x={600} y={1130} text="1/100" color={JM_RED} at={b} r={100} textScale={0.36} />
       <Flash at={[b]} strength={0.3} />
       <Burst x={610} y={820} r={200} at={b} colors={["#FFE3EA", JM_RED]} />
-      <Title words={["1", "SECOND", "MEIN"]} y={140} size={96} start={0} />
-      <Title words={["ATOM", "KA", "1/100!"]} y={265} size={100} highlight={[0, 2]} start={b} />
+      <Title words={["1", "SECOND", "MEIN"]} y={140} size={86} start={0} />
+      <Title words={["ATOM", "KA", "1/100!"]} y={255} size={90} highlight={[0, 2]} start={b} />
       <Sid x={852} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "point", face: "think" }, { at: b, pose: "shock", face: "shock" }, { at: b + 1.2, pose: "cheer", face: "laugh" }]} />
     </Shake>
   );

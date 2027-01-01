@@ -25,3 +25,7 @@
 ### Visual layer 1 (builder, local stills before push)
 - Frame 1: hook title fully on screen, big Sid visible (Sid.tsx now skips the fade-in when enter="none"). Sid raised to y 1100 so the captions stay clear.
 - Loop scene: next-topic cards first overlapped the "Comment: 1 ya 2" pill; pill moved down and the backdrop made taller.
+
+### Round 1 (CI render 147ee81, new voice)
+- qc.json: passed, 25.4 s finished (1.1x), -14.7 LUFS, est. watched 75%, voice match 0.78-0.90.
+- Visual layer 1: frame 1 shows full title + big Sid + crowd mid-jump; loop scene cards clear. FAIL: hook, Newton, "EARTH KE SAAMNE" and atom titles reach past x 940 into YouTube's right 140 px. Fix: smaller title sizes; re-render keeping the voice (layer 2 runs on that render).
