@@ -1,267 +1,176 @@
 {
  "id": "027-sab-ek-saath-koodein",
  "category": "how",
- "duration": 44.257,
+ "duration": 27.993,
  "scenes": [
   {
    "visual": "jmHook",
    "start": 0.0,
-   "speech": 4.318,
-   "end": 4.618,
+   "speech": 3.374,
+   "end": 3.674,
    "captions": [
     {
      "text": "820 CRORE log ek",
      "start": 0.0,
-     "end": 1.256
+     "end": 1.317
     },
     {
-     "text": "saath KOODEIN,",
-     "start": 1.256,
-     "end": 2.355
+     "text": "saath koode,",
+     "start": 1.317,
+     "end": 2.304
     },
     {
-     "text": "toh kya Earth HIL",
-     "start": 2.355,
-     "end": 3.69
-    },
-    {
-     "text": "jaayegi?",
-     "start": 3.69,
-     "end": 4.318
-    }
-   ]
-  },
-  {
-   "visual": "jmPush",
-   "start": 4.618,
-   "speech": 3.741,
-   "end": 8.659,
-   "captions": [
-    {
-     "text": "Jab tum koodte ho,",
-     "start": 4.618,
-     "end": 5.704
-    },
-    {
-     "text": "tum pairon se zameen",
-     "start": 5.704,
-     "end": 6.911
-    },
-    {
-     "text": "ko NEECHE dhakka dete",
-     "start": 6.911,
-     "end": 8.178
-    },
-    {
-     "text": "ho.",
-     "start": 8.178,
-     "end": 8.359
+     "text": "EARTH hilegi!",
+     "start": 2.304,
+     "end": 3.374
     }
    ]
   },
   {
    "visual": "jmNewton",
-   "start": 8.659,
-   "speech": 4.147,
-   "end": 13.106,
+   "start": 3.674,
+   "speech": 3.54,
+   "end": 7.514,
    "captions": [
     {
      "text": "Newton ka TEESRA niyam:",
-     "start": 8.659,
-     "end": 10.126
+     "start": 3.674,
+     "end": 5.182
     },
     {
-     "text": "zameen bhi tumhe barabar",
-     "start": 10.126,
-     "end": 11.657
+     "text": "tum NEECHE dhakelo,",
+     "start": 5.182,
+     "end": 6.427
     },
     {
-     "text": "UPAR dhakelti hai!",
-     "start": 11.657,
-     "end": 12.806
+     "text": "zameen UPAR!",
+     "start": 6.427,
+     "end": 7.214
     }
    ]
   },
   {
    "visual": "jmEarth",
-   "start": 13.106,
-   "speech": 3.335,
-   "end": 16.741,
+   "start": 7.514,
+   "speech": 3.11,
+   "end": 10.924,
    "captions": [
     {
-     "text": "Matlab har jump par",
-     "start": 13.106,
-     "end": 14.324
+     "text": "Isliye har jump par",
+     "start": 7.514,
+     "end": 8.65
     },
     {
      "text": "poori EARTH bhi zara",
-     "start": 14.324,
-     "end": 15.607
+     "start": 8.65,
+     "end": 9.846
     },
     {
      "text": "si HILTI hai!",
-     "start": 15.607,
-     "end": 16.441
-    }
-   ]
-  },
-  {
-   "visual": "jmRehook",
-   "start": 16.741,
-   "speech": 3.909,
-   "end": 20.95,
-   "captions": [
-    {
-     "text": "Toh sab ek saath",
-     "start": 16.741,
-     "end": 17.838
-    },
-    {
-     "text": "koodein toh?",
-     "start": 17.838,
-     "end": 18.661
-    },
-    {
-     "text": "Ruko,",
-     "start": 18.661,
-     "end": 19.004
-    },
-    {
-     "text": "end mein CRAZY twist",
-     "start": 19.004,
-     "end": 20.376
-    },
-    {
-     "text": "hai!",
-     "start": 20.376,
-     "end": 20.65
+     "start": 9.846,
+     "end": 10.624
     }
    ]
   },
   {
    "visual": "jmScale",
-   "start": 20.95,
-   "speech": 4.895,
-   "end": 26.145,
+   "start": 10.924,
+   "speech": 3.782,
+   "end": 15.006,
    "captions": [
     {
-     "text": "Par saare 820 crore",
-     "start": 20.95,
-     "end": 22.318
+     "text": "Par saare 820 CRORE",
+     "start": 10.924,
+     "end": 12.361
     },
     {
-     "text": "insaan milke bhi,",
-     "start": 22.318,
-     "end": 23.541
+     "text": "milke bhi,",
+     "start": 12.361,
+     "end": 13.118
     },
     {
-     "text": "Earth ke saamne BAHUT",
-     "start": 23.541,
-     "end": 25.053
-    },
-    {
-     "text": "halke hain.",
-     "start": 25.053,
-     "end": 25.845
+     "text": "Earth se BAHUT halke!",
+     "start": 13.118,
+     "end": 14.706
     }
    ]
   },
   {
    "visual": "jmBack",
-   "start": 26.145,
-   "speech": 4.302,
-   "end": 30.747,
+   "start": 15.006,
+   "speech": 4.34,
+   "end": 19.646,
    "captions": [
     {
-     "text": "Earth bas thoda ULTI",
-     "start": 26.145,
-     "end": 27.429
+     "text": "Toh Earth bas thodi",
+     "start": 15.006,
+     "end": 16.315
     },
     {
-     "text": "taraf khiskegi,",
-     "start": 27.429,
-     "end": 28.393
+     "text": "ULTI taraf khiskegi.",
+     "start": 16.315,
+     "end": 17.693
     },
     {
-     "text": "aur landing par WAPAS",
-     "start": 28.393,
-     "end": 29.741
+     "text": "Par KITNI?",
+     "start": 17.693,
+     "end": 18.382
     },
     {
-     "text": "apni jagah!",
-     "start": 29.741,
-     "end": 30.447
+     "text": "Andaaza lagao!",
+     "start": 18.382,
+     "end": 19.346
     }
    ]
   },
   {
    "visual": "jmTwist",
-   "start": 30.747,
-   "speech": 5.079,
-   "end": 36.126,
+   "start": 19.646,
+   "speech": 3.124,
+   "end": 23.07,
    "captions": [
     {
-     "text": "Twist: 1 second mein",
-     "start": 30.747,
-     "end": 32.31
+     "text": "1 second mein,",
+     "start": 19.646,
+     "end": 20.521
     },
     {
-     "text": "Earth,",
-     "start": 32.31,
-     "end": 32.779
+     "text": "ek ATOM ke radius",
+     "start": 20.521,
+     "end": 21.583
     },
     {
-     "text": "ek ATOM ke 100th",
-     "start": 32.779,
-     "end": 34.029
-    },
-    {
-     "text": "hisse se bhi KAM",
-     "start": 34.029,
-     "end": 35.279
-    },
-    {
-     "text": "hilegi!",
-     "start": 35.279,
-     "end": 35.826
+     "text": "ka bas 100th hissa!",
+     "start": 21.583,
+     "end": 22.77
     }
    ]
   },
   {
-   "visual": "outro027",
-   "start": 36.126,
-   "speech": 7.031,
-   "end": 43.457,
+   "visual": "jmLoop",
+   "start": 23.07,
+   "speech": 3.823,
+   "end": 27.193,
    "captions": [
     {
-     "text": "Agla Short: 1) PYRAMIDS",
-     "start": 36.126,
-     "end": 37.884
+     "text": "Aur landing par Earth",
+     "start": 23.07,
+     "end": 25.028
     },
     {
-     "text": "kaise bane?",
-     "start": 37.884,
-     "end": 38.725
+     "text": "WAPAS!",
+     "start": 25.028,
+     "end": 25.588
     },
     {
-     "text": "Ya 2) SPACE mein",
-     "start": 38.725,
-     "end": 39.947
+     "text": "Ab socho,",
+     "start": 25.588,
+     "end": 26.427
     },
     {
-     "text": "aansu kahan jaate hain?",
-     "start": 39.947,
-     "end": 41.705
-    },
-    {
-     "text": "Comment mein 1 ya",
-     "start": 41.705,
-     "end": 43.005
-    },
-    {
-     "text": "2!",
-     "start": 43.005,
-     "end": 43.157
+     "text": "agar…",
+     "start": 26.427,
+     "end": 26.893
     }
    ]
   }
