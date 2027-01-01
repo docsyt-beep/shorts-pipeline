@@ -2329,3 +2329,91 @@ export const DateLine: React.FC<{ pts: [number, number][]; bentPts?: [number, nu
     </svg>
   );
 };
+
+// ---------- jumpCycle: repeating jump timing -> { air 0..1 (height), squat 0..1 (knee bend) } ----------
+export const jumpCycle = (t: number, period = 1.2, delay = 0) => {
+  if (t < delay) return { air: 0, squat: 0 };
+  const k = ((t - delay) % period) / period; // 0..1
+  if (k < 0.25) return { air: 0, squat: Math.sin((k / 0.25) * Math.PI) }; // crouch and push
+  if (k < 0.85) return { air: Math.sin(((k - 0.25) / 0.6) * Math.PI), squat: 0 }; // flight
+  return { air: 0, squat: 0.5 * Math.sin(((k - 0.85) / 0.15) * Math.PI) }; // landing bend
+};
+
+// ---------- Jumper: simple person that crouches and jumps (air lifts it, squat bends the knees, arms go up in the air) ----------
+export const Jumper: React.FC<{ x: number; base: number; s?: number; air?: number; squat?: number; height?: number; color?: string; skin?: string; rot?: number; opacity?: number; shadow?: boolean }> = ({ x, base, s = 1, air = 0, squat = 0, height = 160, color = "#FF6B6B", skin = "#F2C29B", rot = 0, opacity = 1, shadow = true }) => {
+  const lift = air * height;
+  const leg = 60 - squat * 24;
+  const arm = air > 0.05 ? -1 : squat > 0.2 ? 0.6 : 0.2; // -1 = arms up, 1 = arms back/down
+  const ax = 34, ay = -20 + arm * 50;
+  return (
+    <svg width={1080} height={1920} style={svgFull} opacity={opacity}>
+      {shadow ? <ellipse cx={x} cy={base + 4} rx={(34 - air * 14) * s} ry={8 * s} fill="#000" opacity={0.3 - air * 0.15} /> : null}
+      <g transform={`translate(${x} ${base - lift * s}) rotate(${rot}) scale(${s})`}>
+        <path d={`M-12 ${-leg} L-20 0 M12 ${-leg} L20 0`} stroke="#2B2F4A" strokeWidth={13} strokeLinecap="round" fill="none" />
+        <rect x={-24} y={-leg - 62} width={48} height={66} rx={20} fill={color} />
+        <path d={`M-20 ${-leg - 50} L${-ax} ${-leg - 50 + ay} M20 ${-leg - 50} L${ax} ${-leg - 50 + ay}`} stroke={skin} strokeWidth={11} strokeLinecap="round" fill="none" />
+        <circle cx={0} cy={-leg - 88} r={22} fill={skin} />
+        <path d={`M-22 ${-leg - 92} Q0 ${-leg - 122} 22 ${-leg - 92}`} fill="#2B2F4A" />
+        <path d={`M-8 ${-leg - 80} Q0 ${-leg - 72} 8 ${-leg - 80}`} stroke="#5A2E1A" strokeWidth={4} fill="none" strokeLinecap="round" />
+      </g>
+    </svg>
+  );
+};
+
+// ---------- JumpCrowd: many small jumpers standing on an arc (a planet's curved top), jumping in sync or out of sync ----------
+const CROWD_COLORS = ["#FF6B6B", "#FFD60A", "#34C759", "#4DA3FF", "#BF5AF2", "#FF9F43", "#34F5C5"];
+export const JumpCrowd: React.FC<{ cx: number; cy: number; R: number; a0?: number; a1?: number; n?: number; s?: number; period?: number; delay?: number; sync?: number; height?: number; air?: number; start?: number }> = ({ cx, cy, R, a0 = -150, a1 = -30, n = 14, s = 0.5, period = 1.1, delay = 0, sync = 1, height = 160, air, start = -1 }) => {
+  const t = useT();
+  return (
+    <>
+      {Array.from({ length: n }, (_, i) => {
+        const a = ((a0 + ((a1 - a0) * (i + 0.5)) / n) * Math.PI) / 180;
+        const bx = cx + Math.cos(a) * R, by = cy + Math.sin(a) * R;
+        const off = (1 - sync) * (((i * 37) % 11) / 11) * period;
+        const j = air !== undefined ? { air, squat: 0 } : jumpCycle(t, period, delay + off);
+        const pin = prog(t, start + i * 0.03, STD, EASE_POP);
+        const rot = (a * 180) / Math.PI + 90;
+        const lift = j.air * height * s;
+        return <Jumper key={i} x={bx + Math.cos(a) * lift} base={by + Math.sin(a) * lift} s={s * pin} air={0} squat={j.squat} rot={rot} color={CROWD_COLORS[i % CROWD_COLORS.length]} shadow={false} opacity={Math.min(1, pin * 1.5)} />;
+      })}
+    </>
+  );
+};
+
+// ---------- Atom: hydrogen-style atom (glowing nucleus, electron orbits, a spinning electron); `mark` draws a tiny highlighted slice of the radius ----------
+export const Atom: React.FC<{ x: number; y: number; r: number; id: string; spin?: number; orbits?: number; glow?: number; mark?: number; markFrac?: number; color?: string }> = ({ x, y, r, id, spin = 1, orbits = 3, glow = 1, mark = 0, markFrac = 0.01, color = "#7CF3FF" }) => {
+  const t = useT();
+  const ea = t * 2.4 * spin;
+  return (
+    <svg width={1080} height={1920} style={svgFull}>
+      <defs>
+        <radialGradient id={`${id}n`} cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#FFF4C2" /><stop offset="0.5" stopColor="#FF9F43" /><stop offset="1" stopColor="#FF6B3D" stopOpacity="0" /></radialGradient>
+        <filter id={`${id}g`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10" /></filter>
+      </defs>
+      <circle cx={x} cy={y} r={r * 1.1} fill={color} opacity={0.06 * glow} />
+      {Array.from({ length: orbits }, (_, i) => (
+        <ellipse key={i} cx={x} cy={y} rx={r} ry={r * 0.34} transform={`rotate(${i * (180 / orbits) + t * 8 * spin} ${x} ${y})`} fill="none" stroke={color} strokeOpacity={0.55} strokeWidth={5} />
+      ))}
+      <circle cx={x} cy={y} r={r * 0.2 * (1 + 0.06 * Math.sin(t * 5))} fill={`url(#${id}n)`} opacity={glow} />
+      <circle cx={x} cy={y} r={r * 0.07} fill="#FFE29A" />
+      {(() => {
+        const rr = (0 * (180 / orbits) + t * 8 * spin) * (Math.PI / 180);
+        const ex0 = Math.cos(ea) * r, ey0 = Math.sin(ea) * r * 0.34;
+        const ex = x + ex0 * Math.cos(rr) - ey0 * Math.sin(rr), ey = y + ex0 * Math.sin(rr) + ey0 * Math.cos(rr);
+        return (
+          <>
+            <circle cx={ex} cy={ey} r={26} fill={color} filter={`url(#${id}g)`} />
+            <circle cx={ex} cy={ey} r={14} fill="#FFFFFF" />
+          </>
+        );
+      })()}
+      {mark > 0 ? (
+        <g opacity={mark}>
+          <line x1={x} y1={y} x2={x + r} y2={y} stroke="#FFFFFF" strokeOpacity={0.5} strokeWidth={4} strokeDasharray="10 10" />
+          <line x1={x + r * 0.5} y1={y} x2={x + r * 0.5 + Math.max(4, r * markFrac)} y2={y} stroke="#FF3B5C" strokeWidth={14} strokeLinecap="round" />
+          <circle cx={x + r * 0.5} cy={y} r={30 + 8 * Math.sin(t * 8)} fill="none" stroke="#FF3B5C" strokeWidth={5} />
+        </g>
+      ) : null}
+    </svg>
+  );
+};

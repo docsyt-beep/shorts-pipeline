@@ -1,0 +1,67 @@
+{
+  "id": "027-sab-ek-saath-koodein",
+  "title": "Sab log ek saath koodein toh Earth hilegi? 🌍 #shorts",
+  "category": "how",
+  "description": "Duniya ke 820 crore log ek saath JUMP karein, toh kya Earth hil jaayegi? Newton ka teesra niyam kehta hai: haan, thoda sa! Par kitna? End mein twist: ek second mein, ek atom se bhi kam!\n\n#whatif #physics #newton #earth #facts #hinglish",
+  "tags": [
+    "sab log ek saath koode toh kya hoga",
+    "what if everyone jumped at once hindi",
+    "earth hilegi kya",
+    "newton third law hindi",
+    "what if science hinglish",
+    "physics facts hindi",
+    "science shorts hindi"
+  ],
+  "sources": [
+    "World population is projected to reach 8.2 billion (820 crore) in July 2026 - US Census Bureau, 'World Population Day: July 11, 2026' (census.gov/newsroom/stories/world-population-day.html)",
+    "When you jump you push the ground down and, by Newton's third law, the ground pushes you up with an equal and opposite force, so the Earth itself moves a tiny bit; because Earth's mass is so huge the movement is ridiculously small - Dr. Christopher S. Baird, West Texas A&M University, 'If I jump, will the entire earth move a little bit?' (wtamu.edu/~cbaird/sq/2013/06/04/if-i-jump-will-the-entire-earth-move-a-little-bit)",
+    "If everyone on Earth jumped at once, the Earth would recoil the opposite way at about 2.6 x 10^-13 m/s, moving in one second about a hundredth of the radius of a hydrogen atom; when everyone lands, Earth moves back and 'all would be as it once was' (calculation by physicist Rhett Allain using conservation of momentum) - Live Science, 'What If Everyone On Earth Jumped at Once?' (livescience.com/33383-everyone-on-earth-jumping-at-once.html)"
+  ],
+  "scenes": [
+    {
+      "visual": "jmHook",
+      "tts": "आठ सौ बीस करोड़ लोग एक साथ कूदें, तो क्या अर्थ हिल जाएगी?",
+      "caption": "820 CRORE log ek saath KOODEIN, toh kya Earth HIL jaayegi?"
+    },
+    {
+      "visual": "jmPush",
+      "tts": "जब तुम कूदते हो, तुम पैरों से ज़मीन को नीचे धक्का देते हो।",
+      "caption": "Jab tum koodte ho, tum pairon se zameen ko NEECHE dhakka dete ho."
+    },
+    {
+      "visual": "jmNewton",
+      "tts": "न्यूटन का तीसरा नियम: ज़मीन भी तुम्हें बराबर ऊपर धकेलती है!",
+      "caption": "Newton ka TEESRA niyam: zameen bhi tumhe barabar UPAR dhakelti hai!"
+    },
+    {
+      "visual": "jmEarth",
+      "tts": "मतलब हर जंप पर पूरी अर्थ भी ज़रा सी हिलती है!",
+      "caption": "Matlab har jump par poori EARTH bhi zara si HILTI hai!"
+    },
+    {
+      "visual": "jmRehook",
+      "tts": "तो सब एक साथ कूदें तो? रुको, एंड में क्रेज़ी ट्विस्ट है!",
+      "caption": "Toh sab ek saath koodein toh? Ruko, end mein CRAZY twist hai!"
+    },
+    {
+      "visual": "jmScale",
+      "tts": "पर सारे आठ सौ बीस करोड़ इंसान मिलके भी, अर्थ के सामने बहुत हल्के हैं।",
+      "caption": "Par saare 820 crore insaan milke bhi, Earth ke saamne BAHUT halke hain."
+    },
+    {
+      "visual": "jmBack",
+      "tts": "अर्थ बस थोड़ा उल्टी तरफ़ खिसकेगी, और लैंडिंग पर वापस अपनी जगह!",
+      "caption": "Earth bas thoda ULTI taraf khiskegi, aur landing par WAPAS apni jagah!"
+    },
+    {
+      "visual": "jmTwist",
+      "tts": "ट्विस्ट: एक सेकंड में अर्थ, एक एटम के सौवें हिस्से से भी कम हिलेगी!",
+      "caption": "Twist: 1 second mein Earth, ek ATOM ke 100th hisse se bhi KAM hilegi!"
+    },
+    {
+      "visual": "outro027",
+      "tts": "अगला शॉर्ट: नंबर एक, पिरामिड्स कैसे बने? या नंबर दो, स्पेस में आँसू कहाँ जाते हैं? कमेंट में एक या दो!",
+      "caption": "Agla Short: 1) PYRAMIDS kaise bane? Ya 2) SPACE mein aansu kahan jaate hain? Comment mein 1 ya 2!"
+    }
+  ]
+}

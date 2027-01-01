@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, interpolate } from "remotion";
 import { clamp, Dust, EASE_IN, EASE_POP, EASE_SOFT, GlowSun, Pill, prog, STD, Title, useT } from "./fx";
 import { Sid } from "./Sid";
-import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Arrow, Astronaut, BlackHole, Brain, Flash, PeopleRow, Sleeper, Debris, Ocean, Ship, Plane, Hurricane, MapShape, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform, BodyOutline, GoldBar, Coin, DigitalScale, MoonGlobe, OrbitView, TideBulge, Birds, ParticleWave, Speaker, Burst, GasRipples, Notes, EarthCut, SunOrbit, DayClock, Seafloor, DepthRuler, Fish, PlasticBag, StormCloud, Bolt, Charges, Tree, Fulgurite, Pulsar, SugarCube, Skyline, RingedPlanet, WaterTank, Heart, Drop, Octopus, Timer, Twinkle, AirLayers, Ray, MicrowaveOven, WaterMolecule, ChocolateBar, Onion, Knife, Eye, CellGrid, Wisps, Trophy, Diamond, Methane, IceGiantCut, PlasticBottle, Dinosaur, FossilShell, MarsSky, Rover, LightScatter, Firework, CalendarPage, Island, ClockFace, DateLine } from "./kit";
+import { AirPress, Arcs, Badge, BoilPot, ChaiCup, ChoiceCards, CompareBars, Mountain, PressureCooker, Thermometer, XMark, Arrow, Astronaut, BlackHole, Brain, Flash, PeopleRow, Sleeper, Debris, Ocean, Ship, Plane, Hurricane, MapShape, EQBars, HEAD_EAR, HEAD_MOUTH, HeadProfile, headPoint, Mic, Phone, Planet, SpeedLines, Speedometer, SpinArrow, Stars, Travel, Waveform, BodyOutline, GoldBar, Coin, DigitalScale, MoonGlobe, OrbitView, TideBulge, Birds, ParticleWave, Speaker, Burst, GasRipples, Notes, EarthCut, SunOrbit, DayClock, Seafloor, DepthRuler, Fish, PlasticBag, StormCloud, Bolt, Charges, Tree, Fulgurite, Pulsar, SugarCube, Skyline, RingedPlanet, WaterTank, Heart, Drop, Octopus, Timer, Twinkle, AirLayers, Ray, MicrowaveOven, WaterMolecule, ChocolateBar, Onion, Knife, Eye, CellGrid, Wisps, Trophy, Diamond, Methane, IceGiantCut, PlasticBottle, Dinosaur, FossilShell, MarsSky, Rover, LightScatter, Firework, CalendarPage, Island, ClockFace, DateLine, Jumper, JumpCrowd, jumpCycle, Atom } from "./kit";
 import { FONT, HIGHLIGHT } from "./theme";
 
 export type SceneProps = { dur: number; accent: string; talking: [number, number][] };
@@ -4847,7 +4847,215 @@ const NyTwist: React.FC<SceneProps> = ({ dur, talking }) => {
   );
 };
 
+
+// ================= Short 027: sab log ek saath koodein toh =================
+const JM_GOLD = "#FFD60A", JM_RED = "#FF4D6D", JM_GREEN = "#34C759", JM_BLUE = "#4DA3FF";
+const JmGround: React.FC<{ y: number; color?: string }> = ({ y, color = "#3B8F4E" }) => (
+  <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+    <rect x={0} y={y} width={1080} height={1920 - y} fill={color} />
+    <rect x={0} y={y} width={1080} height={14} fill="#62C46F" />
+  </svg>
+);
+
+// Hook: frame 1 is a crowd already mid-jump on a huge curved Earth; every landing shakes the frame; "HILEGI?" badge.
+const JmHook: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const cam = interpolate(t, [0, 3], [1.14, 1], { ...clamp, easing: EASE_SOFT });
+  const lands = Array.from({ length: Math.ceil(dur / 30 / 0.9) }, (_, i) => 0.55 + i * 0.9);
+  return (
+    <Shake at={lands}>
+      <AbsoluteFill style={{ transform: `scale(${cam})`, transformOrigin: "540px 900px" }}>
+        <Sky top="#1A1060" bottom="#2A3FA8" />
+        <Stars seed={91} drift={5} />
+        <Planet id="jmh" x={540} y={1620} r={720} rot={t * 12} />
+        <JumpCrowd cx={540} cy={1620} R={720} a0={-128} a1={-52} n={16} s={0.62} period={0.9} delay={-0.35} height={150} />
+      </AbsoluteFill>
+      <Badge x={770} y={560} text="HILEGI?" color={JM_RED} at={1.3} r={110} textScale={0.32} />
+      <Title words={["820", "CRORE", "LOG"]} y={140} size={100} highlight={[0, 1]} start={0} />
+      <Title words={["EK", "SAATH", "JUMP!"]} y={265} size={112} highlight={[2]} start={0.1} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="none" keys={[{ at: 0, pose: "shock", face: "shock" }, { at: 1.6, pose: "think", face: "think" }]} />
+    </Shake>
+  );
+};
+
+// Push: one big jumper crouches and launches; a red arrow shoves down into the ground; dust bursts at each push.
+const JmPush: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const P = 1.5, D = 0.2;
+  const j = jumpCycle(t, P, D);
+  const pushes = Array.from({ length: Math.ceil(dur / 30 / P) + 1 }, (_, i) => D + i * P + P * 0.2);
+  return (
+    <AbsoluteFill>
+      <Sky top="#4FA3FF" bottom="#BFE4FF" />
+      <Clouds y={420} opacity={0.35} />
+      <Skyline x={0} base={1000} w={1080} h={260} seed={27} color="#7C8DB8" />
+      <JmGround y={1000} />
+      {pushes.map((p, i) => <Burst key={i} x={420} y={1000} r={150} at={p} colors={["#E9D9B6", "#A88B5A"]} dur={0.8} shards={10} />)}
+      <Jumper x={420} base={1000} s={2.3} air={j.air} squat={j.squat} height={120} color={JM_RED} />
+      <Arrow x1={560} y1={760} x2={560} y2={1060} color={JM_RED} width={22} start={0.4} />
+      <Pill text="DHAKKA!" x={490} y={1100} color={JM_RED} start={0.6} from="right" />
+      <Title words={["PAIRON", "SE"]} y={140} size={104} start={0} />
+      <Title words={["NEECHE", "DHAKKA!"]} y={265} size={112} highlight={[0]} start={0.3} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: 1.8, pose: "cheer", face: "laugh" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Newton: equal arrows — red (you push ground down) and green (ground pushes you up); "3rd LAW" badge stamps.
+const JmNewton: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const b = Math.max(1.5, total * 0.5);
+  const j = jumpCycle(t, 1.6, b - 0.3);
+  return (
+    <Shake at={[b]}>
+      <Sky top="#2A1E7A" bottom="#0B0F33" />
+      <Stars seed={92} drift={3} />
+      <JmGround y={1050} color="#2F6E3E" />
+      <Jumper x={440} base={1050} s={2.1} air={j.air} squat={t < b - 0.3 ? 0.9 * prog(t, 0.1, 0.5) : j.squat} height={110} color={JM_BLUE} />
+      <Arrow x1={250} y1={800} x2={250} y2={1100} color={JM_RED} width={22} start={0.3} />
+      <Arrow x1={640} y1={1100} x2={640} y2={800} color={JM_GREEN} width={22} start={0.9} />
+      <Pill text="TUM" x={110} y={680} color={JM_RED} start={0.4} />
+      <Pill text="ZAMEEN" x={560} y={680} color={JM_GREEN} start={1.0} from="right" />
+      <Badge x={790} y={960} text="BARABAR!" color={JM_GOLD} at={b} r={125} textScale={0.31} />
+      <Title words={["NEWTON", "KA"]} y={140} size={104} start={0} />
+      <Title words={["TEESRA", "NIYAM!"]} y={265} size={112} highlight={[0]} start={0.2} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "think" }, { at: b, pose: "shock", face: "laugh" }]} />
+    </Shake>
+  );
+};
+
+// Earth moves: a jumper on top of a small Earth; at every push Earth dips (exaggerated) and a blue arrow points down.
+const JmEarth: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const P = 1.3;
+  const j = jumpCycle(t, P, 0.2);
+  const dip = j.air * 22 + j.squat * 6;
+  const z = interpolate(t, [0, 3], [1, 1.1], clamp);
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "430px 800px" }}>
+        <Sky top="#0E1640" bottom="#070B22" />
+        <Stars seed={93} drift={4} />
+        <AbsoluteFill style={{ transform: `translateY(${dip}px)` }}>
+          <Planet id="jme" x={430} y={900} r={250} rot={t * 30} />
+          <Jumper x={430} base={652 - j.air * 80} s={1.1} air={0} squat={j.squat} color={JM_GOLD} shadow={false} />
+        </AbsoluteFill>
+      </AbsoluteFill>
+      <Arrow x1={760} y1={760} x2={760} y2={1000} color={JM_BLUE} width={20} start={0.5} />
+      <Pill text="ZARA SI!" x={90} y={1185} color={JM_BLUE} start={0.9} />
+      <Title words={["EARTH", "BHI"]} y={140} size={104} start={0} />
+      <Title words={["HILTI", "HAI!"]} y={265} size={120} highlight={[0]} start={0.3} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "shock" }, { at: 1.6, pose: "think", face: "smile" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Re-hook: punch-in on a spinning Earth ringed by a crowd crouching, ready; pulse ring and wobbling "?".
+const JmRehook: React.FC<SceneProps> = ({ talking }) => {
+  const t = useT();
+  const z = interpolate(t, [0, 2.4], [1, 1.16], { ...clamp, easing: EASE_SOFT });
+  const pulse = (t * 0.8) % 1;
+  return (
+    <Shake at={[0.3]}>
+      <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "430px 840px" }}>
+        <Sky top="#3A1060" bottom="#0B0618" />
+        <Stars seed={94} drift={5} />
+        <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+          <circle cx={430} cy={840} r={290 + pulse * 140} fill="none" stroke={JM_GOLD} strokeWidth={14} opacity={1 - pulse} />
+        </svg>
+        <Planet id="jmrh" x={430} y={840} r={230} rot={t * 60} />
+        <JumpCrowd cx={430} cy={840} R={230} a0={-180} a1={0} n={12} s={0.42} period={0.7} sync={0.2} height={90} />
+      </AbsoluteFill>
+      <Badge x={760} y={1060} text="?" color={JM_GOLD} at={0.4} r={85 + 8 * Math.sin(t * 6)} textScale={1} />
+      <Title words={["SAB", "SAATH?"]} y={140} size={104} highlight={[0]} start={0} />
+      <Title words={["CRAZY", "TWIST!"]} y={265} size={110} highlight={[0]} start={1.0} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "think", face: "think" }, { at: 1.1, pose: "wave", face: "laugh" }]} />
+    </Shake>
+  );
+};
+
+// Scale: bars compare all humans (a sliver) with Earth (towers off the chart); tiny crowd hops on the sliver.
+const JmScale: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const b = Math.max(1.4, total * 0.45);
+  return (
+    <AbsoluteFill>
+      <Sky top="#1B2A6B" bottom="#0B1030" />
+      <Stars seed={95} drift={2} />
+      <CompareBars x={150} y={1040} h={560} bw={250} gap={170} items={[{ label: "INSAAN", value: 0.015, color: JM_GOLD, at: 0.3 }, { label: "EARTH", value: 1, color: JM_BLUE, at: b }]} />
+      <JumpCrowd cx={275} cy={1700} R={680} a0={-98} a1={-82} n={5} s={0.3} period={0.8} sync={0.4} height={90} />
+      <Pill text="820 CRORE" x={110} y={860} color={JM_GOLD} start={0.5} />
+      <Badge x={700} y={540} text="BHAARI!" color={JM_RED} at={b + 0.5} r={110} textScale={0.34} />
+      <Title words={["EARTH", "KE", "SAAMNE"]} y={140} size={96} start={0} />
+      <Title words={["BAHUT", "HALKE!"]} y={265} size={112} highlight={[1]} start={0.3} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "think" }, { at: b, pose: "shock", face: "shock" }]} />
+    </AbsoluteFill>
+  );
+};
+
+// Back: the crowd jumps once — Earth slides the other way (exaggerated), then everyone lands and Earth snaps back.
+const JmBack: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const up = 0.5, land = Math.max(2.2, total * 0.62);
+  const air = t < up || t > land ? 0 : Math.sin(((t - up) / (land - up)) * Math.PI);
+  return (
+    <Shake at={[land]}>
+      <Sky top="#0E1640" bottom="#070B22" />
+      <Stars seed={96} drift={3} />
+      <AbsoluteFill style={{ transform: `translateY(${air * 40}px)` }}>
+        <Planet id="jmb" x={430} y={900} r={230} rot={t * 25} />
+      </AbsoluteFill>
+      <JumpCrowd cx={430} cy={900} R={230} a0={-150} a1={-30} n={9} s={0.5} air={air} height={230} />
+      <Arrow x1={760} y1={560} x2={760} y2={420} color={JM_GOLD} width={18} start={up} />
+      <Arrow x1={760} y1={850} x2={760} y2={1010} color={JM_BLUE} width={18} start={up + 0.2} />
+      <Pill text="ULTI TARAF" x={440} y={1185} color={JM_BLUE} start={up + 0.4} from="right" />
+      <Burst x={430} y={670} r={200} at={land} colors={["#FFE29A", JM_GOLD]} dur={0.9} />
+      <Pill text="WAPAS!" x={90} y={1185} color={JM_GREEN} start={land} />
+      <Title words={["ULTI", "TARAF,"]} y={140} size={104} highlight={[0]} start={0} />
+      <Title words={["PHIR", "WAPAS!"]} y={265} size={112} highlight={[1]} start={land - 0.2} />
+      <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "lookUp", face: "smile" }, { at: land, pose: "cheer", face: "laugh" }]} />
+    </Shake>
+  );
+};
+
+// Twist (payoff): camera dives into a hydrogen atom; a tiny red slice = 1/100 of its radius flashes with a "1/100" badge.
+const JmTwist: React.FC<SceneProps> = ({ dur, talking }) => {
+  const t = useT();
+  const total = dur / 30;
+  const b = Math.max(1.6, total * 0.45);
+  const z = interpolate(t, [0, b], [0.35, 1], { ...clamp, easing: EASE_IN });
+  return (
+    <Shake at={[b]}>
+      <Sky top="#140A3A" bottom="#05030F" />
+      <Stars seed={97} drift={6} />
+      <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "460px 820px" }}>
+        <Atom x={460} y={820} r={300} id="jmt" mark={prog(t, b, 0.4)} />
+      </AbsoluteFill>
+      <Pill text="HYDROGEN ATOM" x={80} y={430} color="#7CF3FF" start={0.4} />
+      <Arrow x1={650} y1={1030} x2={615} y2={870} color={JM_RED} start={b + 0.2} />
+      <Badge x={600} y={1130} text="1/100" color={JM_RED} at={b} r={100} textScale={0.36} />
+      <Flash at={[b]} strength={0.3} />
+      <Burst x={610} y={820} r={200} at={b} colors={["#FFE3EA", JM_RED]} />
+      <Title words={["1", "SECOND", "MEIN"]} y={140} size={96} start={0} />
+      <Title words={["ATOM", "SE", "BHI", "KAM!"]} y={265} size={104} highlight={[0, 3]} start={b} />
+      <Sid x={852} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "point", face: "think" }, { at: b, pose: "shock", face: "shock" }, { at: b + 1.2, pose: "cheer", face: "laugh" }]} />
+    </Shake>
+  );
+};
+
 export const SCENES: Record<string, React.FC<SceneProps>> = {
+  jmHook: JmHook,
+  jmPush: JmPush,
+  jmNewton: JmNewton,
+  jmEarth: JmEarth,
+  jmRehook: JmRehook,
+  jmScale: JmScale,
+  jmBack: JmBack,
+  jmTwist: JmTwist,
+  outro027: makeChoiceOutro(["Pyramids kaise bane?", "Space mein aansu?"], [1.0, 3.6]),
   nyHook: NyHook,
   nyIsland: NyIsland,
   nyClock: NyClock,
