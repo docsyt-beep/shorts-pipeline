@@ -4,16 +4,18 @@ Hinglish curiosity Shorts ("Duniya ki ek fascinating cheez, 60 second mein"), ho
 reviewed by the channel owner before upload.
 
 ## How a Short is made
-1. Write `shorts/<NNN-slug>/script.json` (see `shorts/001-aasmaan-blue/script.json` for the format):
+1. Write `shorts/<NNN-slug>/script.json` (see `shorts/001-aasmaan-blue/script.json` for the format, plus a `shot` note per scene):
    - `tts`: each line in Devanagari with English words spelled in Devanagari (what the voice reads)
    - `caption`: the same line in Roman Hinglish; ALL-CAPS words are highlighted on screen
    - `visual`: the scene component in `remotion/src/scenes.tsx` (add a new one per new idea)
    - `sources`: one entry per factual claim
+   - `shot`: what is on screen and what moves (for the script review; the pipeline ignores it)
+1b. Script review (REVIEW.md stage A, separate reviewer sub-agent): engagement, visuals, retention. Build scenes only after it passes.
 2. Push. GitHub Actions (`.github/workflows/make-short.yml`) then:
    voice (Google AI Studio's Gemini TTS, settings in `voice.json`, retaken once if Whisper finds a garbled line) →
    music + sound effects → Remotion render → loudness normalise → `scripts/qc.py`.
 3. Outputs land in `output/shorts/<id>/`: `final.mp4`, `qc.json`, `scene_<n>.jpg`.
-4. Do the first-level review in `REVIEW.md`. Only then send the Short to the owner.
+4. Do the two-layer visual review in `REVIEW.md` (layer 1 by the builder, layer 2 by a separate reviewer sub-agent). Only then send the Short to the owner.
 5. Upload to YouTube only after the owner says OK (through vidIQ, scheduled).
 
 Touch `shorts/<id>/rerender` to re-render a video without regenerating its voice.
