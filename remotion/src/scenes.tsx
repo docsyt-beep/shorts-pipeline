@@ -4891,11 +4891,11 @@ const JmPush: React.FC<SceneProps> = ({ dur, talking }) => {
       <Skyline x={0} base={1000} w={1080} h={260} seed={27} color="#7C8DB8" />
       <JmGround y={1000} />
       {pushes.map((p, i) => <Burst key={i} x={420} y={1000} r={150} at={p} colors={["#E9D9B6", "#A88B5A"]} dur={0.8} shards={10} />)}
-      <Jumper x={420} base={1000} s={2.3} air={j.air} squat={j.squat} height={120} color={JM_RED} />
+      <Jumper x={420} base={1000} s={2.3} air={j.air} squat={j.squat} height={90} color={JM_RED} />
       <Arrow x1={560} y1={760} x2={560} y2={1060} color={JM_RED} width={22} start={0.4} />
       <Pill text="DHAKKA!" x={490} y={1100} color={JM_RED} start={0.6} from="right" />
-      <Title words={["PAIRON", "SE"]} y={140} size={104} start={0} />
-      <Title words={["NEECHE", "DHAKKA!"]} y={265} size={112} highlight={[0]} start={0.3} />
+      <Title words={["ZAMEEN", "KO"]} y={140} size={104} start={0} />
+      <Title words={["DHAKKA!"]} y={265} size={116} highlight={[0]} start={0.3} />
       <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "pointLeft", face: "smile" }, { at: 1.8, pose: "cheer", face: "laugh" }]} />
     </AbsoluteFill>
   );
@@ -4917,7 +4917,7 @@ const JmNewton: React.FC<SceneProps> = ({ dur, talking }) => {
       <Arrow x1={640} y1={1100} x2={640} y2={800} color={JM_GREEN} width={22} start={0.9} />
       <Pill text="TUM" x={110} y={680} color={JM_RED} start={0.4} />
       <Pill text="ZAMEEN" x={560} y={680} color={JM_GREEN} start={1.0} from="right" />
-      <Badge x={790} y={960} text="BARABAR!" color={JM_GOLD} at={b} r={125} textScale={0.31} />
+      <Badge x={790} y={960} text="BARABAR!" color={JM_GOLD} at={b} r={130} textScale={0.24} />
       <Title words={["NEWTON", "KA"]} y={140} size={104} start={0} />
       <Title words={["TEESRA", "NIYAM!"]} y={265} size={112} highlight={[0]} start={0.2} />
       <Sid x={852} y={1195} size={170} talking={talking} keys={[{ at: 0, pose: "point", face: "think" }, { at: b, pose: "shock", face: "laugh" }]} />
@@ -5034,13 +5034,13 @@ const JmTwist: React.FC<SceneProps> = ({ dur, talking }) => {
       <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "460px 820px" }}>
         <Atom x={460} y={820} r={300} id="jmt" mark={prog(t, b, 0.4)} />
       </AbsoluteFill>
-      <Pill text="HYDROGEN ATOM" x={80} y={430} color="#7CF3FF" start={0.4} />
+      <Pill text="HYDROGEN ATOM" x={80} y={470} color="#7CF3FF" start={0.4} />
       <Arrow x1={650} y1={1030} x2={615} y2={870} color={JM_RED} start={b + 0.2} />
       <Badge x={600} y={1130} text="1/100" color={JM_RED} at={b} r={100} textScale={0.36} />
       <Flash at={[b]} strength={0.3} />
       <Burst x={610} y={820} r={200} at={b} colors={["#FFE3EA", JM_RED]} />
       <Title words={["1", "SECOND", "MEIN"]} y={140} size={96} start={0} />
-      <Title words={["ATOM", "SE", "BHI", "KAM!"]} y={265} size={104} highlight={[0, 3]} start={b} />
+      <Title words={["ATOM", "SE", "KAM!"]} y={265} size={100} highlight={[0, 2]} start={b} />
       <Sid x={852} y={1195} size={170} talking={talking} enter="hop" keys={[{ at: 0, pose: "point", face: "think" }, { at: b, pose: "shock", face: "shock" }, { at: b + 1.2, pose: "cheer", face: "laugh" }]} />
     </Shake>
   );
